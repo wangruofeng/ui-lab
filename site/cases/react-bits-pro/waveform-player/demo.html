@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Waveform Player · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <section class="pro-stage audio-stage" aria-label="波形播放器" data-label-en="Waveform player">
+      <div class="track-heading">
+        <strong data-en="Night train">夜间列车</strong>
+        <button class="demo-trigger" id="play" type="button" disabled data-en="Play">播放</button>
+      </div>
+      <div class="waveform">
+        <canvas width="920" height="192" aria-hidden="true"></canvas>
+        <input id="seek" type="range" min="0" max="16" value="0" step=".05" aria-label="播放位置" data-label-en="Playback position" disabled>
+      </div>
+      <div class="track-controls">
+        <output id="current" aria-hidden="true">0:00</output>
+        <label class="track-speed"><span data-en="Speed">倍速</span><span class="select-control"><select id="speed">
+          <option value=".75">0.75×</option><option value="1" selected>1×</option>
+          <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
+        </select></span></label>
+        <span id="duration">0:16</span>
+      </div>
+      <audio preload="auto"></audio>
+      <p id="audio-error" role="status"></p>
+    </section>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

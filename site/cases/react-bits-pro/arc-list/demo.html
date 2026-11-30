@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Arc List · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls">
+      <button type="button" class="demo-trigger" id="previous" data-en="Previous">上一项</button>
+      <button type="button" class="demo-trigger" id="next" data-en="Next">下一项</button>
+    </div>
+    <section class="pro-stage arc-stage" aria-label="弧形路线列表" data-label-en="Curved route list">
+      <figure class="arc-preview">
+        <img id="image" src="../../../assets/source-art/carousel/valley-trail.webp" alt="">
+        <figcaption id="caption"></figcaption>
+      </figure>
+      <div id="routes" class="arc-routes"></div>
+    </section>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

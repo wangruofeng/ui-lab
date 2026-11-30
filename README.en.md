@@ -1,7 +1,7 @@
 <div align="center">
   <h1><sup><img src="./site/assets/brand-mark.png" alt="" width="32" height="32" align="middle"></sup>&nbsp; UI&nbsp;Lab</h1>
   <p><strong>A hands-on library of UI design cases.</strong></p>
-  <p>624 cases · 24 sources · v1.2.0</p>
+  <p>649 cases · 26 sources · v1.2.0</p>
   <p>
     <a href="./README.md" lang="zh-CN">简体中文</a> · English
   </p>

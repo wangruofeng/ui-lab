@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Signature · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls">
+      <label><span data-en="Mode">模式</span><span class="select-control"><select id="mode">
+        <option value="play" data-en="Playback">笔迹回放</option>
+        <option value="sign" data-en="Sign">手写签名</option>
+      </select></span></label>
+      <label><span data-en="Ink width">笔宽</span><input id="width" type="range" min="2" max="12" value="5"></label>
+      <button class="demo-trigger" id="clear" type="button" data-en="Clear strokes" hidden>清空笔迹</button>
+      <button class="demo-trigger" id="replay" type="button" data-en="Replay">重播</button>
+    </div>
+    <div class="pro-stage signature-stage">
+      <canvas width="720" height="340" role="img" aria-label="签名纸" data-label-en="Signature paper"></canvas>
+    </div>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{
+  "name": "ui-lab-waves-demo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "border-beam": "1.4.1",
+    "distortion-waves": "0.1.0"
+  }
+}

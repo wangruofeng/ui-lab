@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Page Flip · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls">
+      <button class="demo-trigger" id="previous" type="button" data-en="Previous page">上一页</button>
+      <button class="demo-trigger" id="next" type="button" data-en="Next page">下一页</button>
+    </div>
+    <section class="pro-stage book-stage">
+      <div class="book" tabindex="0" role="region" aria-label="可翻页的路线手册" data-label-en="Flippable trail guide">
+        <div class="page page-copy" id="left"><span></span><h2></h2><p></p></div>
+        <div class="page page-photo" id="right"><img alt=""></div>
+        <div class="leaf" aria-hidden="true" hidden>
+          <div class="page face front"><div class="page-copy"><span></span><h2></h2><p></p></div><img alt=""></div>
+          <div class="page face back"><div class="page-copy"><span></span><h2></h2><p></p></div><img alt=""></div>
+        </div>
+      </div>
+      <p class="book-progress"><output id="page-number" role="status"></output></p>
+    </section>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

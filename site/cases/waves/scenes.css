@@ -1,0 +1,317 @@
+/* Adapted from Libraries.dev's public React playground at 4eb9191ded60c1384ee100ae4c5ecf3c92fcba58.
+   Copyright (c) 2026 Jakub Antalik. MIT; see THIRD-PARTY-NOTICES.txt. */
+.wc-stage {
+  --wc-font: "Inter Variable", Inter, ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --wc-border: rgba(235, 235, 235, 0.1);
+  --wc-surface: #202020;
+  --wc-muted: #8f8f8f;
+  display: grid;
+  grid-template-columns: 380px;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  min-width: 0;
+  font-family: var(--wc-font);
+  -webkit-font-smoothing: antialiased;
+}
+
+.wc-stage button { -webkit-tap-highlight-color: transparent; }
+.wc-stage img { display: block; flex: none; }
+.wc-stage button:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.72);
+  outline-offset: -4px;
+}
+
+@container (max-width: 410px) {
+  .wc-stage > .wc-card { scale: 0.84; }
+}
+
+@container (max-width: 332px) {
+  .wc-stage > .wc-card { scale: 0.82; }
+}
+
+@container (max-width: 316px) {
+  .wc-stage > .wc-card { scale: 0.72; }
+}
+
+@container (max-width: 278px) {
+  .wc-stage > .wc-card { scale: 0.66; }
+}
+
+/* ── The card: both modals and the document ───────────────────── */
+
+/* The wave's own element. It has no border of its own: the wave draws on
+   the padding box, so a border would hold its edge, and the line that lights
+   up along it, one pixel inside the card's. The design's inside stroke is
+   .wc-hairline instead, on the card's outermost pixel, where the wave's edge
+   now is too. The views carry the padding, with that pixel counted in. */
+.wc-card {
+  --wc-radius: 38px;
+
+  box-sizing: border-box;
+  width: 380px;
+  max-width: 100%;
+  overflow: hidden;
+  border-radius: var(--wc-radius);
+  background: var(--wc-surface);
+  color: #fff;
+  font: 400 14px/17px var(--wc-font);
+  text-align: left;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.wc-view {
+  position: relative;
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  padding: 21px;
+  background: var(--wc-surface);
+}
+
+/* The design's 1px inside stroke. It sits in the wave's overlay, so it is
+   not pictured and stays put, on top of the wave's own edge line. */
+.wc-hairline {
+  position: absolute;
+  inset: 0;
+  border-radius: var(--wc-radius);
+  box-shadow: inset 0 0 0 1px var(--wc-border);
+  pointer-events: none;
+}
+
+.wc-body {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* Details and features: 1 border + 1 padding, the 44px rows and their 1px
+   dividers, 1 padding + 1 border. */
+.wc-box {
+  box-sizing: border-box;
+  border: 1px solid var(--wc-border);
+  border-radius: 24px;
+  padding: 1px 14px;
+  background: rgba(48, 48, 48, 0.5);
+}
+
+.wc-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  height: 44px;
+}
+
+.wc-label {
+  color: var(--wc-muted);
+}
+
+.wc-value {
+  font-weight: 500;
+}
+
+.wc-divider {
+  display: block;
+  height: 1px;
+  background: rgba(235, 235, 235, 0.05);
+}
+
+.wc-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  height: 44px;
+}
+
+.wc-feature-text {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* ── The badge: an avatar or a token turning into the check ───── */
+
+/* Each view keeps a place for the badge, and draws it there on a canvas the
+   wave reads every frame (data-dw-live), so the front bends and tints the
+   badge as it morphs, as it does the rest of the view. The canvas reaches
+   past the place by BADGE_PAD (Components.tsx) for the hop, pop and blur. */
+.wc-badge-slot {
+  position: relative;
+  display: block;
+  flex: none;
+}
+
+.wc-badge-canvas {
+  position: absolute;
+  pointer-events: none;
+}
+
+/* ── The call to action ───────────────────────────────────────── */
+
+/* Each view keeps the button's place; the button itself sits in the wave's
+   overlay, over that place, so it stays sharp and pressable above the wave. */
+.wc-cta-space {
+  display: block;
+  flex: none;
+  height: 48px;
+}
+
+/* The press scales this wrapper, not the button, so a beam around the button
+   stays on its edge. */
+.wc-action {
+  position: absolute;
+  left: 21px;
+  right: 21px;
+  bottom: 21px;
+  height: 48px;
+  transition: transform 0.28s cubic-bezier(0.34, 1.35, 0.64, 1);
+}
+
+.wc-action:active,
+.wc-action.is-gulp {
+  transform: scale(0.97);
+}
+
+.wc-action:active {
+  transition: transform 0.28s cubic-bezier(0.34, 1, 0.64, 1);
+}
+
+/* Held down through the wave's anticipation. */
+.wc-action.is-gulp {
+  transition: transform var(--wc-gulp, 0.5s) cubic-bezier(0.4, 0, 0.6, 1);
+}
+
+.wc-cta {
+  box-sizing: border-box;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  border-radius: 999px;
+  background: #f8f8f8;
+  color: #0d0d0d;
+  font: 500 15px/18px var(--wc-font);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  cursor: pointer;
+  transition:
+    opacity 0.15s ease-in-out,
+    background-color 0.15s ease-out;
+}
+
+/* A touch darker under the pointer. */
+@media (hover: hover) {
+  .wc-cta:hover {
+    background: #e4e4e4;
+  }
+}
+
+.wc-cta.is-busy {
+  opacity: 0.8;
+}
+
+/* ── Send money: 447 = 31 + 128 + 20 + 247 + 21 ───────────────── */
+
+/* The avatar as far from the top as the credits token. */
+.wc-view--send {
+  padding-top: 31px;
+}
+
+.wc-review-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.wc-amount {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  font-weight: 500;
+}
+
+.wc-recipient {
+  display: flex;
+  gap: 4px;
+  color: var(--wc-muted);
+}
+
+.wc-name {
+  color: #d0d0d0;
+}
+
+.wc-sum {
+  font-size: 32px;
+  line-height: 39px;
+  letter-spacing: -0.7px;
+}
+
+/* ── Add credits: 386 = 31 + 111 + 20 + 203 + 21 ──────────────── */
+
+.wc-view--credits {
+  padding-top: 31px;
+}
+
+.wc-credits-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+.wc-credits-title {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+/* The disc and the coins on it, in one cell. */
+
+.wc-title {
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 34px;
+  letter-spacing: -0.7px;
+}
+
+.wc-subtitle {
+  color: var(--wc-muted);
+}
+
+/* Confirm to Done, as the app's blur replace. */
+.dw-button-title.is-swapped { animation: dw-swap 0.38s cubic-bezier(0.22, 1, 0.36, 1) both; }
+@keyframes dw-swap {
+  from { opacity: 0; filter: blur(6px); transform: scale(0.9); }
+  to { opacity: 1; filter: none; transform: none; }
+}
+
+.dw-spinner { display: block; flex: none; animation: dw-spin 0.8s linear infinite; }
+@keyframes dw-spin { to { transform: rotate(360deg); } }
+
+/* ── Text swap: out and up, then in from below ── */
+.dw-text { display: inline-flex; align-items: center; gap: 8px; }
+.dw-text.is-out { animation: dw-text-out 0.15s ease-in-out both; }
+.dw-text.is-in { animation: dw-text-in 0.15s ease-in-out both; }
+@keyframes dw-text-out { to { opacity: 0; filter: blur(2px); transform: translateY(-4px); } }
+@keyframes dw-text-in { from { opacity: 0; filter: blur(2px); transform: translateY(4px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .wc-action,
+  .wc-action:active,
+  .wc-action.is-gulp,
+  .wc-cta { transition: none; }
+  .dw-button-title.is-swapped,
+  .dw-spinner,
+  .dw-text.is-in,
+  .dw-text.is-out { animation: none; }
+}

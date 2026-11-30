@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instrument Dial · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls">
+      <label><span data-en="Scale">刻度形状</span><span class="select-control"><select id="variant">
+        <option value="gauge" data-en="270° gauge">270° 仪表</option>
+        <option value="chrono" data-en="Full circle">整圆</option>
+        <option value="meter" data-en="Half circle">半圆</option>
+      </select></span></label>
+      <label><span data-en="Needle motion">指针动效</span><span class="select-control"><select id="motion">
+        <option value="sweep" data-en="Smooth sweep">平滑扫针</option>
+        <option value="tick" data-en="Stepped ticks">逐格跳动</option>
+      </select></span></label>
+      <button type="button" class="demo-trigger" id="replay" data-en="Replay all">全部重播</button>
+    </div>
+    <section class="pro-stage dial-stage" aria-label="仪表组" data-label-en="Instrument dials"></section>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

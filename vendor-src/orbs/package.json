@@ -1,0 +1,8 @@
+{
+  "name": "ui-lab-orbs-demo",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "thinking-orbs": "0.3.2"
+  }
+}

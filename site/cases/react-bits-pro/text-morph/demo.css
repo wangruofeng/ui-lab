@@ -1,0 +1,118 @@
+.morph-stage {
+  position: relative;
+  height: clamp(13rem, 47vw, 28.75rem);
+  overflow: hidden;
+  background: var(--stage-fill);
+}
+
+.morph-stage canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.morph-stage canvas.is-liquid {
+  filter: url(#liquid-glyphs);
+}
+
+.morph-target {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  padding: 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+}
+
+.morph-target:not([aria-hidden]) {
+  cursor: pointer;
+}
+
+.morph-filter,
+.morph-accessible {
+  position: absolute;
+}
+
+.morph-accessible {
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.morph-controls {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  align-items: center;
+  gap: .65rem 1rem;
+  padding-block-start: 1rem;
+  font-size: .875rem;
+}
+
+.morph-controls label {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+  min-width: 0;
+}
+
+.morph-words,
+.morph-checks {
+  grid-column: 1 / -1;
+}
+
+.morph-controls :is(select, input[type="text"], input[type="color"]) {
+  min-height: var(--control-height);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+}
+
+.morph-controls :is(select, input[type="text"]) {
+  padding-inline-start: .65rem;
+  font: inherit;
+}
+
+.morph-controls input[type="text"] {
+  flex: 1;
+  min-width: 0;
+  padding-inline-end: .65rem;
+}
+
+.morph-controls input[type="color"] {
+  width: 2.75rem;
+  padding: .2rem;
+  cursor: pointer;
+}
+
+.morph-controls input[type="range"] {
+  flex: 1;
+  width: 0;
+  min-width: 2.5rem;
+}
+
+.morph-controls input {
+  accent-color: var(--brand);
+}
+
+.morph-controls output {
+  width: 4.5ch;
+  flex-shrink: 0;
+  text-align: end;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+
+.morph-controls output[data-unit="em"] {
+  width: 8ch;
+}
+
+.morph-checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem 1rem;
+}

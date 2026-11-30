@@ -1,7 +1,7 @@
 <div align="center">
   <h1><sup><img src="./site/assets/brand-mark.png" alt="" width="32" height="32" align="middle"></sup>&nbsp; UI&nbsp;Lab</h1>
   <p><strong>一个可以动手体验的 UI 设计案例库。</strong></p>
-  <p>624 个案例 · 24 个来源 · v1.2.0</p>
+  <p>649 个案例 · 26 个来源 · v1.2.0</p>
   <p>
     简体中文 · <a href="./README.en.md" lang="en">English</a>
   </p>

@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Text Morph · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls">
+      <button class="demo-trigger" id="reset" type="button" data-en="Reset settings">恢复默认</button>
+      <button class="demo-trigger" id="next" type="button" data-en="Next word">下一个词</button>
+    </div>
+    <div class="pro-stage morph-stage">
+      <canvas aria-hidden="true"></canvas>
+      <span id="current-word" class="morph-accessible">Imagine</span>
+      <button type="button" class="morph-target" aria-label="切换到下一个词" data-label-en="Morph to the next word"></button>
+    </div>
+    <svg class="morph-filter" aria-hidden="true" width="0" height="0">
+      <filter id="liquid-glyphs" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation="0"></feGaussianBlur>
+        <feComponentTransfer><feFuncA type="linear" slope="13" intercept="-5"></feFuncA></feComponentTransfer>
+      </filter>
+    </svg>
+    <form class="morph-controls">
+      <label class="morph-words"><span data-en="Words (comma-separated)">词组（用逗号分隔）</span>
+        <input name="words" type="text" maxlength="180" value="Imagine, Create, Launch">
+      </label>
+      <label><span data-en="Preset">预设</span><span class="select-control"><select name="preset">
+        <option value="liquid" data-en="Liquid">液态</option>
+        <option value="bloom" data-en="Bloom">绽放</option>
+        <option value="shuffle" data-en="Shuffle">乱序</option>
+        <option value="focus" data-en="Focus">聚焦</option>
+        <option value="plain" data-en="Plain">纯色</option>
+        <option value="custom" data-en="Custom" hidden>自定义</option>
+      </select></span></label>
+      <label><span data-en="Morph">变形方式</span><span class="select-control"><select name="morph">
+        <option value="liquid" data-en="Liquid">液态</option>
+        <option value="blur" data-en="Blur">模糊</option>
+      </select></span></label>
+      <label><span data-en="Trigger">触发方式</span><span class="select-control"><select name="trigger">
+        <option value="auto" data-en="Auto">自动</option>
+        <option value="hover" data-en="Hover">悬停</option>
+        <option value="click" data-en="Click">点击</option>
+      </select></span></label>
+      <label><span data-en="Stagger from">错峰起点</span><span class="select-control"><select name="staggerFrom">
+        <option value="start" data-en="Start">开头</option>
+        <option value="end" data-en="End">末尾</option>
+        <option value="center" data-en="Center">中央</option>
+        <option value="edges" data-en="Edges">两端</option>
+        <option value="random" data-en="Random">随机</option>
+      </select></span></label>
+      <label><span data-en="Font">字体</span><span class="select-control"><select name="family">
+        <option value="inherit" data-en="Inherit">默认</option>
+        <option value="sans" data-en="Sans">无衬线</option>
+        <option value="serif" data-en="Serif">衬线</option>
+        <option value="mono" data-en="Monospace">等宽</option>
+      </select></span></label>
+      <label><span data-en="Align">对齐</span><span class="select-control"><select name="align">
+        <option value="center" data-en="Center">居中</option>
+        <option value="left" data-en="Left">左对齐</option>
+        <option value="right" data-en="Right">右对齐</option>
+      </select></span></label>
+      <label><span data-en="Text color">文字颜色</span><input name="color" type="color" value="#0a0a0a"></label>
+      <label><span data-en="Morph color">变形颜色</span><input name="morphColor" type="color" value="#5227ff"></label>
+      <label><span data-en="Font size">字号</span><input name="size" type="range" min="32" max="180" value="132"><output data-unit="px"></output></label>
+      <label><span data-en="Font weight">字重</span><input name="weight" type="range" min="100" max="900" step="100" value="700"><output></output></label>
+      <label><span data-en="Letter spacing">字距</span><input name="spacing" type="range" min="-.12" max=".15" step=".005" value="-.04"><output data-unit="em"></output></label>
+      <label><span data-en="Tint">着色强度</span><input name="tint" type="range" min="0" max="1" step=".01" value=".3"><output></output></label>
+      <label><span data-en="Interval">间隔</span><input name="interval" type="range" min=".5" max="8" step=".1" value="2.6"><output data-unit="s"></output></label>
+      <label><span data-en="Duration">变形时长</span><input name="duration" type="range" min=".2" max="3" step=".05" value="1.1"><output data-unit="s"></output></label>
+      <label><span data-en="Stagger">错峰幅度</span><input name="stagger" type="range" min="0" max=".9" step=".01" value=".25"><output></output></label>
+      <label><span data-en="Travel">位移幅度</span><input name="travel" type="range" min="0" max="1" step=".01" value=".5"><output></output></label>
+      <label><span data-en="Goo">融合范围</span><input name="goo" type="range" min="0" max=".2" step=".005" value=".1"><output data-unit="em"></output></label>
+      <label><span data-en="Swell">字形膨胀</span><input name="swell" type="range" min="0" max=".08" step=".005" value=".02"><output data-unit="em"></output></label>
+      <label><span data-en="Softness">柔化强度</span><input name="softness" type="range" min="0" max="2" step=".05" value=".8"><output></output></label>
+      <label><span data-en="Scale">缩放幅度</span><input name="scale" type="range" min="0" max=".2" step=".01" value=".04"><output></output></label>
+      <label><span data-en="Quality">渲染质量</span><input name="quality" type="range" min=".5" max="1" step=".05" value="1"><output></output></label>
+      <div class="morph-checks">
+        <label><input type="checkbox" name="loop" checked><span data-en="Loop">循环</span></label>
+        <label><input type="checkbox" name="intro" checked><span data-en="Intro">入场动画</span></label>
+        <label><input type="checkbox" name="pauseOnHover"><span data-en="Pause on hover">悬停暂停</span></label>
+        <label><input type="checkbox" name="paused"><span data-en="Pause autoplay">暂停自动播放</span></label>
+      </div>
+    </form>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,46 @@
+.audio-stage {
+  max-width: 740px;
+  margin: auto;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: #eaf0f6;
+  color: #132940;
+}
+
+.track-heading,
+.track-controls,
+.track-speed {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .5rem;
+}
+
+.track-heading strong { font-size: clamp(1.15rem, 3vw, 1.55rem); }
+.track-controls { font-variant-numeric: tabular-nums; font-size: .85rem; }
+.track-speed select {
+  border: 1px solid #aab8c7;
+  border-radius: 6px;
+  padding-block: .25rem;
+  padding-inline-start: .55rem;
+  background: #f6f9fc;
+  color: inherit;
+  font: inherit;
+}
+
+.waveform {
+  position: relative;
+  margin: .8rem 0 .45rem;
+  border-radius: 6px;
+}
+.waveform canvas { display: block; width: 100%; height: clamp(64px, 15vw, 110px); }
+.waveform input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+}
+.waveform:focus-within { outline: 2px solid var(--brand); outline-offset: 4px; }
+#audio-error:empty { display: none; }

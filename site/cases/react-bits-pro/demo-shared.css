@@ -1,0 +1,45 @@
+body {
+  min-height: 0;
+  margin: 0;
+  background: transparent;
+}
+
+.pro-demo {
+  padding: clamp(.75rem, 2vw, 1.25rem);
+}
+
+.pro-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .5rem 1rem;
+  margin-bottom: .75rem;
+}
+
+.pro-controls label {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  font-size: .9rem;
+}
+
+.pro-controls select {
+  min-height: 36px;
+  padding-inline-start: .65rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  color: inherit;
+  font: inherit;
+}
+
+.pro-controls input[type="range"] {
+  width: min(24vw, 8rem);
+  accent-color: var(--brand);
+}
+
+.pro-stage {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}

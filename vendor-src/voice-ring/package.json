@@ -1,0 +1,6 @@
+{
+  "name": "ui-lab-voice-ring-demo",
+  "private": true,
+  "type": "module",
+  "dependencies": { "voice-ring": "0.2.0" }
+}

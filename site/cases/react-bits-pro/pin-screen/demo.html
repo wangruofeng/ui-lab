@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pin Screen · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls">
+      <label><span data-en="Relief">浮雕文字</span><span class="select-control"><select id="word">
+        <option>MAKE</option><option>SHAPE</option><option>PLAY</option>
+      </select></span></label>
+      <label><span data-en="Pressure">按压深度</span><input id="pressure" type="range" min="20" max="100" value="75"></label>
+      <label><span data-en="Recovery">回弹时间</span><input id="recovery" type="range" min="150" max="1800" step="50" value="750"></label>
+    </div>
+    <button type="button" class="pro-stage pin-stage" aria-label="按压针幕" data-label-en="Press the pin screen">
+      <canvas width="760" height="390" aria-hidden="true"></canvas>
+    </button>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

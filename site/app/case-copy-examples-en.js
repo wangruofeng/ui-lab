@@ -13,6 +13,135 @@ function motion(scene, tip, additionalChecks, before = "") {
 
 export const caseCopyExamplesEn = {
   motion: motionCopyEn,
+  "libraries-dev": {
+    "voice-ring": {
+      title: "Voice Ring · Color and mono",
+      tip: "Use the demo voice to compare Ring and Mono, then switch between Idle, Listening, Speaking and Processing. You can also enable your microphone to drive the effect.",
+      criterion: "Play both types and compare how the ribbon deforms and the two mono loops open as the level changes. Switch to Processing and watch the motion continue apart from the speech rhythm. Try the microphone, then switch back to Demo voice and verify that capture stops.",
+    },
+    "distortion-waves": {
+      title: "Distortion Waves · Vertical and center transitions",
+      tip: "Confirm the transfer to watch a wave sweep up from the button. Switch to Center and buy credits to see a ring expand from the icon.",
+      criterion: "Confirm the transfer and watch the vertical wave reveal the receipt. Switch to Center with the keyboard or pointer, then select Buy to observe the processing state, the ring around the icon and the updated balance. With reduced motion enabled, both transitions use a crossfade.",
+    },
+    "prompt-card": {
+      title: "Prompt card · Traveling border glow",
+      tip: "Watch the glow move around the rounded card while the text in its center stays readable.",
+      criterion: "Watch the glow travel along all four sides and around the corners. Pause to see the glow fade out, then resume playback to bring it back.",
+    },
+    "icon-button": {
+      title: "Icon button · Compact border glow",
+      tip: "Watch how much of a small button the beam covers and how clearly its icon stands out.",
+      criterion: "Play the beam and check that it rounds the button corners while the icon stays clear. Pause to see the button's resting outline.",
+    },
+    "search-bar": {
+      title: "Search bar · Bottom-edge beam",
+      tip: "Follow the light along the bottom of the search bar and compare it with the top and side edges.",
+      criterion: "Watch a complete cycle and check that the light travels along the bottom edge while the top stays still. Pause and resume to see the beam fade out and return.",
+    },
+    "beam-playground": {
+      title: "Border Beam playground · Rotate and pulse",
+      tip: "Start playback and switch the family, type, look and color to compare traveling, inner, outer and pixelated light.",
+      criterion: "Play Large, Line, Pulse Inner and Pulse Outside. Switch between Glow and Dither and between Colorful and Mono. Check that the preview and copyable code update together, then pause to see the effect fade out.",
+    },
+    solving: {
+      title: "Solving · Turning bands",
+      tip: "Watch the bands turn in layers and realign.",
+      criterion: "Play until the bands turn out of alignment and back again. Pause to hold the frame.",
+    },
+    composing: {
+      title: "Composing · Rippling bands",
+      tip: "Watch the bands ripple out of phase across the sphere.",
+      criterion: "Follow one bright band and compare its motion with its neighbors. Pause to hold the wave in place.",
+    },
+    listening: {
+      title: "Listening · Traveling waveform",
+      tip: "Watch the waveform move through the orb’s rings.",
+      criterion: "Play and follow a crest through the rings. Pause to hold it in place.",
+    },
+    working: {
+      title: "Working · Tilted orbits",
+      tip: "Watch particles travel along orbits tilted at different angles.",
+      criterion: "Play and follow a bright particle as it passes in front of and behind the orb.",
+    },
+    searching: {
+      title: "Searching · Globe scan",
+      tip: "Watch the bright scan sweep across the dotted sphere.",
+      criterion: "Play through one sweep, then pause to compare the brightness of the scan and the surrounding dots.",
+    },
+    connecting: {
+      title: "Connecting · Signals between nodes",
+      tip: "Watch a network of nodes form and signals travel along its edges.",
+      criterion: "Follow a bright signal along an edge. Pause to see which two nodes it connects.",
+    },
+    weaving: {
+      title: "Weaving · Interlaced strands",
+      tip: "Watch three strands weave around the orb.",
+      criterion: "Follow one strand and see where it crosses the others as the orb moves.",
+    },
+    breathing: {
+      title: "Breathing · Morphing ring",
+      tip: "Watch the front-facing ring slowly change shape.",
+      criterion: "Play through a cycle and pause to inspect the ring as its outline changes.",
+    },
+    shaping: {
+      title: "Shaping · Geometric outlines",
+      tip: "Watch the dotted outline cycle through a circle, triangle and square.",
+      criterion: "Play through all three outlines, then pause to inspect an intermediate shape.",
+    },
+    "orbs-playground": {
+      title: "Thinking Orbs playground · States, sizes and cursor gravity",
+      tip: "Switch between seven states and two sizes to compare avatar and inline use. On macOS, try cursor gravity.",
+      criterion: "Switch states and alternate between 64px and 20px. Check that the preview and snippet update together, then play, pause and copy. On Mac, turn on gravity and move the pointer toward the orb to see it bend while its tip stays put.",
+    },
+  },
+  "react-bits-pro": {
+    "text-morph": {
+      title: "Text Morph · Slide shared letters into place",
+      tip: "Switch between Imagine, Create and Launch. Watch the shared letters glide into place, then compare how the other letters enter and leave in Liquid and Blur.",
+      criterion: "Enter two words with shared letters. Choose Click and increase the duration. Check that shared letters glide to their new positions while other letters thin and grow in Liquid or move out of and into focus in Blur. Change the stagger origin and watch the order in which letters begin to move.",
+    },
+    "glass-coins": {
+      title: "Glass Coins · Looping glass coin flips",
+      tip: "Switch among seven coin arrangements. Watch how the tinted faces and glowing rims come into view as the coins flip. Click the preview to send a wave of flips outward, then select Pause to hold the frame.",
+      criterion: "Switch among all seven patterns and watch the coins move in a stream, ring, helix or wave, flip in place on a grid, spiral outward from the center or drift independently. Click the demo to see the flips spread from the click. Pause to check that the coins hold still, then resume playback.",
+    },
+    "arc-list": {
+      title: "Arc List · Browse images along a curve",
+      tip: "Drag the route list or use the arrow keys. Titles move along the curve and the centered route updates the image and caption. On narrow screens, swipe left or right.",
+      criterion: "Select a title, scroll the list or use the arrow keys to change routes. Check that the selected title returns to the center and that its image and caption update together. Browse past either end to wrap around. On narrow screens, swipe the list horizontally and scroll the page vertically.",
+    },
+    "instrument-dial": {
+      title: "Instrument Dial · Compare a sweep and stepped ticks",
+      tip: "Switch between a smooth sweep and stepped ticks. Watch the scale fill as the needle overshoots and settles. Press an individual dial to replay it.",
+      criterion: "Replay both needle modes on the same dial and check that the needle settles at the same reading. Switch between full-circle, half-circle and 270° scales, then check that the pointer follows the scale. Replay all three to observe the staggered starts.",
+    },
+    "pin-screen": {
+      title: "Pin Screen · Press a relief into a bed of pins",
+      tip: "Choose a relief, then move the pointer or press the board with a finger. Pins sink under the contact and rise back as you release.",
+      criterion: "Switch words and observe the pins forming the new relief. Sweep over the same area at low and high pressure, then slow the recovery and compare the depth and duration of the dents. Focus the board and press Space to make a dent in the center.",
+    },
+    "signature": {
+      title: "Signature · Record and replay pen strokes",
+      tip: "Switch to Sign and draw with a mouse, pen or finger. Go back to Playback to replay your own strokes.",
+      criterion: "Draw multiple strokes at different speeds. Return to Playback and confirm that the stroke order and pauses are preserved. Adjust ink width, then clear the pad.",
+    },
+    "waveform-player": {
+      title: "Waveform Player · Seek through an audio waveform",
+      tip: "Play a locally generated audio sample and seek by dragging over the waveform or using the arrow keys. Watch the time and played area stay in sync.",
+      criterion: "Play the track and seek into the middle. Check that the audio position, time and playhead agree. Pause, change the speed and resume from the current position.",
+    },
+    "scratch-card": {
+      title: "Scratch Card · Reveal a code at a scratch threshold",
+      tip: "Drag to remove the coating and watch the scratched percentage. The remaining coating fades once you reach the chosen threshold.",
+      criterion: "Try a low and a high threshold and check that each reveals at the selected percentage. Reset the card to restore the coating and progress. Press Space to reveal with a keyboard.",
+    },
+    "page-flip": {
+      title: "Page Flip · Drag a page across the spine",
+      tip: "Drag from the outside edge toward the spine. The page follows your gesture, then turns or returns when released.",
+      criterion: "Compare a short drag with a long one and check that the page returns or completes the turn. Use the arrow keys or buttons to turn pages and verify the image, page number and first and last limits.",
+    },
+  },
   animejs: {
     "todo-list": {
       title: "Moving tasks between two lists",

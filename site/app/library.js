@@ -1,9 +1,11 @@
+import { librariesDevCollection } from "../cases/libraries-dev/cases.js";
 import { motionCollection } from "../cases/motion/cases.js";
 import { dndKitCollection } from "../cases/dnd-kit/cases.js";
 import { magicUiCollection } from "../cases/magic-ui/cases.js";
 import { rechartsCollection } from "../cases/recharts/cases.js";
 import { emblaCollection } from "../cases/embla-carousel/cases.js";
 import { radixCategories } from "../cases/radix-primitives/radix-cases.js";
+import { reactBitsProCollection } from "../cases/react-bits-pro/cases.js";
 import { aceternityCollection } from "../cases/aceternity-ui/aceternity-cases.js";
 import { english, localePath } from "./locale.js";
 import { localizeCollection } from "./library-en.js";
@@ -180,6 +182,8 @@ export const originalCollections = [
     categories: radixCategories,
   },
   aceternityCollection,
+  librariesDevCollection,
+  reactBitsProCollection,
   emblaCollection,
   magicUiCollection,
   dndKitCollection,
@@ -207,11 +211,13 @@ export function resolveRoute(pathname) {
   const parts = pathname.slice(1).split("/");
   const [collectionId, itemId] = parts;
   if (!collectionId || parts.length > 2) return { missing: true };
-  const collection = collections.find((entry) => entry.id === collectionId);
+  const legacyLibrary = collectionId === "beam" || collectionId === "orbs";
+  const sourceId = legacyLibrary ? "libraries-dev" : collectionId;
+  const collection = collections.find((entry) => entry.id === sourceId);
   if (!collection || (parts.length === 2 && !itemId)) return { missing: true };
   if (!itemId) return { collection };
   const item = collectionCases(collection).find(
-    (entry) => entry.id === itemId,
+    (entry) => legacyLibrary ? entry.variant === `${collectionId}/${itemId}` : entry.id === itemId,
   );
   return item ? { collection, item } : { missing: true };
 }

@@ -6,6 +6,8 @@ import { caseCopyUiEn } from "./case-copy-ui-en.js";
 import { refactoringTips } from "./refactoring-en.js";
 
 const sources = {
+  "libraries-dev": ["Libraries.dev", "Explore glowing borders with Border Beam, animated status indicators with Thinking Orbs, voice-reactive rings with Voice Ring, and wave transitions with Distortion Waves.", ["Border Beam", "Thinking Orbs", "Voice Ring", "Distortion Waves"]],
+  "react-bits-pro": ["React Bits Pro", "Explore text morphing, curved navigation, instrument dials, waveform seeking, pen replay, glass effects, and tactile interactions.", ["Text effects", "Backgrounds · Glass & Chrome", "Interface components", "3D & Tactile"]],
   motion: ["Motion", "Drag shapes, switch tabs and scroll cards to see how gestures, layout and scroll position drive animation.", ["Drag and pointer feedback", "Layout, entrances and exits", "Scroll progress"]],
   animejs: ["Anime.js", "Tune spring easing, follow tasks and cards through layout changes, and control motion with a pointer, wheel or timeline.", ["Spring easing", "Layout changes", "Pointer and drag", "Timeline controls"]],
   gsap: ["GSAP", "Explore every distinct GSAP Demo Hub example, from timeline controls and editable paths to scroll sequences and animated type.", gsapGroups.map(([, , name]) => name)],

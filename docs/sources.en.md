@@ -25,11 +25,23 @@
 | [Magic UI](https://magicui.design/docs/components) | 8 | Official button, gradient text and grid background demos · [MIT](../site/licenses/magic-ui-LICENSE.md) |
 | [Embla Carousel v9.0.0-rc04](https://www.embla-carousel.com/docs/examples/predefined) | 26 | Basic, plugin, tween and miscellaneous examples |
 | [Aceternity UI](https://ui.aceternity.com/components) | 10 | Image comparison, magnification, liquid carousel, directional hover, inline link selection, rolling currency digits, an elastic page divider, logo clouds, calls to action, and team layouts |
+| [Libraries.dev](https://libraries.dev/) | 16 | Border Beam effects, nine Thinking Orbs states, their playgrounds, and Distortion Waves transitions, and Voice Ring |
+| [React Bits Pro](https://pro.reactbits.dev/) | 9 | Independent local demos for Text Morph, Glass Coins, Arc List, Instrument Dial, Pin Screen, Signature, Waveform Player, Scratch Card, and Page Flip |
 | [dnd kit](https://github.com/clauderic/dnd-kit) | 31 | Drag constraints, drop targets, sorting, feedback, scrolling, trees, tables and cross-document dragging |
 | [Lucide](https://lucide.dev/) | 17 | Stroke scaling, 2px spacing and visual weight, pixel alignment, caps and joins, and canvas clearance, nested icons and half-star ratings, curve tangents, corner radii and unread badges, accessible icon buttons, stroke placement, color inheritance and shared outlines, tag search and file type labels |
 | [Recharts](https://recharts.github.io/en-US/examples/) | 15 | Range selection and synchronization, multi-series comparisons, proportions and treemap navigation |
 | [Anime.js](https://github.com/juliangarnier/anime/tree/01b81be1df6843ccfe0a71c0699a746bf740dd77/examples) | 6 | Bouncy editor and five official examples covering task transfers, grid density, particle tracking, carousel snapping and clock playback. The examples use local Anime.js 4.5.0 with bilingual controls, local fonts and narrow-screen layouts. The carousel also snaps after discrete wheel events. Both the carousel and particle grid support arrow keys. [MIT](../site/licenses/animejs-LICENSE.txt) · [Logo](https://animejs.com/assets/images/favicon.png) |
 | [GSAP](https://github.com/greensock/GSAP) | 77 | Playback, layout, pointer interactions, scrolling, text, SVG, Canvas and WebGL |
+
+Voice Ring bundles the MIT release `voice-ring@0.2.0` and uses the public React playground’s four examples, speech envelope, and two sources. After installing the shadcn/ui build dependencies, run `npm ci --prefix vendor-src/voice-ring --legacy-peer-deps` and `node vendor-src/voice-ring/build.mjs` to rebuild. [Source](https://github.com/Jakubantalik/Libraries.dev/blob/4eb9191ded60c1384ee100ae4c5ecf3c92fcba58/sites/home/src/voice-ring.tsx) · [MIT](../site/cases/voice-ring/THIRD-PARTY-NOTICES.txt)
+
+Distortion Waves bundles the MIT release `distortion-waves@0.1.0` and adapts the public React playground’s vertical and center demo source, styles, and assets from commit `4eb9191`. UI Lab provides bilingual copy and its shared segmented control. After installing the shadcn/ui build dependencies, run `npm ci --prefix vendor-src/waves --legacy-peer-deps` and `node vendor-src/waves/build.mjs` to rebuild. [Official preview](https://libraries.dev/waves#playground) · [Demo source](https://github.com/Jakubantalik/Libraries.dev/blob/4eb9191ded60c1384ee100ae4c5ecf3c92fcba58/sites/home/src/distortion-waves/Components.tsx) · [License and dependencies](../site/cases/waves/THIRD-PARTY-NOTICES.txt)
+
+The combined Libraries.dev entry uses the [official site icon](https://libraries.dev/assets/favicon.svg).
+
+Thinking Orbs bundles the MIT release `thinking-orbs@0.3.2` locally. The nine examples retain their official sizes and captions and add playback controls. The playground keeps the seven enabled states, two sizes and macOS cursor gravity, with a cursor sprite drawn by UI Lab. After installing the shadcn/ui build dependencies, run `npm ci --prefix vendor-src/orbs --legacy-peer-deps` and `node vendor-src/orbs/build.mjs` to rebuild. [Official icon source](https://github.com/Jakubantalik/Libraries.dev/blob/4eb9191ded60c1384ee100ae4c5ecf3c92fcba58/sites/orbs/public/favicon.png)
+
+The Beam demos use the MIT component source from Libraries.dev commit `4eb9191ded60c1384ee100ae4c5ecf3c92fcba58` (repository version 1.5.0), with a UI Lab presentation. The playground covers the enabled public controls. The three showcase examples add playback controls. To rebuild, install the shadcn/ui build dependencies listed in the maintenance guide and run `node vendor-src/beam/build.mjs /path/to/Libraries.dev`. [Pinned source and artwork](https://github.com/Jakubantalik/Libraries.dev/tree/4eb9191ded60c1384ee100ae4c5ecf3c92fcba58/packages/border-beam)
 
 The Recharts cases cover all 14 categories in its official Examples directory. Each link opens a representative case.
 
@@ -67,6 +79,7 @@ UI Lab independently implemented the ten exercises using the behavior of the lin
 Artwork identifies the referenced project. Portraits, branding and example media need their own basis for redistribution. Where that basis is unclear, the project name identifies the source.
 
 - The loading.dev and shadcn/ui marks come from their official components. GSAP uses its official green wordmark. [loading.dev](https://github.com/jakubkrehel/loading/blob/main/apps/web/src/components/ui/logo.tsx) · [shadcn/ui](https://github.com/shadcn-ui/ui/blob/main/apps/v4/components/icons.tsx) · [GSAP](https://gsap.com/demo-assets/gsap-logo-green.svg)
+- The React Bits Pro source uses the [official site icon](https://pro.reactbits.dev/logos/apple-touch-icon.png).
 - The Magic UI mark comes from the official project. [Magic UI source](https://github.com/magicuidesign/magicui)
 - Motion uses the vector mark distributed by SVGL. Break UI uses Emil Kowalski’s icon for the parent skills plugin, resized locally as WebP. [Motion SVG](https://github.com/pheralb/svgl/blob/main/static/library/motion.svg) · [Break UI plugin icon](https://github.com/emilkowalski/skills/blob/cdc447ac47ade70daa931b5134a56f9ba0b26e95/.claude-plugin/icon.png)
 - UI Lab typeset the SVG marks for Transitions.dev, Aceternity UI, Utopia, and the article *Details that make interfaces feel better* using their names or initials.

@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Scratch Card · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls">
+      <label><span data-en="Brush size">刮擦尺寸</span><input id="brush" type="range" min="24" max="100" value="58"></label>
+      <label><span data-en="Reveal at">揭晓阈值</span><input id="threshold" type="range" min="20" max="80" value="60"><output id="limit">60%</output></label>
+      <button class="demo-trigger" id="reset" type="button" data-en="Reset card">重置卡片</button>
+    </div>
+    <div class="pro-stage scratch-stage">
+      <button class="scratch" type="button" aria-label="刮开卡片，或按空格揭晓" data-label-en="Scratch the card, or press Space to reveal">
+        <span id="reward" class="reward" aria-hidden="true"><span data-en="Field notes access code">野外手记体验码</span><strong>TRAIL-26</strong></span>
+        <canvas width="600" height="300" aria-hidden="true"></canvas>
+      </button>
+      <p id="progress"><span data-en="Scratched">已刮开</span> <output>0%</output></p>
+      <p id="announcement" class="sr-only" role="status"></p>
+    </div>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>
