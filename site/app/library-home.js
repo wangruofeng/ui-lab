@@ -1,6 +1,6 @@
 import { t } from "./locale.js";
 import { renderCaseUsage } from "./project-pricing.js";
-import { collectionCases, collections, libraryHref, originalCollections } from "./library.js";
+import { collectionCases, collections, libraryHref } from "./library.js";
 
 export function renderArtwork(artwork, preview = false) {
   if (!artwork) return "";
@@ -15,7 +15,6 @@ export function renderArtwork(artwork, preview = false) {
 }
 
 export function renderLibraryHome(loading = false) {
-  const projectTotal = originalCollections.filter((entry) => entry.type === "参考项目").length;
   let caseTotal = 0;
   const cards = collections.map((entry) => {
     const items = collectionCases(entry);
@@ -39,10 +38,10 @@ export function renderLibraryHome(loading = false) {
   }).join("");
 
   const cases = `<strong>${caseTotal}</strong>`;
-  const projects = `<strong>${projectTotal}</strong>`;
+  const sources = `<strong>${collections.length}</strong>`;
   const intro = t(
-    `通过前后对照和交互演示，探索 ${cases} 个设计案例和 ${projects} 个参考项目。`,
-    `Explore ${cases} design ${caseTotal === 1 ? "case" : "cases"} and ${projects} reference ${projectTotal === 1 ? "project" : "projects"} through before-and-after comparisons and interactive demos.`,
+    `通过前后对照和交互演示，探索来自 ${sources} 个来源的 ${cases} 个设计案例。`,
+    `Explore ${cases} design ${caseTotal === 1 ? "case" : "cases"} from ${sources} ${collections.length === 1 ? "source" : "sources"} through before-and-after comparisons and interactive demos.`,
   );
 
   return `
