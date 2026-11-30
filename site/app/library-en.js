@@ -1,9 +1,23 @@
+import { groups as gsapGroups } from "../cases/gsap/catalog.js";
+import {storyGroups} from "../cases/dnd-kit/story-catalog.js";
 import { caseCopyBooksEn } from "./case-copy-books-en.js";
 import { caseCopyExamplesEn } from "./case-copy-examples-en.js";
 import { caseCopyUiEn } from "./case-copy-ui-en.js";
 import { refactoringTips } from "./refactoring-en.js";
 
 const sources = {
+  motion: ["Motion", "Drag shapes, switch tabs and scroll cards to see how gestures, layout and scroll position drive animation.", ["Drag and pointer feedback", "Layout, entrances and exits", "Scroll progress"]],
+  animejs: ["Anime.js", "Tune spring easing, follow tasks and cards through layout changes, and control motion with a pointer, wheel or timeline.", ["Spring easing", "Layout changes", "Pointer and drag", "Timeline controls"]],
+  gsap: ["GSAP", "Explore every distinct GSAP Demo Hub example, from timeline controls and editable paths to scroll sequences and animated type.", gsapGroups.map(([, , name]) => name)],
+  "dnd-kit": ["dnd kit", "Explore pointer and keyboard dragging in lists, tables, trees and across iframes.", [storyGroups[0].english, "Drop targets", ...storyGroups.slice(1).map(group => group.english)]],
+  "magic-ui": ["Magic UI", "Explore button feedback, gradient lettering and grid backgrounds in official demos.", ["Button feedback", "Text animation", "Background patterns"]],
+  recharts: ["Recharts", "Select a range, link charts and drill into a treemap to explore the underlying values.", ["Range selection and synchronization", "Comparing multiple measures", "Proportions and hierarchies", "Reading values and adapting layouts"]],
+  "embla-carousel": ["Embla Carousel", "Explore every official predefined carousel, from basic navigation to plugins, tweens and time pickers.", ["Basic Examples", "Plugin Examples", "Tween Examples", "Miscellaneous Examples"]],
+  lucide: ["Lucide", "Inspect strokes and pixel alignment, position a portrait inside a scanner, and build half-star ratings.", ["Outline icon design", "Paths and pixel grids", "Composition and ratings", "Using and exporting icons"]],
+  "radix-primitives": ["Radix Primitives", "Explore keyboard navigation, overlays and form states in official Radix examples.", ["Keyboard navigation", "Overlays and feedback", "Form states", "Browsing content"]],
+  "utopia": ["Utopia", "Explore how heading and body sizes change across viewport widths.", ["Fluid typography"]],
+  "cubic-bezier": ["cubic-bezier.com", "Edit a timing curve and compare it with a preset over the same duration.", ["Motion timing"]],
+  "aceternity-ui": ["Aceternity UI", "Compare and magnify images, explore directional hover, and watch currency digits roll.", ["Image interaction", "Inline text interaction", "Brand showcases", "Calls to action", "Team showcases"]],
   "refactoring-ui": ["Refactoring UI", "Practice visual hierarchy, typography, color, and interface details by chapter.", [
     "Starting from Scratch", "Hierarchy Is Everything", "Layout and Spacing", "Designing Text", "Working with Color", "Creating Depth", "Working with Images", "Finishing Touches", "Leveling Up",
   ]],

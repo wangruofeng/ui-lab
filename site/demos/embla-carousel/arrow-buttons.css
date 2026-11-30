@@ -1,0 +1,36 @@
+.embla__buttons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.embla__button {
+  display: inline-grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  border: 2px solid var(--detail-medium-contrast, #eaeaea);
+  border-radius: 50%;
+  background: transparent;
+  color: var(--text-body, #36313d);
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.embla__button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+
+.embla__button--disabled,
+.embla__button:disabled {
+  color: var(--detail-high-contrast, #c0c0c0);
+  cursor: default;
+}
+
+.embla__button__svg {
+  width: 35%;
+  height: 35%;
+  transform: rotate(var(--arrow-rotation, 0deg));
+}

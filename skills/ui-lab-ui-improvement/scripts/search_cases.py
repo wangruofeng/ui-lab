@@ -13,11 +13,17 @@ def normalize(value):
     return unicodedata.normalize("NFKC", value).strip().casefold()
 
 
+def route_id(url):
+    parts = urlsplit(url)
+    route = parts.fragment if parts.fragment.startswith("/") else parts.path
+    return route.rstrip("/").rsplit("/", 1)[-1]
+
+
 def search_cases(catalog, terms, source_filter):
     matches = []
     for collection in catalog.findall("collection"):
         source = collection.findtext("title", "")
-        source_id = urlsplit(collection.get("url", "")).fragment.strip("/")
+        source_id = route_id(collection.get("url", ""))
         if source_filter and source_filter not in (normalize(source), normalize(source_id)):
             continue
 
@@ -25,7 +31,7 @@ def search_cases(catalog, terms, source_filter):
             chapter_title = chapter.get("title", "")
             for case in chapter.findall("case"):
                 url = case.get("url", "")
-                case_id = urlsplit(url).fragment.rsplit("/", 1)[-1]
+                case_id = route_id(url)
                 title = case.findtext("title", "")
                 summary = case.findtext("summary", "")
                 fields = (

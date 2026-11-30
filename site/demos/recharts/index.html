@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Recharts</title>
+  <style>
+    :root { color-scheme: light; --color-border-2: #a8a29e; --color-solid-7a: rgb(231 229 228 / 80%); }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: white; color: #18181b; font: 14px/1.4 system-ui, sans-serif; }
+    #chart { min-height: 100vh; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; padding: 12px; }
+    .highlight-bar-charts { max-width: 700px; display: grid; justify-items: end; gap: 8px; }
+    .btn.update { padding: 7px 14px; border: 0; border-radius: 99px; background: #f1f1f1; color: inherit; font: inherit; cursor: pointer; }
+    .level { padding: 3px 6px; border: 0; background: transparent; color: inherit; font: inherit; text-decoration: underline; cursor: pointer; }
+    #chart[data-example="XAxisAutoHeightExample"] > div { max-width: 700px; }
+    #chart[data-example="XAxisAutoHeightExample"] .recharts-wrapper { max-height: 45vh !important; }
+    @media (prefers-reduced-motion: reduce) {
+      #chart[data-example="RadialBarChartClickToFocusLegendExample"] :is(path, button) { transition: none !important; }
+    }
+    :focus-visible { outline: 2px solid #1074b6; outline-offset: 2px; }
+    .customized-tooltip-content h3, .customized-tooltip-content ul { margin: 0; }
+    .customized-tooltip-content ul { padding-left: 1.3em; }
+    #chart[data-example="SynchronizedLineChart"] .recharts-wrapper { max-height: 29vh !important; }
+  </style>
+</head>
+<body>
+  <main id="chart"></main>
+  <script type="module" src="./demo.js"></script>
+</body>
+</html>

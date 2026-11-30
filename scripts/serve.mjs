@@ -4,15 +4,25 @@ import { createServer } from "node:http";
 import { extname, resolve, sep } from "node:path";
 import { pipeline } from "node:stream";
 import { fileURLToPath } from "node:url";
-import { resolveRoute } from "../site/app/library.js";
 
 const [directory = "site", port = "4322"] = process.argv.slice(2);
 const root = await realpath(resolve(fileURLToPath(new URL("../", import.meta.url)), directory));
 const host = "127.0.0.1";
+const assetDirectories = new Set(["app", "assets", "cases", "demos", "licenses"]);
+
+function isPagePath(pathname) {
+  const path = pathname.replace(/^\/en(?=\/|$)/, "") || "/";
+  if (path === "/") return true;
+  const parts = path.slice(1).replace(/\/$/, "").split("/");
+  return parts.length <= 2 && !assetDirectories.has(parts[0]) &&
+    parts.every((part) => /^[\w-]+$/.test(part));
+}
+
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
+  ".md": "text/plain; charset=utf-8",
   ".json": "application/json",
   ".jpg": "image/jpeg",
   ".png": "image/png",
@@ -51,7 +61,7 @@ const server = createServer(async (request, response) => {
     }
 
     const requested = await stat(file).catch((error) => {
-      if (error.code !== "ENOENT" || resolveRoute(url.pathname).missing) throw error;
+      if (error.code !== "ENOENT" || !isPagePath(url.pathname)) throw error;
       return null;
     });
     if (!requested) {
@@ -76,6 +86,7 @@ const server = createServer(async (request, response) => {
     }
 
     response.writeHead(200, {
+      "Cache-Control": "no-cache",
       "Content-Type": contentTypes[extname(file)] ?? "application/octet-stream",
       "Content-Length": details.size,
     });

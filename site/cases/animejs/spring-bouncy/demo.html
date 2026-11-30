@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Spring Bouncy</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main class="editor">
+    <section class="panel curve-panel" aria-labelledby="curve-title">
+      <header><h1 id="curve-title">Spring Bouncy</h1><button type="button" class="demo-trigger" id="reset" disabled data-en="Reset">重置</button></header>
+      <div class="plot">
+        <div class="axes">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path id="curve"/></svg>
+          <button class="handle" id="bounce-handle" type="button" aria-label="回弹系数" data-en-label="Bounce"></button>
+          <button class="handle" id="duration-handle" type="button" aria-label="感知时长" data-en-label="Perceived duration"></button>
+        </div>
+      </div>
+      <div class="fields">
+        <label class="field"><span data-en="Preset">预设</span><span class="select-control"><select id="preset">
+          <option>default</option><option>snappy</option><option selected>bouncy</option><option>strong</option><option>custom</option>
+        </select></span></label>
+        <label class="field"><span data-en="Mode">模式</span><span class="select-control"><select id="mode">
+          <option value="perceived" data-en="Perceived">感知参数</option><option value="physics" data-en="Physics">物理参数</option>
+        </select></span></label>
+        <div id="parameters"></div>
+      </div>
+      <svg id="onion" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path/><path/></svg>
+    </section>
+    <div class="right">
+      <section class="panel" aria-labelledby="preview-title">
+        <header><h2 id="preview-title" data-en="Preview">动作预览</h2>
+          <div class="controls"><button class="demo-trigger" id="play" type="button"></button><button class="demo-trigger" id="forward" type="button" data-en="Forward">正向重播</button><button class="demo-trigger" id="backward" type="button" data-en="Backward">反向重播</button></div>
+        </header>
+        <div class="tiles">
+          <button type="button" data-prop="y" aria-pressed="true"><span data-en="Translate Y">纵向位移</span><i><b></b></i></button>
+          <button type="button" data-prop="x" aria-pressed="false"><span data-en="Translate X">横向位移</span><i><b></b></i></button>
+          <button type="button" data-prop="rotate" aria-pressed="false"><span data-en="Rotate">旋转</span><i><b></b></i></button>
+          <button type="button" data-prop="scale" aria-pressed="false"><span data-en="Scale">缩放</span><i><b></b></i></button>
+        </div>
+        <div class="fields">
+          <div class="field"><span id="settling-label" data-en="Settling time">稳定时长</span><output aria-labelledby="settling-label" id="settling"></output></div>
+          <div id="settings"></div>
+        </div>
+      </section>
+      <section class="panel" aria-labelledby="export-title">
+        <header><h2 id="export-title" data-en="Export">导出</h2><div class="controls formats">
+          <button type="button" aria-pressed="true" data-format="js">JavaScript</button><button type="button" aria-pressed="false" data-format="css">CSS</button>
+        </div></header>
+        <div class="snippet"><pre><code id="expression"></code></pre><button type="button" data-copy="expression" data-en="Copy easing">复制缓动</button></div>
+        <div class="snippet"><pre><code id="example"></code></pre><button type="button" data-copy="example" data-en="Copy code">复制代码</button></div>
+        <span id="copy-status" role="status"></span>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

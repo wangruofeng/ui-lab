@@ -6,18 +6,20 @@
 
 With Node.js and npm installed, run `npm start` and open <http://127.0.0.1:4322/en>.
 
-Local preview startup and builds generate an [XML sitemap](http://127.0.0.1:4322/sitemap.xml) with case sources, chapters, titles, summaries, and canonical URLs.
+Use EN / ZH in the header to switch languages on the current page. The local server passes Chinese and English page URLs to the browser router. After adding a source or case, you can open or refresh its URL without restarting the server.
+
+Local preview startup and builds generate an [XML sitemap](http://127.0.0.1:4322/sitemap.xml) with case sources, chapters, titles, summaries, and canonical URLs. If you edit the catalog while the preview is running, run `node scripts/build-sitemap.mjs` to refresh the XML index.
 
 ## Project layout
 
 - `site/index.html` is the site entry point. `site/app/` contains routing, navigation, rendering, and shared styles.
 - `site/cases/` organizes case data, interactions, and styles by source.
 - `site/assets/` contains images and fonts. `site/demos/` contains bundled demos, and `site/licenses/` contains third-party licenses.
-- `scripts/` contains the site and Playbook build scripts. `vendor-src/` contains the source used to rebuild shadcn/ui and Stageshow demos.
+- `scripts/` contains site checks, the site build, and the Playbook bundler. `vendor-src/` contains source for separately bundled demos. See [Case sources](./sources.en.md) for the Motion, Radix, Recharts, and dnd kit rebuild commands. Magic UI shares the shadcn/ui build dependencies. From the repository root, run `npm ci --prefix vendor-src/shadcn-official-src --legacy-peer-deps`, then `node vendor-src/magic-ui/build.mjs`.
 
 ## Build and deployment
 
-Run `npm run build` to generate the home page loading placeholder and XML sitemap and copy the publishable files to `dist/`. Then run `npm run preview` and open <http://127.0.0.1:4323/en> to preview the build.
+Run `npm run build` to check English copy, local links in the license index, reference-only entries, and the GSAP catalog. The build generates the home page loading placeholder and XML sitemap and copies the publishable files to `dist/`. Then run `npm run preview` and open <http://127.0.0.1:4323/en> to preview the build.
 
 Cloudflare Pages pulls GitHub's `main` branch, runs `npm run build`, and publishes `dist/`. Match the GitHub commit SHA to the Cloudflare Pages deployment record to confirm the live version. Source and case paths use Cloudflare Pages' default single-page app fallback and are handled by the root `index.html`.
 
@@ -25,7 +27,7 @@ After deployment, open and refresh source pages, case pages, and `/sitemap` dire
 
 ## Add a reference source
 
-Read the [UI Lab case curation skill](../skills/ui-lab-case-curation/SKILL.md). Add a source to `collections` in `site/app/library.js` with a unique ID, source link, introduction, and chapters. Case IDs must be unique within the source. Use `criterion` to define a case-specific acceptance criterion for the prompt. Reuse a template from `site/app/scenes.js` or add a renderer when needed.
+Read the [UI Lab case curation skill](../skills/ui-lab-case-curation/SKILL.md). Register the source in `originalCollections` in `site/app/library.js` with a unique ID, source link, introduction, and chapters. The `collections` export selects the catalog for the current language. Case IDs must be unique within the source. Use `criterion` to define a case-specific acceptance criterion for the prompt. Reuse a template from `site/app/scenes.js` or add a renderer when needed.
 
 ## Routing and case navigation
 

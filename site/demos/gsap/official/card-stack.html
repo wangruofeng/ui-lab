@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>Flip Cards</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/Yzdzxem">
+
+  <link rel="stylesheet" href="./styles/JGaKdQ.css">
+  
+<style>
+body {
+  min-height: 100vh;
+  cursor: pointer;
+}
+
+.slider {
+  position: absolute;
+  width: 300px;
+  height: 200px;
+  perspective: 100px;
+  top: 30vh;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.item {
+  position: absolute;
+  width: 300px;
+  aspect-ratio: 2/3;
+  background: transparent;
+}
+
+button {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translatex(-50%);
+  width: 50%;
+  border: 0;
+  font-size: 24px;
+}
+
+.item:nth-child(5) {
+  left: 0;
+  top: 0;
+}
+
+.item:nth-child(4) {
+  left: 20px;
+  top: -20px;
+}
+
+.item:nth-child(3) {
+  left: 40px;
+  top: -40px;
+}
+
+.item:nth-child(2) {
+  left: 60px;
+  top: -60px;
+}
+
+.item:nth-child(1) {
+  left: 80px;
+  top: -80px;
+}
+
+@media (max-width: 500px), (max-height: 650px) {
+  .slider {
+    width: min(300px, calc(100vw - 112px), calc((100vh - 112px) * 2 / 3));
+    height: auto;
+    aspect-ratio: 2 / 3;
+    top: calc(50% + 40px);
+    left: calc(50% - 40px);
+    transform: translate(-50%, -50%);
+  }
+  .item { width: 100%; }
+}
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <div class="slider">
+  <img class="item item-5" src="../art/cards.svg#card5" alt="" />
+  <img class="item item-4" src="../art/cards.svg#card4" alt="" />
+  <img class="item item-3" src="../art/cards.svg#card3" alt="" />
+  <img class="item item-2" src="../art/cards.svg#card2" alt="" />
+  <img class="item item-1" src="../art/cards.svg#card1" alt="" />
+</div>
+  <script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/Flip.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+console.clear(); // Start with a clean console on refesh
+
+const slider = document.querySelector(".slider");
+const items = gsap.utils.toArray(".item");
+const offset = 30;
+
+function moveCard() {
+  const lastItem = slider.querySelector(".item:last-child");
+
+  if (slider && lastItem) {
+    lastItem.style.display = "none"; // Hide the last item
+    const newItem = document.createElement("img");
+    newItem.className = lastItem.className; // Set the same class name
+    newItem.src = lastItem.src; // Set the same class name
+    slider.insertBefore(newItem, slider.firstChild); // Insert the new item at the beginning of the slider
+  }
+}
+
+document.body.addEventListener("click", (e) => {
+  let state = Flip.getState(".item");
+
+  moveCard();
+
+  Flip.from(state, {
+    targets: ".item",
+    ease: "sine.inOut",
+    absolute: true,
+    onEnter: (elements) => {
+      return gsap.from(elements, {
+        duration: 0.3,
+        yPercent: 20,
+        opacity: 0,
+        ease: "expo.out"
+      });
+    },
+    onLeave: (element) => {
+      return gsap.to(element, {
+        duration: 0.3,
+        yPercent: 5,
+        xPercent: -5,
+        transformOrigin: "bottom left",
+        opacity: 0,
+        ease: "expo.out",
+        onComplete () {
+          console.log("logging", element[0])
+          slider.removeChild(element[0]);
+        }
+      });
+    }
+  });
+});
+  </script>
+
+</body>
+
+</html>

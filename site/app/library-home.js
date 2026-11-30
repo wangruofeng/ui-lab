@@ -1,5 +1,6 @@
-import { caseCount, t } from "./locale.js";
-import { collectionCases, collections, libraryHref } from "./library.js";
+import { t } from "./locale.js";
+import { renderCaseUsage } from "./project-pricing.js";
+import { collectionCases, collections, libraryHref, originalCollections } from "./library.js";
 
 export function renderArtwork(artwork, preview = false) {
   if (!artwork) return "";
@@ -14,8 +15,11 @@ export function renderArtwork(artwork, preview = false) {
 }
 
 export function renderLibraryHome(loading = false) {
+  const projectTotal = originalCollections.filter((entry) => entry.type === "参考项目").length;
+  let caseTotal = 0;
   const cards = collections.map((entry) => {
     const items = collectionCases(entry);
+    caseTotal += items.length;
     const directDemo = items.length === 1 && items[0].kind === "interactive" ? items[0] : undefined;
     const artwork = loading && entry.artwork
       ? '<div class="library-artwork"></div>'
@@ -29,14 +33,23 @@ export function renderLibraryHome(loading = false) {
         <div class="library-card-copy">
           <h2>${title}</h2>
           <p class="library-card-description">${entry.description}</p>
-          <p class="card-meta"><span>${entry.type} · ${caseCount(items.length)}</span><span>${entry.author}</span></p>
+          <p class="card-meta"><span>${entry.type} · ${renderCaseUsage(entry, items.length)}</span><span>${entry.author}</span></p>
         </div>
       </article>`;
   }).join("");
 
+  const cases = `<strong>${caseTotal}</strong>`;
+  const projects = `<strong>${projectTotal}</strong>`;
+  const intro = t(
+    `通过前后对照和交互演示，探索 ${cases} 个设计案例和 ${projects} 个参考项目。`,
+    `Explore ${cases} design ${caseTotal === 1 ? "case" : "cases"} and ${projects} reference ${projectTotal === 1 ? "project" : "projects"} through before-and-after comparisons and interactive demos.`,
+  );
+
   return `
-    <h1 id="case-title" tabindex="-1">${t("设计案例库", "Design Case Library")}</h1>
-    <p class="intro">${t("通过前后对照和交互演示学习界面设计。", "Learn interface design through before-and-after comparisons and interactive demos.")}</p>
+    <header class="library-overview">
+      <h1 id="case-title" tabindex="-1">${t("设计案例库", "Design Case Library")}</h1>
+      <p class="intro">${intro}</p>
+    </header>
     <div class="library-grid${loading ? " library-skeleton" : ""}"${loading ? ` role="status" aria-label="${t("正在加载案例来源", "Loading case sources")}"` : ""}>${cards}
     </div>`;
 }

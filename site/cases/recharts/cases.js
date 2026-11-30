@@ -1,0 +1,77 @@
+const examplesUrl = "https://recharts.github.io/en-US/examples/";
+
+function example(id, source, title, tip, criterion) {
+  return {
+    id, title, tip, criterion,
+    reference: examplesUrl + source + "/",
+    kind: "interactive",
+    demo: "recharts",
+    variant: source,
+    outline: [],
+  };
+}
+
+export const rechartsCollection = {
+  id: "recharts",
+  type: "参考项目",
+  title: "Recharts",
+  author: "Recharts Group",
+  artwork: { kind: "logo", src: "./assets/source-art/recharts.svg" },
+  description: "拖选折线区间、联动多张图表，或逐层进入树图，探索数据背后的明细。",
+  url: examplesUrl,
+  categories: [
+    { title: "区间选择与联动", items: [
+      example("brush-bar-chart", "BrushBarChart", "用滑块筛选柱状图",
+        "拖动底部滑块的两端缩小区间，再拖动中间的选区平移。",
+        "移动手柄会改变显示的类别数。平移选区时，柱子和横轴一起更新，选区宽度保持不变。"),
+      example("highlight-and-zoom-line-chart", "HighlightAndZoomLineChart", "拖选放大双轴折线图",
+        "在图内横向拖出一个区间，松开查看成本与曝光量，再点击按钮恢复全图。",
+        "拖动时出现选区，松开后横轴切到所选区间，左右纵轴分别适配两条曲线。恢复后可再次拖选。"),
+      example("synchronized-line-chart", "SynchronizedLineChart", "让三张图同步定位",
+        "在任意一张图上移动指针，再拖动中间图的滑块，对照三张图的横轴。",
+        "两张折线图和一张面积图同时提示同一类别的读数。改变中间图的选区后，三张图显示相同范围。"),
+    ] },
+    { title: "多指标比较", items: [
+      example("legend-effect-opacity", "LegendEffectOpacity", "用图例聚焦一条曲线",
+        "将指针依次放到 pv 和 uv 图例上，再移开，观察两条曲线的明暗变化。",
+        "当前系列保持原有线条强度，另一条曲线降到一半不透明度。移开指针后两条曲线恢复。"),
+      example("line-bar-area-composed-chart", "LineBarAreaComposedChart", "在同一坐标系比较四项指标",
+        "沿横轴从 Page A 移到 Page B，对照面积、柱、线和散点的读数。",
+        "面积对应 amt、柱对应 pv、线对应 uv、散点对应 cnt。四种图形共用坐标轴，可沿同一类别比较高低。"),
+      example("three-dim-scatter-chart", "ThreeDimScatterChart", "用散点大小表示第三个变量",
+        "分别指向星形和三角形数据点，对照两组的坐标、点的大小和提示值。",
+        "形状区分学校，横纵坐标表示身高和体重，符号面积编码分数。指向一个点即可读取三个数值。"),
+      example("specified-domain-radar-chart", "SpecifiedDomainRadarChart", "用同一量程比较两人的雷达图",
+        "沿数学和英语两根轴，从中心向外比较 Mike 和 Lily 的轮廓。",
+        "六科共用 0 到 150 的量程。数学轴上 Mike 更靠外，英语轴上 Lily 更靠外。"),
+      example("radial-bar-legend-focus", "RadialBarChartClickToFocusLegendExample", "点击图例聚焦径向柱状图",
+        "点击一条彩色圆弧，再用右侧图例切换条目。再次点击已选条目恢复全图。",
+        "选中的圆弧和对应图例保持原色，其余变淡。图例按钮可用键盘选择与取消。"),
+    ] },
+    { title: "占比与层级", items: [
+      example("percent-area-chart", "PercentAreaChart", "读取百分比堆叠面积图",
+        "沿横轴移动指针，比较不同类别的总量，以及 x、y、z 各占多少。",
+        "每个类别都堆叠到 100%。提示框同时给出总量、各系列的原始值和四舍五入后的占比。"),
+      example("custom-active-shape-pie-chart", "CustomActiveShapePieChart", "在圆环上标出当前扇区",
+        "在不同扇区间移动指针，观察外圈、中心组名与引线标注如何切换。",
+        "同一时刻只有当前扇区有额外外圈。指向 Group A 时，中心显示组名，引线旁显示 400 和 40.00%。"),
+      example("nested-treemap", "NestedTreemap", "逐层查看矩形树图",
+        "点击 data，再进入 render，最后通过图下方的层级路径返回。",
+        "每次进入分支，子节点都会重新铺满画布。点击上层路径可回到对应层级和原来的面积分布。"),
+      example("sunburst-theme-colors", "SunburstChartThemeColors", "用旭日图追踪部门层级",
+        "从内圈的 Engineering 向外找到 Backend，再指向 API，读取三个层级的数值。",
+        "Engineering、Backend、API 沿同一分支占据连续的圆环，沿用该部门颜色。提示框读数依次为 60、20 和 12。"),
+    ] },
+    { title: "读数与布局", items: [
+      example("custom-tooltip-content", "CustomContentOfTooltip", "在提示框中解释柱子的数值",
+        "在 Page A 和 Page B 两根柱子间移动指针，再移到图外。",
+        "提示框依次显示 2400 和 1398，并切换到对应页面的商品类别说明。移开后提示框消失。"),
+      example("composed-responsive-container", "ComposedResponsiveContainer", "让组合图随容器宽度调整",
+        "改变窗口宽度，观察柱、线和面积如何重新对齐，再指向同一类别核对数值。",
+        "图表宽度跟随父容器，高度保持 300 像素。改变宽度后，Page A 的 pv 仍为 800。"),
+      example("automatic-x-axis-height", "XAxisAutoHeightExample", "为倾斜的 X 轴标签自动留高",
+        "比较上下两张图中倾斜的渠道名称，重点看较长的付费搜索和社交媒体标签。",
+        "两张图使用相同的数据和倾斜角度。上图的固定轴高截短长标签，下图按文字高度分配空间。"),
+    ] },
+  ],
+};

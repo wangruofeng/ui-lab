@@ -16,7 +16,7 @@ function example(id, title, tip, anchor, criterion) {
 
 export const interfaceDetailsCollection = {
   id: "make-interfaces-feel-better",
-  artwork: { kind: "logo", src: "./assets/source-art/interface-details.png" },
+  artwork: { kind: "logo", src: "./assets/source-art/interface-details.svg" },
   type: "参考项目",
   title: "Details that make interfaces feel better",
   author: "Jakub Krehel",

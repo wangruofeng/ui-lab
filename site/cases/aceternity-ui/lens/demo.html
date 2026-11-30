@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lens · Aceternity UI</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main>
+    <div class="lens-stage" tabindex="0" role="region" aria-label="山景照片放大镜" aria-describedby="hint">
+      <img src="../../../assets/mountains.jpg" alt="山谷与层叠的山脊" draggable="false">
+      <div class="magnified" aria-hidden="true" hidden>
+        <img src="../../../assets/mountains.jpg" alt="" draggable="false">
+      </div>
+    </div>
+    <p id="hint">移动指针或按住图片拖动，查看 1.5 倍细节。键盘聚焦后用方向键移动镜片，按 Esc 收起。</p>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

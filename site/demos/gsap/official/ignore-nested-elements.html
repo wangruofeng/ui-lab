@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>SplitText with ignored element(s)</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/JojaebV">
+
+  <link rel="stylesheet" href="./styles/xxmzBrw.css">
+  
+<style>
+html,
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+}
+
+h2 {
+  opacity: 0
+}
+
+.container {
+  position: relative;
+  width: 90vw;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border-radius: 9px;
+}
+
+.line {
+  overflow: hidden;
+}
+
+.word {
+  border: 1.5px dashed var(--color-surface-white);
+  background-image: var(--color-text-gradient);
+  background-size: 100%;
+  -webkit-background-clip: text;
+  -moz-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  -moz-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+  min-height: 50px;
+  padding: 1rem;
+  border-radius: 10px;
+  margin: 0.25rem;
+}
+
+/*   style added to align boxes for styling purposes - not necessary for */
+sup {
+  line-height: 0 
+}
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <div class="container">
+  <h2>Split with ignored<sup>1</sup> nested elements<sup>&trade;</sup></h2>
+</div>
+  <script src="../vendor/gsap.min.js"></script>
+
+<script src="../vendor/SplitText.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+gsap.registerPlugin(SplitText);
+
+document.fonts.ready.then(() => {
+  gsap.set("h2", { opacity: 1 });
+
+  const headlineSplit = SplitText.create("h2", {
+    type: "words",
+    wordsClass: "word++",
+    ignore: "sup"
+  });
+
+  gsap.from(headlineSplit.words, {
+    y: -100,
+    opacity: 0,
+    rotation: "random(-80, 80)",
+    stagger: 0.1,
+    duration: 1,
+    ease: "back"
+  });
+});
+  </script>
+
+</body>
+
+</html>

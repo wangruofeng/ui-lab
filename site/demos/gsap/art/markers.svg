@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="100" height="100">
+  <style>g { display: none } g:target { display: inline }</style>
+  <g id="ring"><circle cx="50" cy="50" r="33" fill="none" stroke="#fbc56e" stroke-width="17"/><circle cx="50" cy="16" r="8" fill="#643b84"/></g>
+  <g id="diamond"><path d="M50 4 94 50 50 96 6 50Z" fill="#bea7f4"/><path d="m50 22 28 28-28 28 8-28Z" fill="#4c376c"/></g>
+  <g id="wave"><path d="M9 69Q23 14 45 46T91 34" fill="none" stroke="#f29caf" stroke-width="16" stroke-linecap="round"/></g>
+  <g id="star"><path d="m50 4 11 29 32 2-24 22 7 33-26-17-27 17 7-33L6 35l32-2Z" fill="#f6b859"/><circle cx="50" cy="49" r="8" fill="#82441b"/></g>
+  <g id="fan"><path d="M10 87a77 77 0 0 1 77-77v77Z" fill="#9fddae"/><path d="M26 87a61 61 0 0 1 61-61v12a49 49 0 0 0-49 49Z" fill="#34695b"/></g>
+  <g id="bolt"><path d="M47 8h37L62 39h23L34 94l7-40H19Z" fill="#e6e66c"/></g>
+  <g id="petals" fill="#f3978c"><circle cx="35" cy="35" r="22"/><circle cx="65" cy="35" r="22"/><circle cx="65" cy="65" r="22"/><circle cx="35" cy="65" r="22"/><circle cx="50" cy="50" r="10" fill="#573c59"/></g>
+  <g id="cube"><path d="m50 5 39 22v47L50 96 11 74V27Z" fill="#9ededa"/><path d="M50 50 11 27l39-22 39 22Z" fill="#cef1e3"/><path d="m50 50 39-23v47L50 96Z" fill="#56a8ac"/></g>
+  <g id="arch"><path d="M10 89V50a40 40 0 0 1 80 0v39H74V50a24 24 0 0 0-48 0v39Z" fill="#f2a88d"/><path d="M34 89V50a16 16 0 0 1 32 0v39Z" fill="#b4a4dc"/></g>
+  <g id="steps"><path d="M9 92V65h24V41h25V16h32v76Z" fill="#99bedc"/><circle cx="24" cy="22" r="11" fill="#f2ac86"/></g>
+  <g id="target" fill="#df92b2"><circle cx="50" cy="50" r="40"/><circle cx="50" cy="50" r="25" fill="#5a3452"/><circle cx="50" cy="50" r="11"/></g>
+  <g id="triangle"><path d="M50 7 94 88H6Z" fill="#91cba4"/><path d="M50 7v81H6Z" fill="#bfeecb"/></g>
+</svg>

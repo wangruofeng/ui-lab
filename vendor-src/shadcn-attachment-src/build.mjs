@@ -62,4 +62,5 @@ const shadcnLicense = await readFile(resolve(source, "../../site/licenses/shadcn
 await writeFile(join(output, "THIRD-PARTY-NOTICES.txt"), [
   `shadcn/ui\n\n${shadcnLicense.trim()}`,
   ...licenses,
+  "Icons derived from Feather\n\n" + (await readFile(resolve(source, "../../site/licenses/feather-LICENSE.txt"), "utf8")).trim(),
 ].join("\n\n----------------------------------------\n\n") + "\n");

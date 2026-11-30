@@ -1,0 +1,47 @@
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; background: #fcfcfc; }
+main {
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+main[data-example="vertical-list"], main[data-example="sortable-grid"] {
+  align-items: start;
+}
+main > .list, main[data-example="sortable-grid"] > div { width: 100%; }
+main[data-example="horizontal-list"] {
+  justify-items: start;
+  width: max-content;
+  min-width: 100%;
+}
+main[data-example="horizontal-list"] .item { flex: none; width: auto; }
+main[data-example="multiple-targets"] > div {
+  width: min(100%, 680px);
+  max-width: none !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+}
+.droppable {
+  width: 100%;
+  min-width: 0;
+  max-height: 170px;
+  padding-top: 24px;
+}
+.drop-layout { width: min(100%, 520px); grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.btn, .item { touch-action: manipulation; }
+.item:focus-visible, .btn:focus-visible { outline: 3px solid #3975dd; outline-offset: 3px; }
+@media (max-width: 540px) {
+  main { padding: 14px; }
+  main[data-example="sortable-grid"] > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    grid-auto-rows: 110px !important;
+    padding: 0 !important;
+  }
+  main[data-example="horizontal-list"] > div { height: 120px !important; padding: 0 !important; }
+  .btn { font-size: 16px; padding: 10px; white-space: nowrap; }
+  .btn::before { width: 24px; height: 24px; }
+  .droppable::after { zoom: .5; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .btn, .item, .droppable, .droppable::after { transition: none; }
+}

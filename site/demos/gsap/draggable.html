@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-zh="拖动约束与惯性">Draggable Demo</title>
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/yLGqXzZ" />
+    <link rel="stylesheet" href="./demo.css" />
+    <style>
+      :root {
+        --dark: #0e100f;
+        --light: #fffce1;
+        --surface75: #bbbaa6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--dark);
+        color: var(--surface75);
+        font-family: Inter, sans-serif;
+        font-weight: 400;
+        line-height: 1.45;
+      }
+
+      .container {
+        position: relative;
+        width: 100vw;
+        height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: space-around;
+      }
+
+      h4 {
+        position: absolute;
+        width: 100%;
+        left: 0;
+        right: 0;
+        bottom: 1rem;
+        margin: 0;
+        text-align: center;
+        pointer-events: none;
+        color: var(--light);
+        font-size: 1rem;
+        font-weight: 400;
+        line-height: 1.2;
+      }
+
+      .flair {
+        cursor: pointer;
+        width: 80px;
+        height: 80px;
+        background-size: contain;
+        background-repeat: no-repeat;
+        will-change: transform;
+      }
+
+      .flair--1 {
+        background-image: url("./art/markers.svg#fan");
+      }
+
+      .flair--3 {
+        background-image: url(./art/markers.svg#diamond);
+      }
+
+      .flair--4 {
+        background-image: url(./art/markers.svg#ring);
+      }
+
+      .text {
+        position: fixed;
+        bottom: 1rem;
+      }
+
+      /* brand curly braces around the hint text */
+      .braces {
+        position: relative;
+        color: var(--light);
+      }
+
+      .braces::before,
+      .braces::after {
+        position: absolute;
+        content: "";
+        top: 50%;
+        height: 2rem;
+        aspect-ratio: 1 / 2;
+        background-repeat: no-repeat;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 27 78'%3E%3Cpath fill='%23FFFCE1' d='M26.52 77.21h-5.75c-6.83 0-12.38-5.56-12.38-12.38V48.38C8.39 43.76 4.63 40 .01 40v-4c4.62 0 8.38-3.76 8.38-8.38V12.4C8.38 5.56 13.94 0 20.77 0h5.75v4h-5.75c-4.62 0-8.38 3.76-8.38 8.38V27.6c0 4.34-2.25 8.17-5.64 10.38 3.39 2.21 5.64 6.04 5.64 10.38v16.45c0 4.62 3.76 8.38 8.38 8.38h5.75v4.02Z'%3E%3C/path%3E%3C/svg%3E");
+      }
+
+      .braces::before {
+        right: 100%;
+        transform: translateY(-50%);
+      }
+
+      .braces::after {
+        left: 100%;
+        transform: rotate(180deg) translateY(50%);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="wrapper">
+        <div class="flair flair--1"></div>
+      </div>
+      <div class="wrapper">
+        <div class="flair flair--3"></div>
+      </div>
+      <div class="wrapper">
+        <div class="flair flair--4"></div>
+      </div>
+
+      <div class="text">
+        <h4 class="braces" data-zh="拖动两侧的图形，旋转中间的图形">spin us, drag us...</h4>
+      </div>
+    </div>
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/Draggable.min.js"></script>
+    <script src="./vendor/InertiaPlugin.min.js"></script>
+    <script src="./demo.js"></script>
+    <script>
+      gsap.registerPlugin(Draggable, InertiaPlugin);
+
+      Draggable.create(".flair--1", {
+        type: "x",
+        bounds: ".container",
+      });
+
+      Draggable.create(".flair--3", {
+        type: "rotation",
+        inertia: true,
+      });
+
+      Draggable.create(".flair--4", {
+        bounds: ".container",
+        inertia: true,
+      });
+    </script>
+  </body>
+</html>

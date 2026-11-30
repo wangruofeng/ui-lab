@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>GSAP 101 - Super simple tween</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/myeLGNV">
+
+  <link rel="stylesheet" href="./styles/xxmzBrw.css">
+  
+<style>
+/* Global styles come from external css https://codepen.io/GreenSock/pen/qEWKyrL.css */
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  margin: 2rem;
+  overflow: hidden;
+}
+
+.box {
+  display: block;
+}
+
+body { margin: 0; }
+@media (max-width: 570px) {
+  body { justify-content: flex-start; padding-inline: 12px; }
+}
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <div class="box green"></div>
+  <script src="../vendor/gsap.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+// animate to some values
+gsap.to(".box", { 
+  x: 200,
+  rotation: 360,
+  scale: 1.2,
+  duration: 1,
+  repeat: 1, // with a repeat
+  yoyo: true, 
+  delay: 1,
+  ease: "back.out"
+});
+
+// or from some values
+// gsap.from(".box", { 
+//   x: -200,
+//   rotation: -360,
+//   scale: 0,
+//   duration: 1,
+//   ease: "back.out"
+// });
+
+// or choose both the start and end values and animate between them
+// gsap.fromTo(".box", {
+//   x: -200,
+//   rotation: -360,
+//   scale: 0,
+// },{ 
+//   x: 200,
+//   rotation: 360,
+//   scale: 1.2,
+//   duration: 1,
+//   ease: "back.out"
+// });
+  </script>
+
+</body>
+
+</html>

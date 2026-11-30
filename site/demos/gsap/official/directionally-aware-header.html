@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>Fixed header - toggle based on scroll direction</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/qBawMGb">
+
+<style>
+@font-face {
+  font-display: block;
+  font-family: Mori;
+  font-style: normal;
+  font-weight: 400;
+  src: url(../../../assets/fonts/InterVariable.woff2) format("woff2");
+}
+:root {
+  --color-shockingly-green: #0ae448;
+  --color-just-black: #0e100f;
+  --color-surface-white: #fffce1;
+  --color-pink: #fec5fb;
+  --color-shockingly-pink: #f100cb;
+  --color-orangey: #ff8709;
+  --color-lilac: #9d95ff;
+  --color-lt-green: #abff84;
+  --color-blue: #00bae2;
+  --color-grey: #191919;
+  --color-surface75: #bbbaa6;
+  --color-surface50: #7c7c6f;
+  --color-surface25: #42433d;
+}
+
+body {
+  font-family: Mori;
+  font-weight: 300;
+  margin: 0;
+  padding: 0;
+  background: #0e100f;
+}
+
+.main-tool-bar {
+  height: 80px;
+  background: linear-gradient(144.02deg, var(--color-blue) 4.56%, var(--color-pink) 72.98%);
+  color: #0e100f;
+  text-align: center;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: fixed;
+  width: 100%;
+  left: 0;
+  top: 0;
+  transition: ease 0.4s;
+}
+.main-tool-bar--scrolled {
+  height: 40px;
+}
+
+.scrollable-area {
+  height: 200vh;
+}
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <div class='main-tool-bar'>Header</div>
+<div class="scrollable-area"></div>
+  <script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/ScrollTrigger.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+const showAnim = gsap.from('.main-tool-bar', { 
+  yPercent: -100,
+  paused: true,
+  duration: 0.2
+}).progress(1);
+
+ScrollTrigger.create({
+  start: "top top",
+  end: "max",
+  // markers: true,
+  onUpdate: (self) => {
+    self.direction === -1 ? showAnim.play() : showAnim.reverse()
+  }
+});
+  </script>
+
+</body>
+
+</html>

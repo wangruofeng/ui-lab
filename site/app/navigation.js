@@ -31,6 +31,7 @@ const caseIndex = collections.flatMap((collection, index) => {
       item,
       title: item.title.toLowerCase(),
       context: [
+        collection.id,
         collection.title,
         originalCollection.title,
         original.title,
@@ -46,6 +47,7 @@ const caseIndex = collections.flatMap((collection, index) => {
         translation.tip,
         original.scene,
         item.referenceLabel,
+        item.searchTerms,
         item.principle,
         ...item.outline,
       ].join(" ").toLowerCase(),

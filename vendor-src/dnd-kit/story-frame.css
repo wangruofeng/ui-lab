@@ -1,0 +1,30 @@
+@font-face {
+  font-family: Poppins;
+  font-weight: 300;
+  font-display: swap;
+  src: url("@fontsource/poppins/files/poppins-latin-300-normal.woff2") format("woff2");
+}
+@font-face {
+  font-family: Poppins;
+  font-weight: 600;
+  font-display: swap;
+  src: url("@fontsource/poppins/files/poppins-latin-600-normal.woff2") format("woff2");
+}
+* { box-sizing: border-box; }
+:root { --font-family: Poppins, system-ui, sans-serif; }
+body { background: #fcfcfc; margin: 0; }
+#root { min-width: 0; }
+#root[data-story^="react-draggable"] { min-height: calc(100vh - 2em); display: grid; place-items: center; }
+#root [data-container] { width: min(80vw, 560px); min-width: 0; margin: 0; }
+#root :focus-visible { outline: 2px solid #3975dd; outline-offset: 2px; }
+@media (max-width: 600px) {
+  #root [data-testid="popup"], #root a.Item { max-width: 90vw; }
+  #root[data-story^="react-draggable-popup"] > div { max-width: 100%; padding: 10px !important; }
+  #root[data-story^="react-sortable-iframe"] container-component { --min-width: 130px; }
+  #root[data-story^="react-sortable-iframe"] iframe { width: 48%; min-width: 130px; }
+  #root[data-story^="react-sortable-grid"] > div { grid-template-columns: repeat(2, minmax(0, 1fr)) !important; padding: 0 !important; }
+  #root[data-story^="react-sortable-multiple-lists"] :is(container-component, .container) { min-width: 145px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0s !important; animation-duration: 0s !important; }
+}

@@ -18,7 +18,7 @@ function edgeCase(id, title, tip, section, criterion) {
 
 export const breakUiCollection = {
   id: "break-ui",
-  artwork: { kind: "logo", src: "./assets/source-art/break-ui.png" },
+  artwork: { kind: "logo", src: "./assets/source-art/break-ui-plugin.webp" },
   type: "参考项目",
   title: "Break UI",
   author: "Emil Kowalski",

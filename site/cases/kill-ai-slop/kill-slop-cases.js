@@ -1,3 +1,6 @@
+// Adapted by UI Lab from yetone/kill-ai-slop (Apache-2.0).
+// UI Lab rewrote the case descriptions and added its own scenarios and exercises.
+// The upstream license is distributed in site/licenses/kill-ai-slop-LICENSE.txt.
 const topics = [
   [
     "配色",

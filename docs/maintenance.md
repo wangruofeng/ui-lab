@@ -6,18 +6,20 @@
 
 使用 Node.js 和 npm 运行 `npm start`，访问 <http://127.0.0.1:4322/>。
 
-启动预览和构建时会生成 [XML 站点地图](http://127.0.0.1:4322/sitemap.xml)，其中包含案例的来源、章节、标题、摘要和正式链接。
+页头的 EN / ZH 链接可切换当前页面的语言。本地预览将中英文页面地址交给浏览器路由解析。新增来源或案例后，刷新即可直接访问对应地址，无需重启服务。
+
+启动预览和构建时会生成 [XML 站点地图](http://127.0.0.1:4322/sitemap.xml)，其中包含案例的来源、章节、标题、摘要和正式链接。预览运行期间修改案例目录后，可运行 `node scripts/build-sitemap.mjs` 刷新 XML 索引。
 
 ## 项目目录
 
 - `site/index.html` 是站点入口，`site/app/` 存放全站路由、导航、渲染和公共样式。
 - `site/cases/` 按来源组织案例数据、交互代码和专用样式。
 - `site/assets/` 存放图片和字体，`site/demos/` 存放随站点分发的演示，`site/licenses/` 存放第三方许可。
-- `scripts/` 存放站点和 Playbook 构建脚本，`vendor-src/` 存放用于重新打包 shadcn/ui 和 Stageshow 演示的源码。
+- `scripts/` 存放站点校验、构建和 Playbook 打包脚本。`vendor-src/` 存放需要单独打包的演示源码。Motion、Radix、Recharts 和 dnd kit 的重建命令见[案例来源](./sources.md)。Magic UI 复用 shadcn/ui 的构建依赖，在项目根目录运行 `npm ci --prefix vendor-src/shadcn-official-src --legacy-peer-deps` 后执行 `node vendor-src/magic-ui/build.mjs`。
 
 ## 构建与部署
 
-运行 `npm run build` 生成首页加载占位和 XML 站点地图，并将发布文件复制到 `dist/`。随后运行 `npm run preview`，访问 <http://127.0.0.1:4323/> 预览构建产物。
+运行 `npm run build` 校验英文文案、许可索引的本地链接、官方参考条目和 GSAP 案例清单，生成首页加载占位及 XML 站点地图，并将发布文件复制到 `dist/`。随后运行 `npm run preview`，访问 <http://127.0.0.1:4323/> 预览构建产物。
 
 Cloudflare Pages 从 GitHub 的 `main` 分支拉取代码，运行 `npm run build`，并发布 `dist/`。在 Pages 的部署记录中对照 GitHub 提交 SHA，即可确认生产站点使用的版本。来源和案例路径依赖 Cloudflare Pages 的默认单页应用回退，由根目录的 `index.html` 处理。
 
@@ -25,7 +27,7 @@ Cloudflare Pages 从 GitHub 的 `main` 分支拉取代码，运行 `npm run buil
 
 ## 添加参考来源
 
-先阅读 [UI Lab 案例收录技能](../skills/ui-lab-case-curation/SKILL.md)，再在 `site/app/library.js` 的 `collections` 中增加一个来源，设置独立 ID、来源链接、介绍和章节。案例 ID 在来源内唯一，可用 `criterion` 声明独立的提示词验收条件。演示可复用 `site/app/scenes.js` 的现有模板，也可按需增加渲染器。
+先阅读 [UI Lab 案例收录技能](../skills/ui-lab-case-curation/SKILL.md)，再在 `site/app/library.js` 的 `originalCollections` 中登记来源，设置独立 ID、来源链接、介绍和章节。`collections` 按当前语言提供目录。案例 ID 在来源内唯一，可用 `criterion` 声明提示词验收条件。演示可复用 `site/app/scenes.js` 的现有模板，也可按需增加渲染器。
 
 ## 路由与目录
 

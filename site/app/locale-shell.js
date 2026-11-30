@@ -6,6 +6,7 @@ const text = {
   ".catalog-jump": "Contents",
   ".catalog-heading": "Case directory",
   ".sitemap-link": "Sitemap",
+  ".third-party-link": "Third-party licenses",
   "#search-dialog-title": "Search cases",
   "#catalog-dialog-title": "Case directory",
 };

@@ -620,13 +620,6 @@
   gap: 2px;
 }
 
-.comparison-actions {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: end;
-  gap: 6px;
-  margin-inline-start: auto;
-}
 
 .cleanup-motion-figure {
   display: grid;

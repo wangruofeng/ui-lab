@@ -1,0 +1,27 @@
+{
+  "name": "ui-lab-dnd-kit-demos",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "@dnd-kit/abstract": "0.5.3",
+    "@dnd-kit/collision": "0.5.3",
+    "@dnd-kit/dom": "0.5.3",
+    "@dnd-kit/geometry": "0.5.3",
+    "@dnd-kit/helpers": "0.5.3",
+    "@dnd-kit/react": "0.5.3",
+    "@fontsource/poppins": "5.3.0",
+    "@measured/auto-frame-component": "0.1.7",
+    "@tanstack/react-table": "8.21.3",
+    "@tanstack/react-virtual": "3.13.6",
+    "react": "19.2.5",
+    "react-dom": "19.2.5",
+    "react-tiny-virtual-list": "2.2.0",
+    "react-window": "1.8.9"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

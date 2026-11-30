@@ -6,7 +6,7 @@ const html = await readFile(page, "utf8");
 const generatedRegion = /(<!-- library-loading:start -->)[\s\S]*?(<!-- library-loading:end -->)/;
 const skeleton = renderLibraryHome(true).trimEnd().slice(1)
   .split("\n")
-  .map((line) => `      ${line}`)
+  .map((line) => `      ${line}`.trimEnd())
   .join("\n");
 const updated = html.replace(generatedRegion, (_, start, end) => (
   `${start}\n${skeleton}\n          ${end}`

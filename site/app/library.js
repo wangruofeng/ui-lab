@@ -1,3 +1,10 @@
+import { motionCollection } from "../cases/motion/cases.js";
+import { dndKitCollection } from "../cases/dnd-kit/cases.js";
+import { magicUiCollection } from "../cases/magic-ui/cases.js";
+import { rechartsCollection } from "../cases/recharts/cases.js";
+import { emblaCollection } from "../cases/embla-carousel/cases.js";
+import { radixCategories } from "../cases/radix-primitives/radix-cases.js";
+import { aceternityCollection } from "../cases/aceternity-ui/aceternity-cases.js";
 import { english, localePath } from "./locale.js";
 import { localizeCollection } from "./library-en.js";
 import { loadingDevCategories } from "../cases/loading-dev/loading-dev-cases.js";
@@ -9,9 +16,13 @@ import { killSlopCategories } from "../cases/kill-ai-slop/kill-slop-cases.js";
 import { nonDesignerCategories } from "../cases/non-designers/non-designer-cases.js";
 import { playbookCategories } from "../cases/ui-skills/playbook-cases.js";
 import { categories } from "../cases/refactoring-ui/cases.js";
+import { lucideCollection } from "../cases/lucide/cases.js";
 import { breakUiCollection } from "../cases/break-ui/break-ui-cases.js";
 import { interfaceDetailsCollection } from "../cases/interface-details/interface-details-cases.js";
 import { stageshowCollection } from "../cases/stageshow/stageshow-cases.js";
+
+import { animeCollection } from "../cases/animejs/cases.js";
+import { gsapCollection } from "../cases/gsap/cases.js";
 
 export const libraryBaseUrl = "https://ui-lab.wangruofeng007.com/";
 
@@ -75,7 +86,7 @@ export const originalCollections = [
   },
   {
     id: "loading-dev",
-    artwork: { kind: "logo", src: "./assets/source-art/loading-dev.png" },
+    artwork: { kind: "logo", src: "./assets/source-art/loading-dev.svg" },
     type: "参考项目",
     title: "loading.dev",
     author: "Jakub Krehel、Paul Faivret",
@@ -85,7 +96,7 @@ export const originalCollections = [
   },
   {
     id: "transitions-dev",
-    artwork: { kind: "logo", src: "./assets/source-art/transitions-dev.png" },
+    artwork: { kind: "logo", src: "./assets/source-art/transitions-dev.svg" },
     type: "参考项目",
     title: "Transitions.dev",
     author: "Jakub Antalik",
@@ -95,7 +106,7 @@ export const originalCollections = [
   },
   {
     id: "shadcn-ui",
-    artwork: { kind: "logo", src: "./assets/source-art/shadcn-ui.png" },
+    artwork: { kind: "logo", src: "./assets/source-art/shadcn-ui.svg" },
     type: "参考项目",
     title: "shadcn/ui",
     author: "shadcn/ui",
@@ -114,9 +125,68 @@ export const originalCollections = [
     url: "https://motion-primitives.com/",
     categories: motionPrimitivesCategories,
   },
+  lucideCollection,
   breakUiCollection,
   interfaceDetailsCollection,
   stageshowCollection,
+  {
+    id: "utopia",
+    artwork: { kind: "logo", src: "./assets/source-art/utopia.svg" },
+    type: "参考项目",
+    title: "Utopia",
+    author: "James Gilyead、Trys Mudford",
+    description: "设置两端的字号与比例，调整预览宽度，观察各级字号如何变化。",
+    url: "https://utopia.fyi/type/calculator/",
+    categories: [{ title: "响应式排版", items: [{
+      id: "fluid-type-scale",
+      title: "让标题和正文随屏宽连续缩放",
+      tip: "设置两端的字号与比例，调整预览宽度，观察各级字号如何变化。",
+      criterion: "比较最窄、最宽与中间宽度的字号。端点应与设定的字号比例一致，中间值应随宽度连续变化。",
+      reference: "https://utopia.fyi/type/calculator/",
+      outline: [],
+      kind: "interactive",
+      demo: "embedded-case",
+      variant: "utopia",
+    }] }],
+  },
+  {
+    id: "cubic-bezier",
+    artwork: { kind: "logo", src: "./assets/source-art/cubic-bezier.svg" },
+    type: "参考项目",
+    title: "cubic-bezier.com",
+    author: "Lea Verou",
+    description: "移动控制点并选择参考曲线，同时播放两条轨道，比较起步和收尾的速度。",
+    url: "https://cubic-bezier.com/#.17,.67,.83,.67",
+    categories: [{ title: "动效节奏", items: [{
+      id: "easing-curves",
+      title: "在相同时长下比较缓动曲线",
+      tip: "移动控制点并选择参考曲线，同时播放两条轨道，比较起步和收尾的速度。",
+      criterion: "两条轨道使用相同距离和时长。调整控制点后重播，检查预览与曲线形状对应。",
+      reference: "https://cubic-bezier.com/#.17,.67,.83,.67",
+      outline: [],
+      kind: "interactive",
+      demo: "embedded-case",
+      variant: "cubic-bezier",
+    }] }],
+  },
+  {
+    id: "radix-primitives",
+    artwork: { kind: "logo", src: "./assets/source-art/radix-primitives.svg" },
+    type: "参考项目",
+    title: "Radix Primitives",
+    author: "WorkOS",
+    description: "在官方示例中操作键盘菜单、滑动通知、避碰浮层和表单状态。",
+    url: "https://github.com/radix-ui/primitives",
+    categories: radixCategories,
+  },
+  aceternityCollection,
+  emblaCollection,
+  magicUiCollection,
+  dndKitCollection,
+  rechartsCollection,
+  gsapCollection,
+  animeCollection,
+  motionCollection,
 ];
 
 export const englishCollections = originalCollections.map(localizeCollection);
@@ -131,6 +201,7 @@ export function collectionCases(collection) {
 export function resolveRoute(pathname) {
   pathname = localePath(pathname, "zh-CN");
   if (pathname === "/") return {};
+  pathname = pathname.replace(/\/$/, "");
   if (pathname === "/sitemap") return { sitemap: true };
   if (!pathname.startsWith("/")) return { missing: true };
   const parts = pathname.slice(1).split("/");

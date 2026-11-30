@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>贝塞尔曲线对照</title>
+  <link rel="stylesheet" href="../../app/styles.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main class="editor">
+    <section aria-labelledby="expression">
+      <h1 id="expression"><code></code></h1>
+      <div class="chart">
+        <div class="plane">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
+            <path id="reference-line"></path>
+            <path id="arms"></path>
+            <path id="curve"></path>
+          </svg>
+          <button class="point" id="p1" type="button">1</button>
+          <button class="point" id="p2" type="button">2</button>
+        </div>
+      </div>
+      <p id="hint" data-en="Drag either point or use the arrow keys.">拖动控制点，或聚焦后用方向键微调。</p>
+    </section>
+    <section class="comparison-pane" aria-labelledby="preview-heading">
+      <header><h2 id="preview-heading" data-en="Motion preview">动效对照</h2><button id="play" type="button" class="demo-trigger" data-en="Play both">同时播放</button></header>
+      <div class="row"><label for="reference" data-en="Reference">参考曲线</label><div class="select-control"><select id="reference"></select></div></div>
+      <div class="row"><label for="duration" data-en="Duration">时长</label><input id="duration" type="range" min=".1" max="10" step=".1" value="1"><output for="duration">1 s</output></div>
+      <div class="lane"><span data-en="Current curve">当前曲线</span><div class="track"><i></i></div></div>
+      <div class="lane reference"><span id="reference-label"></span><div class="track"><i></i></div></div>
+    </section>
+  </main>
+</body>
+</html>

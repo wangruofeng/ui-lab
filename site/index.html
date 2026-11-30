@@ -21,7 +21,6 @@
     <link rel="icon" type="image/png" sizes="96x96" href="./assets/brand-mark.png" />
     <link rel="stylesheet" href="./app/styles.css" />
     <link rel="stylesheet" href="./cases/transitions-dev/transitions-demo.css" />
-    <link rel="stylesheet" href="./cases/transitions-dev/transitions-official-numbers.css" />
     <link rel="stylesheet" href="./cases/shadcn-ui/shadcn-demo.css" />
     <link rel="stylesheet" href="./cases/kill-ai-slop/kill-slop.css" />
     <link rel="stylesheet" href="./cases/design-hackers/design-hackers.css" />
@@ -93,15 +92,17 @@
       <main id="case" tabindex="-1" aria-labelledby="case-title">
         <div id="library-loading" hidden>
           <!-- library-loading:start -->
-          <h1 id="case-title" tabindex="-1">设计案例库</h1>
-          <p class="intro">通过前后对照和交互演示学习界面设计。</p>
+          <header class="library-overview">
+            <h1 id="case-title" tabindex="-1">设计案例库</h1>
+            <p class="intro">通过前后对照和交互演示，探索 <strong>624</strong> 个设计案例和 <strong>20</strong> 个参考项目。</p>
+          </header>
           <div class="library-grid library-skeleton" role="status" aria-label="正在加载案例来源">
             <article class="library-card" aria-hidden="true">
               <div class="library-artwork"></div>
               <div class="library-card-copy">
                 <h2><span>重构 UI</span></h2>
                 <p class="library-card-description">按原书章节练习视觉层级、排版、色彩和界面细节。</p>
-                <p class="card-meta"><span>书籍 · 50 个案例</span><span>Adam Wathan、Steve Schoger</span></p>
+                <p class="card-meta"><span>书籍 · <span class="card-usage">50 个案例</span></span><span>Adam Wathan、Steve Schoger</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -109,7 +110,7 @@
               <div class="library-card-copy">
                 <h2><span>写给大家看的设计书</span></h2>
                 <p class="library-card-description">在可编辑的版面上练习亲密性、对齐、重复与对比，以及配色、印刷品和字体。</p>
-                <p class="card-meta"><span>书籍 · 43 个案例</span><span>Robin Williams</span></p>
+                <p class="card-meta"><span>书籍 · <span class="card-usage">43 个案例</span></span><span>Robin Williams</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -117,7 +118,7 @@
               <div class="library-card-copy">
                 <h2><span>写给程序员的设计书</span></h2>
                 <p class="library-card-description">从产品目标出发，练习排版、构图、视觉层级与配色。</p>
-                <p class="card-meta"><span>书籍 · 43 个案例</span><span>David Kadavy</span></p>
+                <p class="card-meta"><span>书籍 · <span class="card-usage">43 个案例</span></span><span>David Kadavy</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -125,7 +126,7 @@
               <div class="library-card-copy">
                 <h2><span>UI Skills Playbook</span></h2>
                 <p class="library-card-description">布局、排版、色彩、可访问性和动效的交互示例。</p>
-                <p class="card-meta"><span>参考项目 · 47 个案例</span><span>Julien Thibeaut</span></p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">47 个案例 · 完全免费</span></span><span>Julien Thibeaut</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -133,7 +134,7 @@
               <div class="library-card-copy">
                 <h2><span>Kill AI Slop</span></h2>
                 <p class="library-card-description">用前后对照识别模板化的配色、排版、文案、布局和动效。</p>
-                <p class="card-meta"><span>参考网站 · 35 个案例</span><span>yetone</span></p>
+                <p class="card-meta"><span>参考网站 · <span class="card-usage">35 个案例</span></span><span>yetone</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -141,7 +142,7 @@
               <div class="library-card-copy">
                 <h2><span>loading.dev</span></h2>
                 <p class="library-card-description">可调速度和尺寸的加载指示器，涵盖旋转、错峰、扩散、波形和形变。</p>
-                <p class="card-meta"><span>参考项目 · 36 个案例</span><span>Jakub Krehel、Paul Faivret</span></p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">36 个案例 · 完全免费</span></span><span>Jakub Krehel、Paul Faivret</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -149,7 +150,7 @@
               <div class="library-card-copy">
                 <h2><span>Transitions.dev</span></h2>
                 <p class="library-card-description">通过表单、卡片和通知，观察动效如何提示状态变化。</p>
-                <p class="card-meta"><span>参考项目 · 44 个案例</span><span>Jakub Antalik</span></p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">44 个案例 · 有付费版</span></span><span>Jakub Antalik</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -157,7 +158,7 @@
               <div class="library-card-copy">
                 <h2><span>shadcn/ui</span></h2>
                 <p class="library-card-description">官网示例包括表格、日期范围、命令菜单、聊天滚动和可调整面板。</p>
-                <p class="card-meta"><span>参考项目 · 17 个案例</span><span>shadcn/ui</span></p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">17 个案例 · 完全免费</span></span><span>shadcn/ui</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -165,7 +166,15 @@
               <div class="library-card-copy">
                 <h2><span>Motion Primitives</span></h2>
                 <p class="library-card-description">对照浮层、切换、文字、滚动和指针反馈的不同动效。</p>
-                <p class="card-meta"><span>参考项目 · 33 个案例</span><span>Julien Thibeaut</span></p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">33 个案例 · 有付费版</span></span><span>Julien Thibeaut</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Lucide</span></h2>
+                <p class="library-card-description">检查笔画与像素对齐，组合扫描框与人像，并用半颗星显示评分。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">17 个案例 · 完全免费</span></span><span>Lucide</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -173,7 +182,7 @@
               <div class="library-card-copy">
                 <h2><span>Break UI</span></h2>
                 <p class="library-card-description">用极端数据测试成员资料、列表、日期、进度、长内容和请求失败。</p>
-                <p class="card-meta"><span>参考项目 · 11 个案例</span><span>Emil Kowalski</span></p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">11 个案例 · 完全免费</span></span><span>Emil Kowalski</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -181,7 +190,7 @@
               <div class="library-card-copy">
                 <h2><span>Details that make interfaces feel better</span></h2>
                 <p class="library-card-description">对照文字换行、按钮留白、嵌套圆角、入场动效、状态图标和描边阴影。</p>
-                <p class="card-meta"><span>参考项目 · 8 个案例</span><span>Jakub Krehel</span></p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">8 个案例 · 完全免费</span></span><span>Jakub Krehel</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -189,7 +198,95 @@
               <div class="library-card-copy">
                 <h2><span>Stageshow</span></h2>
                 <p class="library-card-description">用官方演示观察产品构图、图表联动、多人协作和手势反馈。</p>
-                <p class="card-meta"><span>参考项目 · 34 个案例</span><span>Benji Taylor</span></p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">34 个案例 · 完全免费</span></span><span>Benji Taylor</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Utopia</span></h2>
+                <p class="library-card-description">设置两端的字号与比例，调整预览宽度，观察各级字号如何变化。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">1 个案例 · 完全免费</span></span><span>James Gilyead、Trys Mudford</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>cubic-bezier.com</span></h2>
+                <p class="library-card-description">移动控制点并选择参考曲线，同时播放两条轨道，比较起步和收尾的速度。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">1 个案例 · 完全免费</span></span><span>Lea Verou</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Radix Primitives</span></h2>
+                <p class="library-card-description">在官方示例中操作键盘菜单、滑动通知、避碰浮层和表单状态。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">21 个案例 · 完全免费</span></span><span>WorkOS</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Aceternity UI</span></h2>
+                <p class="library-card-description">在图片中比较和放大细节，观察卡片如何响应进入方向，以及金额如何逐位横滚。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">10 个案例 · 有付费版</span></span><span>Aceternity UI</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Embla Carousel</span></h2>
+                <p class="library-card-description">从基础拖动与分页，到自动播放、滚动补间和时间滚轮，体验官方全部预设示例。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">26 个案例 · 完全免费</span></span><span>David Jerleke</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Magic UI</span></h2>
+                <p class="library-card-description">通过官方示例观察按钮反馈、文字渐变和网格背景。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">8 个案例 · 有付费版</span></span><span>Magic UI</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>dnd kit</span></h2>
+                <p class="library-card-description">用指针或键盘给列表、表格和树形目录排序，也可以把条目拖进另一个 iframe。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">31 个案例 · 完全免费</span></span><span>Clauderic Demers</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Recharts</span></h2>
+                <p class="library-card-description">拖选折线区间、联动多张图表，或逐层进入树图，探索数据背后的明细。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">15 个案例 · 完全免费</span></span><span>Recharts Group</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>GSAP</span></h2>
+                <p class="library-card-description">操作时间线、拖动路径锚点、滚动分屏和字符动画，体验 GSAP 官方 Demo Hub 的全部独立演示。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">77 个案例 · 完全免费</span></span><span>GreenSock</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Anime.js</span></h2>
+                <p class="library-card-description">调节弹簧曲线，观察任务和卡片如何换位，用指针、滚轮和时间轴控制动画。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">6 个案例 · 完全免费</span></span><span>Julian Garnier</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Motion</span></h2>
+                <p class="library-card-description">拖动方块、切换标签、滚动卡片，观察手势、布局和滚动位置如何驱动动画。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">10 个案例 · 有付费版</span></span><span>Motion Division</span></p>
               </div>
             </article>
           </div>
@@ -213,6 +310,7 @@
           </a>
           <a href="https://github.com/wangruofeng/ui-lab">GitHub</a>
           <a href="https://github.com/wangruofeng/ui-lab/blob/main/LICENSE" aria-label="UI Lab 原创代码的 MIT 许可证">MIT</a>
+          <a class="third-party-link" href="/licenses/index.html">第三方许可</a>
           <a class="sitemap-link" href="/sitemap">站点地图</a>
         </div>
       </div>
@@ -227,9 +325,7 @@
           <h2 id="search-dialog-title">搜索案例</h2>
           <form method="dialog">
             <button class="dialog-close" aria-label="关闭搜索">
-              <svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true">
-                <path d="m3 3 8 8m0-8-8 8" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" />
-              </svg>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="m4 4 10 10m0-10L4 14" /></svg>
             </button>
           </form>
         </header>
@@ -254,9 +350,7 @@
         <h2 id="catalog-dialog-title" tabindex="-1" autofocus>案例目录</h2>
         <form method="dialog">
           <button class="dialog-close" aria-label="关闭目录">
-            <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true">
-              <path d="m4 4 8 8m0-8-8 8" />
-            </svg>
+            <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="m4 4 10 10m0-10L4 14" /></svg>
           </button>
         </form>
       </header>
@@ -264,10 +358,8 @@
     </dialog>
     <dialog id="artwork-dialog" class="artwork-dialog" aria-label="图片预览">
       <form method="dialog">
-        <button class="artwork-close" aria-label="关闭预览" autofocus>
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <path d="m6 6 12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
+        <button class="dialog-close artwork-close" aria-label="关闭预览" autofocus>
+          <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="m4 4 10 10m0-10L4 14" /></svg>
         </button>
       </form>
       <img alt="" data-fade-on-load>

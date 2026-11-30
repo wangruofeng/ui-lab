@@ -1,0 +1,21 @@
+/* The examples share the typefaces distributed by UI Lab. */
+@font-face {
+  font-family: "Signika Negative";
+  src: url("../../../assets/fonts/InterVariable.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: "Pontano Sans";
+  src: url("../../../assets/fonts/InterVariable.woff2") format("woff2");
+  font-display: swap;
+}
+@font-face {
+  font-family: Montserrat;
+  src: url("../../../assets/fonts/InterVariable.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+:where(button, input, select, a, [tabindex]):focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 3px;
+}

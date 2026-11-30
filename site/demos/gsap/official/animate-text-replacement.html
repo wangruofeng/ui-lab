@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>Text plugin (send/sent button)</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/bGPBpeY">
+
+  <link rel="stylesheet" href="./styles/qEWKyrL.css">
+  
+<style>
+@font-face {
+  font-display: block;
+  font-family: Mori;
+  font-style: normal;
+  font-weight: 400;
+  src: url(../../../assets/fonts/InterVariable.woff2) format("woff2");
+}
+
+@font-face {
+  font-display: block;
+  font-family: Mori;
+  font-style: normal;
+  font-weight: 600;
+  src: url(../../../assets/fonts/InterVariable.woff2) format("woff2");
+}
+html, body {
+  margin:0;
+  padding:0;
+  width:100%;
+  height:100vh;
+  font-family: Mori, sans-serif;
+    background-color: var(--dark);
+}
+
+main {
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+button {
+  font-family: Mori, sans-serif;
+  color: #0e100f;
+/*   background: linear-gradient(165deg, rgb(255, 135, 9) 5%, rgb(247, 189, 248) 88%), */
+  background: radial-gradient(129% 99% at 120% 81%, rgb(223, 220, 255) 30%, rgb(166, 158, 255) 100%),    
+    url('../art/grain.svg');  
+  background-blend-mode: color-dodge;
+  font-weight: 600;
+  font-size:35px;
+  line-height: 18px;
+  height:100px;
+  outline: none;
+  border: none;
+  border-radius: 99px;
+  padding: 12px 65px;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <main>
+  <button>Send</button>
+</main>
+  <script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/TextPlugin.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+gsap.registerPlugin(TextPlugin)
+
+const btn = document.querySelector('button')
+
+btn.addEventListener('pointerup', () => btnTL.play(0) )
+
+const btnTL = gsap.timeline({paused:true})
+.to(btn, {
+  duration:1,
+  text:{
+    value:'Sending...',
+    type:'diff'
+  },
+  ease:'sine.in'
+})
+
+.to(btn, {
+  duration:0.6,
+  text:{
+    value:'Sending',
+    type:'diff'
+  },
+  ease:'sine.inOut',
+  repeat:4,
+  yoyo:true
+})
+
+.to(btn, {
+  text:'Sent!',
+  ease:'none'
+}, "+=0.5")
+  </script>
+
+</body>
+
+</html>

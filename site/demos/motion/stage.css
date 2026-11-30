@@ -1,0 +1,18 @@
+:root {
+  font-family: Inter, system-ui, sans-serif;
+  background: #0b1012;
+}
+body { margin: 0; }
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+:focus-visible { outline: 3px solid #83e6f7 !important; outline-offset: 2px; }
+#stage {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: clip;
+}
+#stage[data-example="animate-presence-modes"] { background: #0a1210; }
+#stage[data-example="scroll-track-element-in-viewport"] { display: block; overflow: visible; }

@@ -1,3 +1,4 @@
+import { writeBundleNotices } from "./bundle-notices.mjs";
 import { createRequire } from "node:module";
 import { readFile, writeFile, mkdir, copyFile } from "node:fs/promises";
 import path from "node:path";
@@ -142,4 +143,9 @@ await writeFile(
   optimize(style, { minify: true }).code,
 );
 await copyFile(path.join(upstream, "LICENSE"), path.join(output, "LICENSE"));
+await writeBundleNotices({
+  metafile: bundle.metafile, cwd: upstream,
+  extraPackages: ["tailwindcss", "tw-animate-css"].map(name => path.join(upstream, "node_modules", name)),
+  output: path.join(output, "THIRD-PARTY-NOTICES.txt"),
+});
 console.log(`已打包 ${ids.length} 个 Playbook 演示。`);

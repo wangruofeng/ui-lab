@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 96 96">
+  <!-- The site's dynamic favicon, with its .17,.67,.83,.67 curve. -->
+  <rect width="96" height="96" rx="2" fill="#0ab"/>
+  <g transform="translate(14.4 81.6) scale(67.2 -67.2)">
+    <path d="M0 0 .17 .67 M1 1 .83 .67" fill="none" stroke="white" stroke-opacity=".5" stroke-width=".03"/>
+    <g fill="white" fill-opacity=".5">
+      <circle cx=".17" cy=".67" r=".045"/>
+      <circle cx=".83" cy=".67" r=".045"/>
+    </g>
+    <path d="M0 0 C.17 .67 .83 .67 1 1" fill="none" stroke="white" stroke-width=".06"/>
+  </g>
+</svg>

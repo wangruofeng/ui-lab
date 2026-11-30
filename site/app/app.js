@@ -1,6 +1,9 @@
+import {dndStoryDemo} from "../cases/dnd-kit/story-demo.js";
 import { caseCount, english, t } from "./locale.js";
 import { localizeShell, updateLocaleLinks } from "./locale-shell.js";
 import { renderArtwork, renderLibraryHome } from "./library-home.js";
+import { showGitHubStars } from "./github-stars.js";
+import { renderCaseUsage, renderPricingDetails } from "./project-pricing.js";
 import { connectSlidingTabs } from "./sliding-tabs.js";
 import { prepareMotionExamples } from "../cases/motion-primitives/motion-primitives-examples.js";
 import { installMotionPrimitives } from "../cases/motion-primitives/motion-primitives.js";
@@ -20,7 +23,55 @@ import { connectBreakUiDemo, renderBreakUiDemo } from "../cases/break-ui/break-u
 import { connectInterfaceDetails, renderInterfaceDetails } from "../cases/interface-details/interface-details-demo.js";
 import { connectStageshowDemo, renderStageshowDemo } from "../cases/stageshow/stageshow-demo.js";
 
+import { lucideDemo } from "../cases/lucide/demo.js";
+
+import { animeDemo } from "../cases/animejs/demo.js";
+import { gsapDemo } from "../cases/gsap/demo.js";
+
 const interactiveDemos = {
+  motion: {
+    render(variant, item) {
+      return `<iframe class="sc-official-frame" height="440" title="Motion · ${item.title}" src="./demos/motion/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+    },
+  },
+  animejs: animeDemo,
+  gsap: gsapDemo,
+  lucide: lucideDemo,
+  recharts: {
+    render(variant) {
+      const height = { SynchronizedLineChart: 540, SunburstChartThemeColors: 480, XAxisAutoHeightExample: 600 }[variant] ?? 440;
+      return `<iframe class="sc-official-frame" height="${height}" title="Recharts · ${variant}" src="./demos/recharts/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+    },
+  },
+  "embedded-case": {
+    render(source) {
+      return `<iframe class="embedded-case-frame" title="${t("交互演示", "Interactive demo")}" data-src="./cases/${source}/demo.html${english ? "?lang=en" : ""}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+    },
+    connect(section) {
+      const frame = section.querySelector("iframe");
+      frame.addEventListener("load", () => {
+        const body = frame.contentDocument.body;
+        const observer = new ResizeObserver(() => {
+          const height = Math.ceil(body.getBoundingClientRect().height);
+          if (height > 0) frame.height = String(height);
+        });
+        observer.observe(body);
+        frame.contentWindow.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+      }, { once: true });
+      frame.src = frame.dataset.src;
+    },
+  },
+  "dnd-kit-story": dndStoryDemo,
+  "dnd-kit": {
+    render(variant) {
+      return `<iframe class="sc-official-frame" height="420" title="dnd kit · ${variant}" src="./demos/dnd-kit/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+    },
+  },
+  radix: {
+    render(variant) {
+      return `<iframe class="sc-official-frame" height="420" title="Radix Primitives · ${variant}" src="./demos/radix-primitives/${variant}.html" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>`;
+    },
+  },
   stageshow: { render: renderStageshowDemo, connect: connectStageshowDemo },
   "interface-details": { render: renderInterfaceDetails, connect: connectInterfaceDetails },
   "break-ui": { render: renderBreakUiDemo, connect: connectBreakUiDemo },
@@ -57,6 +108,7 @@ function renderCatalog() {
 }
 
 function renderCase(collection, active) {
+  const referenceOnly = active.kind === "official-reference";
   const motionExample = active.kind === "motion-primitives";
   const interactiveDemo = interactiveDemos[active.demo];
   const referenceLabel = active.demo === "transitions" ? t("官方演示", "Official demo") : t("原始出处", "Original source");
@@ -79,11 +131,15 @@ function renderCase(collection, active) {
     <header class="case-header">
       <div class="page-context">
         ${breadcrumbs(collection, active)}
-        ${active.reference ? `<a class="source-reference" href="${active.reference}">${referenceLabel}</a>` : ""}
+        ${active.reference && !referenceOnly ? `<a class="source-reference" href="${active.reference}">${referenceLabel}</a>` : ""}
       </div>
       <h1 id="case-title" tabindex="-1">${active.title}</h1>
       <p class="intro">${active.tip}</p>
+      ${cases.length === 1 && active.kind === "interactive" ? `
+        <p class="collection-meta">${renderCaseUsage(collection, cases.length)}</p>
+        ${renderPricingDetails(collection)}` : ""}
     </header>
+    ${referenceOnly ? `<p class="case-reference"><a class="source-reference" href="${active.reference}">${t(`前往 ${collection.title} 查看官方示例`, `View the example on ${collection.title}`)}</a></p>` : `
     <section class="case-workspace" aria-label="${t("案例内容", "Case content")}">
       <div class="case-view-bar">
         <div class="case-view-tabs sliding-tabs" role="tablist" aria-label="${t("案例视图", "Case views")}">
@@ -96,7 +152,7 @@ function renderCase(collection, active) {
       <div class="case-demo-panel" id="case-demo-panel" role="tabpanel" aria-labelledby="case-demo-tab" tabindex="0">
     ${
       interactiveDemo
-        ? `<div class="interactive-demo">${interactiveDemo.render(active.variant)}</div>`
+        ? `<div class="interactive-demo">${interactiveDemo.render(active.variant, active)}</div>`
         : active.playbookDemo
         ? `<section class="comparison playbook-comparison" aria-labelledby="playbook-demo-title">
       <div class="comparison-bar"><div><h2 id="playbook-demo-title">${t("前后对照", "Before and after")}</h2><p>${t("用右上角的控件切换前后状态。", "Use the controls in the top right to switch states.")}</p></div></div>
@@ -126,7 +182,7 @@ function renderCase(collection, active) {
       <div class="case-prompt-panel" id="case-prompt-panel" role="tabpanel" aria-labelledby="case-prompt-tab" tabindex="0" hidden>
         <div class="case-prompt-field">
           <div class="case-prompt-actions">
-            <button type="button" id="copy-prompt" aria-label="${t("复制提示词", "Copy prompt")}">
+            <button type="button" id="copy-prompt" class="case-prompt-copy" aria-label="${t("复制提示词", "Copy prompt")}">
               <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <rect x="9" y="9" width="13" height="13" rx="2" />
                 <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
@@ -142,13 +198,17 @@ function renderCase(collection, active) {
         </div>
         <p id="copy-status" role="status"></p>
       </div>
-    </section>
+    </section>`}
     ${active.outline.length ? `<section class="notes"><h2>${t("设计要点", "Design notes")}</h2><ul>${active.outline.map((note) => `<li>${note}</li>`).join("")}</ul></section>` : ""}
     ${active.referenceLabel ? `<p class="case-reference">${t("书中出处", "Book reference")} · ${active.referenceLabel}</p>` : ""}
     <nav class="case-nav" aria-label="${t("相邻案例", "Adjacent cases")}">${link(previous, t("上一案例", "Previous case"), "ArrowLeft")}${link(next, t("下一案例", "Next case"), "ArrowRight")}</nav>`;
+  if (referenceOnly) {
+    renderCatalog();
+    return;
+  }
   if (interactiveDemo) {
     const section = main.querySelector(".interactive-demo");
-    interactiveDemo.connect(section, active.variant);
+    interactiveDemo.connect?.(section, active.variant);
     const buttons = section.querySelectorAll("[data-demo-toolbar]");
     main.querySelector(".demo-actions").append(...buttons);
   } else if (!active.playbookDemo && !motionExample) {
@@ -389,13 +449,15 @@ function renderOverview(collection) {
           ${renderArtwork(collection.artwork, true)}
           <p class="intro">${collection.description}</p>
           <p class="collection-meta">
-            <span>${collection.type} · ${collection.author} · ${caseCount(collectionCases(collection).length)}</span>
+            <span>${collection.type} · ${collection.author} · ${renderCaseUsage(collection, collectionCases(collection).length)}</span>
             ${collection.edition ? `<span>${collection.edition}</span>` : ""}
           </p>
+          ${renderPricingDetails(collection)}
         </div>
       </header>
       <nav class="chapter-jumps" aria-label="${t("章节直达", "Jump to a chapter")}">${chapterJumps}</nav>
       <div class="chapter-grid collection-chapters">${chapterCards}</div>`;
+    showGitHubStars(main.querySelector(".collection-meta"), collection);
     connectChapterGrid(main.querySelector(".collection-chapters"));
     for (const button of main.querySelectorAll(".chapter-jumps button")) {
       button.addEventListener("click", () => {

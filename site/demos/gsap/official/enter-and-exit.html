@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>Flip - list</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/qBGRxMy">
+
+  <link rel="stylesheet" href="./styles/gOWxmWG.css">
+  
+<style>
+.button {
+  user-select: none;
+}
+
+.app {
+  padding: 10px;
+}
+
+.item.exiting,
+.item.exited {
+  display: none;
+}
+
+.container {  
+  display: flex;
+  flex-direction: column;
+  flex-wrap: wrap;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 0.5rem;
+}
+
+button {
+  margin: 1rem 0.5rem;
+}
+
+.item {
+  padding: 0.5rem 1rem;
+  border: solid 2px var(--color-surface-white);
+  border-radius: 10px; 
+  background-color: var(--color-just-black)
+}
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <div class="panel center">
+  <div class="text-center">
+    <div>
+      <button id="add-button" class="button">Add Box</button>
+      <button id="shuffle-button" class="button">Shuffle</button>
+    </div>
+    <ul class="container">
+      <li class="item">Item</li>
+      <li class="item">Item</li>
+      <li class="item">Item</li>
+      <li class="item">Item</li>
+      <li class="item">Item</li>
+    </ul>
+  </div>
+</div>
+  
+<script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/Flip.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+gsap.registerPlugin(Flip);
+gsap.config({ trialWarn: false });
+
+let container = document.querySelector(".container");
+let addButton = document.querySelector("#add-button");
+let shuffleButton = document.querySelector("#shuffle-button");
+let state;
+
+// remove items
+container.addEventListener("click", e => {
+  console.log(e.target);
+  if (e.target.classList.contains("item")) {
+    setState(() => e.target.classList.add("exiting"));
+  }
+});
+
+function createItem() {
+  let item = document.createElement("li");
+  item.classList.add("item");
+  item.textContent = "Item";
+  return item;
+}
+
+addButton.addEventListener("click", () => {
+  setState(() => container.prepend(createItem()));
+});
+
+shuffleButton.addEventListener("click", () => {
+  setState(() => {
+    gsap.utils.
+    shuffle(gsap.utils.toArray(".item")).
+    forEach(item => container.append(item));
+  });
+});
+
+function setState(action) {
+  state = Flip.getState(".item, .button");
+  action();
+  animate();
+}
+
+function animate() {
+  // get the items that are exiting in this batch
+  let exiting = gsap.utils.toArray(".exiting");
+
+  // Flip.from returns a timeline
+  let timeline = Flip.from(state, {
+    absolute: true,
+    ease: "power1.inOut",
+    targets: ".item, .button",
+    scale: true,
+    simple: true,
+    onEnter(elements) {
+      return gsap.fromTo(
+      elements,
+      {
+        opacity: 0,
+        scale: 0,
+        xPercent: -100 },
+
+      {
+        opacity: 1,
+        xPercent: 0,
+        scale: 1,
+        delay: 0.2,
+        duration: 0.3 });
+
+    },
+    onLeave(elements) {
+      return gsap.to(elements, {
+        opacity: 0,
+        scale: 0.6,
+        rotation: 10,
+        yPercent: -5,
+        xPercent: 50,
+        ease: "expo.out" });
+
+    } });
+
+  // remove exited elements from the DOM
+  timeline.add(() => removeExited(exiting));
+}
+
+function removeExited(exited) {
+  gsap.utils.toArray(".item").forEach(item => {
+    if (exited.includes(item)) {
+      item.remove();
+    }
+  });
+}
+  </script>
+
+</body>
+
+</html>

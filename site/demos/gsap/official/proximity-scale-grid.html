@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>Proximity Scale Grid</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/zxKyeEm">
+
+<style>
+@font-face {
+    font-display: block; font-family: Mori; font-style: normal; font-weight: 400;
+    src: url(../../../assets/fonts/InterVariable.woff2) format("woff2");
+  }
+  @font-face {
+    font-display: block; font-family: Mori; font-style: normal; font-weight: 600;
+    src: url(../../../assets/fonts/InterVariable.woff2) format("woff2");
+  }
+  @font-face {
+    font-display: block; font-family: Fraktion Mono; font-style: normal; font-weight: 400;
+    src: url(../../../assets/fonts/RobotoMono-Latin.woff2) format("woff2");
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --green: #0ae448;
+    --lt-green: #abff84;
+    --dark: #0e100f;
+    --light: #fffce1;
+    --pink: #fec5fb;
+    --shock-pink: #f100cb;
+    --orange: #ff8709;
+    --lilac: #9d95ff;
+    --blue: #00bae2;
+    --grey: #191919;
+    --surface75: #bbbaa6;
+    --surface50: #7c7c6f;
+    --surface25: #42433d;
+  }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: var(--dark);
+    font-family: Mori, sans-serif;
+    color: var(--light);
+    overflow-x: hidden;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 48px 24px 80px;
+    gap: 36px;
+  }
+
+  /* ── Header ── */
+  .header { text-align: center; max-width: 560px; }
+  .header h1 {
+    font-weight: 600;
+    font-size: clamp(1.3rem, 3vw, 1.8rem);
+    color: var(--light);
+    margin-bottom: 12px;
+    letter-spacing: -0.02em;
+  }
+  .header p {
+    font-size: 0.86rem;
+    color: var(--surface50);
+    line-height: 1.55;
+  }
+  .header code {
+    font-family: Fraktion Mono, monospace;
+    font-size: 0.8em;
+    color: var(--green);
+    background: rgba(10,228,72,0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ── Controls ── */
+  .controls {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: flex-end;
+  }
+  .control-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+  .control-group label {
+    font-family: Fraktion Mono, monospace;
+    font-size: 0.6rem;
+    color: var(--surface50);
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .control-group input[type="range"] {
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 3px;
+    background: var(--surface25);
+    border: none;
+    padding: 0;
+    min-width: 130px;
+    cursor: pointer;
+    outline: none;
+  }
+  .control-group input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 14px; height: 14px;
+    border-radius: 50%;
+    background: var(--green);
+    cursor: pointer;
+    border: 2px solid var(--dark);
+  }
+  .range-value {
+    font-family: Fraktion Mono, monospace;
+    font-size: 0.6rem;
+    color: var(--green);
+    text-align: right;
+  }
+
+  /* ── Stage ── */
+  .stage {
+    position: relative;
+    width: 100%;
+    max-width: 900px;
+    cursor: crosshair;
+  }
+  .stage-label {
+    font-family: Fraktion Mono, monospace;
+    font-size: 0.54rem;
+    color: var(--surface25);
+    position: absolute;
+    bottom: -20px;
+    right: 14px;
+    pointer-events: none;
+  }
+
+  /* ── Grid — scattered layout via custom properties ── */
+  .grid {
+    position: relative;
+    width: 100%;
+    height: 620px;
+    pointer-events: none;
+  }
+
+  /* ── Card ── */
+  .card {
+    position: absolute;
+    left: var(--x);
+    top: var(--y);
+    rotate: var(--r, 0deg);
+    background: transparent;
+    border: none;
+    border-radius: 50%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    transform-origin: center center;
+    pointer-events: none;
+    -webkit-font-smoothing: subpixel-antialiased;
+  }
+
+  .card-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+  }
+  .card-icon img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+  }
+
+  .card-title {
+    font-family: Mori, sans-serif;
+    font-weight: 600;
+    font-size: 0.88rem;
+    color: var(--light);
+    display: inline-block;
+    text-align: center;
+  }
+
+  .card-tag {
+    font-family: Fraktion Mono, monospace;
+    font-size: 0.54rem;
+    color: var(--surface25);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+
+  /* ── Description ── */
+  .description {
+    max-width: 600px;
+    width: 100%;
+    background: var(--grey);
+    border: 1px solid var(--surface25);
+    border-radius: 12px;
+    padding: 22px 26px;
+  }
+  .description h3 {
+    font-family: Fraktion Mono, monospace;
+    font-size: 0.66rem;
+    font-weight: 400;
+    color: var(--surface50);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 10px;
+  }
+  .description p {
+    font-size: 0.82rem;
+    color: var(--surface50);
+    line-height: 1.6;
+  }
+  .description code {
+    font-family: Fraktion Mono, monospace;
+    font-size: 0.78em;
+    color: var(--green);
+    background: rgba(10,228,72,0.08);
+    padding: 1px 6px;
+    border-radius: 4px;
+  }
+
+  /* ── Code Block ── */
+  .code-section { max-width: 600px; width: 100%; }
+  .code-section h3 {
+    font-family: Fraktion Mono, monospace;
+    font-size: 0.66rem;
+    font-weight: 400;
+    color: var(--surface50);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    margin-bottom: 8px;
+  }
+  .code-block {
+    background: var(--grey);
+    border: 1px solid var(--surface25);
+    border-radius: 12px;
+    padding: 20px 24px;
+    font-family: Fraktion Mono, monospace;
+    font-size: 0.62rem;
+    line-height: 1.65;
+    color: var(--surface75);
+    overflow-x: auto;
+    white-space: pre;
+    tab-size: 2;
+  }
+  .code-block .kw { color: var(--green); }
+  .code-block .str { color: var(--light); }
+  .code-block .num { color: var(--orange); }
+  .code-block .cm { color: var(--surface25); }
+  .code-block .fn { color: var(--lilac); }
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <div class="header">
+  <h1>Proximity Scale Grid</h1>
+  <p>
+    Scattered items that scale up based on cursor proximity.
+  </p>
+</div>
+
+<div class="controls">
+  <div class="control-group">
+    <label>Radius</label>
+    <input type="range" id="ctrlRadius" min="80" max="400" value="200" step="10">
+    <span class="range-value" id="valRadius">200px</span>
+  </div>
+  <div class="control-group">
+    <label>Max Scale</label>
+    <input type="range" id="ctrlScale" min="1.2" max="4" value="2.5" step="0.1">
+    <span class="range-value" id="valScale">2.50×</span>
+  </div>
+  <div class="control-group">
+    <label>Duration</label>
+    <input type="range" id="ctrlDur" min="0.1" max="1" value="0.35" step="0.05">
+    <span class="range-value" id="valDur">0.35s</span>
+  </div>
+</div>
+
+<div class="stage" id="stage">
+  <div class="grid">
+
+    <div class="card" style="--x:5%;  --y:8%;  --r:-3deg">
+      <div class="card-icon"><img src="../art/markers.svg#diamond" alt=""></div>
+      <span class="card-title">gsap.to()</span>
+    </div>
+
+    <div class="card" style="--x:28%; --y:2%;  --r:2deg">
+      <div class="card-icon"><img src="../art/markers.svg#petals" alt=""></div>
+      <span class="card-title">gsap.from()</span>
+    </div>
+
+    <div class="card" style="--x:55%; --y:5%;  --r:-1deg">
+      <div class="card-icon"><img src="../art/markers.svg#diamond" alt=""></div>
+      <span class="card-title">gsap.fromTo()</span>
+    </div>
+
+    <div class="card" style="--x:80%; --y:3%;  --r:4deg">
+      <div class="card-icon"><img src="../art/markers.svg#target" alt=""></div>
+      <span class="card-title">gsap.set()</span>
+    </div>
+
+    <div class="card" style="--x:12%; --y:32%; --r:2deg">
+      <div class="card-icon"><img src="../art/markers.svg#star" alt=""></div>
+      <span class="card-title">timeline()</span>
+    </div>
+
+    <div class="card" style="--x:40%; --y:28%; --r:-4deg">
+      <div class="card-icon"><img src="../art/markers.svg#ring" alt=""></div>
+      <span class="card-title">stagger</span>
+    </div>
+
+    <div class="card" style="--x:68%; --y:30%; --r:1deg">
+      <div class="card-icon"><img src="../art/markers.svg#star" alt=""></div>
+      <span class="card-title">ScrollTrigger</span>
+    </div>
+
+    <div class="card" style="--x:3%;  --y:58%; --r:-2deg">
+      <div class="card-icon"><img src="../art/markers.svg#wave" alt=""></div>
+      <span class="card-title">ease</span>
+    </div>
+
+    <div class="card" style="--x:30%; --y:55%; --r:3deg">
+      <div class="card-icon"><img src="../art/markers.svg#ring" alt=""></div>
+      <span class="card-title">Flip</span>
+    </div>
+
+    <div class="card" style="--x:58%; --y:60%; --r:-3deg">
+      <div class="card-icon"><img src="../art/markers.svg#petals" alt=""></div>
+      <span class="card-title">MotionPath</span>
+    </div>
+
+    <div class="card" style="--x:82%; --y:55%; --r:2deg">
+      <div class="card-icon"><img src="../art/markers.svg#steps" alt=""></div>
+      <span class="card-title">SplitText</span>
+    </div>
+
+    <div class="card" style="--x:18%; --y:82%; --r:-1deg">
+      <div class="card-icon"><img src="../art/markers.svg#arch" alt=""></div>
+      <span class="card-title">overwrite</span>
+    </div>
+
+    <div class="card" style="--x:48%; --y:85%; --r:3deg">
+      <div class="card-icon"><img src="../art/markers.svg#triangle" alt=""></div>
+      <span class="card-title">defaults()</span>
+    </div>
+
+    <div class="card" style="--x:75%; --y:80%; --r:-2deg">
+      <div class="card-icon"><img src="../art/markers.svg#fan" alt=""></div>
+      <span class="card-title">killTweensOf()</span>
+    </div>
+
+  </div>
+  <span class="stage-label">move cursor over grid</span>
+</div>
+
+<div class="description">
+  <h3>How it works</h3>
+  <p>
+    Cards are positioned with CSS custom properties (<code>--x</code>, <code>--y</code>, <code>--r</code>)
+    for a scattered layout. The <code>.stage</code> captures <code>mousemove</code> and computes
+    each card's distance via <code>Math.hypot</code>, mapped through
+    <code>gsap.utils.mapRange</code> into a 0→1 proximity. At the radius edge the scale is 1 —
+    no snap, just a smooth wave. Each card gets a single <code>gsap.to()</code> with
+    <code>overwrite: true</code>.
+  </p>
+</div>
+
+<div class="code-section">
+  <h3>Core Logic</h3>
+  <div class="code-block"><span class="kw">const</span> stage = document.<span class="fn">querySelector</span>(<span class="str">".stage"</span>);
+<span class="kw">const</span> cards = gsap.utils.<span class="fn">toArray</span>(<span class="str">".card"</span>);
+
+stage.<span class="fn">addEventListener</span>(<span class="str">"mousemove"</span>, (e) => {
+  cards.<span class="fn">forEach</span>((card) => {
+    <span class="kw">const</span> r = card.<span class="fn">getBoundingClientRect</span>();
+    <span class="kw">const</span> d = Math.<span class="fn">hypot</span>(
+      e.clientX - (r.left + r.width / <span class="num">2</span>),
+      e.clientY - (r.top + r.height / <span class="num">2</span>)
+    );
+    <span class="kw">const</span> p = gsap.utils.<span class="fn">clamp</span>(<span class="num">0</span>, <span class="num">1</span>,
+      gsap.utils.<span class="fn">mapRange</span>(<span class="num">0</span>, radius, <span class="num">1</span>, <span class="num">0</span>, d)
+    );
+    gsap.<span class="fn">to</span>(card, {
+      scale: <span class="num">1</span> + (maxScale - <span class="num">1</span>) * p,
+      duration: dur,
+      overwrite: <span class="kw">true</span>,
+      ease: <span class="str">"power2.out"</span>
+    });
+  });
+});</div>
+</div>
+  <script src="../vendor/gsap.min.js"></script>
+<script src="./vendor/prism.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+var stage = document.getElementById("stage");
+var cards = gsap.utils.toArray(".card");
+var radius = 200,
+  maxScale = 2.5,
+  dur = 0.35;
+
+stage.addEventListener("mousemove", function (e) {
+  var mx = e.clientX,
+    my = e.clientY;
+  cards.forEach(function (card) {
+    var r = card.getBoundingClientRect();
+    var d = Math.hypot(
+      mx - (r.left + r.width / 2),
+      my - (r.top + r.height / 2)
+    );
+    var p = gsap.utils.clamp(0, 1, gsap.utils.mapRange(0, radius, 1, 0, d));
+    gsap.to(card, {
+      scale: 1 + (maxScale - 1) * p,
+      overwrite: true,
+      ease: "power2.out"
+    });
+  });
+});
+
+stage.addEventListener("mouseleave", function () {
+  cards.forEach(function (card) {
+    gsap.to(card, {
+      scale: 1,
+      duration: dur * 2,
+      overwrite: true,
+      ease: "power2.out"
+    });
+  });
+});
+
+document.getElementById("ctrlRadius").addEventListener("input", function () {
+  radius = +this.value;
+  document.getElementById("valRadius").textContent = radius + "px";
+});
+document.getElementById("ctrlScale").addEventListener("input", function () {
+  maxScale = +this.value;
+  document.getElementById("valScale").textContent = maxScale.toFixed(1) + "×";
+});
+document.getElementById("ctrlDur").addEventListener("input", function () {
+  dur = +this.value;
+  document.getElementById("valDur").textContent = dur.toFixed(2) + "s";
+});
+  </script>
+
+</body>
+
+</html>

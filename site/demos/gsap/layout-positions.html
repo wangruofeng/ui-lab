@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title data-zh="布局位置切换">GSAP Flip Demo (Simple)</title>
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/rNMBXxb" />
+    <link rel="stylesheet" href="./demo.css" />
+    <style>
+      html,
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        overflow: hidden;
+      }
+
+      .container {
+        position: relative;
+        width: 90vw;
+        height: 90vh;
+        max-width: 700px;
+        max-height: 700px;
+        border-radius: 9px;
+        isolation: isolate;
+      }
+
+      #element {
+        background: var(--color-ui-gradient-background);
+        border-radius: 15px;
+        width: 100px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: var(--color-just-black);
+        border: solid 2px transparent;
+      }
+
+      #element.absolute,
+      #absolute-marker {
+        position: absolute;
+        bottom: 30px;
+        right: 30px;
+      }
+
+      #absolute-marker {
+        width: 100px;
+        height: 100px;
+        bottom: 30px;
+        right: 30px;
+        border-radius: 10px;
+        outline: dashed 2px var(--color-surface-white);
+        z-index: -1;
+        outline-offset: 0.5rem;
+      }
+
+      button {
+        padding: 12px 25px;
+        border: 2px solid var(--color-surface75);
+        border-radius: 99px;
+        color: var(--light);
+        background: var(--dark);
+        position: absolute;
+        top: 1rem;
+        left: 50%;
+        transform: translateX(-50%);
+      }
+      @media (max-width: 440px) {
+        button {
+          left: auto;
+          right: 0;
+          transform: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div id="element">relative</div>
+
+      <div id="absolute-marker"></div>
+
+      <button data-zh="切换位置">Change the position</button>
+    </div>
+    <script src="./vendor/gsap.min.js"></script>
+    <script src="./vendor/Flip.min.js"></script>
+    <script src="./demo.js"></script>
+    <script>
+      gsap.registerPlugin(Flip);
+
+      const element = document.querySelector("#element");
+      const button = document.querySelector("button");
+
+      button.addEventListener("click", function () {
+        // get the current state (before we make changes)
+        let state = Flip.getState(element, "backgroundColor");
+
+        // now make our changes
+        element.classList.toggle("absolute");
+        element.innerText = element.classList.contains("absolute") ? "absolute" : "relative";
+
+        // "FLIP" animate from that previous state.
+        Flip.from(state, {
+          duration: 1,
+          ease: "power1.inOut",
+          spin: 2,
+        });
+      });
+    </script>
+  </body>
+</html>

@@ -1,3 +1,7 @@
+import { motionCopyEn } from "../cases/motion/copy-en.js";
+import { additionalEnglish as gsapEnglish } from "../cases/gsap/catalog.js";
+
+import {englishStoryCopy} from "../cases/dnd-kit/story-catalog.js";
 function motion(scene, tip, additionalChecks, before = "") {
   return {
     scene,
@@ -8,6 +12,384 @@ function motion(scene, tip, additionalChecks, before = "") {
 }
 
 export const caseCopyExamplesEn = {
+  motion: motionCopyEn,
+  animejs: {
+    "todo-list": {
+      title: "Moving tasks between two lists",
+      tip: "Add two tasks, check one and uncheck it. Follow the same row as the two lists make room for it.",
+      criterion: "New tasks appear at the top of Pending. Checking and unchecking move the task to the top of its destination. Deleting the last task also collapses its group heading.",
+    },
+    "grid-columns": {
+      title: "Changing grid density and card details",
+      tip: "Switch from four columns to three, then to five. Follow a single color tile as it wraps to a new row and its description appears or disappears.",
+      criterion: "All 16 tiles retain their order. Three columns reveal the descriptions. Four and five show only the color names. Adding and removing columns stagger the moves in opposite orders.",
+    },
+    "animatable-follow-cursor": {
+      title: "Following the pointer with a staggered particle grid",
+      tip: "Move quickly to one side, double back and stop. Watch the center and outer particles catch up.",
+      criterion: "All 21 × 21 particles follow the same target. The center arrives before the edges, and the square grid reforms when the pointer rests.",
+    },
+    "draggable-mouse-scroll-snap-carousel": {
+      title: "Snapping cards after a drag or wheel gesture",
+      tip: "Release the numbered cards between positions, then try the wheel. Compare where a gentle drag and a fast flick land.",
+      criterion: "Dragging moves the strip horizontally. Release snaps it to the card spacing. The wheel also navigates all eight cards.",
+    },
+    "clock-playback-controls": {
+      title: "Driving a rolling clock with one timeline",
+      tip: "Play and pause, scrub across a minute boundary and play backward. Watch the seconds and minutes roll together in both directions.",
+      criterion: "Pausing holds every digit. Scrubbing still updates them together, reversing counts backward, and normal speed restores the clock's regular pace.",
+    },
+    "spring-bouncy": {
+      title: "Spring Bouncy easing editor",
+      tip: "Drag the horizontal handle upward and watch the squares overshoot and settle. Select rotation or scale to see its code.",
+      criterion: "Bouncy starts at 0.4 bounce and 500 ms perceived duration, settling in 1240 ms. Editing the parameters updates the curve and all four motions. Reset restores the preset.",
+    },
+  },
+  gsap: {
+    ...gsapEnglish,
+    "animation-control": { title: "Pausing, resuming and reversing a tween", tip: "Play the animation, pause the shape halfway across, then try resume and reverse.", criterion: "Position and rotation hold while paused. Resume and reverse start at the current frame. Restart plays from the beginning." },
+    staggering: { title: "Staggering an exit from the clicked box", tip: "Click the middle box after all five appear. Replay and click the leftmost box to compare the exit order.", criterion: "The boxes enter left to right. The clicked box exits first, followed by its neighbors in order of distance." },
+    "radial-menu": { title: "Changing the return easing of a radial menu", tip: "Open the menu with the plus button and close it with Escape. Enable easeReverse, choose a curve and change the speed before trying again.", criterion: "Four actions spring out along a quarter circle. Increasing the reverse speed shortens the return while preserving the opening speed." },
+    "layout-positions": { title: "Animating between positioning modes", tip: "Switch positions and follow the square into the dashed target. Switch again to bring it back.", criterion: "The square spins twice as it travels between relative and absolute positioning and lands at its new layout coordinates." },
+    "flexbox-filtering": { title: "Closing gaps in a filtered flex layout", tip: "Uncheck Pink and follow the blue and purple cards. Select All to bring back the original eight.", criterion: "Two pink cards shrink away as the other six move into the open spaces. Restoring all colors returns the cards to their original order." },
+    draggable: { title: "Comparing constrained dragging, rotation and inertia", tip: "Drag each shape. Spin the middle shape in an arc, then flick and release the one on the right.", criterion: "The left shape stays on its horizontal axis, the middle shape rotates around its center, and the right shape coasts to a stop inside the bounds." },
+    "scroll-progress": { title: "Scrubbing a windmill rotation with scroll", tip: "Scroll inside the demo until the windmill reaches the marked interval, then slowly scroll back up.", criterion: "The angle follows the displayed progress. A change from 0 to 1 produces one full turn, and scrolling back reverses it." },
+  },
+  recharts: {
+    "specified-domain-radar-chart": { title: "Comparing radar profiles on a fixed scale", tip: "Follow the Math and English axes outward and compare Mike’s and Lily’s profiles.", criterion: "All six subjects share a 0–150 scale. Mike reaches farther on Math, while Lily reaches farther on English." },
+    "radial-bar-legend-focus": { title: "Focusing a radial bar from its legend", tip: "Click a colored arc, switch to another item in the legend, then activate that item again.", criterion: "The selected arc and its legend entry retain full opacity. Other entries fade. Legend buttons support selection and reset with the keyboard." },
+    "sunburst-theme-colors": { title: "Tracing departments through a sunburst", tip: "Follow Engineering outward to Backend and then API. Hover over each sector to read its value.", criterion: "Engineering, Backend and API occupy successive rings in the same branch color. Their tooltip values are 60, 20 and 12." },
+    "custom-tooltip-content": { title: "Adding context to a bar tooltip", tip: "Move between Page A and Page B, then move out of the plot.", criterion: "The tooltip switches from 2400 to 1398 and displays the corresponding merchandise description. It disappears on exit." },
+    "composed-responsive-container": { title: "Resizing a composed chart with its container", tip: "Change the window width and watch the bars, line and area realign. Hover over the same category before and after.", criterion: "The chart follows its parent’s width and stays 300 pixels tall. Page A still reports pv as 800 after resizing." },
+    "automatic-x-axis-height": { title: "Fitting rotated X-axis labels", tip: "Compare the slanted channel names on the two charts, especially the longer paid-search and social-media labels.", criterion: "Both charts use the same data and label angle. The top chart clips long labels at its fixed axis height. The lower chart measures the labels and reserves space for them." },
+    "brush-bar-chart": { title: "Selecting a range with a brush", tip: "Narrow the range with the two handles below the bars, then drag the selection sideways.", criterion: "Moving a handle changes the number of visible categories. Panning preserves the window width and updates the bars and labels together." },
+    "highlight-and-zoom-line-chart": { title: "Drag to zoom on a dual-axis line chart", tip: "Drag across the plot to inspect cost and impressions in one interval. Choose Zoom Out to restore the full chart.", criterion: "The selection is visible during the drag. Releasing it updates the horizontal domain and each vertical scale. Resetting allows another selection." },
+    "synchronized-line-chart": { title: "Synchronized line and area charts", tip: "Move across any chart, then adjust the brush on the middle chart and compare all three axes.", criterion: "The three tooltips report the same category. Adjusting the middle brush changes the visible range on all three charts." },
+    "legend-effect-opacity": { title: "Focusing a series from the legend", tip: "Hover over pv and uv in turn, then move away from the legend.", criterion: "The hovered series retains full opacity while the other line drops to half opacity. Both return to full opacity on exit." },
+    "line-bar-area-composed-chart": { title: "Comparing four measures on one plot", tip: "Move from Page A to Page B to compare the area, bars, line and points.", criterion: "Area shows amt, bars show pv, the line shows uv and points show cnt. Their shared axes let readers compare heights for a single category." },
+    "three-dim-scatter-chart": { title: "Encoding a third variable with marker size", tip: "Point to a star and a triangle. Compare their coordinates, sizes and tooltip values.", criterion: "Shape identifies the school, the axes show stature and weight, and marker area represents score. Hovering reveals all three values." },
+    "percent-area-chart": { title: "Reading a percentage area chart", tip: "Move along the axis to compare each category’s total and the shares of x, y and z.", criterion: "Each stack reaches 100%. The tooltip displays the total, the original values and their rounded percentages." },
+    "custom-active-shape-pie-chart": { title: "Annotating the active pie sector", tip: "Move between slices and follow the outer ring, center label and leader line.", criterion: "Only the active slice has an outer ring. Group A shows its name in the center and a callout with 400 and 40.00%." },
+    "nested-treemap": { title: "Drilling into a nested treemap", tip: "Open data, then render. Use the breadcrumb below the chart to return to a parent.", criterion: "The children fill the plot on each drill-down. Selecting an ancestor restores its level and relative tile areas." },
+  },
+  "dnd-kit": {
+    ...englishStoryCopy,
+    "free-drag": { title: "Free dragging", tip: "Drag the button, then release it. With a keyboard, focus the button, press Space and move with the arrow keys.", criterion: "The button follows the pointer or arrow keys and returns to its starting point on release." },
+    "drag-handle": { title: "Dragging by a handle", tip: "Try dragging the text, then grab the six-dot handle on the right.", criterion: "Dragging the text leaves the card in place. Dragging the handle moves the whole card." },
+    "drop-zone": { title: "Moving into and out of a drop zone", tip: "Drag the button into the box, release when the border lights up, then drag it out again.", criterion: "The target highlights on entry and holds the released button. Dropping outside restores the starting position." },
+    "multiple-targets": { title: "Moving between three drop targets", tip: "Drop the button into one box, then drag it into another and watch the active border.", criterion: "Only the current target highlights. Dropping moves the button there and leaves its previous target empty." },
+    "vertical-list": { title: "Sorting a vertical list", tip: "Drag item 1 below item 2, or focus item 1 and press Space, Arrow Down and Space.", criterion: "The first two items read 2, 1 after the drop. Scroll down to reach all 100 items." },
+    "horizontal-list": { title: "Sorting a horizontal list", tip: "Drag the first card past the second one, then release. Scroll sideways to reach the other cards.", criterion: "Neighbors move sideways to make room. All ten cards stay in one row in their new order." },
+    "sortable-grid": { title: "Sorting across grid rows", tip: "Drag item 1 onto a card in the next row and follow the numbers in both rows.", criterion: "Neighboring cards fill the gap across rows and all twenty numbers remain present exactly once after the drop." },
+  },
+  "magic-ui": {
+    "rainbow-button": { tip: "Watch the colors travel around the border and through the glow below.", criterion: "Watch the colors travel around the border and through the glow below." },
+    "shimmer-button": { tip: "Follow the moving highlight, then press and hold to see the button depress.", criterion: "Follow the moving highlight, then press and hold to see the button depress." },
+    "ripple-button": { tip: "Click opposite ends and watch each blue ripple spread from the pointer.", criterion: "Click opposite ends and watch each blue ripple spread from the pointer." },
+    "pulsating-button": { tip: "Watch the translucent ring expand 8px beyond the button and contract every 1.5 seconds.", criterion: "Watch the translucent ring expand 8px beyond the button and contract every 1.5 seconds." },
+    "interactive-hover-button": { tip: "Hover and leave to compare the expanding dot, shifting label and arrow.", criterion: "Hover and leave to compare the expanding dot, shifting label and arrow." },
+    "aurora-text": { tip: "Compare Ship with beautiful as the gradient moves inside the second word.", criterion: "Compare Ship with beautiful as the gradient moves inside the second word." },
+    "retro-grid": { tip: "Track a horizontal line and compare grid spacing near and far.", criterion: "Track a horizontal line and compare grid spacing near and far." },
+    "grid-pattern": { tip: "Compare filled squares with the grid lines and inspect the fading edges.", criterion: "Compare filled squares with the grid lines and inspect the fading edges." },
+  },
+  "embla-carousel": {
+  "default": {
+    "tip": "Advance to the last slide, then return using the first dot.",
+    "criterion": "Advance to the last slide, then return using the first dot."
+  },
+  "loop": {
+    "tip": "Advance past the last slide to wrap back to the first.",
+    "criterion": "Advance past the last slide to wrap back to the first."
+  },
+  "right-to-left": {
+    "tip": "Advance and watch the next slide enter from the left.",
+    "criterion": "Advance and watch the next slide enter from the left."
+  },
+  "slides-to-scroll": {
+    "tip": "Advance one page to move two slides together.",
+    "criterion": "Advance one page to move two slides together."
+  },
+  "drag-free": {
+    "tip": "Flick the track and let it coast to rest between slides.",
+    "criterion": "Flick the track and let it coast to rest between slides."
+  },
+  "drag-free-snap": {
+    "tip": "Flick and release to coast into a snap position.",
+    "criterion": "Flick and release to coast into a snap position."
+  },
+  "align": {
+    "tip": "Select the first and last slides and inspect the space beside the centered card.",
+    "criterion": "Select the first and last slides and inspect the space beside the centered card."
+  },
+  "variable-widths": {
+    "tip": "Drag through cards of different widths and follow the position counter.",
+    "criterion": "Drag through cards of different widths and follow the position counter."
+  },
+  "y-axis": {
+    "tip": "Drag vertically and use a dot to jump to its slide.",
+    "criterion": "Drag vertically and use a dot to jump to its slide."
+  },
+  "slides-per-view": {
+    "tip": "Resize the viewport to compare how many slides fit at once.",
+    "criterion": "Resize the viewport to compare how many slides fit at once."
+  },
+  "thumbnails": {
+    "tip": "Select a thumbnail and check that its highlight follows the main slide.",
+    "criterion": "Select a thumbnail and check that its highlight follows the main slide."
+  },
+  "accessibility": {
+    "tip": "Tab to a navigation button and press Enter to update the live announcement.",
+    "criterion": "Tab to a navigation button and press Enter to update the live announcement."
+  },
+  "autoplay": {
+    "tip": "Watch the timer, pause playback and resume automatic paging.",
+    "criterion": "Watch the timer, pause playback and resume automatic paging."
+  },
+  "auto-scroll": {
+    "tip": "Toggle continuous movement and compare it with stepping by one page.",
+    "criterion": "Toggle continuous movement and compare it with stepping by one page."
+  },
+  "auto-height": {
+    "tip": "Switch between cards and follow the viewport height and controls.",
+    "criterion": "Switch between cards and follow the viewport height and controls."
+  },
+  "fade": {
+    "tip": "Advance through photos and watch them crossfade in place.",
+    "criterion": "Advance through photos and watch them crossfade in place."
+  },
+  "class-names": {
+    "tip": "Drag and select slides to inspect styles driven by state classes.",
+    "criterion": "Drag and select slides to inspect styles driven by state classes."
+  },
+  "parallax": {
+    "tip": "Drag slowly and compare the movement of the image with its frame.",
+    "criterion": "Drag slowly and compare the movement of the image with its frame."
+  },
+  "scale": {
+    "tip": "Drag slowly to see adjacent slides grow toward the center.",
+    "criterion": "Drag slowly to see adjacent slides grow toward the center."
+  },
+  "opacity": {
+    "tip": "Drag slowly and watch slides fade as they move away from the center.",
+    "criterion": "Drag slowly and watch slides fade as they move away from the center."
+  },
+  "progress": {
+    "tip": "Flick the carousel and follow its progress through the glide.",
+    "criterion": "Flick the carousel and follow its progress through the glide."
+  },
+  "lazy-load": {
+    "tip": "Open an unvisited slide and watch the loader give way to its image.",
+    "criterion": "Open an unvisited slide and watch the loader give way to its image."
+  },
+  "scroll-bar": {
+    "tip": "Drag the scrollbar to seek, then drag the track and watch the thumb follow.",
+    "criterion": "Drag the scrollbar to seek, then drag the track and watch the thumb follow."
+  },
+  "infinite-scroll": {
+    "tip": "Reach the end, wait for more slides and continue scrolling.",
+    "criterion": "Reach the end, wait for more slides and continue scrolling."
+  },
+  "ios-style-picker-default": {
+    "tip": "Drag the hour and minute wheels separately and check their endpoints.",
+    "criterion": "Drag the hour and minute wheels separately and check their endpoints."
+  },
+  "ios-style-picker-loop": {
+    "tip": "Drag hours or minutes past the endpoint and watch the wheel wrap.",
+    "criterion": "Drag hours or minutes past the endpoint and watch the wheel wrap."
+  }
+},
+  lucide: {
+    "find-by-tag": {title: "Find icons by use and preview with the keyboard", tip: "Search for lens, navigate with Up or Down, and press Enter to preview.", criterion: "Names and tags match in the six-icon sample. Clearing an empty search result restores the list."},
+    "file-type-label": {title: "Fit a file type inside an icon", tip: "Replace JS with PDF or HTML and compare the 48px and 24px previews.", criterion: "Long labels shrink within the outline. Clearing the label leaves the file shape visible."},
+    "stroke-placement": {title: "Place a stroke relative to its path", tip: "Compare the ring diameters as you move the stroke inside, outside or across the dashed circle.", criterion: "For a 14px reference diameter and a 2px stroke, centered, inside and outside placement produce outer diameters of 16, 14 and 18px."},
+    "inherit-color": {title: "Let icons inherit the text color", tip: "Change the parent text color and compare the two inbox labels.", criterion: "Both labels change color. Only the currentColor envelope follows the text."},
+    "folder-family": {title: "Find the shared outline in a folder family", tip: "Switch folder variants and dim the shared outline to isolate their modifiers.", criterion: "All three share the folder path. Add and Remove overlay a plus and minus respectively."},
+    "accessible-icon-button": {title: "Keep an icon-only button named", tip: "Hide the text, focus Favorite with Tab and toggle it with Space. Inspect its name and pressed state.", criterion: "The icon stays hidden from assistive technology. Favorite keeps its name as its pressed state changes."},
+    "scan-portrait": {title: "Position a portrait inside a scanner", tip: "Drag inside the frame or move the portrait with the coordinate sliders.", criterion: "The portrait is centered at (6, 6). Each slider moves only one axis while the frame stays fixed."},
+    "half-star-rating": {title: "Display half-star ratings", tip: "Click either half of a star or use the slider and compare the full and partial stars.", criterion: "At 2.5, two full stars and one half star are highlighted. All five positions remain visible at both endpoints."},
+    "curve-tangent": {title: "Join two curves smoothly", tip: "Adjust the right handle until the dashed guides form a straight line. Inspect the curve at actual size.", criterion: "At 11px the tangents align. Moving the handle above or below introduces a kink."},
+    "corner-radius": {title: "Size corner radii to the shape", tip: "Compare sharp, uniform and size-specific corners on the two rectangles.", criterion: "By size uses 2px on the large rectangle and 1px on the small one. Uniform uses 2px on both."},
+    "unread-mail": {title: "Show unread mail with a badge", tip: "Toggle the unread state and watch the upper-right corner of the envelope.", criterion: "The badge disappears when the message is read. The envelope stays in place."},
+    "pixel-grid": {title: "How does a half-pixel offset affect sharpness?", tip: "Move a 2px line horizontally and inspect its edges at both scales.", criterion: "At half a pixel, both edges cover half a pixel column. At one pixel, both edges are sharp again."},
+    "stroke-endings": {title: "Shape stroke caps and joins", tip: "Change the cap at each end, then change the join at the top.", criterion: "The cap affects both ends. The join affects only the top corner."},
+    "canvas-safe-zone": {title: "Measure clipping at the canvas edge", tip: "Increase the circle radius and inspect the clearance around its stroke.", criterion: "At radius 10px the 2px stroke leaves 1px of clearance. At radius 12px it is clipped by 1px on each side."},
+    "stroke-scaling": {title: "Should strokes scale with the icon?", tip: "Enlarge the camera from 24px to 48px, then toggle fixed strokes.", criterion: "At 48px a 2px stroke renders at 4px by default and 2px with fixed strokes."},
+    "spacing-probe": {title: "Measure a gap with a 2px dot", tip: "Drag the dot between the strokes or move it with the arrow keys.", criterion: "A 2px dot fits in a 2px gap. Reduce the gap to 1px to see the overlap."},
+    "visual-weight": {title: "Compare visual weight at equal stroke widths", tip: "Compare the calculator with the circle and square, then blur the icons to see where ink clusters.", criterion: "Keep size, position and stroke width constant. Inspect the keypad when blurred."},
+  },
+  "radix-primitives": {
+    "toggle-group": {
+      "title": "Clear an exclusive alignment choice",
+      "tip": "Click the selected center button to clear it. Move with the arrow keys and press Space to select.",
+      "criterion": "The group allows an empty selection. Moving focus alone preserves the selection."
+    },
+    "one-time-password-field": {
+      "title": "Enter or paste a six-digit code",
+      "tip": "Type digits in the first slot and watch focus advance. Clear the fields and paste a six-digit sample code.",
+      "criterion": "The six input values combine into one hidden field."
+    },
+    "progress": {
+      "title": "Animate a progress update",
+      "tip": "Open or reload the page to watch the indicator advance.",
+      "criterion": "The initial value is 13. After half a second it becomes 66 and the white fill transitions to match."
+    },
+    "navigation-menu": {
+      "title": "Switch navigation panels",
+      "tip": "Hover Learn, then Overview. Press Escape to dismiss.",
+      "criterion": "The shared viewport switches link groups and the indicator follows the active trigger."
+    },
+    "dialog": {
+      "title": "Edit profile fields in a dialog",
+      "tip": "Open Edit profile, change the name and username, then select Save changes.",
+      "criterion": "Focus enters the name field and returns to the trigger on close. Reopening shows the original example values."
+    },
+    "tooltip": {
+      "title": "Discover an icon action with a tooltip",
+      "tip": "Hover over the plus, move away, then Tab to the button and dismiss with Escape.",
+      "criterion": "Both hover and keyboard focus reveal Add to library. Escape dismisses it while preserving focus."
+    },
+    "switch": {
+      "title": "Toggle airplane mode",
+      "tip": "Click the Airplane mode label, focus the switch and press Space.",
+      "criterion": "The thumb moves with the checked state and returns when the switch is turned off."
+    },
+    "accordion": {
+      "title": "Navigate and collapse an accordion",
+      "tip": "Use the arrow keys to focus the second question, then press Enter twice.",
+      "criterion": "Opening a question closes the previous one. All questions can be collapsed."
+    },
+    "collapsible": {
+      "title": "Reveal the remaining starred repositories",
+      "tip": "Click the disclosure button, then press Space to collapse the list.",
+      "criterion": "The first repository stays visible while the other two appear or disappear."
+    },
+    "select": {
+      "title": "Type ahead in a grouped select",
+      "tip": "Open Food, type br to focus Broccoli, then press Down and Enter.",
+      "criterion": "Navigation skips the disabled Carrot and the trigger displays Courgette."
+    },
+    "password-toggle-field": {
+      "title": "Reveal and conceal a password",
+      "tip": "Enter sample text, click the eye toggle, then use the keyboard to hide it.",
+      "criterion": "Toggling visibility preserves the input value."
+    },
+    "tabs": {
+      "title": "Switch account panels with arrow keys",
+      "tip": "Focus Account, press Right to open Password, then press Left to return.",
+      "criterion": "The focused tab becomes selected and displays its corresponding form."
+    },
+    "alert-dialog": {
+      "title": "Confirmation dialog and focus return",
+      "tip": "Open Delete account, explore the actions with Tab, then press Escape.",
+      "criterion": "Cancel initially receives focus. Focus cycles inside the dialog and returns to the trigger on dismissal."
+    },
+    "scroll-area": {
+      "title": "Scroll through version tags",
+      "tip": "Scroll inside the version list or hover and drag the scrollbar thumb to the bottom.",
+      "criterion": "The thumb follows the list from beta.50 to beta.1."
+    },
+    "radio-group": {
+      "title": "Choose view density with arrow keys",
+      "tip": "Focus Default, press Down to select Comfortable, then click the Compact label.",
+      "criterion": "Arrow navigation selects the focused density, with exactly one option checked."
+    },
+    "toolbar": {
+      "title": "Keyboard formatting toolbar",
+      "tip": "Enter with Tab, move with the arrow keys and press Space to toggle formatting.",
+      "criterion": "Moving focus preserves selection. Bold and italic can coexist; alignments are exclusive."
+    },
+    "menubar": {
+      "title": "Navigate a desktop menu bar",
+      "tip": "Open File and use arrow keys to switch to Edit or enter the Share submenu.",
+      "criterion": "Left returns from Share to its parent. Escape closes the menu."
+    },
+    "toast": {
+      "title": "Swipe or release a notification",
+      "tip": "Click Add to calendar. Try a short drag to the right, then a longer one.",
+      "criterion": "A short swipe springs back; a swipe past the threshold dismisses the toast."
+    },
+    "popover": {
+      "title": "Popover collision and animation",
+      "tip": "Open and close the dimensions panel. Scroll down inside the purple area and reopen it.",
+      "criterion": "The panel flips above or below its trigger according to available space."
+    },
+    "checkbox": {
+      "title": "Checked and unchecked states",
+      "tip": "Click the checkbox or its label, or focus it and press Space.",
+      "criterion": "A centered check mark appears when checked. The box is empty when unchecked."
+    },
+    "form": {
+      "title": "Required and invalid field feedback",
+      "tip": "Submit an empty form, then enter an invalid email and submit again. Correct the address.",
+      "criterion": "The email messages distinguish missing and malformed input; the question field validates independently."
+    }
+  },
+  "utopia": {
+    "fluid-type-scale": {
+      title: "Explore a fluid type scale",
+      tip: "Set the endpoint sizes and ratios, then vary the preview width to inspect each type step.",
+      criterion: "Match the configured scales at both endpoints and interpolate continuously between them.",
+    },
+  },
+  "cubic-bezier": {
+    "easing-curves": {
+      title: "Compare two easing curves",
+      tip: "Move the control points, select a reference curve, and play both tracks together.",
+      criterion: "Use the same distance and duration for both tracks. After editing, replay to check how the curve affects motion.",
+    },
+  },
+  "aceternity-ui": {
+    "team-sections": {
+      title: "Team Sections",
+      tip: "Drag photos in the team album, then switch to the profile cards and compact roster to compare how much information fits on screen.",
+      criterion: "Check the photo drag and release behavior, the order in which profile cards appear, and how portraits and biographies reflow on narrow screens. Keep all profiles readable with reduced motion.",
+    },
+    "cta-sections": {
+      title: "CTA Sections",
+      tip: "Switch between seven layouts to see how gradients, galleries, grids, and portraits draw attention to the call to action.",
+      criterion: "Switch layouts and focus the buttons with the keyboard. Check the order of text, images, and actions on narrow screens. Hover or focus a portrait to reveal its label.",
+    },
+    "logo-clouds": {
+      title: "Logo Clouds",
+      tip: "Switch between single and multiple rows, swapping marks, blur, spotlight, marquee, and flip layouts.",
+      criterion: "Check all seven layouts. Run only the selected example, keep the logos aligned on narrow screens, and verify keyboard and reduced-motion behavior.",
+    },
+    "compare-slider": {
+      title: "Compare Slider · Bend the divider between two pages",
+      tip: "Drag across the screenshots. Reverse direction to see the divider flex, colors split, and particles scatter.",
+      criterion: "Release to straighten the divider and clear the images. Check arrow keys and reduced motion.",
+    },
+    "speed-counter": {
+      title: "Speed Counter",
+      tip: "Choose New number and watch each digit roll sideways. Faster digits leave a stronger blur.",
+      criterion: "Keep currency and separators sharp. Rapid changes settle on the latest amount. Show it immediately with reduced motion.",
+    },
+    "direction-aware-selection": {
+      title: "Direction Aware Selection",
+      tip: "Hover over an icon or a word to inspect its bounds. Tab between links and use the arrow keys to select a part. Tap the same part twice to open its link.",
+      criterion: "Align the frame with the individual icon or word after resizing or wrapping. Keep the icon monochrome when hovering over a word. Check each entry edge, keyboard focus, and reduced motion.",
+    },
+    "liquid-carousel": {
+      title: "Liquid Carousel",
+      tip: "Click, swipe, or use the arrow keys to watch one image ripple and break into droplets as the next image appears underneath.",
+      criterion: "Reverse the flow when moving back. Keep the caption and image in sync after rapid input and switch directly with reduced motion.",
+    },
+    lens: {
+      title: "Inspect photo details with a movable lens",
+      tip: "Move the lens along the mountain ridge and compare the magnified area with its position in the original photo.",
+      criterion: "Keep the center of the lens aligned with the same point on the original. Check the edges, keyboard input, and touch.",
+    },
+    "direction-aware-hover": {
+      title: "Enter an image card from different directions",
+      tip: "Move into and out of the card from each edge and watch how the image and caption respond.",
+      criterion: "Match the motion to the entry and exit edges. Make the caption available with touch and keyboard input.",
+    },
+    "compare": {
+      title: "Compare two images with a slider",
+      tip: "Explore hover, drag, and autoplay to reveal differences between two images in the same frame.",
+      criterion: "Keep both image layers aligned and verify the divider position in hover, drag, and autoplay modes.",
+    },
+  },
   "motion-primitives": {
     accordion: motion("Frequently asked questions", "Select a heading to expand its content and move the items below it.", "Allow only one open item in the group. Keep aria-expanded and content accessibility in sync, and test rapid switching.", "Select a heading. Its content and the items below jump into place."),
     disclosure: motion("Shipping information", "Select the button to reveal or collapse the content below it.", "Keep the trigger in place and remove links and buttons inside collapsed content from keyboard focus order.", "Select the button. All of the extra information appears or disappears at once."),

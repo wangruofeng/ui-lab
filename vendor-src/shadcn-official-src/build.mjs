@@ -94,7 +94,12 @@ for (const file of Object.keys(bundle.metafile.inputs)) {
 const licenses = await Promise.all([...packages].sort().map(async (pkg) => {
   const directory = join(nodeModules, pkg);
   const file = (await readdir(directory)).find(name => /^licen[cs]e(?:\.|$)/i.test(name));
-  if (file) return `${pkg}\n\n${(await readFile(join(directory, file), "utf8")).trim()}`;
+  if (file) {
+    const notices = [await readFile(join(directory, file), "utf8")];
+    const noticeFile = (await readdir(directory)).find(name => /^notice(?:\.|$)/i.test(name));
+    if (noticeFile) notices.push(await readFile(join(directory, noticeFile), "utf8"));
+    return `${pkg}\n\n${notices.map(text => text.trim()).join("\n\n")}`;
+  }
   if (pkg.startsWith("@ai-sdk/")) {
     return `${pkg}\n\n同属 Vercel AI SDK，见 ai 的 Apache 2.0 许可。`;
   }
@@ -113,6 +118,7 @@ const notices = [
   `shadcn/ui\n\n${shadcnLicense.trim()}`,
   `Geist 和 Geist Mono\n\n${fontsLicense.trim()}`,
   ...licenses,
+  "Icons derived from Feather\n\n" + (await readFile(resolve(source, "../../site/licenses/feather-LICENSE.txt"), "utf8")).trim(),
 ].join("\n\n----------------------------------------\n\n") + "\n";
 
 const entry = join(output, "entry.js");

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 320" width="240" height="320">
+  <style>
+    g { display: none }
+    g:target { display: inline }
+    text { font: bold 96px system-ui, sans-serif; fill: #203039; text-anchor: middle }
+  </style>
+  <defs><pattern id="lines" width="24" height="24" patternUnits="userSpaceOnUse"><path d="m0 24 24-24m-6 30L30 18" stroke="#fcf9df" stroke-width="3"/></pattern></defs>
+  <g id="card1"><rect width="240" height="320" fill="#b4dfdc"/><text x="120" y="193">01</text></g>
+  <g id="card2"><rect width="240" height="320" fill="#efc199"/><text x="120" y="193">02</text></g>
+  <g id="card3"><rect width="240" height="320" fill="#bfd1eb"/><text x="120" y="193">03</text></g>
+  <g id="card4"><rect width="240" height="320" fill="#dfb8d2"/><text x="120" y="193">04</text></g>
+  <g id="card5"><rect width="240" height="320" fill="#cbdd9e"/><text x="120" y="193">05</text></g>
+  <g id="card6"><rect width="240" height="320" fill="#fac4b9"/><text x="120" y="193">06</text></g>
+  <g id="card7"><rect width="240" height="320" fill="#cdb8ed"/><text x="120" y="193">07</text></g>
+  <path d="M0 0h158L0 110Zm240 320H82l158-110Z" fill="url(#lines)"/>
+</svg>

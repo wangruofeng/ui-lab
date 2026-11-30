@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+body { margin: 0; font: 15px system-ui, sans-serif; background: #7257b5; }
+#root { min-height: 100vh; display: flex; align-items: center; justify-content: safe center; gap: 16px; padding: 12px; }
+.toolbar .ToolbarRoot { width: max-content; }
+.popover #root { height: 182vh; align-items: start; padding-top: 85vh; }
+
+.toast .ToastViewport { max-width: 100%; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+.checkbox .CheckboxIndicator > svg { display: block; }
+.select .SelectTrigger { gap: 8px; }
+.password-toggle-field { --accent-9: white; }
+
+.navigation-menu #root { align-items: start; padding: 30px 0; }
+.dialog { --shadow-6: 0 12px 48px var(--black-a9); }

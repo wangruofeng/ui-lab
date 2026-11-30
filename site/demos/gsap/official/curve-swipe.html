@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>GSAP morphSVG curve manipulation.</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/EaKpEpJ">
+
+  <link rel="stylesheet" href="./styles/xxmzBrw.css">
+  
+<style>
+* {
+  padding: 0;
+  margin: 0;
+}
+
+.fixed {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translateX(-50%);
+  text-align: center;
+  color: #fffce1;
+  z-index: 999
+}
+
+html {
+  overflow: hidden;
+  background: #0e100f;
+  cursor: pointer;
+}
+.wrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+}
+
+.transition {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+}
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <p class="fixed braces">click me</p>
+<div class='wrapper'>
+  <svg class="transition" viewBox="0 0 100 100" preserveAspectRatio="xMidYMin slice">
+    <defs>
+      <linearGradient id="grad" x1="0" y1="0" x2="99" y2="99" gradientUnits="userSpaceOnUse">
+         <stop offset="0.2" stop-color="rgb(255, 135, 9)" />
+          <stop offset="0.7" stop-color="rgb(247, 189, 248)" />
+      </linearGradient>
+    </defs>
+    <path class="path" stroke="url(#grad)" fill="url(#grad)" stroke-width="2px" vector-effect="non-scaling-stroke" d="M 0 100 V 100 Q 50 100 100 100 V 100 z" />
+  </svg>
+</div>
+  <script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/MorphSVGPlugin.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+let path = document.querySelector(".path");
+
+const start = "M 0 100 V 50 Q 50 0 100 50 V 100 z";
+const end = "M 0 100 V 0 Q 50 0 100 0 V 100 z";
+
+let tl = gsap.timeline()
+
+tl.to(path, {morphSVG: start, ease: "power2.in"})
+.to(path,{morphSVG: end, ease: "power2.out"}).reverse()
+
+document.body.addEventListener("click", (e) => {
+  tl.reversed(!tl.reversed())
+})
+  </script>
+
+</body>
+
+</html>

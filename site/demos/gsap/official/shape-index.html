@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>MorphSVG: shapeIndex</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/NWZMKXv">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <link rel="stylesheet" href="./styles/gOWxmWG.css">
+  
+<style>
+body {
+  maring:0;
+  padding:0;
+  width:100%;
+  height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  fill:rgb(250,225,225);
+  font-size:17px;  
+  background: #0e100f;
+}
+
+main {
+  display:flex;
+  width:67%;
+  flex-wrap: wrap;
+  max-width:750px;
+}
+
+#group {
+  width:40%;
+  margin:5%;
+  text-align:center;
+}
+
+#svg-stage {
+  overflow:visible;
+}
+
+code {
+  color:rgb(255, 135, 9);
+}
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <main>
+  
+  <div id="group"> 
+    <svg id="svg-stage" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+      <defs>
+        <linearGradient id="grad" x1="0" y1="0" x2="66" y2="99" gradientUnits="userSpaceOnUse">
+          <stop offset="0.25" stop-color="rgb(255, 135, 9)"/>
+          <stop offset="0.85" stop-color="rgb(247, 189, 248)"/>
+        </linearGradient>    
+        <path id="shapeNew" d="M25.5 50A24.5 24.5 0 1 0 50 74.5 24.5 24.5 0 1 0 74.5 50 24.5 24.5 0 1 0 50 25.5 24.5 24.5 0 1 0 25.5 50z"/>
+      </defs>  
+      <path class="shape" fill="none" stroke="url(#grad)" d="M50,1l49,49L50,99L1,50L50,1z"/>
+    </svg>
+    <p>Shape Index: <code class="morph-shapeIndex">0</code></p>
+  </div>
+  
+</main>
+  <script src="../vendor/gsap.min.js"></script>
+<script src="../vendor/MorphSVGPlugin.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+const main = document.querySelector("main");
+const group = document.querySelector("#group");
+
+for (let i = 0; i < 4; i++) {
+  if (i > 0) {
+    const clone = group.cloneNode(true);
+    const path = clone.querySelector(".shape");
+    path.id = "shape" + (i + 1);
+    main.append(clone);
+  }
+}
+
+gsap.set(".morph-shapeIndex", {
+  innerHTML: (i) => ["default", "3", "6", "9"][i]
+});
+
+gsap.to(".shape", {
+  delay: (i) => i * 0.25,
+  duration: 2,
+  ease: "power3.inOut",
+  yoyo: true,
+  repeat: -1,
+  morphSVG: (i) => [
+      { shape: "#shapeNew" },
+      { shape: "#shapeNew", shapeIndex: 3 },
+      { shape: "#shapeNew", shapeIndex: 6 },
+      { shape: "#shapeNew", shapeIndex: 9 }
+    ][i]
+});
+  </script>
+
+</body>
+
+</html>

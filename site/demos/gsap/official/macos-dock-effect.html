@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta charset="UTF-8">
+
+  <title>macOS dock effect</title>
+
+    <link rel="canonical" href="https://codepen.io/GreenSock/pen/PwNeKZy">
+
+  <link rel="stylesheet" href="./styles/xxmzBrw.css">
+  
+<style>
+body {
+  width: 100%;
+  margin: 0;
+}
+
+.wrapper {
+  position: fixed;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%) scale(var(--dock-scale, 1));
+  transform-origin: bottom center;
+  display: flex;
+  justify-content: center;
+}
+
+.toolbar {
+  display: inline-flex;
+  justify-content: center;
+  align-items: flex-end;
+  height: 40px;
+  border-top-left-radius: 10px;
+  border-top-right-radius: 10px;
+  margin: 0;
+  padding: 10px;
+  background-color: rgba(55, 66, 77, 0.25);
+  list-style: none;
+  touch-action: pan-y;
+}
+
+.toolbarItem {
+  width: 40px;
+  height: 40px;
+  margin: 0 4px;
+}
+
+.toolbarLink {
+  display: block;
+  height: 100%;
+}
+
+.toolbarImg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 50%;
+}
+</style>
+
+  <link rel="stylesheet" href="./embed.css">
+</head>
+
+<body>
+  <!-- forked from the amazing Blake bowen for posterity 💚 -->
+<!-- https://codepen.io/osublake/pen/GYzqjL -->
+<div class="wrapper">
+  <ul class="toolbar">
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#star" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#wave" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#fan" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#star" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#bolt" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#petals" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#diamond" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#diamond" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#cube" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#steps" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#triangle" alt="">
+      </a>
+    </li>
+    <li class="toolbarItem">
+      <a class="toolbarLink" href="#!">
+        <img class="toolbarImg" src="../art/markers.svg#ring" alt="">
+      </a>
+    </li>
+  </ul>
+</div>
+  <script src="../vendor/gsap.min.js"></script>
+    <script src="./localize.js"></script>
+  <script id="rendered-js" >
+console.clear();
+
+let icons = document.querySelectorAll(".toolbarItem");
+let dock = document.querySelector(".toolbar");
+let firstIcon = icons[0];
+
+let min = 48; // 40 + margin
+let max = 120;
+let bound = min * Math.PI;
+
+gsap.set(icons, {
+  transformOrigin: "50% 120%",  
+  height: 40
+});
+
+gsap.set(dock, {
+  position: "relative",  
+  height: 60
+});
+
+// Leave room for the largest icon and the neighbors it pushes outward.
+function fitDock() {
+  const expandedWidth = dock.offsetWidth + 4 * (max - min);
+  dock.parentElement.style.setProperty("--dock-scale", Math.min(1, innerWidth / expandedWidth));
+}
+fitDock();
+window.addEventListener("resize", fitDock);
+
+function followPointer(event) {
+  const bounds = dock.getBoundingClientRect();
+  const localX = (event.clientX - bounds.left) * dock.offsetWidth / bounds.width;
+  updateIcons(localX - firstIcon.offsetLeft);
+}
+
+function restoreIcons() {
+  gsap.to(icons, { duration: 0.3, scale: 1, x: 0, overwrite: "auto" });
+}
+
+dock.addEventListener("pointermove", followPointer);
+dock.addEventListener("pointerdown", followPointer);
+dock.addEventListener("pointerleave", restoreIcons);
+dock.addEventListener("pointercancel", restoreIcons);
+dock.addEventListener("pointerup", event => {
+  if (event.pointerType !== "mouse") restoreIcons();
+});
+
+const iconNames = ["Star", "Wobble", "Windmill", "Sparkle", "Lightning", "Flower",
+  "Diamond", "Keyframe", "Combo", "Label", "Cone", "Hoop"];
+const chineseNames = ["星形", "波形", "风车", "星芒", "闪电", "花朵",
+  "菱形", "关键帧", "组合", "标签", "圆锥", "圆环"];
+icons.forEach((icon, index) => {
+  const link = icon.querySelector("a");
+  link.setAttribute("aria-label", document.documentElement.lang === "en" ? iconNames[index] : chineseNames[index]);
+  link.addEventListener("focus", () => {
+    if (link.matches(":focus-visible")) updateIcons(index * min + min / 2);
+  });
+});
+dock.addEventListener("focusout", event => {
+  if (!dock.contains(event.relatedTarget)) restoreIcons();
+});
+
+function updateIcons(pointer) {
+  
+  for (let i = 0; i < icons.length; i++) {
+    
+    let icon = icons[i];        
+    let distance = (i * min + min / 2) - pointer;    
+    let x = 0;
+    let scale = 1;
+    
+    if (-bound < distance && distance < bound) {
+      
+      let rad = distance / min * 0.5;
+      scale = 1 + (max / min - 1) * Math.cos(rad);  
+      x = 2 * (max - min) * Math.sin(rad);
+      
+    } else {
+      
+      x = (-bound < distance ? 2 : -2) * (max - min);    
+    }
+    
+    gsap.to(icon, {
+      duration: 0.3,
+      x: x,
+      scale: scale
+    });    
+  }
+}
+  </script>
+
+</body>
+
+</html>
