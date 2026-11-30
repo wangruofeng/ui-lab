@@ -1,7 +1,6 @@
 const source = "https://ui.aceternity.com/components";
 
 function example(id, title, tip, criterion, reference = `${source}/${id}`) {
-  const localExercise = ["compare", "direction-aware-hover", "lens"].includes(id);
   return {
     id,
     title,
@@ -9,11 +8,9 @@ function example(id, title, tip, criterion, reference = `${source}/${id}`) {
     criterion,
     reference,
     outline: [],
-    kind: localExercise ? "interactive" : "official-reference",
-    ...(localExercise ? {
-      demo: "embedded-case",
-      variant: id === "compare" ? "aceternity-ui" : `aceternity-ui/${id}`,
-    } : {}),
+    kind: "interactive",
+    demo: "aceternity-ui",
+    variant: id,
   };
 }
 
@@ -42,12 +39,12 @@ export const aceternityCollection = {
         ),
         example(
           "lens", "Lens · 移动放大镜，查看照片细节",
-          "将镜片沿山脊移动，观察放大区域与原图的位置如何对应。",
-          "移动镜片时，镜片中心应始终对应原图的同一点。检查画面边缘、键盘操作和触屏操作。",
+          "移入 Apple Vision Pro 卡片查看局部细节，再切换固定镜片和 React 组件示例。",
+          "比较随指针移动与固定位置的镜片，检查卡片内容在镜片内的放大效果。",
         ),
         example(
           "liquid-carousel", "Liquid Carousel · 液态图片轮播",
-          "点击、左右滑动或使用方向键切换照片，观察上一张图片的边缘如何起伏、拉开并分离出液滴。",
+          "点击照片下方的箭头、左右滑动或使用方向键切换照片，观察上一张图片的边缘如何起伏、拉开并分离出液滴。",
           "前进和返回的流动方向相反。快速切换后核对标题与图片一致，减少动态效果时直接切换。",
           "https://ui.aceternity.com/interactions/liquid-carousel",
         ),
@@ -63,13 +60,13 @@ export const aceternityCollection = {
       items: [
         example(
           "speed-counter", "Speed Counter · 逐位横滚的金额",
-          "点击「换个数字」，观察每位数字横向滚动，速度越快，拖影越明显。",
+          "点击「New number」，观察每位数字横向滚动，速度越快，拖影越明显。",
           "货币符号和分隔符保持清晰。连续切换后，金额应停在最新值；启用减少动态效果时直接显示新值。",
           "https://ui.aceternity.com/interactions/speed-counter",
         ),
         example(
           "direction-aware-selection", "Direction Aware Selection · 行内链接的方向感知选框",
-          "分别移入图标和单词，观察选框和尺寸标签。Tab 切换链接，左右方向键切换选区。触屏轻点预览，再点同一处打开链接。",
+          "分别从不同边缘移入介绍段落里的图标和单词，观察选框、尺寸标签与图标颜色。",
           "选框只包围当前图标或单词，悬停文字时图标保持灰度，换行或改变宽度后尺寸读数仍准确。检查四个进入方向、键盘焦点和减少动态效果。",
           "https://ui.aceternity.com/interactions/direction-aware-selection",
         ),

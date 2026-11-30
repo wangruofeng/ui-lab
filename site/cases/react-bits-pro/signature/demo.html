@@ -11,17 +11,27 @@
 <body>
   <main class="pro-demo">
     <div class="pro-controls">
+      <button class="demo-trigger" id="clear" type="button" data-en="Clear strokes" hidden>清空笔迹</button>
+      <button class="demo-trigger" id="replay" type="button" data-en="Replay">重播</button>
+    </div>
+    <div class="pro-stage signature-stage">
+      <div class="signature-card">
+        <canvas width="720" height="340" role="img" aria-label="签名纸" data-label-en="Signature paper"></canvas>
+        <span class="signature-hint" hidden data-en="Sign here">在此签名</span>
+        <div class="signature-line" aria-hidden="true"></div>
+        <div class="signature-caption"><strong>Elena Ruiz</strong><span>Founder, Studio Ostra</span></div>
+      </div>
+    </div>
+    <details class="signature-settings">
+      <summary data-en="Customize">自定义</summary>
+      <div class="pro-controls">
       <label><span data-en="Mode">模式</span><span class="select-control"><select id="mode">
         <option value="play" data-en="Playback">笔迹回放</option>
         <option value="sign" data-en="Sign">手写签名</option>
       </select></span></label>
       <label><span data-en="Ink width">笔宽</span><input id="width" type="range" min="2" max="12" value="5"></label>
-      <button class="demo-trigger" id="clear" type="button" data-en="Clear strokes" hidden>清空笔迹</button>
-      <button class="demo-trigger" id="replay" type="button" data-en="Replay">重播</button>
-    </div>
-    <div class="pro-stage signature-stage">
-      <canvas width="720" height="340" role="img" aria-label="签名纸" data-label-en="Signature paper"></canvas>
-    </div>
+      </div>
+    </details>
   </main>
   <script type="module" src="demo.js"></script>
 </body>

@@ -1,0 +1,105 @@
+/* The iframe viewport is the width of the demo panel, including beside the catalog. */
+.case-demo-panel:has(.embedded-case-frame, .sc-official-frame[data-case]) {
+  container-type: inline-size;
+}
+
+/* Reserve the initial scene. Its measured height can still grow when controls open. */
+.embedded-case-frame {
+  min-height: var(--preview-height, 360px);
+  min-height: round(up, var(--preview-height, 360px), 1px);
+}
+.embedded-case-frame[aria-busy="true"] { background: var(--stage-fill); }
+
+[data-case^="embla-carousel/"] { --preview-height: 292px; }
+[data-case^="embla-carousel/ios-style-picker"] { --preview-height: 270px; }
+[data-case="embla-carousel/thumbnails"] { --preview-height: 306px; }
+[data-case="embla-carousel/scroll-bar"] { --preview-height: 326px; }
+[data-case^="magic-ui/"] { --preview-height: 450px; }
+[data-case="magic-ui/grid-pattern"], [data-case="magic-ui/retro-grid"] { --preview-height: 580px; }
+[data-case^="beam/"] { --preview-height: 308px; }
+[data-case^="orbs/"] { --preview-height: 292px; }
+[data-case="beam/playground"] { --preview-height: 592px; }
+[data-case="orbs/playground"] { --preview-height: 660px; }
+[data-case="waves"] { --preview-height: 880px; }
+[data-case="voice-ring"] { --preview-height: 864px; }
+[data-case="gooey"] { --preview-height: 808px; }
+[data-case="metal"] { --preview-height: 1300px; }
+[data-case="image"] { --preview-height: 1420px; }
+[data-case="utopia"] { --preview-height: 700px; }
+[data-case="cubic-bezier"] { --preview-height: 320px; }
+[data-case="animejs/spring-bouncy"] { --preview-height: 712px; }
+
+[data-case="aceternity-ui/lens"] { --preview-height: clamp(250px, calc(68cqw + 60px), 490px); }
+[data-case="aceternity-ui/lens"]:lang(en) { --preview-height: clamp(298px, calc(68cqw + 85px), 510px); }
+[data-case="aceternity-ui"] { --preview-height: clamp(300px, calc(68cqw + 110px), 540px); }
+[data-case="aceternity-ui/direction-aware-hover"] { --preview-height: min(calc(100cqw + 60px), calc(450px + clamp(48px, 10cqw, 84px))); }
+
+[data-case="react-bits-pro/3d-letter-swap"],
+[data-case="react-bits-pro/cipher-reveal"],
+[data-case="react-bits-pro/blur-highlight"] { --preview-height: calc(clamp(260px, 55cqw, 450px) + clamp(120px, calc(96px + 4cqw), 130px)); }
+[data-case="react-bits-pro/signature"] { --preview-height: calc(clamp(280px, 64cqw, 460px) + clamp(120px, calc(96px + 4cqw), 130px)); }
+[data-case="react-bits-pro/scratch-card"] { --preview-height: calc(clamp(350px, 65cqw, 522px) + clamp(116px, calc(93px + 4cqw), 124px)); }
+[data-case="react-bits-pro/arc-list"] { --preview-height: calc(636px + clamp(16px, 3cqw, 32px)); }
+[data-case="react-bits-pro/glass-coins"] { --preview-height: calc(647px + clamp(16px, 3cqw, 32px)); }
+[data-case="react-bits-pro/waveform-player"] { --preview-height: calc(487px + clamp(24px, 4cqw, 40px)); }
+[data-case="react-bits-pro/keycaps"] { --preview-height: calc(358px + clamp(24px, 4cqw, 40px)); }
+[data-case="react-bits-pro/receipt-printer"] { --preview-height: 442px; }
+[data-case="react-bits-pro/comparison-slider"] { --preview-height: calc(clamp(270px, 64cqw, 418px) + clamp(96px, 20cqw, 120px)); }
+[data-case="react-bits-pro/page-flip"] { --preview-height: calc(556px + clamp(24px, 4cqw, 40px)); }
+[data-case="react-bits-pro/pin-screen"] { --preview-height: max(288px, calc(52cqw + 100px)); }
+[data-case="react-bits-pro/text-morph"] { --preview-height: calc(clamp(208px, 47cqw, 460px) + 480px); }
+[data-case="react-bits-pro/hover-preview"] { --preview-height: 864px; }
+[data-case="react-bits-pro/instrument-dial"] { --preview-height: min(calc(32cqw + 155px), 422px); }
+
+@container (max-width: 860px) {
+  [data-case="metal"] { --preview-height: 1620px; }
+  [data-case="image"] { --preview-height: 1784px; }
+}
+@container (max-width: 760px) {
+  [data-case^="beam/"]:not([data-case$="/playground"]) { --preview-height: 316px; }
+  [data-case^="orbs/"]:not([data-case$="/playground"]) { --preview-height: 300px; }
+}
+@container (max-width: 680px) {
+  [data-case="react-bits-pro/text-morph"] { --preview-height: calc(clamp(208px, 47cqw, 460px) + 608px); }
+}
+@container (max-width: 650px) {
+  [data-case="gooey"] { --preview-height: 1060px; }
+}
+@container (max-width: 620px) {
+  [data-case="utopia"] { --preview-height: 800px; }
+  [data-case="animejs/spring-bouncy"] { --preview-height: 1200px; }
+}
+@container (width < 580px) {
+  [data-case="react-bits-pro/instrument-dial"] { --preview-height: min(calc(78cqw + 272px), 690px); }
+}
+@container (max-width: 576px) {
+  [data-case="voice-ring"] { --preview-height: 1104px; }
+}
+@container (max-width: 560px) {
+  [data-case="cubic-bezier"] { --preview-height: 520px; }
+}
+@container (max-width: 488px) {
+  [data-case="react-bits-pro/hover-preview"] { --preview-height: 1088px; }
+}
+@container (max-width: 470px) {
+  [data-case="react-bits-pro/text-morph"] { --preview-height: 1264px; }
+}
+@container (max-width: 424px) {
+  [data-case="beam/playground"] { --preview-height: 720px; }
+  [data-case="orbs/playground"] { --preview-height: 728px; }
+  [data-case="waves"] { --preview-height: 904px; }
+  [data-case="react-bits-pro/waveform-player"]:lang(en) { --preview-height: 528px; }
+}
+@container (max-width: 390px) {
+  [data-case="metal"] { --preview-height: 1690px; }
+  [data-case="image"] { --preview-height: 1820px; }
+}
+@container (width < 390px) {
+  [data-case="react-bits-pro/instrument-dial"] { --preview-height: 992px; }
+}
+@container (max-width: 340px) {
+  [data-case="aceternity-ui/lens"] { --preview-height: calc(68cqw + 100px); }
+  [data-case="aceternity-ui"] { --preview-height: calc(68cqw + 145px); }
+  [data-case="react-bits-pro/blur-highlight"] { --preview-height: 400px; }
+  [data-case="react-bits-pro/waveform-player"] { --preview-height: 528px; }
+}

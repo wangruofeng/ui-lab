@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cipher Reveal · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="../type-stage.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls"><button id="replay" class="demo-trigger" data-en="Replay">重播</button></div>
+    <section class="pro-stage"><div class="cipher" role="img"></div></section>
+    <details><summary data-en="Customize">自定义</summary>
+      <form>
+        <label><span data-en="Text">标题</span><input id="text" type="text" value="Ideas into reality" maxlength="80"></label>
+        <label><span data-en="Decode order">解码顺序</span><span class="select-control"><select id="order"><option value="left" data-en="Left to right">从左到右</option><option value="right" data-en="Right to left">从右到左</option><option value="center" data-en="Center">从中间开始</option><option value="random" data-en="Random">随机</option></select></span></label>
+        <label><span data-en="Start">初始状态</span><span class="select-control"><select id="start"><option value="blank" data-en="Blank">空白</option><option value="scrambled" data-en="Scrambled">乱码</option></select></span></label>
+        <label><span data-en="Hover">悬停效果</span><span class="select-control"><select id="hover"><option value="trail" data-en="Trail">局部解码</option><option value="replay" data-en="Replay">全部重播</option><option value="none" data-en="None">关闭</option></select></span></label>
+        <label><span data-en="Duration (s)">解码时长（秒）</span><input id="duration" type="range" value="1.4" min="0.5" max="4" step="0.1"><output for="duration">1.4</output></label>
+        <label><span data-en="Scramble (s)">单字扰动（秒）</span><input id="scramble" type="range" value="0.45" min="0.05" max="1" step="0.05"><output for="scramble">0.45</output></label>
+        <label><span data-en="Rate">每秒换字次数</span><input id="rate" type="range" value="14" min="3" max="30" step="1"><output for="rate">14</output></label>
+        <label><span data-en="Scramble opacity">乱码透明度</span><input id="opacity" type="range" value="0.42" min="0.1" max="1" step="0.01"><output for="opacity">0.42</output></label>
+        <label><span data-en="Loop">循环</span><input id="loop" type="checkbox" ></label>
+        <button type="reset" class="demo-trigger" data-en="Reset">重置</button>
+      </form>
+    </details>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

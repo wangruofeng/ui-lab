@@ -1,100 +1,108 @@
-const cycle = Math.PI * 2;
+const tau = Math.PI * 2;
+const rad = Math.PI / 180;
+const wrap = (v, length) => v - Math.floor(v / length) * length;
 
-function wrap(value) {
-  return value - Math.floor(value);
-}
-
-function fadeAtWrap(progress, width) {
-  return Math.min(1, progress / width, (1 - progress) / width);
-}
-
-export function coinPose(pattern, index, count, travel, width, height) {
-  const offset = index / count;
-  const progress = wrap(offset + travel);
-  const phase = progress * cycle;
-  const baseRock = Math.sin(phase * 4 - travel * cycle);
-  const horizontal = offset - 0.5;
-
-  switch (pattern) {
+export function coinPose(s, index, loops, width, height) {
+  const slot = wrap(index + loops * s.drift, s.count);
+  const centered = slot - s.count / 2;
+  const phase = tau * slot / s.count;
+  const beat = tau * loops;
+  let r = s.size / 2;
+  let x = 0, y = 0, z = 0, axis = 0, localTurn = 0, opacity = 1;
+  let rockingSlot = index;
+  switch (s.pattern) {
+    case "stream": {
+      rockingSlot = centered;
+      x = centered * .29 * s.spacing;
+      y = -.57 * x + .075 * s.sway * Math.sin(3.7 * x);
+      z = centered * .090;
+      axis = Math.min(0, x) * .96 + .12 * Math.sin(x * 3.5);
+      if (s.count > 1) opacity = Math.min(1, slot / .4, (s.count - slot) / .4);
+      break;
+    }
     case "ring": {
-      const y = Math.sin(phase) * 0.36;
-      return { x: Math.cos(phase) * 0.37, y, radius: 0.112, axis: phase + Math.PI / 2, rock: baseRock, depth: -y };
+      const radius = Math.min(.5 - r, s.count * s.size * s.spacing / tau);
+      x = Math.sin(phase) * radius;
+      y = Math.cos(phase) * radius;
+      z = .2 * Math.sin(phase);
+      axis = -phase;
+      break;
     }
     case "helix": {
-      const angle = progress * cycle * 1.15 + 1;
-      const depth = Math.cos(angle);
-      return {
-        x: (progress - 0.5) * width * 0.65 + depth * 0.05,
-        y: Math.sin(angle) * 0.34,
-        radius: 0.106 + depth * 0.028,
-        axis: -0.40 + Math.cos(angle) * 1.15,
-        rock: 0.30 + Math.sin(angle + phase * 2) * 1.25,
-        depth,
-        opacity: fadeAtWrap(progress, 0.075),
-      };
+      rockingSlot = slot;
+      const helix = centered * .59;
+      x = centered * .117 * s.spacing;
+      y = Math.sin(helix) * .285 * s.sway;
+      z = Math.cos(helix) * .2;
+      axis = Math.PI / 2;
+      localTurn = helix;
+      break;
     }
     case "wave": {
-      const x = (offset + 0.5 / count - 0.5) * width * 0.91;
-      const wave = (offset * 2.2 - travel) * cycle;
-      return {
-        x,
-        y: Math.sin(wave) * 0.19,
-        radius: Math.min(0.104, width / count * 0.61) * (1 + Math.cos(wave) * 0.12),
-        axis: -0.10 + Math.cos(wave) * 0.18,
-        rock: Math.sin(wave + 0.9),
-        depth: Math.cos(wave),
-      };
+      const gap = Math.min(s.size * s.spacing, width / (s.count + .9));
+      r = Math.min(r, gap * .50);
+      x = (index - (s.count - 1) / 2) * gap;
+      const crest = tau * (index * s.ripple - loops * s.drift);
+      y = Math.sin(crest) * .14 * s.sway;
+      z = Math.cos(crest) * .035;
+      axis = -.22 * Math.cos(crest);
+      break;
     }
     case "grid": {
-      const columns = Math.ceil(Math.sqrt(count * Math.min(2.25, width / height * 1.35)));
-      const rows = Math.ceil(count / columns);
-      const row = Math.floor(index / columns);
-      const rowCount = Math.min(columns, count - row * columns);
-      const gap = Math.min(width / (columns + 0.65), height / (rows + 0.65));
-      return {
-        x: (index % columns - (rowCount - 1) / 2) * gap,
-        y: ((rows - 1) / 2 - row) * gap,
-        radius: gap * 0.47,
-        axis: 0.76 + Math.sin(phase + index) * 0.18,
-        rock: Math.sin(phase + row * 0.8) * 1.82,
-        depth: row,
-      };
+      const cols = Math.min(s.count, Math.ceil(Math.sqrt(s.count * width / height)));
+      const rows = Math.ceil(s.count / cols);
+      const gap = Math.min(s.size * s.spacing, width / (cols + .3), height / (rows + .3));
+      const row = Math.floor(index / cols);
+      x = (index % cols - (Math.min(cols, s.count - row * cols) - 1) / 2) * gap;
+      y = ((rows - 1) / 2 - row) * gap;
+      r = Math.min(r, gap * .48);
+      axis = Math.PI / 4;
+      rockingSlot = index % cols + row * .65;
+      break;
     }
     case "vortex": {
-      const angle = progress * cycle * 1.52 + travel * cycle;
-      const spread = 0.09 + 0.74 * progress ** 1.2;
-      return {
-        x: Math.cos(angle) * spread * Math.min(width, 1.55),
-        y: Math.sin(angle) * spread * Math.min(height, 1.2),
-        radius: 0.059 + 0.39 * progress ** 2,
-        axis: angle + Math.PI / 2 + Math.sin(phase * 2) * 0.55,
-        rock: baseRock * 1.36,
-        depth: progress,
-        opacity: fadeAtWrap(progress, 0.08),
-      };
+      rockingSlot = slot;
+      const distance = slot / s.count;
+      const spokes = Math.ceil(s.count / 2);
+      const spoke = index * tau / spokes + .30 + beat * s.drift / s.count + .18 * s.sway * distance;
+      const spread = (.16 + distance * .33) * s.spacing;
+      x = Math.cos(spoke) * spread;
+      y = Math.sin(spoke) * spread;
+      z = distance * .43 - .16;
+      r *= .62 + distance * 1.00;
+      axis = spoke - Math.PI / 2 + .25 * Math.sin(spoke) * s.sway;
+      opacity = s.count === 1 ? 1 : Math.min(1, slot * 2, (s.count - slot) * 2);
+      break;
     }
     case "float": {
-      const angle = (wrap(index * 0.618034) + travel) * cycle;
-      const depth = Math.sin(angle + 0.9);
-      return {
-        x: (horizontal + 0.5 / count) * width * 0.76 + Math.sin(angle) * 0.075,
-        y: (wrap(index * 0.381966 + 0.3) - 0.5) * height * 0.65 + Math.cos(angle) * 0.07,
-        radius: 0.156 + depth * 0.051,
-        axis: Math.cos(angle) * 1.55,
-        rock: Math.sin(angle * 2 + index) * 1.7,
-        depth,
-      };
-    }
-    default: {
-      const x = (progress - 0.5) * Math.max(3.18, width + 1.25);
-      return {
-        x,
-        y: -x * 0.62 + Math.sin(x * 4) * 0.055,
-        radius: 0.175 * Math.max(0.55, 1 + x * 0.48),
-        axis: -0.24 + Math.min(0, x) * 0.85 + 0.15 * Math.sin(x * 3.5),
-        rock: baseRock,
-        depth: progress,
-      };
+      // Stagger the columns so even the closest coins have room to turn.
+      const cols = Math.ceil(Math.sqrt(s.count * width / height));
+      const rows = Math.ceil(s.count / cols);
+      const col = index % cols, row = Math.floor(index / cols);
+      const rowCount = Math.min(cols, s.count - row * cols);
+      const bob = beat * s.drift + index * 2.4;
+      x = ((col + .5) / rowCount - .5) * width * .91 * s.spacing + .037 * Math.cos(bob) * s.sway;
+      y = (.5 - (row + .5) / rows) * height * .96 * s.spacing +
+        Math.sin(col * 2.3 + row * 1.7) * .085 + .035 * Math.sin(bob) * s.sway;
+      r = Math.min(r, width / (cols + .3) * .47, height / (rows + .4) * .47);
+      z = .16 * Math.sin(bob);
+      axis = Math.sin(index * 2.4 + .55) * .88;
+      break;
     }
   }
+  if (s.count === 1 && ["helix", "stream", "vortex"].includes(s.pattern)) x = y = z = 0;
+  z *= s.depth;
+  const yaw = s.yaw * rad, pitch = s.pitch * rad, angle = s.angle * rad;
+  const across = x * Math.cos(yaw) + z * Math.sin(yaw);
+  const away = z * Math.cos(yaw) - x * Math.sin(yaw);
+  const up = y * Math.cos(pitch) - away * Math.sin(pitch);
+  const depth = away * Math.cos(pitch) + y * Math.sin(pitch);
+  const perspective = 1 / Math.max(.42, 1 - depth);
+  const turn = (s.turn + s.rock * Math.sin(beat + rockingSlot * s.ripple * tau)) * rad
+    + Math.PI * (loops * s.spin + rockingSlot * s.twist) + localTurn;
+  return {
+    x: (across * Math.cos(angle) - up * Math.sin(angle)) * perspective + s.centerX * width / 2,
+    y: (across * Math.sin(angle) + up * Math.cos(angle)) * perspective - s.centerY * height / 2,
+    radius: r * perspective, axis: axis + angle - s.tilt * rad, turn, depth, opacity,
+  };
 }

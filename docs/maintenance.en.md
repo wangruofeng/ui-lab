@@ -19,7 +19,7 @@ Local preview startup and builds generate an [XML sitemap](http://127.0.0.1:4322
 
 ## Build and deployment
 
-Run `npm run build` to check English copy, local links in the license index, reference-only entries, and the GSAP catalog. The build generates the home page loading placeholder and XML sitemap and copies the publishable files to `dist/`. Then run `npm run preview` and open <http://127.0.0.1:4323/en> to preview the build.
+Run `npm run build` to check English copy, local links in the license index, reference-only entries, and the GSAP catalog. It also checks that each Transitions.dev demo renders local stage markup without an iframe or external source URL. The build generates the home page loading placeholder and XML sitemap and copies the publishable files to `dist/`. Then run `npm run preview` and open <http://127.0.0.1:4323/en> to preview the build.
 
 Cloudflare Pages pulls GitHub's `main` branch, runs `npm run build`, and publishes `dist/`. Match the GitHub commit SHA to the Cloudflare Pages deployment record to confirm the live version. Source and case paths use Cloudflare Pages' default single-page app fallback and are handled by the root `index.html`.
 
@@ -27,13 +27,15 @@ After deployment, open and refresh source pages, case pages, and `/sitemap` dire
 
 ## Add a reference source
 
-Read the [UI Lab case curation skill](../skills/ui-lab-case-curation/SKILL.md). Register the source in `originalCollections` in `site/app/library.js` with a unique ID, source link, introduction, and chapters. The `collections` export selects the catalog for the current language. Case IDs must be unique within the source. Use `criterion` to define a case-specific acceptance criterion for the prompt. Reuse a template from `site/app/scenes.js` or add a renderer when needed.
+Describe the action a reader can take in the interface or the design outcome they can compare. Skip examples whose main purpose is to demonstrate an API call, compare parameter values or display debugging information, even when they use a menu or button.
+
+Read the [UI Lab case curation skill](../.agents/skills/ui-lab-add/SKILL.md). Register the source in `originalCollections` in `site/app/library.js` with a unique ID, source link, introduction, and chapters. The `collections` export selects the catalog for the current language. Case IDs must be unique within the source. Use `criterion` to define a case-specific acceptance criterion for the prompt. Reuse a template from `site/app/scenes.js` or add a renderer when needed.
 
 ## Routing and case navigation
 
 On desktop, chapter headings and case entries in the left-hand directory share the same light gray hover background. The current case uses that background with the same text color and weight as a regular entry.
 
-- Source pages use `/source`, case pages use `/source/case`, and the site map uses `/sitemap`. Legacy fragment routes have been retired.
+- Source pages use `/source`, case pages use `/source/case`, and the site map uses `/sitemap`. Legacy fragment routes have been retired. The former `/beam` and `/orbs` paths still open Libraries.dev, and their case paths resolve by the original variant. Use the current `/libraries-dev` paths for new links.
 - Generate internal links with `libraryHref()`. Use `libraryUrl()` for production links in the XML sitemap and case prompts.
 - Collection pages and the site map share a chapter card layout. Each source has its own columns. Cards are added in chapter order to the current shortest column. The layout uses one column when space is limited.
 

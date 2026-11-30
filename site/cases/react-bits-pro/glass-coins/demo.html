@@ -5,41 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Glass Coins · UI Lab</title>
   <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
   <main class="coins-demo">
-    <div class="coins-actions">
-      <button class="demo-trigger" id="reset" type="button" data-en="Reset settings">恢复默认</button>
-      <button class="demo-trigger" id="pause" type="button">暂停</button>
-    </div>
-    <button type="button" class="coins-stage" aria-label="触发硬币翻转波纹">
+    <button type="button" class="coins-stage" aria-label="触发硬币翻转波纹" data-label-en="Trigger a wave of coin flips">
       <canvas aria-hidden="true"></canvas>
       <span class="coins-unavailable" data-en="This preview requires WebGL." hidden>这个预览需要 WebGL。</span>
     </button>
-    <form class="coins-controls">
-      <label><span data-en="Pattern">排列</span>
-        <span class="select-control"><select id="pattern" name="pattern">
-          <option value="stream" data-en="Diagonal stream">斜向队列</option>
-          <option value="ring" data-en="Ring">圆环</option>
-          <option value="helix" data-en="Helix">螺旋</option>
-          <option value="wave" data-en="Wave">波浪</option>
-          <option value="grid" data-en="Grid">网格</option>
-          <option value="vortex" data-en="Vortex">漩涡</option>
-          <option value="float" data-en="Float">浮动</option>
-        </select></span>
-      </label>
-      <label><span data-en="Count">数量</span><input name="count" type="range" min="3" max="24" value="10"><output>10</output></label>
-      <label><span data-en="Size">尺寸</span><input name="size" type="range" min="50" max="150" step="5" value="100"><output>100%</output></label>
-      <label><span data-en="Thickness">厚度</span><input name="thickness" type="range" min="8" max="38" value="22"><output>22%</output></label>
-      <label><span data-en="Bevel">倒角</span><input name="bevel" type="range" min="4" max="32" value="16"><output>16%</output></label>
-      <label><span data-en="Speed">速度</span><input name="speed" type="range" min="-200" max="200" step="25" value="100"><output>100%</output></label>
-      <label><span data-en="Rock">摆幅</span><input name="rock" type="range" min="0" max="75" step="1" value="42"><output>42°</output></label>
-      <label><span data-en="Pulse">翻转波纹</span><input name="pulse" type="range" min="0" max="200" step="10" value="100"><output>100%</output></label>
-      <label><span data-en="Glow">光晕</span><input name="glow" type="range" min="0" max="200" step="10" value="100"><output>100%</output></label>
-      <label><span data-en="Glass color">玻璃色</span><input name="glass" type="color" value="#5227ff"></label>
-      <label><span data-en="Light color">高光色</span><input name="light" type="color" value="#ff9ffc"></label>
-    </form>
+    <div class="coins-actions">
+      <button class="demo-trigger" id="pause" type="button">暂停</button>
+    </div>
+    <details>
+      <summary data-en="Customize">自定义</summary>
+      <form class="coins-controls">
+        <button class="demo-trigger" id="reset" type="reset" data-en="Reset">重置</button>
+      </form>
+    </details>
   </main>
   <script type="module" src="demo.js"></script>
 </body>

@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Aceternity UI</title>
+  <link rel="stylesheet" href="../../app/styles.css">
+  <style>
+    body { margin: 0; --aceternity-height: max(600px, 100dvh); }
+  </style>
+</head>
+<body>
+  <main></main>
+  <script type="module">
+    import { previewFrame } from "./official-preview.js";
+    const slug = new URLSearchParams(location.search).get("demo") ?? "";
+    if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug)) {
+      document.title = `${slug} · Aceternity UI`;
+      document.querySelector("main").innerHTML = previewFrame(slug, document.title);
+    } else {
+      location.replace("/aceternity-ui");
+    }
+  </script>
+</body>
+</html>

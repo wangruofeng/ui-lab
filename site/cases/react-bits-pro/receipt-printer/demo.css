@@ -1,0 +1,18 @@
+.pro-stage { min-height: 350px; display: grid; place-items: center; background: #f4f3f0; padding: 16px; }
+.machine { width: min(100%, 320px); }
+.feed { height: 238px; overflow: hidden; display: flex; justify-content: center; align-items: flex-end; }
+.paper {
+  width: min(88%,280px); padding: 19px 18px 12px; color: #25252a; background: linear-gradient(175deg,#fcfbf8 78%,#d8d6d1);
+  border-top: 3px dotted #d2d0c9; box-shadow: 1px 3px 10px #2222; text-align: center;
+  font: 12px/1.4 ui-monospace, monospace; cursor: grab; user-select: none; touch-action: none;
+  transform: translateY(var(--pull, 0px));
+}
+.paper h2 { font: bold clamp(14px,4vw,19px)/1.2 ui-monospace,monospace; margin: 0; }
+.order { letter-spacing: .12em; margin: 5px 0 12px; }
+dl, .total { display: grid; grid-template-columns: 1fr auto; text-align: left; border-top: 1px dashed; padding-top: 6px; margin: 6px 0; }
+dd { margin: 0; text-align: right; }
+.barcode { height: 21px; width: 63%; margin: 8px auto 4px; }
+.paper footer { font: inherit; }
+.printer { position: relative; height: 65px; border-radius: 8px 8px 16px 16px; background: linear-gradient(#515158,#242429 28%,#26262b 85%,#151518); box-shadow: 0 9px 12px #21212128; }
+.printer::before { position: absolute; content: ''; height: 5px; background: #101012; border-radius: 10px; inset: 0 4% auto; }
+.printer i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #97dcab; right: 18px; top: 27px; }

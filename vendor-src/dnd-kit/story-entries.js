@@ -8,7 +8,6 @@ import * as horizontal from "./stories/react/Sortable/Horizontal/Horizontal.stor
 import * as grid from "./stories/react/Sortable/Grid/Grid.stories.tsx";
 import * as multiplelists from "./stories/react/Sortable/MultipleLists/MultipleLists.stories.tsx";
 import * as sortable from "./stories/react/Sortable/Sortable.stories.tsx";
-import * as csslayers from "./stories/react/Sortable/CSSLayers/CSSLayers.stories.tsx";
 import * as virtualized from "./stories/react/Sortable/Virtualized/Virtualized.stories.tsx";
 import * as transformed from "./stories/react/Sortable/Transformed/Transformed.stories.tsx";
 import * as iframe from "./stories/react/Sortable/Iframe/Iframe.stories.tsx";
@@ -34,7 +33,6 @@ export const stories = new Map([
   ["react-sortable-vertical-list--clone", [vertical.default, vertical.Clone]],
   ["react-sortable-vertical-list--custom-transition", [vertical.default, vertical.CustomTransition]],
   ["react-sortable-vertical-list--disabled-transition", [vertical.default, vertical.DisabledTransition]],
-  ["react-sortable-vertical-list--debug", [vertical.default, vertical.Debug]],
   ["react-sortable-vertical-list--nested-scroll", [vertical.default, vertical.NestedScroll]],
   ["react-sortable-vertical-list--auto-scroll-custom-speed", [vertical.default, vertical.AutoScrollCustomSpeed]],
   ["react-sortable-vertical-list--auto-scroll-disabled", [vertical.default, vertical.AutoScrollDisabled]],
@@ -43,14 +41,11 @@ export const stories = new Map([
   ["react-sortable-horizontal-list--variable-widths", [horizontal.default, horizontal.VariableWidths]],
   ["react-sortable-horizontal-list--right-to-left", [horizontal.default, horizontal.RightToLeft]],
   ["react-sortable-horizontal-list--clone", [horizontal.default, horizontal.Clone]],
-  ["react-sortable-horizontal-list--debug", [horizontal.default, horizontal.Debug]],
   ["react-sortable-horizontal-list--nested-scroll", [horizontal.default, horizontal.NestedScroll]],
   ["react-sortable-grid--drag-handle", [grid.default, grid.DragHandle]],
   ["react-sortable-grid--variable-sizes", [grid.default, grid.VariableSizes]],
   ["react-sortable-grid--clone", [grid.default, grid.Clone]],
-  ["react-sortable-grid--debug", [grid.default, grid.Debug]],
   ["react-sortable-multiple-lists--right-to-left", [multiplelists.default, multiplelists.RightToLeft]],
-  ["react-sortable-multiple-lists--debug", [multiplelists.default, multiplelists.Debug]],
   ["react-sortable-multiple-lists--example", [multiplelists.default, multiplelists.Example]],
   ["react-sortable-multiple-lists--hero", [multiplelists.default, multiplelists.Hero]],
   ["react-sortable-multiple-lists--scrollable", [multiplelists.default, multiplelists.Scrollable]],
@@ -58,7 +53,6 @@ export const stories = new Map([
   ["react-sortable-multiple-lists--vertical-setup", [multiplelists.default, multiplelists.VerticalSetup]],
   ["react-sortable-multiple-lists--vertical-scrollable", [multiplelists.default, multiplelists.VerticalScrollable]],
   ["react-sortable--conditional-state", [sortable.default, sortable.ConditionalState]],
-  ["react-sortable-css-layers--basic-setup", [csslayers.default, csslayers.BasicSetup]],
   ["react-sortable-virtualized--react-window", [virtualized.default, virtualized.ReactWindow]],
   ["react-sortable-virtualized--react-virtual", [virtualized.default, virtualized.ReactVirtual]],
   ["react-sortable-virtualized--react-tiny-virtual-list", [virtualized.default, virtualized.ReactTinyVirtualList]],

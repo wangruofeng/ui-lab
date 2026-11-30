@@ -9,8 +9,8 @@ const data = [
   { title: t("电池余量", "Battery charge"), value: "86%", fraction: .86 },
   { title: t("管道压力", "Line pressure"), value: "2.8 bar", fraction: .47 },
 ];
-const scales = { gauge: [135, 270], chrono: [90, 360], meter: [180, 180] };
-const ink = "#087b80";
+const scales = { gauge: [135, 270], chrono: [-90, 360], meter: [180, 180] };
+const intervals = { gauge: 100, chrono: 60, meter: 50 };
 const size = 220;
 const dials = data.map(({ title, value, fraction }) => {
   const button = document.createElement("button");
@@ -30,15 +30,18 @@ const dials = data.map(({ title, value, fraction }) => {
   label.textContent = title;
   button.append(canvas, readout, label);
   stage.append(button);
-  const dial = { ctx, fraction, frame: 0 };
+  const dial = { ctx, fraction, readout, value, frame: 0 };
   button.addEventListener("click", () => replay(dial));
   return dial;
 });
 
-function draw({ ctx }, fraction) {
+function draw(dial, fraction) {
+  const { ctx, value, readout } = dial;
+  const reading = parseFloat(value) * fraction / dial.fraction;
+  readout.textContent = value.replace(/[\d.]+/, reading.toFixed(value.includes(".") ? 1 : 0));
   const [start, sweep] = scales[variant.value];
   const center = size / 2;
-  const ticks = sweep / 5;
+  const ticks = intervals[variant.value];
   ctx.clearRect(0, 0, size, size);
   ctx.lineCap = "round";
   for (let tick = 0; tick <= ticks; tick++) {
@@ -46,9 +49,11 @@ function draw({ ctx }, fraction) {
     const angle = (start + tick / ticks * sweep) * Math.PI / 180;
     const x = Math.cos(angle);
     const y = Math.sin(angle);
-    const major = tick % 6 === 0;
+    const major = tick % (variant.value === "gauge" ? 10 : 5) === 0;
     const inner = major ? 79 : 87;
-    ctx.strokeStyle = tick / ticks <= fraction ? ink : "#9aadb9";
+    const position = tick / ticks;
+    const intensity = .45 + .55 * position / Math.max(fraction, .001);
+    ctx.strokeStyle = position <= fraction ? `rgba(82,39,255,${intensity})` : "#dcdcdf";
     ctx.lineWidth = major ? 1.6 : 1;
     ctx.beginPath();
     ctx.moveTo(center + x * inner, center + y * inner);
@@ -72,10 +77,10 @@ function replay(dial, delay = 0) {
   }
   const startTime = performance.now() + delay;
   function animate(now) {
-    const progress = Math.max(0, Math.min(1, (now - startTime) / 1000));
-    const remaining = progress - 1;
-    const eased = 1 + 1.48 * remaining ** 3 + .48 * remaining ** 2;
-    const ticks = scales[variant.value][1] / 5;
+    const progress = Math.max(0, Math.min(1, (now - startTime) / 1600));
+    const phase = progress * 9;
+    const eased = 1 - Math.exp(-phase * .7) * (Math.cos(phase) + .7 * Math.sin(phase));
+    const ticks = intervals[variant.value];
     const value = progress === 1 ? dial.fraction : dial.fraction * eased;
     const position = motion.value === "tick" && progress < 1 ? Math.floor(value * ticks) / ticks : value;
     draw(dial, position);
@@ -86,7 +91,7 @@ function replay(dial, delay = 0) {
 }
 
 function replayAll() {
-  dials.forEach((dial, index) => replay(dial, index * 135));
+  dials.forEach((dial, index) => replay(dial, index * 140));
 }
 
 for (const select of [variant, motion]) select.addEventListener("change", replayAll);

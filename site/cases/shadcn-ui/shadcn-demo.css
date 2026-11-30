@@ -11,8 +11,18 @@
   height: 490px;
 }
 
-@media (max-width: 600px) {
-  .sc-official-frame[data-case="date-picker"] {
-    min-height: 650px;
-  }
+/* Use the iframe's available width, matching the embedded calendar breakpoint. */
+@container (width < 768px) {
+  .sc-official-frame[data-case="date-picker"] { min-height: 682px; }
+}
+@container (max-width: 460px) {
+  .sc-official-frame[data-case="questionnaire"] { min-height: 520px; }
+}
+@container (max-width: 365px) {
+  .sc-official-frame[data-case="code-block"] { min-height: 412px; }
+  .sc-official-frame[data-case="trace"] { min-height: 536px; }
+}
+@container (max-width: 320px) {
+  .sc-official-frame[data-case="code-block"] { min-height: 462px; }
+  .sc-official-frame[data-case="trace"] { min-height: 560px; }
 }

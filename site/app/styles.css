@@ -465,7 +465,38 @@ h1 {
   border-block-start: 0;
 }
 
+/* The official preview fixes its navigation and chat launcher to its own viewport. */
+.aceternity-stage {
+  height: var(--aceternity-height, 600px);
+  container-type: inline-size;
+  overflow: auto;
+}
+.aceternity-viewport {
+  --footer-space: 104px;
+  height: 100%;
+  overflow: clip;
+}
+.aceternity-viewport[data-layout="block"] { --footer-space: 80px; }
+.aceternity-viewport > iframe {
+  display: block;
+  width: 100%;
+  height: calc(100% + var(--footer-space));
+  border: 0;
+}
+/* On narrow screens these official team grids end close to the page edge.
+   Scroll the whole grid in the host so the last row stays above the chat area. */
+@container (width < 768px) {
+  [data-preview="team-section-with-scales"] { min-height: calc(700px + 600cqw); }
+  [data-preview="team-section-with-light-background"] { min-height: calc(1940px + 760cqw); }
+  [data-preview="team-section-with-small-avatars"] { min-height: max(860px, calc(1470px - 135cqw)); }
+  [data-preview="team-section-with-timeline-cards"] { min-height: max(1510px, calc(2750px - 240cqw)); }
+  [data-preview="about-us-section-with-cards"] { min-height: 1040px; }
+}
+
 .gsap-play-hint {
+  display: grid;
+  place-items: center;
+  margin: 0;
   padding: 2rem var(--page-gutter);
   text-align: center;
 }
@@ -620,6 +651,17 @@ h1 {
   justify-content: flex-end;
   gap: 8px;
   margin-inline-start: auto;
+}
+.demo-actions > .select-control > select {
+  max-width: 100%;
+  min-height: 32px;
+  padding-inline-start: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface, white);
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
 }
 .source-reference {
   display: inline-flex;

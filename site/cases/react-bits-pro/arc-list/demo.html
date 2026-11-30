@@ -9,18 +9,15 @@
   <link rel="stylesheet" href="demo.css">
 </head>
 <body>
-  <main class="pro-demo">
-    <div class="pro-controls">
-      <button type="button" class="demo-trigger" id="previous" data-en="Previous">上一项</button>
-      <button type="button" class="demo-trigger" id="next" data-en="Next">下一项</button>
-    </div>
-    <section class="pro-stage arc-stage" aria-label="弧形路线列表" data-label-en="Curved route list">
-      <figure class="arc-preview">
-        <img id="image" src="../../../assets/source-art/carousel/valley-trail.webp" alt="">
-        <figcaption id="caption"></figcaption>
-      </figure>
-      <div id="routes" class="arc-routes"></div>
+  <main>
+    <section class="arc-stage" aria-label="建筑作品" data-label-en="Architecture gallery">
+      <div class="preview"></div>
+      <div class="titles" role="listbox" tabindex="0" aria-label="选择作品" data-label-en="Choose an artwork"></div>
     </section>
+    <details>
+      <summary data-en="Customize">自定义</summary>
+      <form><button type="reset" class="demo-trigger" data-en="Reset">重置</button></form>
+    </details>
   </main>
   <script type="module" src="demo.js"></script>
 </body>

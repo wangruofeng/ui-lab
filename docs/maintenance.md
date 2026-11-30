@@ -19,7 +19,7 @@
 
 ## 构建与部署
 
-运行 `npm run build` 校验英文文案、许可索引的本地链接、官方参考条目和 GSAP 案例清单，生成首页加载占位及 XML 站点地图，并将发布文件复制到 `dist/`。随后运行 `npm run preview`，访问 <http://127.0.0.1:4323/> 预览构建产物。
+运行 `npm run build` 校验英文文案、许可索引的本地链接、官方参考条目和 GSAP 案例清单，并逐项检查 Transitions.dev 的演示标记（须包含本地舞台，不得含 iframe 或指向站外的 src 属性），生成首页加载占位及 XML 站点地图，并将发布文件复制到 `dist/`。随后运行 `npm run preview`，访问 <http://127.0.0.1:4323/> 预览构建产物。
 
 Cloudflare Pages 从 GitHub 的 `main` 分支拉取代码，运行 `npm run build`，并发布 `dist/`。在 Pages 的部署记录中对照 GitHub 提交 SHA，即可确认生产站点使用的版本。来源和案例路径依赖 Cloudflare Pages 的默认单页应用回退，由根目录的 `index.html` 处理。
 
@@ -27,13 +27,15 @@ Cloudflare Pages 从 GitHub 的 `main` 分支拉取代码，运行 `npm run buil
 
 ## 添加参考来源
 
-先阅读 [UI Lab 案例收录技能](../skills/ui-lab-case-curation/SKILL.md)，再在 `site/app/library.js` 的 `originalCollections` 中登记来源，设置独立 ID、来源链接、介绍和章节。`collections` 按当前语言提供目录。案例 ID 在来源内唯一，可用 `criterion` 声明提示词验收条件。演示可复用 `site/app/scenes.js` 的现有模板，也可按需增加渲染器。
+收录前先写出读者能在界面上完成的操作，或能直接比较的设计效果。跳过以演示 API 调用、对比参数或查看调试信息为主要目的的条目，即使示例使用了菜单或按钮。
+
+先阅读 [UI Lab 案例收录技能](../.agents/skills/ui-lab-add/SKILL.md)，再在 `site/app/library.js` 的 `originalCollections` 中登记来源，设置独立 ID、来源链接、介绍和章节。`collections` 按当前语言提供目录。案例 ID 在来源内唯一，可用 `criterion` 声明提示词验收条件。演示可复用 `site/app/scenes.js` 的现有模板，也可按需增加渲染器。
 
 ## 路由与目录
 
 桌面左侧案例目录的章节标题和案例项悬停时使用同一浅灰背景色。当前案例也使用这个背景色，文字沿用普通案例项的颜色和字重。
 
-- 来源页使用 `/来源`，案例页使用 `/来源/案例`，站内地图使用 `/sitemap`。旧的片段路由已退役。
+- 来源页使用 `/来源`，案例页使用 `/来源/案例`，站内地图使用 `/sitemap`。旧的片段路由已退役。合并前的 `/beam` 和 `/orbs` 路径仍能打开 Libraries.dev 目录，旧案例地址按原变体匹配。新增链接使用 `/libraries-dev` 下的现行地址。
 - 站内链接通过 `libraryHref()` 生成。XML 站点地图和案例提示词通过 `libraryUrl()` 生成指向正式域名的链接。
 - 案例首页与站内地图共用章节卡片布局。每个来源独立分栏，按章节顺序将卡片放入当前最短的列。宽度不足时显示为单列。
 

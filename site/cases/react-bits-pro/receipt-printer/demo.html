@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Receipt Printer · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls">
+      <label><input id="auto" type="checkbox" checked><span data-en="Autoplay">自动播放</span></label>
+      <button class="demo-trigger" id="tear" data-en="Tear receipt">撕下小票</button>
+    </div>
+    <section class="pro-stage">
+      <div class="machine">
+        <div class="feed"><article class="paper">
+          <h2>NORTHSIDE COFFEE</h2>
+          <p class="order">ORDER #<b>4821</b></p>
+          <dl><dt>Flat white</dt><dd>$4.50</dd><dt>Butter croissant</dt><dd>$3.75</dd><dt>Tax</dt><dd>$0.73</dd></dl>
+          <p class="total">TOTAL <strong>$8.98</strong></p>
+          <div class="barcode" aria-hidden="true"></div>
+          <footer>Thank you. See you tomorrow.</footer>
+        </article></div>
+        <div class="printer"><i></i></div>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

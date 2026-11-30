@@ -26,6 +26,7 @@ import { connectStageshowDemo, renderStageshowDemo } from "../cases/stageshow/st
 import { lucideDemo } from "../cases/lucide/demo.js";
 
 import { animeDemo } from "../cases/animejs/demo.js";
+import { aceternityDemo } from "../cases/aceternity-ui/official-preview.js";
 import { gsapDemo } from "../cases/gsap/demo.js";
 
 const interactiveDemos = {
@@ -34,6 +35,7 @@ const interactiveDemos = {
       return `<iframe class="sc-official-frame" height="440" title="Motion · ${item.title}" src="./demos/motion/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
     },
   },
+  "aceternity-ui": aceternityDemo,
   animejs: animeDemo,
   gsap: gsapDemo,
   lucide: lucideDemo,
@@ -45,12 +47,14 @@ const interactiveDemos = {
   },
   "embedded-case": {
     render(source) {
-      return `<iframe class="embedded-case-frame" title="${t("交互演示", "Interactive demo")}" data-src="./cases/${source}/demo.html${english ? "?lang=en" : ""}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+      return `<iframe class="embedded-case-frame" aria-busy="true" data-case="${source}" title="${t("交互演示", "Interactive demo")}" data-src="./cases/${source}/demo.html${english ? "?lang=en" : ""}" sandbox="allow-scripts allow-same-origin"></iframe>`;
     },
     connect(section) {
       const frame = section.querySelector("iframe");
       frame.addEventListener("load", () => {
-        const body = frame.contentDocument.body;
+        frame.removeAttribute("aria-busy");
+        const body = frame.contentDocument?.body;
+        if (!body) return;
         const observer = new ResizeObserver(() => {
           const height = Math.ceil(body.getBoundingClientRect().height);
           if (height > 0) frame.height = String(height);

@@ -1,9 +1,10 @@
 import { t } from "../../app/locale.js";
+import { previewHeight } from "./preview-size.js";
 
 export function renderStageshowDemo(variant) {
   return `<div class="stageshow-preview" data-state="loading">
     <iframe class="stageshow-frame" data-src="./demos/stageshow-demo/?example=${encodeURIComponent(variant)}"
-      title="Stageshow · ${variant}" height="460" sandbox="allow-scripts allow-same-origin" inert></iframe>
+      title="Stageshow · ${variant}" sandbox="allow-scripts allow-same-origin" inert></iframe>
     <div class="stageshow-placeholder">
       <div class="stageshow-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
       <p class="stageshow-status" role="status">${t("正在加载演示…", "Loading demo…")}</p>
@@ -12,28 +13,35 @@ export function renderStageshowDemo(variant) {
   </div>`;
 }
 
-export function connectStageshowDemo(section) {
+export function connectStageshowDemo(section, variant) {
   const preview = section.querySelector(".stageshow-preview");
   const frame = preview.querySelector("iframe");
   const placeholder = preview.querySelector(".stageshow-placeholder");
   const status = preview.querySelector(".stageshow-status");
   const retry = preview.querySelector("button");
-  let observer;
+  let viewer;
   let timeout;
 
+  function sizeFrame() {
+    if (!frame.isConnected) {
+      observer.disconnect();
+      return;
+    }
+    const width = preview.clientWidth;
+    if (!width) return;
+    const height = preview.dataset.state === "ready" && viewer
+      ? Math.ceil(viewer.getBoundingClientRect().height)
+      : previewHeight(variant, width);
+    if (height && frame.height !== String(height)) frame.height = String(height);
+  }
+
+  const observer = new ResizeObserver(sizeFrame);
+  observer.observe(preview);
   frame.addEventListener("load", () => {
-    observer?.disconnect();
-    const viewer = frame.contentDocument?.body;
-    if (!viewer) return;
-    observer = new ResizeObserver(() => {
-      if (!frame.isConnected) {
-        observer.disconnect();
-        return;
-      }
-      const height = Math.ceil(viewer.getBoundingClientRect().height);
-      if (height) frame.height = String(height);
-    });
-    observer.observe(viewer);
+    if (viewer) observer.unobserve(viewer);
+    viewer = frame.contentDocument?.body;
+    if (viewer) observer.observe(viewer);
+    sizeFrame();
   });
 
   function finish(state) {
@@ -42,6 +50,7 @@ export function connectStageshowDemo(section) {
     if (!frame.isConnected) return;
 
     preview.dataset.state = state;
+    sizeFrame();
     frame.inert = state !== "ready";
     retry.hidden = state !== "error";
     placeholder.inert = state === "ready";
@@ -60,6 +69,7 @@ export function connectStageshowDemo(section) {
     retry.hidden = true;
     window.addEventListener("message", receive);
     timeout = setTimeout(() => finish("error"), 20000);
+    sizeFrame();
     frame.src = frame.dataset.src;
   }
 

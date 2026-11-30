@@ -1,115 +1,198 @@
 import { t } from "../demo-locale.js";
+import { setupControls } from "./settings.js";
 
-const assetPath = "../../../assets/";
-const spreads = [
-  [t("山谷入口", "Into the valley"), t("沿草坡间的小径进入谷地。", "Follow the path between the grassy slopes."), "source-art/carousel/valley-trail.webp"],
-  [t("河畔停留", "By the river"), t("从浅水边绕到河流转弯处。", "Follow the shallows to the bend in the river."), "source-art/carousel/riverside-camp.webp"],
-  [t("高地环线", "Across the highland"), t("在开阔处沿环线折返。", "Take the loop back across the open highlands."), "source-art/carousel/highland-loop.webp"],
-  [t("山脊眺望", "Over the ridge"), t("登上山脊，远处的峰线逐渐展开。", "Climb the ridge for a view of the distant summits."), "mountains.jpg"],
+// Front and back photographs in the order used by the public Page Flip preview.
+const photos = [
+  ["atrium", "仰望雾中的玻璃塔楼", "Glass towers disappearing into fog"],
+  ["tower", "暮色中的办公楼", "Office towers at dusk"],
+  ["facade", "白色几何建筑外墙", "Angular white facade"],
+  ["windows", "挑出的白色窗格", "Projecting white window bays"],
+  ["terraces", "弯曲楼层之间的天空", "Sky between curved terraces"],
+  ["arches", "树旁的白色庭院住宅", "White courtyard house beside a tree"],
+  ["canopy", "玻璃幕墙下的行人", "Pedestrians beneath a glass facade"],
+  ["stairwell", "层层升高的摩天楼", "Stepped skyscraper seen from below"],
+  ["roofline", "夜色中的城市高架", "City highway at night"],
+  ["house", "泳池旁的现代住宅", "Modern house beside a pool"],
 ];
-const book = document.querySelector(".book");
-const left = document.querySelector("#left");
-const right = document.querySelector("#right img");
-const leaf = document.querySelector(".leaf");
-const front = leaf.querySelector(".front");
-const back = leaf.querySelector(".back");
-const previous = document.querySelector("#previous");
-const next = document.querySelector("#next");
-const pageNumber = document.querySelector("#page-number");
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
-let index = 0;
-let turn;
-
-function setCopy(panel, position) {
-  panel.querySelector("span").textContent = String(position + 1).padStart(2, "0");
-  panel.querySelector("h2").textContent = spreads[position][0];
-  panel.querySelector("p").textContent = spreads[position][1];
+const curves = {
+  easeInOut: "ease-in-out",
+  easeOut: "ease-out",
+  circOut: "cubic-bezier(.075,.82,.165,1)",
+  backOut: "cubic-bezier(.34,1.56,.64,1)",
+};
+const stage = document.querySelector(".book-stage");
+const book = stage.querySelector(".book");
+const model = stage.querySelector(".model");
+const status = stage.querySelector("output");
+const reduced = matchMedia("(prefers-reduced-motion: reduce)");
+const leaves = [];
+for (let i = 0; i < photos.length; i += 2) {
+  const leaf = document.createElement("button");
+  leaf.type = "button";
+  leaf.className = "leaf";
+  for (const [face, [name, zh, en]] of photos.slice(i, i + 2).entries()) {
+    const image = new Image();
+    image.className = face === 0 ? "front" : "back";
+    image.src = "photos/" + name + ".webp";
+    image.alt = t(zh, en);
+    image.draggable = false;
+    leaf.append(image);
+  }
+  leaves.push(leaf);
+  book.append(leaf);
 }
 
-function setPhoto(photo, position) {
-  photo.src = assetPath + spreads[position][2];
-  photo.alt = spreads[position][0];
-}
+let settings;
+let turned = 0;
+let peeked = -1;
+let drag = null;
+let hoverReadyAt = 0;
+let closeTimers = [];
+let scale = 1;
 
-function setFace(face, position, isPhoto) {
-  const copy = face.querySelector(".page-copy");
-  const photo = face.querySelector("img");
-  copy.hidden = isPhoto;
-  photo.hidden = !isPhoto;
-  if (isPhoto) setPhoto(photo, position);
-  else setCopy(copy, position);
+function fitBook() {
+  const { width, height, shift } = settings;
+  // Leave room on either side of the spine, including with a custom shift.
+  const halfSpread = Math.max(1.5 * width - shift, width / 2 + shift);
+  scale = Math.min(1, (stage.clientWidth - 24) / (2 * halfSpread), (stage.clientHeight - 16) / height);
+  model.style.setProperty("--scale", scale);
 }
 
 function render() {
-  setCopy(left, index);
-  setPhoto(right, index);
-  pageNumber.value = `${index + 1} / ${spreads.length}`;
-  previous.disabled = index === 0;
-  next.disabled = index === spreads.length - 1;
+  book.style.setProperty("--offset", (turned ? settings.shift : 0) + "px");
+  leaves.forEach((leaf, i) => {
+    const open = i < turned;
+    const active = i === turned || i === turned - 1;
+    const angle = open ? settings.angle : i === peeked ? settings.peek : 0;
+    leaf.style.setProperty("--angle", -angle + "deg");
+    leaf.classList.toggle("turned", open);
+    leaf.style.zIndex = open ? leaves.length + i + 1 : leaves.length - i;
+    leaf.disabled = !active || !settings.interactive;
+    leaf.setAttribute("aria-label", (open ? t("向前翻回", "Turn back") : t("向后翻开", "Turn forward")) + " · " + leaf.children[open ? 1 : 0].alt);
+  });
+  status.value = turned === 0 ? t("封面", "Front cover") : turned === leaves.length ? t("封底", "Back cover") :
+    t("第 " + turned * 2 + "–" + (turned * 2 + 1) + " 页", "Pages " + turned * 2 + "–" + (turned * 2 + 1));
 }
 
-function openTurn(direction) {
-  if (turn || !spreads[index + direction]) return false;
-  turn = { direction, angle: 0 };
-  leaf.dataset.direction = direction;
-  leaf.style.transform = "rotateY(0deg)";
-  const forward = direction === 1;
-  setFace(front, index, forward);
-  setFace(back, index + direction, !forward);
-  leaf.hidden = false;
-  if (forward) setPhoto(right, index + direction);
-  else setCopy(left, index + direction);
-  return true;
+function stopClosing() {
+  closeTimers.forEach(clearTimeout);
+  closeTimers = [];
 }
 
-async function finish(complete) {
-  const { direction, angle } = turn;
-  turn.pointer = undefined;
-  const target = complete ? -direction * 180 : 0;
-  if (!reducedMotion.matches && angle !== target) {
-    await leaf.animate([
-      { transform: `rotateY(${angle}deg)` },
-      { transform: `rotateY(${target}deg)` },
-    ], { duration: 220 + Math.abs(target - angle) * 1.2, easing: "cubic-bezier(.22,.75,.23,1)", fill: "forwards" }).finished;
-    for (const animation of leaf.getAnimations()) animation.cancel();
-  }
-  if (complete) index += direction;
-  leaf.hidden = true;
-  turn = undefined;
+function moveTo(position) {
+  turned = Math.max(0, Math.min(leaves.length, position));
+  peeked = -1;
   render();
 }
 
-function flip(direction) {
-  if (openTurn(direction)) finish(true);
+function clearDrag() {
+  if (!drag) return;
+  const { leaf, pointer } = drag;
+  drag = null;
+  book.classList.remove("dragging");
+  leaf.classList.remove("dragging");
+  if (leaf.hasPointerCapture(pointer)) leaf.releasePointerCapture(pointer);
 }
 
-previous.addEventListener("click", () => flip(-1));
-next.addEventListener("click", () => flip(1));
-book.addEventListener("keydown", event => {
-  const direction = { ArrowLeft: -1, ArrowRight: 1 }[event.key];
-  if (!direction) return;
-  event.preventDefault();
-  flip(direction);
+setupControls((values, reset) => {
+  stopClosing();
+  clearDrag();
+  settings = values;
+  if (reset) turned = 0;
+  peeked = -1;
+  for (const name of ["width", "height", "radius", "perspective"]) model.style.setProperty("--" + name, values[name] + "px");
+  model.style.setProperty("--duration", values.duration + "s");
+  model.style.setProperty("--ease", curves[values.ease]);
+  model.style.setProperty("--shadow", values.shadow);
+  model.style.setProperty("--paper", values.paper);
+  fitBook();
+  render();
 });
-book.addEventListener("pointerdown", event => {
-  if (!event.isPrimary || event.button !== 0) return;
-  const rect = book.getBoundingClientRect();
-  const direction = event.clientX >= rect.left + rect.width / 2 ? 1 : -1;
-  if (!openTurn(direction)) return;
-  turn.start = event.clientX;
-  turn.pointer = event.pointerId;
-  book.setPointerCapture(event.pointerId);
-});
-book.addEventListener("pointermove", event => {
-  if (event.pointerId !== turn?.pointer) return;
-  const travel = (turn.start - event.clientX) * turn.direction;
-  const progress = Math.max(0, Math.min(.98, travel / (book.clientWidth * .65)));
-  turn.angle = -turn.direction * 180 * progress;
-  if (!reducedMotion.matches) leaf.style.transform = `rotateY(${turn.angle}deg)`;
-});
-for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) {
-  book.addEventListener(type, event => {
-    if (event.pointerId === turn?.pointer) finish(type === "pointerup" && Math.abs(turn.angle) >= 44);
-  });
+new ResizeObserver(fitBook).observe(stage);
+
+function leafIndex(target) {
+  return leaves.indexOf(target.closest(".leaf:enabled"));
 }
-render();
+
+book.addEventListener("pointerdown", event => {
+  const i = leafIndex(event.target);
+  if (!event.isPrimary || event.button !== 0 || i < 0 || drag) return;
+  if (settings.trigger === "hover" && event.pointerType === "mouse") return;
+  stopClosing();
+  const leaf = leaves[i];
+  drag = { pointer: event.pointerId, leaf, start: event.clientX, direction: i < turned ? -1 : 1, moved: false, progress: 0 };
+  leaf.setPointerCapture(event.pointerId);
+});
+
+stage.addEventListener("pointermove", event => {
+  if (!settings.interactive || !event.isPrimary) return;
+  if (drag) {
+    if (drag.pointer !== event.pointerId) return;
+    const travel = (drag.start - event.clientX) * drag.direction;
+    if (!drag.moved && Math.abs(travel) < 5) return;
+    drag.moved = true;
+    drag.progress = Math.max(0, Math.min(1, travel / (scale * settings.width)));
+    const fraction = drag.direction === 1 ? drag.progress : 1 - drag.progress;
+    book.classList.add("dragging");
+    drag.leaf.classList.add("dragging");
+    drag.leaf.style.zIndex = leaves.length * 2 + 1;
+    if (!reduced.matches) {
+      drag.leaf.style.setProperty("--angle", -settings.angle * fraction + "deg");
+      if (turned === 0 || (turned === 1 && drag.direction === -1)) {
+        book.style.setProperty("--offset", settings.shift * fraction + "px");
+      }
+    }
+    return;
+  }
+  if (event.pointerType !== "mouse") return;
+  const i = leafIndex(event.target);
+  if (settings.trigger === "hover" && i >= 0 && performance.now() >= hoverReadyAt) {
+    stopClosing();
+    moveTo(i < turned ? i : i + 1);
+    hoverReadyAt = performance.now() + settings.duration * 1000;
+  } else if (settings.trigger === "click") {
+    const nextPeek = i === turned ? i : -1;
+    if (nextPeek !== peeked) {
+      peeked = nextPeek;
+      render();
+    }
+  }
+});
+
+function endDrag(event) {
+  if (event.pointerId !== drag?.pointer) return;
+  const advance = event.type === "pointerup" && (!drag.moved || drag.progress >= .28);
+  const direction = drag.direction;
+  clearDrag();
+  moveTo(turned + (advance ? direction : 0));
+}
+for (const type of ["pointerup", "pointercancel", "lostpointercapture"]) book.addEventListener(type, endDrag);
+
+book.addEventListener("click", event => {
+  // Pointer gestures finish on release. Native key and assistive clicks arrive here.
+  const i = leafIndex(event.target);
+  if (event.detail === 0 && i >= 0 && !drag) {
+    stopClosing();
+    moveTo(i < turned ? i : i + 1);
+  }
+});
+book.addEventListener("keydown", event => {
+  if (drag || !settings.interactive) return;
+  const destination = { ArrowLeft: turned - 1, ArrowRight: turned + 1, Home: 0, End: leaves.length }[event.key];
+  if (destination === undefined) return;
+  event.preventDefault();
+  stopClosing();
+  moveTo(destination);
+  leaves[Math.min(turned, leaves.length - 1)].focus({ preventScroll: true });
+});
+stage.addEventListener("pointerleave", event => {
+  if (drag || event.pointerType !== "mouse") return;
+  peeked = -1;
+  render();
+  if (!settings.closeOnLeave || !settings.interactive || !turned) return;
+  stopClosing();
+  if (reduced.matches || settings.stagger === 0) return moveTo(0);
+  for (let i = turned - 1; i >= 0; i--) {
+    closeTimers.push(setTimeout(() => moveTo(i), (turned - 1 - i) * settings.stagger * 1000));
+  }
+});

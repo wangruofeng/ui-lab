@@ -6,6 +6,7 @@ const mode = document.querySelector("#mode");
 const width = document.querySelector("#width");
 const clear = document.querySelector("#clear");
 const replay = document.querySelector("#replay");
+const hint = document.querySelector(".signature-hint");
 const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const sample = [
   [[105, 228], [147, 198], [187, 125], [204, 93], [202, 124], [182, 175], [162, 216], [181, 227],
@@ -20,14 +21,9 @@ let start;
 let frame;
 
 function draw(strokesToPaint, until = Infinity) {
+  hint.hidden = mode.value !== "sign" || strokes.length > 0;
   ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.strokeStyle = "#b4a89e";
-  ctx.lineWidth = 1;
-  ctx.beginPath();
-  ctx.moveTo(65, 256);
-  ctx.lineTo(canvas.width - 65, 256);
-  ctx.stroke();
-  ctx.strokeStyle = ctx.fillStyle = "#263c66";
+  ctx.strokeStyle = ctx.fillStyle = "#1b2a4e";
   ctx.lineCap = ctx.lineJoin = "round";
   for (const stroke of strokesToPaint) {
     const first = stroke[0];

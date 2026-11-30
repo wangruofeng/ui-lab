@@ -1,5 +1,5 @@
 import { motionCopyEn } from "../cases/motion/copy-en.js";
-import { additionalEnglish as gsapEnglish } from "../cases/gsap/catalog.js";
+import { gsapEnglish } from "../cases/gsap/catalog.js";
 
 import {englishStoryCopy} from "../cases/dnd-kit/story-catalog.js";
 function motion(scene, tip, additionalChecks, before = "") {
@@ -14,6 +14,21 @@ function motion(scene, tip, additionalChecks, before = "") {
 export const caseCopyExamplesEn = {
   motion: motionCopyEn,
   "libraries-dev": {
+    gooey: {
+      title: "Gooey · Merging and separating buttons",
+      tip: "Open the plus menu, then drag the slider and the project card to see how their outlines deform.",
+      criterion: "Adjust blur and contrast to compare the bridge between separating buttons. Switch to Melt and drag the two photos together and apart.",
+    },
+    image: {
+      title: "Image generation · From pixels to a photograph",
+      tip: "Press Play, then Reveal image to watch the current preset resolve into a photograph. Select Regenerate to run the loading effect again.",
+      criterion: "Try Organic, Mechanic and Gradient Sweep and adjust Strength to compare their textures. Reveal a photo, then try hiding and regenerating it.",
+    },
+    metal: {
+      title: "Liquid metal · Cursor-responsive ring",
+      tip: "Select Play and keep the pointer outside the round button to watch the highlight travel around its edge. Approach the button from different directions.",
+      criterion: "Compare the ring before and after moving the pointer over it. Follow the dent as it tracks the pointer and look for the button’s reflected color on nearby text.",
+    },
     "voice-ring": {
       title: "Voice Ring · Color and mono",
       tip: "Use the demo voice to compare Ring and Mono, then switch between Idle, Listening, Speaking and Processing. You can also enable your microphone to drive the effect.",
@@ -96,6 +111,41 @@ export const caseCopyExamplesEn = {
     },
   },
   "react-bits-pro": {
+    "cipher-reveal": {
+      title: "Cipher Reveal · Decode a scrambled headline",
+      tip: "Watch the headline resolve from left to right, then sweep over it to scramble nearby letters.",
+      criterion: "Replay from right to left. The last character should settle first while the rest keep their positions.",
+    },
+    "3d-letter-swap": {
+      title: "3D Letter Swap · Flip letters on hover",
+      tip: "Move onto the text and off again to see the two faces of each letter trade places.",
+      criterion: "Start from the last letter, change flip direction and replay. Edit the text and repeat.",
+    },
+    "blur-highlight": {
+      title: "Blur Highlight · Focus a paragraph and highlight phrases",
+      tip: "Replay the entrance to see the paragraph sharpen and four phrases gain a highlight.",
+      criterion: "Change direction and increase the highlight delay. Check which edge the color starts from.",
+    },
+    "receipt-printer": {
+      title: "Receipt Printer · Tear off a thermal receipt",
+      tip: "Wait for the receipt to feed out. Turn off autoplay and compare a short tug with a full upward pull.",
+      criterion: "A short tug returns the paper to its slot. Pull farther or activate Tear receipt and check that the next order number increases by one.",
+    },
+    "keycaps": {
+      title: "Keycaps · Spring-loaded mechanical keys",
+      tip: "Compare typing, wave and chord sequences. Hover over the board to pause and press a key yourself.",
+      criterion: "In Combo, watch the keys accumulate and release together. Focus a key and press S to see the matching cap travel and return.",
+    },
+    "comparison-slider": {
+      "title": "Comparison Slider \u00b7 Slide to compare tones",
+      "tip": "Drag the divider across the apartment balconies to compare color and monochrome.",
+      "criterion": "Drag to either end, then fine-tune with the arrow keys. The balcony edges should stay aligned."
+    },
+    "hover-preview": {
+      "title": "Hover Preview · Reveal logos on hover",
+      "tip": "Hover over React, TypeScript or Motion, then move across the word to see its logo follow and tilt.",
+      "criterion": "Hover over each keyword to see its logo. Set Image position to Below and Max rotation to 0°. Move across the word again and check that the logo follows below it without tilting."
+    },
     "text-morph": {
       title: "Text Morph · Slide shared letters into place",
       tip: "Switch between Imagine, Create and Launch. Watch the shared letters glide into place, then compare how the other letters enter and leave in Liquid and Blur.",
@@ -103,13 +153,13 @@ export const caseCopyExamplesEn = {
     },
     "glass-coins": {
       title: "Glass Coins · Looping glass coin flips",
-      tip: "Switch among seven coin arrangements. Watch how the tinted faces and glowing rims come into view as the coins flip. Click the preview to send a wave of flips outward, then select Pause to hold the frame.",
-      criterion: "Switch among all seven patterns and watch the coins move in a stream, ring, helix or wave, flip in place on a grid, spiral outward from the center or drift independently. Click the demo to see the flips spread from the click. Pause to check that the coins hold still, then resume playback.",
+      tip: "Follow the purple stream from back to front. Watch the two bright rims appear as a coin turns edge-on. Open Customize and compare the ice-blue Helix with the amber Vortex.",
+      criterion: "Switch among Helix, Grid and Vortex and check that the count, colors and motion change together. Change only Pattern to keep the material. Pause and adjust Bevel and Light angle to inspect the rims. Resume playback and click a coin to send a wave of flips through the scene.",
     },
     "arc-list": {
       title: "Arc List · Browse images along a curve",
-      tip: "Drag the route list or use the arrow keys. Titles move along the curve and the centered route updates the image and caption. On narrow screens, swipe left or right.",
-      criterion: "Select a title, scroll the list or use the arrow keys to change routes. Check that the selected title returns to the center and that its image and caption update together. Browse past either end to wrap around. On narrow screens, swipe the list horizontally and scroll the page vertically.",
+      tip: "Drag a title slowly to blend two architectural photographs. Move the pointer away and watch the active title fill with purple before the gallery advances.",
+      criterion: "Click or scroll to a work. Check that its title settles at the arrow and its photograph and artist credit match. Compare Arc’s blur with Editorial’s fade, then switch to Index for titles alone. On narrow screens, swipe titles sideways and scroll the page vertically.",
     },
     "instrument-dial": {
       title: "Instrument Dial · Compare a sweep and stepped ticks",
@@ -128,18 +178,18 @@ export const caseCopyExamplesEn = {
     },
     "waveform-player": {
       title: "Waveform Player · Seek through an audio waveform",
-      tip: "Play a locally generated audio sample and seek by dragging over the waveform or using the arrow keys. Watch the time and played area stay in sync.",
-      criterion: "Play the track and seek into the middle. Check that the audio position, time and playhead agree. Pause, change the speed and resume from the current position.",
+      tip: "Play Golden Hour. Hover over the waveform to preview a time, then click or drag to seek. Open Customize to try the podcast and inline players.",
+      criterion: "Drag to the middle of the track, then use the arrow keys to skip five seconds. Switch to Podcast, hover to see chapter names, and cycle the speed chip through 1×, 1.5× and 2×.",
     },
     "scratch-card": {
       title: "Scratch Card · Reveal a code at a scratch threshold",
-      tip: "Drag to remove the coating and watch the scratched percentage. The remaining coating fades once you reach the chosen threshold.",
-      criterion: "Try a low and a high threshold and check that each reveals at the selected percentage. Reset the card to restore the coating and progress. Press Space to reveal with a keyboard.",
+      tip: "Move the pointer to tilt the light on the foil, then drag to scratch. By default the remaining foil breaks away at 60%. Click the revealed coupon code to copy it.",
+      criterion: "Trace the same patch twice, then scratch fresh foil until the reward appears. Compare Crumble and Fade. Reset the card, press Space to reveal it, then copy the code with the keyboard.",
     },
     "page-flip": {
       title: "Page Flip · Drag a page across the spine",
-      tip: "Drag from the outside edge toward the spine. The page follows your gesture, then turns or returns when released.",
-      criterion: "Compare a short drag with a long one and check that the page returns or completes the turn. Use the arrow keys or buttons to turn pages and verify the image, page number and first and last limits.",
+      tip: "Click the cover to open the architecture photobook. Click the right page to move forward or the left page to turn back. Move outside the preview to close the leaves in sequence.",
+      criterion: "Turn the first leaf and watch the photo on its reverse as the spine shifts. Try dragging or using the arrow keys, then switch the trigger to Hover and compare moving across the pages with leaving the preview.",
     },
   },
   animejs: {
@@ -174,16 +224,7 @@ export const caseCopyExamplesEn = {
       criterion: "Bouncy starts at 0.4 bounce and 500 ms perceived duration, settling in 1240 ms. Editing the parameters updates the curve and all four motions. Reset restores the preset.",
     },
   },
-  gsap: {
-    ...gsapEnglish,
-    "animation-control": { title: "Pausing, resuming and reversing a tween", tip: "Play the animation, pause the shape halfway across, then try resume and reverse.", criterion: "Position and rotation hold while paused. Resume and reverse start at the current frame. Restart plays from the beginning." },
-    staggering: { title: "Staggering an exit from the clicked box", tip: "Click the middle box after all five appear. Replay and click the leftmost box to compare the exit order.", criterion: "The boxes enter left to right. The clicked box exits first, followed by its neighbors in order of distance." },
-    "radial-menu": { title: "Changing the return easing of a radial menu", tip: "Open the menu with the plus button and close it with Escape. Enable easeReverse, choose a curve and change the speed before trying again.", criterion: "Four actions spring out along a quarter circle. Increasing the reverse speed shortens the return while preserving the opening speed." },
-    "layout-positions": { title: "Animating between positioning modes", tip: "Switch positions and follow the square into the dashed target. Switch again to bring it back.", criterion: "The square spins twice as it travels between relative and absolute positioning and lands at its new layout coordinates." },
-    "flexbox-filtering": { title: "Closing gaps in a filtered flex layout", tip: "Uncheck Pink and follow the blue and purple cards. Select All to bring back the original eight.", criterion: "Two pink cards shrink away as the other six move into the open spaces. Restoring all colors returns the cards to their original order." },
-    draggable: { title: "Comparing constrained dragging, rotation and inertia", tip: "Drag each shape. Spin the middle shape in an arc, then flick and release the one on the right.", criterion: "The left shape stays on its horizontal axis, the middle shape rotates around its center, and the right shape coasts to a stop inside the bounds." },
-    "scroll-progress": { title: "Scrubbing a windmill rotation with scroll", tip: "Scroll inside the demo until the windmill reaches the marked interval, then slowly scroll back up.", criterion: "The angle follows the displayed progress. A change from 0 to 1 produces one full turn, and scrolling back reverses it." },
-  },
+  gsap: gsapEnglish,
   recharts: {
     "specified-domain-radar-chart": { title: "Comparing radar profiles on a fixed scale", tip: "Follow the Math and English axes outward and compare Mike’s and Lily’s profiles.", criterion: "All six subjects share a 0–150 scale. Mike reaches farther on Math, while Lily reaches farther on English." },
     "radial-bar-legend-focus": { title: "Focusing a radial bar from its legend", tip: "Click a colored arc, switch to another item in the legend, then activate that item again.", criterion: "The selected arc and its legend entry retain full opacity. Other entries fade. Legend buttons support selection and reset with the keyboard." },
@@ -495,18 +536,18 @@ export const caseCopyExamplesEn = {
     },
     "direction-aware-selection": {
       title: "Direction Aware Selection",
-      tip: "Hover over an icon or a word to inspect its bounds. Tab between links and use the arrow keys to select a part. Tap the same part twice to open its link.",
+      tip: "Enter the icons and words in the introduction from different edges. Watch the selection bounds, size labels, and logo colors.",
       criterion: "Align the frame with the individual icon or word after resizing or wrapping. Keep the icon monochrome when hovering over a word. Check each entry edge, keyboard focus, and reduced motion.",
     },
     "liquid-carousel": {
       title: "Liquid Carousel",
-      tip: "Click, swipe, or use the arrow keys to watch one image ripple and break into droplets as the next image appears underneath.",
+      tip: "Use the buttons below the photo, swipe, or press the arrow keys to watch one image ripple and break into droplets as the next image appears underneath.",
       criterion: "Reverse the flow when moving back. Keep the caption and image in sync after rapid input and switch directly with reduced motion.",
     },
     lens: {
       title: "Inspect photo details with a movable lens",
-      tip: "Move the lens along the mountain ridge and compare the magnified area with its position in the original photo.",
-      criterion: "Keep the center of the lens aligned with the same point on the original. Check the edges, keyboard input, and touch.",
+      tip: "Hover over the Apple Vision Pro card, then switch to the static lens and React component examples.",
+      criterion: "Compare the pointer-following and fixed lenses. Inspect how the content of the card is magnified.",
     },
     "direction-aware-hover": {
       title: "Enter an image card from different directions",

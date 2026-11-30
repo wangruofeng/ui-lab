@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>3D Letter Swap · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="../type-stage.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls"><button id="replay" class="demo-trigger" data-en="Replay">重播</button></div>
+    <section class="pro-stage"><button class="swap" type="button"></button></section>
+    <details><summary data-en="Customize">自定义</summary>
+      <form>
+        <label><span data-en="Text">文字</span><input id="text" type="text" value="Hover Me!" maxlength="80"></label>
+        <label><span data-en="Flip direction">翻转方向</span><span class="select-control"><select id="direction"><option value="top" data-en="Top">向上</option><option value="bottom" data-en="Bottom">向下</option></select></span></label>
+        <label><span data-en="Stagger origin">错峰起点</span><span class="select-control"><select id="origin"><option value="first" data-en="First">首字</option><option value="last" data-en="Last">末字</option><option value="center" data-en="Center">中心</option><option value="random" data-en="Random">随机</option></select></span></label>
+        <label><span data-en="Stagger interval (s)">错峰间隔（秒）</span><input id="interval" type="range" value="0.03" min="0" max="0.15" step="0.01"><output for="interval">0.03</output></label>
+        <label><span data-en="Duration (s)">翻转时长（秒）</span><input id="duration" type="range" value="0.6" min="0.1" max="2" step="0.1"><output for="duration">0.6</output></label>
+        <label><span data-en="Blur effect">模糊效果</span><input id="blur" type="checkbox" checked></label>
+        <label><span data-en="Blur amount (px)">模糊强度（px）</span><input id="amount" type="range" value="4" min="0" max="12" step="1"><output for="amount">4</output></label>
+        <label><span data-en="Play on scroll">进入视口时播放</span><input id="scroll" type="checkbox" ></label>
+        <button type="reset" class="demo-trigger" data-en="Reset">重置</button>
+      </form>
+    </details>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

@@ -139,25 +139,6 @@ export const storyGroups = [
           ["react-sortable--conditional-state", "状态文字", "Conditional state"],
         ],
       },
-      {
-        id: "css-layers",
-        zh: ["层叠样式下的拖动反馈", "按住蓝边条目，观察抓取时的底色和透明度，再拖到相邻位置。", "拖动状态的样式叠加在基础边框之上，放下后恢复。"],
-        en: ["Drag feedback with CSS layers", "Pick up a blue-bordered item, inspect its appearance and drop it by a neighbor.", "The dragging style layers over the base border and clears after release."],
-        variants: [
-          ["react-sortable-css-layers--basic-setup", "层叠样式", "Basic setup"],
-        ],
-      },
-      {
-        id: "collision-debug",
-        zh: ["观察拖动碰撞检测", "拿起条目，慢慢跨过相邻目标。切换列表、网格和多列表观察调试标记。", "拖动时出现调试图形，随指针及候选目标变化。"],
-        en: ["Inspecting collision detection", "Move an item slowly across neighboring targets. Switch between lists, grid and board.", "Debug geometry appears during the drag and tracks the operation and its targets."],
-        variants: [
-          ["react-sortable-vertical-list--debug", "纵向列表", "Vertical list"],
-          ["react-sortable-horizontal-list--debug", "横向列表", "Horizontal list"],
-          ["react-sortable-grid--debug", "网格", "Grid"],
-          ["react-sortable-multiple-lists--debug", "多列", "Multiple lists"],
-        ],
-      },
     ],
   },
   {

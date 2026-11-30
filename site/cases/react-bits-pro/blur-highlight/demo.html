@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blur Highlight · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="../type-stage.css">
+</head>
+<body>
+  <main class="pro-demo">
+    <div class="pro-controls"><button id="replay" class="demo-trigger" data-en="Replay">重播</button></div>
+    <section class="pro-stage"><p class="paragraph">Our <mark>cutting-edge technology</mark> transforms how businesses <mark>analyze data</mark> and make decisions. From <mark>real-time insights</mark> to <mark>predictive analytics</mark>, we deliver solutions that drive growth and innovation.</p></section>
+    <details><summary data-en="Customize">自定义</summary>
+      <form>
+        <label><span data-en="Highlight direction">高亮方向</span><span class="select-control"><select id="direction"><option value="left" data-en="Left to right">从左到右</option><option value="right" data-en="Right to left">从右到左</option><option value="top" data-en="Top to bottom">从上到下</option><option value="bottom" data-en="Bottom to top">从下到上</option></select></span></label>
+        <label><span data-en="Highlight color">高亮颜色</span><input id="ink" type="color" value="#ff9ffc"></label>
+        <label><span data-en="Highlight delay (s)">高亮延迟（秒）</span><input id="delay" type="range" value="0.4" min="0" max="2" step="0.1"><output for="delay">0.4</output></label>
+        <label><span data-en="Highlight duration (s)">高亮时长（秒）</span><input id="duration" type="range" value="1" min="0.1" max="3" step="0.1"><output for="duration">1</output></label>
+        <label><span data-en="Initial blur (px)">初始模糊（px）</span><input id="blur" type="range" value="8" min="0" max="20" step="1"><output for="blur">8</output></label>
+        <label><span data-en="Initial opacity">初始透明度</span><input id="opacity" type="range" value="0.3" min="0" max="1" step="0.05"><output for="opacity">0.3</output></label>
+        <label><span data-en="Blur delay (s)">清晰延迟（秒）</span><input id="blurDelay" type="range" value="0" min="0" max="2" step="0.1"><output for="blurDelay">0</output></label>
+        <label><span data-en="Blur duration (s)">清晰时长（秒）</span><input id="blurTime" type="range" value="0.8" min="0.1" max="3" step="0.1"><output for="blurTime">0.8</output></label>
+        <label><span data-en="Animate once">仅入场一次</span><input id="once" type="checkbox" ></label>
+        <button type="reset" class="demo-trigger" data-en="Reset">重置</button>
+      </form>
+    </details>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

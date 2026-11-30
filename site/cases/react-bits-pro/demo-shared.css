@@ -24,7 +24,8 @@ body {
   font-size: .9rem;
 }
 
-.pro-controls select {
+.pro-controls select,
+.select-control > select {
   min-height: 36px;
   padding-inline-start: .65rem;
   border: 1px solid var(--line);

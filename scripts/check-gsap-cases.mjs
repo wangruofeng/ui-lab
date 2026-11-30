@@ -1,14 +1,19 @@
 import assert from "node:assert/strict";
-import { readFile } from "node:fs/promises";
+import { readdir, readFile } from "node:fs/promises";
 import { gsapCollection } from "../site/cases/gsap/cases.js";
 import { demoHub } from "../site/cases/gsap/demo-hub.js";
 
 const items = gsapCollection.categories.flatMap((group) => group.items);
 const sourcePens = new Set(demoHub.map(([, pen]) => pen));
 const localPens = items.map((item) => item.reference.split("/").at(-1));
-assert.deepEqual(new Set(localPens), sourcePens, "GSAP Demo Hub coverage");
+assert.deepEqual(new Set(localPens), sourcePens, "Selected GSAP Demo Hub examples");
 assert.equal(items.length, sourcePens.size, "Each Pen should have one case");
 assert.equal(new Set(items.map((item) => item.id)).size, items.length, "GSAP case IDs must be unique");
+
+const demoRoot = new URL("../site/demos/gsap/", import.meta.url);
+const demoFiles = (await readdir(demoRoot, { recursive: true })).filter((file) => file.endsWith(".html"));
+assert.deepEqual(new Set(demoFiles.map((file) => file.replaceAll("\\", "/"))),
+  new Set(items.map((item) => item.variant + ".html")), "Published GSAP demos must match the catalog");
 
 for (const item of items) {
   const path = new URL(`../site/demos/gsap/${item.variant}.html`, import.meta.url);

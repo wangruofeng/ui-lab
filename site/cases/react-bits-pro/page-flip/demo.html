@@ -10,22 +10,27 @@
 </head>
 <body>
   <main class="pro-demo">
-    <div class="pro-controls">
-      <button class="demo-trigger" id="previous" type="button" data-en="Previous page">上一页</button>
-      <button class="demo-trigger" id="next" type="button" data-en="Next page">下一页</button>
-    </div>
-    <section class="pro-stage book-stage">
-      <div class="book" tabindex="0" role="region" aria-label="可翻页的路线手册" data-label-en="Flippable trail guide">
-        <div class="page page-copy" id="left"><span></span><h2></h2><p></p></div>
-        <div class="page page-photo" id="right"><img alt=""></div>
-        <div class="leaf" aria-hidden="true" hidden>
-          <div class="page face front"><div class="page-copy"><span></span><h2></h2><p></p></div><img alt=""></div>
-          <div class="page face back"><div class="page-copy"><span></span><h2></h2><p></p></div><img alt=""></div>
-        </div>
-      </div>
-      <p class="book-progress"><output id="page-number" role="status"></output></p>
+    <section class="book-stage" aria-label="可翻页的建筑摄影集" data-label-en="Interactive architecture photobook">
+      <div class="model"><div class="book"></div></div>
+      <output id="page-number" class="sr-only" role="status"></output>
     </section>
+    <details>
+      <summary data-en="Customize">自定义</summary>
+      <form>
+        <label><span data-en="Ease">缓动曲线</span><span class="select-control"><select name="ease">
+          <option value="easeInOut" data-en="Ease In Out">缓入缓出</option><option value="easeOut" data-en="Ease Out">缓出</option>
+          <option value="circOut" data-en="Circ Out">圆形缓出</option><option value="backOut" data-en="Back Out">回弹缓出</option>
+        </select></span></label>
+        <label><span data-en="Trigger">触发方式</span><span class="select-control"><select name="trigger">
+          <option value="click" data-en="Click">点击</option><option value="hover" data-en="Hover">悬停</option>
+        </select></span></label>
+        <label><span data-en="Page color">纸张颜色</span><input name="paper" type="color" value="#f4f4f4"></label>
+        <label><span data-en="Close on leave">移出时合拢</span><input name="closeOnLeave" type="checkbox" checked></label>
+        <label><span data-en="Interactive">启用交互</span><input name="interactive" type="checkbox" checked></label>
+        <button class="demo-trigger" type="reset" data-en="Reset">重置</button>
+      </form>
+    </details>
   </main>
-  <script type="module" src="demo.js"></script>
+  <script src="demo.js" type="module"></script>
 </body>
 </html>

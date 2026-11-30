@@ -1,7 +1,7 @@
 <div align="center">
   <h1><sup><img src="./site/assets/brand-mark.png" alt="" width="32" height="32" align="middle"></sup>&nbsp; UI&nbsp;Lab</h1>
   <p><strong>一个可以动手体验的 UI 设计案例库。</strong></p>
-  <p>649 个案例 · 26 个来源 · v1.2.0</p>
+  <p>621 个案例 · 26 个来源 · v1.2.0</p>
   <p>
     简体中文 · <a href="./README.en.md" lang="en">English</a>
   </p>
@@ -19,7 +19,7 @@
 - **按章节浏览，跨来源搜索。** 从设计书籍、组件库和动效项目的目录逐章浏览，也可以按 `⌘K` 或 `Ctrl+K` 全站搜索案例。
 - **对照改版前后。** 在海报重排案例中编辑标题、开关辅助线，再播放版式变化，观察对齐和视觉层级如何影响阅读。 [试试海报重排](https://ui-lab.wangruofeng007.com/non-designers-design-book/easy-design)
 - **亲手触发交互动效。** 勾选「通知我」，观察对勾如何从起点画出，再点击一次取消勾选。[试试复选框动效](https://ui-lab.wangruofeng007.com/transitions-dev/checkbox-check)
-- **把案例用到自己的项目。** 有站内演示的案例可在「提示词」页签复制 Markdown，将案例链接、设计要点和验收条件交给 Agent。官方参考条目提供观察要点和原站演示链接。
+- **把案例用到自己的项目。** 有站内演示的案例可在「提示词」页签复制 Markdown，将案例链接、设计要点和验收条件交给 Agent。
 - **在当前页面切换中英文。** 通过页头切换简体中文和英文，继续查看同一来源或案例。
 
 ## 快速开始
@@ -36,15 +36,15 @@ npm start
 
 ### 为 Agent 安装 Skill
 
-推荐在目标项目中运行以下命令，再选择要安装到的 Agent。Skills CLI 需要 Node.js 22.20 或更高版本。[安装文档](https://github.com/vercel-labs/skills#install-a-skill)
+在目标项目中运行以下命令，选择用于检索已有案例、打磨界面的技能，再选择要安装到的 Agent。Skills CLI 需要 Node.js 22.20 或更高版本。[安装文档](https://github.com/vercel-labs/skills#install-a-skill)
 
 ```sh
-npx skills add wangruofeng/ui-lab --skill ui-lab-ui-improvement
+npx skills add wangruofeng/ui-lab
 ```
 
-默认安装到当前项目。需要跨项目使用时加 `-g`。也可以将 [UI 优化 Skill](./skills/ui-lab-ui-improvement/) 整个目录复制到所用 Agent 的技能目录。
+默认安装到当前项目。需要跨项目使用时加 `-g`。也可以将 [UI Lab 界面打磨技能](./.agents/skills/ui-lab-polish/) 整个目录复制到所用 Agent 的技能目录。
 
-> 用 `ui-lab-ui-improvement` 找一个适合优化上传失败反馈的案例。
+> 在 UI Lab 里找一个适合优化上传失败反馈的案例。
 
 ## 更多文档
 

@@ -1,15 +1,15 @@
 import { english, t } from "../../app/locale.js";
 
 const minimumHeights = {
-  "message-scroller": 540,
-  "code-block": 320,
-  trace: 420,
+  "message-scroller": 674,
+  "code-block": 374,
+  trace: 520,
   "data-table": 460,
-  chart: 400,
+  chart: 508,
   combobox: 340,
   "date-picker": 440,
   "input-otp": 220,
-  command: 390,
+  command: 394,
   questionnaire: 470,
   "context-menu": 430,
   resizable: 300,

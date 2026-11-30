@@ -1,0 +1,29 @@
+body { margin: 0; background: transparent; }
+main { max-width: 768px; margin: auto; padding: clamp(12px, 3vw, 24px); }
+.card { border: 1px solid var(--line); border-radius: 32px; padding: 16px; box-shadow: 0 8px 16px #0002; }
+figure { position: relative; margin: 0; height: clamp(270px, 64vw, 418px); border-radius: 16px; overflow: hidden; touch-action: pan-y; user-select: none; cursor: grab; }
+figure:active { cursor: grabbing; }
+figure:focus-visible { outline: 3px solid royalblue; outline-offset: 3px; }
+.layer, .layer img { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.layer img { object-fit: cover; }
+.color { clip-path: inset(0 calc(100% - var(--pos, 50%)) 0 0); }
+.mono { clip-path: inset(0 0 0 var(--pos, 50%)); }
+.layer span, output { position: absolute; top: 16px; padding: 6px 12px; border-radius: 99px; background: #000a; color: white; font: 500 14px/1.4 system-ui; }
+.color span { left: 16px; }
+.mono span { right: 16px; }
+.divider { position: absolute; left: var(--pos, 50%); height: 100%; width: var(--width); transform: translateX(-50%); background: linear-gradient(to bottom, transparent 10%, var(--line-color) 30% 70%, transparent 90%); }
+.divider i { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); display: grid; place-items: center; width: var(--size); height: var(--size); border-radius: 100%; background: var(--knob); box-shadow: 0 0 50px var(--knob); }
+.divider i::after { content: ''; width: 10px; height: 15px; background: radial-gradient(circle, #111 1.4px, transparent 1.7px) 0 0 / 5px 5px; }
+.vertical { touch-action: pan-x; }
+.vertical .color { clip-path: inset(0 0 calc(100% - var(--pos)) 0); }
+.vertical .mono { clip-path: inset(var(--pos) 0 0 0); }
+.vertical .divider { top: var(--pos); left: 0; width: 100%; height: var(--width); transform: translateY(-50%); background: linear-gradient(to right, transparent 10%, var(--line-color) 30% 70%, transparent 90%); }
+.vertical .mono span, .bottom span { top: auto; bottom: 16px; }
+.reverse .color span { left: auto; right: 16px; }
+.reverse .mono span { right: auto; left: 16px; }
+output { left: 50%; transform: translateX(-50%); }
+details { margin-top: 16px; }
+summary { cursor: pointer; }
+form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 12px 24px; padding: 16px 0; }
+label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+input[type=range] { width: 90px; }

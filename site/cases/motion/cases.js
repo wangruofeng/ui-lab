@@ -28,16 +28,12 @@ export const motionCollection = {
         "右拉逐渐画出勾，左拉分两笔画出叉。背景随位移变色，松手后卡片回到中央。"),
       example("follow-pointer-with-spring", "useSpring", "让圆点弹性追随指针", "在画布内快速移动指针，再停住，观察圆点经过指针位置后的轨迹。",
         "圆点滞后于移动的指针。指针停住后，圆点越过目标并往返摆动，幅度逐渐减小。"),
-      example("keyframes-wildcards", "whileHover keyframes", "从当前大小接续悬停动画", "将指针移入青色方块。趁它还在放大时移开，再立即移回。",
-        "持续悬停会先轻微放大再加速长到原尺寸的 1.6 倍。中途移出再移回时，从当时的大小接续。"),
     ] },
     { title: "布局与进出场", items: [
       example("layout-animation", "layout spring", "让开关滑块在两端间移动", "点按紫色开关，或用 Tab 聚焦后按空格。观察滑块如何停在另一端。",
         "滑块从一端滑到另一端，保持圆形并在末端轻轻回弹。再次触发可返回原位。"),
       example("shared-layout-animation", "layoutId AnimatePresence", "让下划线跟随所选标签", "依次选择番茄、生菜和奶酪标签，对照下划线与食材图案的切换。",
         "同一条下划线滑到新标签下方。旧图案向上淡出后，新图案从下方淡入。"),
-      example("animate-presence-modes", "AnimatePresence sync wait popLayout", "并排比较三种进出场时序", "点击切换按钮，同时观察 sync、wait 和 popLayout 三列图标。",
-        "sync 列的新旧图标同时占位，wait 列等旧图标退出后再进入，popLayout 列的退出图标立即让出布局位置。"),
     ] },
     { title: "滚动进度", items: [
       example("scroll-container", "useScroll scrollXProgress maskImage", "用边缘渐隐提示横向列表还能滚动", "横向滚动色块列表，观察圆环进度与两端的渐隐。到达末尾后往回滚。",

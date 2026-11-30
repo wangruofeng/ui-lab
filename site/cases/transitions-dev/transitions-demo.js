@@ -1,5 +1,9 @@
 import { t } from "../../app/locale.js";
 
+import { transitionsGalleryDemos } from "./transitions-gallery-demos.js";
+
+import { directManipulationDemos } from "./direct-manipulation.js";
+
 const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="m5 10 3 3 7-7"/></svg>';
 const motionReduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
 const easeOut = "cubic-bezier(.22,1,.36,1)";
@@ -11,6 +15,170 @@ function animate(element, keyframes, options) {
 }
 
 const demos = {
+  ...transitionsGalleryDemos,
+  ...directManipulationDemos,
+  "drag-and-drop": {
+    markup: `<div class="td-stack">
+      <div class="td-drop-grid">
+        <div data-origin><button type="button" class="td-drag-card" aria-label="${t("把示例图片放入放置区", "Drop the sample image in the drop zone")}"></button></div>
+        <div class="td-drop-zone" data-target aria-label="${t("放置区", "Drop zone")}"><span>${t("把图片拖到这里", "Drag &amp; drop it here")}</span></div>
+      </div>${feedback}
+    </div>`,
+    connect(stage) {
+      const card = stage.querySelector(".td-drag-card");
+      const zone = stage.querySelector("[data-target]");
+      const status = stage.querySelector("[role=status]");
+      let drag;
+      let offset;
+      let settling = false;
+
+      function settle(accepted, restoreFocus = false) {
+        settling = true;
+        zone.classList.remove("is-target");
+        card.style.transform = "";
+        if (!accepted) {
+          const slide = animate(card, [
+            { transform: offset },
+            { transform: "none" },
+          ], { duration: 500, easing: "cubic-bezier(.34,1.56,.64,1)" });
+          if (slide) slide.finished.then(() => { settling = false; }, () => {});
+          else settling = false;
+          return;
+        }
+        card.hidden = true;
+        zone.classList.add("is-filled");
+        zone.firstElementChild.hidden = true;
+        status.textContent = t("图片已放入。", "Image dropped.");
+        animate(zone, [
+          { transform: "scale(1)", easing: easeOut },
+          { transform: "scale(.97)", offset: 250 / 700, easing: easeOut },
+          { transform: "scale(1)" },
+        ], { duration: 700 });
+        setTimeout(() => {
+          zone.classList.remove("is-filled");
+          zone.firstElementChild.hidden = false;
+          card.hidden = false;
+          if (restoreFocus && (document.activeElement === document.body || document.activeElement === card)) card.focus();
+          animate(card, [{ opacity: 0, transform: "scale(.92)" }, { opacity: 1, transform: "none" }], 240);
+          settling = false;
+          status.textContent = t("可以再次拖放。", "You can drag and drop it again.");
+        }, 1800);
+      }
+
+      card.addEventListener("pointerdown", (event) => {
+        if (settling || event.button !== 0) return;
+        drag = {
+          id: event.pointerId, x: event.clientX, y: event.clientY,
+          lastX: event.clientX, lastTime: event.timeStamp, moved: false,
+        };
+        card.setPointerCapture(event.pointerId);
+      });
+      card.addEventListener("pointermove", (event) => {
+        if (drag?.id !== event.pointerId || settling) return;
+        const dx = event.clientX - drag.x;
+        const dy = event.clientY - drag.y;
+        if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true;
+        if (!drag.moved) return;
+        const velocity = (event.clientX - drag.lastX) / Math.max(event.timeStamp - drag.lastTime, 1);
+        drag.lastX = event.clientX;
+        drag.lastTime = event.timeStamp;
+        const reduced = motionReduced();
+        const angle = reduced ? 0 : Math.max(-10, Math.min(10, velocity * 28));
+        offset = `translate(${dx}px, ${dy}px) rotate(${angle}deg) scale(${reduced ? 1 : 1.05})`;
+        card.style.transform = offset;
+        const target = zone.getBoundingClientRect();
+        const bounds = card.getBoundingClientRect();
+        const x = bounds.left + bounds.width / 2;
+        const y = bounds.top + bounds.height / 2;
+        zone.classList.toggle("is-target", x >= target.left && x <= target.right
+          && y >= target.top && y <= target.bottom);
+      });
+      for (const type of ["pointerup", "pointercancel"]) {
+        card.addEventListener(type, (event) => {
+          if (drag?.id !== event.pointerId) return;
+          if (drag.moved) settle(type === "pointerup" && zone.classList.contains("is-target"));
+          drag = undefined;
+        });
+      }
+      card.addEventListener("click", (event) => {
+        if (event.detail === 0 && !settling) settle(true, true);
+      });
+    },
+  },
+  "spinner-to-check": {
+    markup: `<div class="td-stack">
+      <div class="td-task-tile">
+        <span class="td-save-icon" aria-hidden="true"><span class="td-save-spinner"></span><span data-check>${check}</span></span>
+        <span><strong>${t("构建演示页面", "Build demo page")}</strong><small>${t("8 个子任务", "8 subtasks")}</small></span>
+      </div>
+      ${animateButton}${feedback}
+    </div>`,
+    connect(stage) {
+      const button = stage.querySelector("button");
+      const icon = stage.querySelector(".td-save-icon");
+      const status = stage.querySelector("[role=status]");
+      let reset;
+      button.addEventListener("click", () => {
+        clearTimeout(reset);
+        icon.removeAttribute("data-done");
+        if (!motionReduced()) icon.getBoundingClientRect();
+        icon.setAttribute("data-done", "");
+        status.textContent = t("任务已完成。", "Task complete.");
+        reset = setTimeout(() => {
+          icon.removeAttribute("data-done");
+          status.textContent = t("任务处理中。", "Task in progress.");
+        }, 2000);
+      });
+    },
+  },
+  "delete-dissolve": {
+    markup: `<div class="td-stack">
+      <div class="td-delete-area">
+        <div class="td-delete-card" role="img" aria-label="${t("山景示例图片", "Sample mountain image")}"></div>
+        <div class="td-smoke" aria-hidden="true"></div>
+        <button type="button" data-delete aria-label="${t("删除示例图片", "Delete sample image")}"><svg width="12" height="12" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="m3 3 6 6m0-6-6 6" stroke="currentColor" style="stroke-width:var(--icon-stroke-width)"/></svg></button>
+      </div>${feedback}
+    </div>`,
+    connect(stage) {
+      const card = stage.querySelector(".td-delete-card");
+      const remove = stage.querySelector("[data-delete]");
+      const cloud = stage.querySelector(".td-smoke");
+      const status = stage.querySelector("[role=status]");
+      remove.addEventListener("click", () => {
+        if (remove.getAttribute("aria-disabled") === "true") return;
+        remove.setAttribute("aria-disabled", "true");
+        card.hidden = true;
+        status.textContent = t("正在删除图片。", "Deleting the image.");
+        const effects = [];
+        if (!motionReduced()) {
+          for (let y = 0; y < 4; y += 1) {
+            for (let x = 0; x < 7; x += 1) {
+              const fragment = document.createElement("i");
+              fragment.style.setProperty("--column", x);
+              fragment.style.setProperty("--row", y);
+              cloud.append(fragment);
+              const drift = Math.cos(x * 1.7 + y) * 26;
+              const fall = 18 + y * 15 + x % 4 * 8;
+              effects.push(animate(fragment, [
+                { opacity: 1, transform: "none", filter: "none" },
+                { opacity: .72, transform: `translate(${drift / 2}px,${fall / 3}px) scale(1.55)`, filter: "blur(4px)", offset: .37 },
+                { opacity: 0, transform: `translate(${drift}px,${fall}px) scale(2.4)`, filter: "blur(12px)" },
+              ], { duration: 760 + x * 35, easing: "ease-in", fill: "forwards" })?.finished);
+            }
+          }
+        }
+        Promise.allSettled(effects).then(() => {
+          cloud.replaceChildren();
+          setTimeout(() => {
+            card.hidden = false;
+            remove.setAttribute("aria-disabled", "false");
+            animate(card, [{ opacity: 0, transform: "scale(.94)" }, { opacity: 1, transform: "none" }], 290);
+            status.textContent = t("图片已恢复，可以再次播放。", "Image restored. You can play it again.");
+          }, motionReduced() ? 400 : 760);
+        });
+      });
+    },
+  },
   "learn-more-hover": {
     markup: `<button type="button" class="td-learn">
       ${t("了解更多", "Learn more")} <span class="td-learn-arrow" aria-hidden="true">
@@ -73,7 +241,7 @@ const demos = {
         span.textContent = word;
         return span;
       });
-      text.replaceChildren(...words);
+      text.replaceChildren(...words.flatMap((word, index) => index ? [" ", word] : [word]));
       let effects = [];
       let run = 0;
       stage.querySelector("button").addEventListener("click", () => {
@@ -91,7 +259,7 @@ const demos = {
   },
   "error-state-shake": {
     markup: `<div class="td-form">
-      <input type="email" value="lin" aria-label="${t("邮箱地址", "Email address")}" aria-describedby="td-email-status">
+      <input type="text" value="John" autocomplete="off" spellcheck="false" aria-label="${t("姓名", "Name")}" aria-describedby="td-email-status">
       <p id="td-email-status" class="td-status td-stage-status" role="status"></p>
       ${animateButton}
     </div>`,
@@ -106,7 +274,7 @@ const demos = {
         effect?.cancel();
         release?.cancel();
         input.setAttribute("aria-invalid", "true");
-        status.textContent = t("请输入有效的邮箱地址。", "Enter a valid email address.");
+        status.textContent = t("请输入有效的邮箱地址。", "Please enter a valid email.");
         effect = animate(input, [
           { transform: "none", easing: easeOut },
           { transform: "translateX(6px)", offset: 80 / 280, easing: easeOut },
@@ -127,7 +295,8 @@ const demos = {
   "input-clear-with-dissolve": {
     markup: `<div class="td-form">
       <div class="td-clear-field">
-        <input type="text" value="${t("界面 动效 如何 工作？", "How does interface motion work?")}" placeholder="${t("搜索", "Search")}" aria-label="${t("搜索", "Search")}" autocomplete="off">
+        <svg class="td-search-icon" aria-hidden="true" width="12" height="12" viewBox="0 0 16 16"><circle cx="7" cy="7" r="4.5"/><path d="m10.5 10.5 3.5 3.5"/></svg>
+        <input type="text" value="${t("过渡 动效 如何 工作？", "How do transitions work?")}" placeholder="${t("搜索", "Search")}" aria-label="${t("搜索", "Search")}" autocomplete="off">
         <div class="td-cleared-text" aria-hidden="true"></div>
         <button type="button" class="td-clear-trigger" aria-label="${t("清空搜索", "Clear search")}">
           <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
@@ -143,21 +312,35 @@ const demos = {
       const trigger = stage.querySelector(".td-clear-trigger");
       const original = input.value;
       const placeholder = input.placeholder;
-      let visual;
-      function reset() {
-        visual?.cancel();
+      let effects = [];
+      function clearOverlay() {
+        for (const effect of effects) effect.cancel();
+        effects = [];
         ghost.replaceChildren();
+      }
+      function reset() {
+        clearOverlay();
         input.value = original;
         input.placeholder = placeholder;
         trigger.hidden = false;
       }
       trigger.addEventListener("click", () => {
         if (!input.value) return;
-        visual?.cancel();
-        const offset = input.scrollLeft;
+        clearOverlay();
         const phrase = document.createElement("span");
         const incoming = document.createElement("span");
-        phrase.textContent = input.value;
+        phrase.style.translate = `${-input.scrollLeft}px 0`;
+        const words = [];
+        for (const token of input.value.split(/(\s+)/u)) {
+          if (!token.trim()) {
+            phrase.append(token);
+            continue;
+          }
+          const word = document.createElement("b");
+          word.textContent = token;
+          words.push(word);
+          phrase.append(word);
+        }
         incoming.textContent = placeholder;
         ghost.replaceChildren(phrase, incoming);
         input.value = "";
@@ -165,25 +348,26 @@ const demos = {
         trigger.hidden = true;
         input.focus();
 
-        const options = { duration: 400, easing: easeOut, fill: "both" };
-        visual = animate(phrase, [
-          { opacity: 1, transform: `translate(${-offset}px, 0)`, filter: "blur(0)" },
-          { opacity: 0, transform: `translate(${-offset}px, 12px)`, filter: "blur(2px)" },
-        ], options);
+        // Stagger even long pasted values within the same short transition.
+        const stagger = Math.min(32, 100 / Math.max(1, words.length - 1));
+        const options = { duration: 300, easing: easeOut, fill: "both" };
+        effects = words.map((word, index) => animate(word, [
+          { opacity: 1, transform: "none", filter: "none" },
+          { opacity: 0, transform: "translateY(10px)", filter: "blur(2px)" },
+        ], { ...options, delay: index * stagger })).filter(Boolean);
         const reveal = animate(incoming, [
-          { opacity: .9, transform: "translateY(-12px)", filter: "blur(2px)" },
-          { opacity: 1, transform: "translateY(0)", filter: "blur(0)" },
-        ], options);
-        const finish = () => {
+          { opacity: 0, transform: "translateY(-10px)", filter: "blur(2px)" },
+          { opacity: 1, transform: "none", filter: "none" },
+        ], { ...options, duration: 400 });
+        if (reveal) effects.push(reveal);
+        Promise.allSettled(effects.map(effect => effect.finished)).then(() => {
           if (!phrase.isConnected) return;
-          ghost.replaceChildren();
+          clearOverlay();
           input.placeholder = placeholder;
-        };
-        if (reveal) reveal.finished.then(finish, () => {});
-        else finish();
+        });
       });
       input.addEventListener("input", () => {
-        ghost.replaceChildren();
+        clearOverlay();
         input.placeholder = placeholder;
         trigger.hidden = !input.value;
       });
@@ -230,8 +414,8 @@ const demos = {
     markup: `<div class="td-stack">
       <div class="td-profile" aria-busy="true">
         <div class="td-profile-content" inert>
-          <span class="td-avatar" aria-hidden="true">${t("林", "L")}</span>
-          <div><strong>${t("林可", "Lin Kay")}</strong><p>lin@example.com</p></div>
+          <span class="td-avatar" aria-hidden="true">JC</span>
+          <div><strong>Jane Cooper</strong><p>jane.cooper@example.com</p></div>
         </div>
         <div class="td-skeleton" aria-hidden="true"><i></i><i></i><i></i></div>
       </div>
@@ -352,7 +536,7 @@ const demos = {
   "banner-stacking": {
     markup: `<div class="td-stack">
       <ul class="td-banners" aria-label="${t("通知堆栈", "Notification stack")}" tabindex="0">
-        <li>${t("通知 3", "Notification 3")}</li><li>${t("通知 2", "Notification 2")}</li><li>${t("通知 1", "Notification 1")}</li>
+        ${[3, 2, 1].map(number => `<li><span class="td-feedback">${t("通知", "Notification")} ${number}</span></li>`).join("")}
       </ul>
       <button type="button" data-demo-toolbar data-add>${t("添加通知", "Add notification")}</button>${feedback}
     </div>`,
@@ -363,7 +547,10 @@ const demos = {
       let count = 3;
       add.addEventListener("click", () => {
         const item = document.createElement("li");
-        item.textContent = `${t("通知", "Notification")} ${++count}`;
+        const label = document.createElement("span");
+        label.className = "td-feedback";
+        label.textContent = `${t("通知", "Notification")} ${++count}`;
+        item.append(label);
         const oldest = list.querySelector("li:nth-child(3)");
         list.prepend(item);
         oldest.classList.add("is-leaving");

@@ -1,0 +1,6 @@
+{
+  "name": "ui-lab-metal-demo",
+  "private": true,
+  "type": "module",
+  "dependencies": { "metal-fx": "2.0.11" }
+}

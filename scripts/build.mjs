@@ -2,6 +2,7 @@ import { copyFile, cp, rm } from "node:fs/promises";
 import "./check-english-copy.mjs";
 import "./check-notices.mjs";
 import "./check-gsap-cases.mjs";
+import "./check-transitions-cases.mjs";
 import "./build-sitemap.mjs";
 import "./build-home.mjs";
 

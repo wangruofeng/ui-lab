@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hover Preview · UI Lab</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo-shared.css">
+  <link rel="stylesheet" href="demo.css">
+</head>
+<body>
+  <main>
+    <section class="stage" aria-label="关键词图片预览" data-label-en="Keyword image previews">
+      <p lang="en">Built with <button type="button" data-logo="react">React</button>, <button type="button" data-logo="typescript">TypeScript</button>, and brought to life with <button type="button" data-logo="motion">Motion</button>.</p>
+      <div class="preview" aria-hidden="true">
+        <img data-logo="react" src="react.png" alt="">
+        <img data-logo="typescript" src="typescript.png" alt="">
+        <img data-logo="motion" src="motion.png" alt="">
+      </div>
+    </section>
+    <form>
+      <header><h2 data-en="Customize">自定义</h2><button class="demo-trigger" type="reset" data-en="Reset">重置</button></header>
+      <div class="controls"></div>
+    </form>
+  </main>
+  <script type="module" src="demo.js"></script>
+</body>
+</html>

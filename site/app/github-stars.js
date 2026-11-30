@@ -7,6 +7,7 @@ const repositories = {
   "ui-skills": { repo: "ibelick/ui-skills", stars: 11547 },
   "kill-ai-slop": { repo: "yetone/kill-ai-slop", stars: 1486 },
   "loading-dev": { repo: "jakubkrehel/loading", stars: 388 },
+  "libraries-dev": { repo: "Jakubantalik/Libraries.dev", stars: 5248 },
   "transitions-dev": { repo: "Jakubantalik/transitions.dev", stars: 6576 },
   "shadcn-ui": { repo: "shadcn-ui/ui", stars: 129481 },
   "motion-primitives": { repo: "ibelick/motion-primitives", stars: 7072 },

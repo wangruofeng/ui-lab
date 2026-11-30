@@ -1,11 +1,5 @@
 import { transitionsCatalog } from "./transitions-catalog.js";
 
-const localExercises = new Set([
-  "error-state-shake", "input-clear-with-dissolve", "checkbox-check", "toggle",
-  "card-resize", "skeleton-loader-and-reveal", "reasoning-stream", "streaming-text",
-  "like-button", "banner-stacking", "notification-badge", "icon-swap", "learn-more-hover",
-]);
-
 const officialPageSlugs = {
   "drag-drop-physics": "drag-drop-with-physics",
   "spinner-check-morph": "spinner-to-check-morph",
@@ -61,8 +55,8 @@ export const transitionsCategories = [...groups, ...transitionsCatalog.map(({ ti
     criterion,
     scene: title,
     outline: [],
-    kind: localExercises.has(id) ? "interactive" : "official-reference",
-    demo: localExercises.has(id) ? "transitions" : undefined,
+    kind: "interactive",
+    demo: "transitions",
     variant: id,
     officialId,
     reference: `https://transitions.dev/detail.html?t=${officialPageSlugs[officialId] ?? officialId}`,

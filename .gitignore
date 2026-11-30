@@ -7,3 +7,7 @@ dist/
 .env.*
 *.pem
 *.key
+
+# Local agent skill links
+/.claude/skills
+/.codex/skills/

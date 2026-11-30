@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import { examples } from './catalog'
 import './viewer.css'
@@ -14,7 +14,7 @@ function Viewer() {
   const [speed, setSpeed] = useState(1)
   const [revision, replay] = useState(0)
   const [elapsed, setElapsed] = useState(0)
-  const [height, setHeight] = useState(460)
+  const [height, setHeight] = useState<number | null>(null)
   const [ready, setReady] = useState(false)
   const [staticScene, setStaticScene] = useState(false)
   const [error, setError] = useState<string | null>(null)
@@ -23,6 +23,11 @@ function Viewer() {
   const transportDisabled = !ready || still || staticScene
   const source = useMemo(() => `?embed=${name}&still=${still ? 1 : 0}`, [name, still])
   const send = (data: object) => iframe.current?.contentWindow?.postMessage({ type: 'stageshow:control', ...data }, location.origin)
+  // Reveal the viewer only after React has applied the first measured scene height.
+  const layoutReady = ready && height !== null
+  useLayoutEffect(() => {
+    if (layoutReady) window.parent.postMessage({ type: 'ui-lab:stageshow-preview', ready: true }, location.origin)
+  }, [layoutReady])
   useEffect(() => {
     const preference = matchMedia('(prefers-reduced-motion: reduce)')
     const change = () => { if (!motionOverride.current) setStill(preference.matches) }
@@ -35,10 +40,10 @@ function Viewer() {
       if (Number.isFinite(event.data.elapsed)) setElapsed(event.data.elapsed)
       if (typeof event.data.staticScene === 'boolean') setStaticScene(event.data.staticScene)
       if (Number.isFinite(event.data.height)) setHeight(Math.max(1, event.data.height))
-      if (event.data.error || event.data.ready) {
-        window.parent.postMessage({ type: 'ui-lab:stageshow-preview', ready: !event.data.error }, location.origin)
+      if (event.data.error) {
+        window.parent.postMessage({ type: 'ui-lab:stageshow-preview', ready: false }, location.origin)
+        setError(String(event.data.error)); setReady(false); setPlaying(false)
       }
-      if (event.data.error) { setError(String(event.data.error)); setReady(false); setPlaying(false) }
       else if (event.data.ready) { setReady(true); send({ playing: playing && !still, speed, visible: visible.current }) }
     }
     window.addEventListener('message', receive)
@@ -59,7 +64,7 @@ function Viewer() {
   return <main className="pg" data-reduced-motion={still || undefined}>
     <section className="pg-preview" aria-label="Example preview">
       <div className="pg-toolbar"><div className="pg-segment" aria-label="Preview width"><button aria-pressed={!phone} onClick={() => setPhone(false)}>Desktop</button><button aria-pressed={phone} onClick={() => setPhone(true)}>Phone</button></div><label className="pg-still"><input type="checkbox" checked={still} onChange={e => { motionOverride.current = true; setStill(e.target.checked) }} />Reduced motion</label></div>
-      <div className="pg-canvas" data-phone={phone || undefined}><iframe key={`${name}-${revision}-${still}`} ref={iframe} title={selected.name} src={source} style={{ height }} onLoad={() => send({ playing: playing && !still, speed, visible: visible.current })} /></div>
+      <div className="pg-canvas" data-phone={phone || undefined}><iframe key={`${name}-${revision}-${still}`} ref={iframe} title={selected.name} src={source} style={{ height: height ?? 460 }} onLoad={() => send({ playing: playing && !still, speed, visible: visible.current })} /></div>
       {error && <p role="alert">Preview stopped: {error}. Check the console, fix the example, then select Replay.</p>}
       <div className="pg-transport"><div className="pg-buttons">
         <button className="pg-play" data-playing={playing || undefined} disabled={transportDisabled} onClick={() => setPlaying(p => !p)} aria-label={playing ? 'Pause' : 'Play'}>

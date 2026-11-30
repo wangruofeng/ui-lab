@@ -10,26 +10,48 @@
 </head>
 <body>
   <main class="pro-demo">
-    <section class="pro-stage audio-stage" aria-label="波形播放器" data-label-en="Waveform player">
-      <div class="track-heading">
-        <strong data-en="Night train">夜间列车</strong>
-        <button class="demo-trigger" id="play" type="button" disabled data-en="Play">播放</button>
-      </div>
-      <div class="waveform">
-        <canvas width="920" height="192" aria-hidden="true"></canvas>
-        <input id="seek" type="range" min="0" max="16" value="0" step=".05" aria-label="播放位置" data-label-en="Playback position" disabled>
-      </div>
-      <div class="track-controls">
-        <output id="current" aria-hidden="true">0:00</output>
-        <label class="track-speed"><span data-en="Speed">倍速</span><span class="select-control"><select id="speed">
-          <option value=".75">0.75×</option><option value="1" selected>1×</option>
-          <option value="1.25">1.25×</option><option value="1.5">1.5×</option>
-        </select></span></label>
-        <span id="duration">0:16</span>
+    <section class="audio-stage" aria-label="波形播放器" data-label-en="Waveform player">
+      <div class="player">
+        <img class="cover" src="../arc-list/artworks/drum.webp" alt="" width="52" height="52">
+        <div class="credits"><strong id="title">Golden Hour</strong><span id="artist">North Room</span></div>
+        <button id="play" type="button" aria-label="播放" data-label-en="Play" disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" d="M7 4.8a1 1 0 0 1 1.5-.86l12 7.2a1 1 0 0 1 0 1.72l-12 7.2A1 1 0 0 1 7 19.2Z"/><path class="pause-icon" d="M6 4h4v16H6zm8 0h4v16h-4z"/></svg>
+        </button>
+        <div class="waveform">
+          <canvas aria-hidden="true"></canvas>
+          <input id="seek" type="range" min="0" max="42.576" step=".01" value="0" aria-label="播放位置" data-label-en="Playback position" disabled>
+          <span id="tooltip" hidden></span>
+        </div>
+        <span id="current">0:00</span>
+        <button id="speed" type="button" hidden>1×</button>
+        <span id="duration">0:42</span>
       </div>
       <audio preload="auto"></audio>
-      <p id="audio-error" role="status"></p>
     </section>
+    <p id="audio-status" role="status"></p>
+    <details>
+      <summary data-en="Customize">自定义</summary>
+      <form>
+        <label><span data-en="Preset">预设</span><span class="select-control"><select name="preset"><option>Track</option><option>Podcast</option><option>Voice Note</option><option>Compact</option></select></span></label>
+        <label><span data-en="Variant">布局</span><span class="select-control"><select name="variant"><option value="card" data-en="Card">卡片</option><option value="inline" data-en="Inline">单行</option></select></span></label>
+        <label><span data-en="Theme">主题</span><span class="select-control"><select name="theme"><option value="auto" data-en="Auto">自动</option><option value="light" data-en="Light">浅色</option><option value="dark" data-en="Dark">深色</option></select></span></label>
+        <label><span data-en="Title">标题</span><input name="title" value="Golden Hour"></label>
+        <label><span data-en="Artist">作者</span><input name="artist" value="North Room"></label>
+        <label><span data-en="Accent">强调色</span><input name="accent" type="color" value="#f4f4f5"></label>
+        <label><span data-en="Wave">波形色</span><input name="wave" type="color" value="#46464b"></label>
+        <label><span data-en="Surface">卡片底色</span><input name="surface" type="color" value="#18181b"></label>
+        <label><span data-en="Bar width">波形条宽</span><output for="barWidth"></output><input id="barWidth" name="barWidth" type="range" min="1" max="8" value="3"></label>
+        <label><span data-en="Bar gap">波形间距</span><output for="barGap"></output><input id="barGap" name="barGap" type="range" min="1" max="6" value="2"></label>
+        <label><span data-en="Height">波形高度</span><output for="height"></output><input id="height" name="height" type="range" min="20" max="120" value="52"></label>
+        <label><span data-en="Cover">封面</span><input name="cover" type="checkbox" checked></label>
+        <label><span data-en="Chapters">章节</span><input name="chapters" type="checkbox"></label>
+        <label><span data-en="Speed chip">倍速按钮</span><input name="rates" type="checkbox"></label>
+        <label><span data-en="Live bars">动态波形</span><input name="live" type="checkbox" checked></label>
+        <label><span data-en="Loop">循环播放</span><input name="loop" type="checkbox"></label>
+        <label><span data-en="Intro">入场动画</span><input name="intro" type="checkbox" checked></label>
+        <button type="reset" class="demo-trigger" data-en="Reset">重置</button>
+      </form>
+    </details>
   </main>
   <script type="module" src="demo.js"></script>
 </body>
