@@ -575,6 +575,7 @@ export function Stage<S extends object>({
         data-specimen={specimen || undefined}
         data-unframed={unframed || undefined}
         data-still={still || undefined}
+        data-static={!script || undefined}
         data-placing={settling || undefined}
         data-theme={theme}
         data-palette={palette}

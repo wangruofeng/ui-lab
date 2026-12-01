@@ -59,6 +59,14 @@
 .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"]) {
   height: var(--preview-height);
 }
+/* Size the 3D viewport from the space left below its case description. */
+main[data-expanded] .case-demo-panel:has(.embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"])) {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+}
+main[data-expanded] .interactive-demo:has(> .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"])) {
+  container-type: size;
+}
 main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"]) {
   height: 100cqh;
   min-height: 0;

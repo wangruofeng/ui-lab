@@ -33,6 +33,7 @@
     <link rel="stylesheet" href="./cases/break-ui/break-ui.css" />
     <link rel="stylesheet" href="./cases/interface-details/interface-details.css" />
     <link rel="stylesheet" href="./cases/stageshow/stageshow.css" />
+    <link rel="stylesheet" href="./cases/ui-skills/member-popover.css" />
     <script type="module" src="./app/app.js"></script>
   </head>
   <body>
@@ -50,20 +51,6 @@
           <span>UI Lab</span>
         </a>
         <nav class="site-navigation" aria-label="主导航">
-          <a class="locale-switch nav-control" href="/en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
-          <details class="source-menu" hidden>
-            <summary>切换来源</summary>
-            <ul class="source-options" aria-label="切换来源"></ul>
-          </details>
-          <button
-            class="catalog-jump nav-control"
-            type="button"
-            aria-haspopup="dialog"
-            aria-controls="catalog-dialog"
-            hidden
-          >
-            目录
-          </button>
           <button
             class="open-search nav-control"
             type="button"
@@ -75,6 +62,25 @@
           >
             <span class="search-icon" aria-hidden="true"></span>
           </button>
+          <a class="favorites-link nav-control" href="/favorites" aria-label="收藏" title="收藏" hidden>
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M4 2h8v12l-4-3-4 3z"/>
+            </svg>
+          </a>
+          <button
+            class="catalog-jump nav-control"
+            type="button"
+            aria-haspopup="dialog"
+            aria-controls="catalog-dialog"
+            hidden
+          >
+            目录
+          </button>
+          <details class="source-menu" hidden>
+            <summary aria-label="切换来源">来源</summary>
+            <ul class="source-options" aria-label="切换来源"></ul>
+          </details>
+          <a class="locale-switch nav-control" href="/en" lang="en" hreflang="en" aria-label="Switch to English">EN</a>
           <a
             class="github-link nav-control"
             href="https://github.com/wangruofeng/ui-lab"
@@ -482,14 +488,17 @@
             </button>
           </form>
         </header>
+        <div class="search-controls">
         <input
           id="global-search"
           type="search"
           aria-label="搜索案例"
-          placeholder="案例名、来源或关键词"
+          placeholder="案例名、来源、标签或关键词"
           autocomplete="off"
           autofocus
         />
+          <span class="select-control"><select id="search-tag" aria-label="按标签筛选"></select></span>
+        </div>
         <p id="search-status" role="status"></p>
         <div class="search-start">
           <div class="search-start-content">

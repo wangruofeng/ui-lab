@@ -974,6 +974,7 @@
 }
 
 .tg-sweep.tg-gradient {
+  padding-inline: .1em;
   font-size: 44px;
   font-weight: 500;
   letter-spacing: -.05em;

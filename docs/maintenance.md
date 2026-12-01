@@ -12,6 +12,7 @@
 
 ## 项目目录
 
+- [设计规范](../design.md)的 YAML 记录全站共享 token，英文说明引用同一份数值。核对格式可运行 `npx @google/design.md lint design.md`。当前工具的 DTCG 导出包含颜色、排版、圆角和尺寸；组件属性及响应式规则以 Markdown 原文件为准。
 - `site/index.html` 是站点入口，`site/app/` 存放全站路由、导航、渲染和公共样式。
 - `site/cases/` 按来源组织案例数据、交互代码和专用样式。
 - `site/assets/` 存放图片和字体，`site/demos/` 存放随站点分发的演示，`site/licenses/` 存放第三方许可。
@@ -33,7 +34,7 @@ Cloudflare Pages 从 GitHub 的 `main` 分支拉取代码，运行 `npm run buil
 
 ## 路由与目录
 
-首页的「键盘快捷键」面板列出可用按键，文案在 `site/app/navigation.js` 的 `shortcuts` 中维护。修改案例切换快捷键时，同时核对 `site/app/app.js` 的按键处理，检查全屏切换案例后是否保持全屏，以及滑杆获得焦点时方向键能否继续调节数值。
+首页的「键盘快捷键」面板列出可用按键，文案在 `site/app/navigation.js` 的 `shortcuts` 中维护。修改案例切换快捷键时，同时核对 `site/app/app.js` 的按键处理，用左右键切换同一来源的相邻案例；全屏时上下键也可切换。验证首尾继续按键时显示边界提示、切换后仍处于全屏，以及滑杆获得焦点时方向键仍可调节数值。
 
 桌面左侧案例目录的章节标题和案例项悬停时使用同一浅灰背景色。当前案例也使用这个背景色，文字沿用普通案例项的颜色和字重。
 
@@ -43,7 +44,7 @@ Cloudflare Pages 从 GitHub 的 `main` 分支拉取代码，运行 `npm run buil
 
 ## 更新 UI Skills Playbook 演示
 
-本项目随附已打包的演示和 MIT 许可证，日常预览无需安装额外依赖。Playbook 案例按五个主题收录，使用原项目的切换和交互组件。需要从相邻的 `ui-skills` 源码更新演示时，先安装该仓库的依赖，再在本项目运行 `node scripts/build-playbook.mjs`。重打包前，更新 `site/cases/ui-skills/playbook-cases.js` 中的分类和提示词验收条件。打包会检查分类是否完整覆盖原演示清单。
+本项目随附已打包的演示和 MIT 许可证，日常预览无需安装额外依赖。Playbook 案例按五个主题收录。成员名片弹层（`anchor-popovers-to-triggers`）由本站的 [member-popover.js](../site/cases/ui-skills/member-popover.js) 渲染，点击头像可同步比较两侧弹层的缩放原点。其余案例加载随站打包的上游演示。需要从相邻的 `ui-skills` 源码更新演示时，先安装该仓库的依赖，再在本项目运行 `node scripts/build-playbook.mjs`。重打包前，更新 `site/cases/ui-skills/playbook-cases.js` 中的分类和提示词验收条件。打包会检查分类是否完整覆盖原演示清单。
 
 ## 更新 shadcn/ui 演示
 
@@ -67,7 +68,7 @@ node vendor-src/shadcn-official-src/build.mjs
 
 ## 更新 Stageshow 演示
 
-收录 34 个官方案例，演示保留上游播放器与脚本。重新打包需要 Node.js 20.19 或更高版本。[Stageshow 299140f](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
+收录 34 个官方案例，播放器根据舞台是否有播放脚本显示控制条。静态案例只保留设备宽度切换；有脚本的案例在减少动态效果模式下仍保留播放控件。修改案例的静态属性时，同时核对[加载占位高度](../site/cases/stageshow/preview-size.js)。重新打包需要 Node.js 20.19 或更高版本。[Stageshow 299140f](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
 
 ```sh
 npm ci --prefix vendor-src/stageshow-src

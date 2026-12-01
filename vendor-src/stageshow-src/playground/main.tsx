@@ -40,9 +40,10 @@ async function boot() {
   let reported = 0
   let ready = false
   let staticScene = false
+  let hasPlayback = false
   let placingScene = false
   let syncScene = () => {}
-  const send = (extra = {}) => parent.postMessage({ type: 'stageshow:status', frame: clock.frame, elapsed: clock.now() - startedAt, staticScene, ...extra }, location.origin)
+  const send = (extra = {}) => parent.postMessage({ type: 'stageshow:status', frame: clock.frame, elapsed: clock.now() - startedAt, staticScene, hasPlayback, ...extra }, location.origin)
   const fail = (error: unknown) => {
     if (failed) return
     failed = true
@@ -98,12 +99,18 @@ async function boot() {
       // sleeping. Active scenes keep all timers and CSS motion advancing;
       // an empty queue is not evidence that a script has finished.
       const next = stages.length > 0 && stages.every(stage => stage.hasAttribute('data-still'))
+      const playable = stages.some(stage => !stage.hasAttribute('data-static'))
       placingScene = stages.some(stage => stage.hasAttribute('data-placing'))
-      if (staticScene !== next) { staticScene = next; playback.set({}); send() }
+      if (staticScene !== next || hasPlayback !== playable) {
+        staticScene = next
+        hasPlayback = playable
+        playback.set({})
+        send()
+      }
       driver.sync()
     }
     new MutationObserver(syncScene).observe(example, {
-      subtree: true, childList: true, attributes: true, attributeFilter: ['data-still', 'data-placing'],
+      subtree: true, childList: true, attributes: true, attributeFilter: ['data-still', 'data-static', 'data-placing'],
     })
     ready = true
     syncScene()

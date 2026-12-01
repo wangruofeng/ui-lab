@@ -1,3 +1,4 @@
+import { tagLabels } from "./case-tags.js";
 import { t } from "./locale.js";
 import { collectionCases, collections, englishCollections, originalCollections, libraryHref } from "./library.js";
 
@@ -8,6 +9,7 @@ const sourceList = header.querySelector(".source-options");
 const searchButton = header.querySelector(".open-search");
 const searchDialog = document.querySelector("#search-dialog");
 const queryInput = document.querySelector("#global-search");
+const tagFilter = document.querySelector("#search-tag");
 const searchResults = document.querySelector("#search-results");
 const searchStatus = document.querySelector("#search-status");
 const searchStart = searchDialog.querySelector(".search-start");
@@ -86,12 +88,20 @@ const caseIndex = collections.flatMap((collection, index) => {
         original.scene,
         item.referenceLabel,
         item.searchTerms,
+        ...item.tags.flatMap(tag => tagLabels[tag]),
         item.principle,
         ...item.outline,
       ].join(" ").toLowerCase(),
     };
   });
 });
+
+const availableTags = [...new Set(caseIndex.flatMap(({ item }) => item.tags))];
+tagFilter.add(new Option(t("全部标签", "All tags"), ""));
+for (const tag of availableTags.sort((a, b) => t(...tagLabels[a]).localeCompare(t(...tagLabels[b]), document.documentElement.lang))) {
+  tagFilter.add(new Option(t(...tagLabels[tag]), tag));
+}
+tagFilter.addEventListener("change", renderSearchResults);
 
 sourceList.innerHTML = collections
   .map(
@@ -154,7 +164,8 @@ export function updateNavigation(route) {
   const { collection, item, missing, sitemap } = route;
   sourceMenu.hidden = !item;
   syncCatalog();
-  homeTools.hidden = Boolean(collection || missing || sitemap);
+  homeTools.hidden = Boolean(collection || missing || sitemap || route.favorites);
+  document.querySelector(".favorites-link").hidden = homeTools.hidden;
   updateBackToTop();
   if (!homeTools.hidden) homeLink.setAttribute("aria-current", "page");
   else homeLink.removeAttribute("aria-current");
@@ -169,22 +180,23 @@ export function updateNavigation(route) {
 
 function renderSearchResults() {
   const query = queryInput.value.trim().toLowerCase();
-  searchStart.hidden = Boolean(query);
-  if (!query) {
+  const tag = tagFilter.value;
+  searchStart.hidden = Boolean(query || tag);
+  if (!query && !tag) {
     searchResults.replaceChildren();
     searchStatus.textContent = "";
     return;
   }
   const terms = query.split(/\s+/);
   const matches = caseIndex
-    .filter(({ title, context }) =>
-      terms.every((term) => title.includes(term) || context.includes(term)),
+    .filter(({ title, context, item }) =>
+      (!tag || item.tags.includes(tag)) && terms.every((term) => title.includes(term) || context.includes(term)),
     )
     .sort(
       (a, b) =>
         Number(b.title.includes(query)) - Number(a.title.includes(query)),
     );
-  const shown = matches.slice(0, 24);
+  const shown = tag ? matches : matches.slice(0, 24);
   searchStatus.textContent =
     matches.length > shown.length
       ? t(`${matches.length} 个结果，显示前 ${shown.length} 个`, `${matches.length} results, showing the first ${shown.length}`)
@@ -194,12 +206,13 @@ function renderSearchResults() {
   searchResults.innerHTML = shown
     .map(
       ({ collection, item }) => `
-    <li><a href="${libraryHref(collection, item)}"><strong>${item.title}</strong><small>${collection.title} · ${item.category}</small></a></li>`,
+    <li><a href="${libraryHref(collection, item)}"><strong>${item.title}</strong><small>${collection.title} · ${item.category}</small><small>${item.tags.map(key => t(...tagLabels[key])).join(" · ")}</small></a></li>`,
     )
     .join("");
 }
 
-function openSearch() {
+export function openSearch(tag = "") {
+  tagFilter.value = tag;
   closeNavigation();
   queryInput.value = "";
   renderSearchResults();
@@ -207,7 +220,7 @@ function openSearch() {
   queryInput.focus();
 }
 
-searchButton.addEventListener("click", openSearch);
+searchButton.addEventListener("click", () => openSearch());
 queryInput.addEventListener("input", renderSearchResults);
 queryInput.addEventListener("keydown", (event) => {
   if (event.isComposing || !["ArrowDown", "Enter"].includes(event.key)) return;

@@ -1,3 +1,4 @@
+import { tagCollection } from "./case-tags.js";
 import { collection as mapcnCollection } from "../cases/mapcn/cases.js";
 import { collection as microkitCollection } from "../cases/microkit/cases.js";
 import { collection as threeDIconsCollection } from "../cases/3dicons/cases.js";
@@ -219,7 +220,7 @@ export const originalCollections = [
   kineticsCollection,
   animateiconsCollection,
   benchoCollection,
-];
+].map(tagCollection);
 
 export const englishCollections = originalCollections.map(localizeCollection);
 export const collections = english ? englishCollections : originalCollections;
@@ -234,6 +235,7 @@ export function resolveRoute(pathname) {
   pathname = localePath(pathname, "zh-CN");
   if (pathname === "/") return {};
   pathname = pathname.replace(/\/$/, "");
+  if (pathname === "/favorites") return { favorites: true };
   if (pathname === "/sitemap") return { sitemap: true };
   if (!pathname.startsWith("/")) return { missing: true };
   const parts = pathname.slice(1).split("/");

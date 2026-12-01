@@ -86,8 +86,8 @@ button {
   position: absolute;
   top: 50%;
   right: 13px;
-  width: 7px;
-  height: 7px;
+  width: 6px;
+  height: 6px;
   border: solid currentColor;
   border-width: 0 var(--icon-stroke-width) var(--icon-stroke-width) 0;
   transform: translateY(-70%) rotate(45deg);

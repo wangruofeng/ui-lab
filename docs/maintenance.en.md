@@ -12,6 +12,7 @@ Local preview startup and builds generate an [XML sitemap](http://127.0.0.1:4322
 
 ## Project layout
 
+- The [design guidelines](../design.en.md) use the shared YAML tokens in [design.md](../design.md). Run `npx @google/design.md lint design.md` to check the format. The current DTCG exporter includes colors, typography, radii and dimensions. Read component properties and responsive rules in the source document.
 - `site/index.html` is the site entry point. `site/app/` contains routing, navigation, rendering, and shared styles.
 - `site/cases/` organizes case data, interactions, and styles by source.
 - `site/assets/` contains images and fonts. `site/demos/` contains bundled demos, and `site/licenses/` contains third-party licenses.
@@ -33,7 +34,7 @@ Read the [UI Lab case curation skill](../.agents/skills/ui-lab-add/SKILL.md). Re
 
 ## Routing and case navigation
 
-The Keyboard shortcuts panel on the home page lists the available keys. Its labels live in `shortcuts` in `site/app/navigation.js`. When changing case navigation shortcuts, also check the key handlers in `site/app/app.js`. Verify that switching cases preserves fullscreen and that arrow keys still adjust a focused slider.
+The Keyboard shortcuts panel on the home page lists the available keys. Its labels live in `shortcuts` in `site/app/navigation.js`. When changing case navigation shortcuts, also check the key handlers in `site/app/app.js`. Left and Right move between cases in the same collection. Up and Down also work in fullscreen. Check the boundary message at the first and last case, fullscreen persistence after navigation, and arrow key adjustment on a focused slider.
 
 On desktop, chapter headings and case entries in the left-hand directory share the same light gray hover background. The current case uses that background with the same text color and weight as a regular entry.
 
@@ -43,7 +44,7 @@ On desktop, chapter headings and case entries in the left-hand directory share t
 
 ## Update the UI Skills Playbook demos
 
-The repository ships bundled demos and the MIT license. Local preview needs no extra dependencies. The Playbook cases are grouped into five topics and retain the upstream controls and interactions. To update the demos from a neighboring `ui-skills` checkout, install its dependencies and run `node scripts/build-playbook.mjs` in this repository. Before rebuilding, update the categories and prompt acceptance criteria in `site/cases/ui-skills/playbook-cases.js`. The build checks that the categories cover every upstream demo.
+The repository ships bundled demos and the MIT license. Local preview needs no extra dependencies. The Playbook cases are grouped into five topics. UI Lab renders the member profile popovers (`anchor-popovers-to-triggers`) in [member-popover.js](../site/cases/ui-skills/member-popover.js). Clicking an avatar opens both cards to compare their scaling origins. The other cases load the bundled upstream demos. To update the demos from a neighboring `ui-skills` checkout, install its dependencies and run `node scripts/build-playbook.mjs` in this repository. Before rebuilding, update the categories and prompt acceptance criteria in `site/cases/ui-skills/playbook-cases.js`. The build checks that the categories cover every upstream demo.
 
 ## Update the shadcn/ui demos
 
@@ -67,7 +68,7 @@ Local preview and site builds use the bundled demos. Toast, Slider, Dropdown Men
 
 ## Update the Stageshow demos
 
-The collection includes 34 official cases and retains the upstream player and scripts. Rebuilding requires Node.js 20.19 or later. [Stageshow 299140f](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
+The collection includes 34 official cases. The viewer shows playback controls when a stage has a playback script, including in reduced-motion mode. Static cases offer only the preview width selector. When changing a case between static and animated, check its [loading placeholder height](../site/cases/stageshow/preview-size.js). Rebuilding requires Node.js 20.19 or later. [Stageshow 299140f](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
 
 ```sh
 npm ci --prefix vendor-src/stageshow-src

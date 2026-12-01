@@ -190,7 +190,7 @@ const topics = [
       [
         "anchor-popovers-to-triggers",
         "从触发位置展开浮层",
-        "按实际弹出方向把 transform-origin 指向触发器，遍历各触发位置并验证浮层仍能正常关闭。",
+        "点击不同位置的成员头像，观察名片从哪里展开。把缩放原点对准当前头像，再次点击或按 Esc 收起名片。",
       ],
       [
         "avoid-entering-from-scale-zero",
@@ -271,6 +271,6 @@ export const playbookCategories = topics.map(([title, entries]) => ({
     criterion,
     outline: [],
     reference: `https://www.ui-skills.com/playbook/${id}`,
-    playbookDemo: true,
+    ...(id === "anchor-popovers-to-triggers" ? { demo: id } : { playbookDemo: true }),
   })),
 }));

@@ -40,11 +40,10 @@ const staticScenes = new Set(["static-card", "device-pair", "fade-crop", "many-o
 
 export function previewHeight(example, width) {
   const narrow = width <= 600;
-  const padding = Math.min(20, Math.max(8, width * 0.02));
-  const available = Math.min(880, Math.min(960, width) - 2 * padding - (narrow ? 0 : 48));
+  const available = Math.min(880, width - (narrow ? 0 : 48));
   // The viewer wraps its transport controls and footer independently of the scene.
-  const longFooter = !staticScenes.has(example) && !matchMedia("(prefers-reduced-motion: reduce)").matches;
-  const chrome = narrow ? 210 + (width < 345 ? 36 : 0) + (longFooter && width < 300 ? 15 : 0) : 214;
+  const longFooter = !matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const chrome = narrow ? 210 + (width < 328 ? 36 : 0) + (longFooter && width < 282 ? 15 : 0) + (width < 264 ? 28 : 0) : 214;
   let scene;
   if (example === "annotations") {
     const descriptionLines = available < 292 ? 4 : available < 480 ? 3 : 2;
@@ -58,5 +57,7 @@ export function previewHeight(example, width) {
     const scale = Math.min(1, fitWidth / (compact ? compactWidth : wideWidth));
     scene = Math.ceil((compact ? compactHeight : wideHeight) * scale);
   }
-  return chrome + Math.max(280, scene + (narrow ? 32 : 48));
+  // Width-only previews have a selector (28px), canvas gap (16px) and outer padding (24px).
+  const viewerChrome = staticScenes.has(example) ? 68 : chrome;
+  return viewerChrome + Math.max(280, scene + (narrow ? 32 : 48));
 }

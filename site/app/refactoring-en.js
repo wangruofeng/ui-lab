@@ -40,7 +40,7 @@ export const refactoringTips = {
   overlap: "Let the profile card cross a background boundary to create a clear sense of depth.",
   photo: "Choose a sharp image with a clear subject and enough resolution for its intended use.",
   scrim: "Run a gradient scrim under the entire heading so its contrast stays consistent across the image.",
-  asset: "Choose a composition that works at thumbnail size instead of shrinking a complex image into it.",
+  asset: "Drag the slider to move the crop from open water to the lighthouse. Can you recognize the landmark in the 64 px trail thumbnail below?",
   upload: "Control the aspect ratio and crop of uploaded images. Use a subtle border to preserve pale edges.",
   native: "Use a clear accent color and visible interaction feedback for standard form controls and their selected states.",
   borderaccent: "Use a narrow brand-colored edge to identify related cards and keep their reading surface quiet.",

@@ -59,10 +59,11 @@ header { margin-bottom: 12px; }
 }
 .transport { padding-top: 10px; }
 .transport input { display: block; width: 100%; margin: 0; accent-color: var(--ink); cursor: pointer; }
+.transport > input { width: min(100%, 13rem); height: 44px; margin-inline: auto; }
 .tools { margin-top: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
 .tools output { margin-right: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
 main.expanded { width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; display: flex; flex-direction: column; justify-content: center; background: white; }
-main.expanded .art { width: min(100%, calc((100vh - 150px) * 16 / 9)); margin: auto; }
+main.expanded .player { width: min(100%, calc((100dvh - 190px) * 16 / 9)); margin-inline: auto; }
 
 .composition {
   position: absolute;

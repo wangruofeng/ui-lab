@@ -1,13 +1,14 @@
+import { tagLabels } from "./case-tags.js";
 import {dndStoryDemo} from "../cases/dnd-kit/story-demo.js";
 import { caseCount, english, t } from "./locale.js";
 import { localizeShell, updateLocaleLinks } from "./locale-shell.js";
 import { renderArtwork, renderLibraryHome } from "./library-home.js";
-import { githubRepository, showGitHubStars } from "./github-stars.js";
+import { showGitHubStars } from "./github-stars.js";
 import { renderCaseUsage, renderPricingDetails } from "./project-pricing.js";
 import { connectSlidingTabs } from "./sliding-tabs.js";
 import { prepareMotionExamples } from "../cases/motion-primitives/motion-primitives-examples.js";
 import { installMotionPrimitives } from "../cases/motion-primitives/motion-primitives.js";
-import { updateNavigation } from "./navigation.js";
+import { openSearch, updateNavigation } from "./navigation.js";
 import { buildPrompt, renderPromptSource } from "./prompts.js";
 import {
   collectionCases,
@@ -29,6 +30,7 @@ import { lucideDemo } from "../cases/lucide/demo.js";
 
 import { animeDemo } from "../cases/animejs/demo.js";
 import { aceternityDemo } from "../cases/aceternity-ui/official-preview.js";
+import { memberPopoverDemo } from "../cases/ui-skills/member-popover.js";
 import { gsapDemo } from "../cases/gsap/demo.js";
 
 const interactiveDemos = {
@@ -37,6 +39,7 @@ const interactiveDemos = {
       return `<iframe class="sc-official-frame" height="440" title="Motion · ${item.title}" src="./demos/motion/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
     },
   },
+  "anchor-popovers-to-triggers": memberPopoverDemo,
   "aceternity-ui": aceternityDemo,
   animejs: animeDemo,
   gsap: gsapDemo,
@@ -66,6 +69,7 @@ const interactiveDemos = {
         frame.removeAttribute("aria-busy");
         const body = frame.contentDocument?.body;
         if (!body) return;
+        body.classList.add("embedded-case-body");
         const observer = new ResizeObserver(() => {
           const height = Math.ceil(body.getBoundingClientRect().height);
           if (height > 0) frame.height = String(height);
@@ -129,13 +133,83 @@ function renderCollectionMeta(collection, count) {
   </p>`;
 }
 
+const favoritesKey = "ui-lab.favorites.v1";
+
+function readFavorites() {
+  const entries = new Map();
+  try {
+    const saved = JSON.parse(localStorage.getItem(favoritesKey));
+    if (!Array.isArray(saved)) return entries;
+    for (const entry of saved) {
+      // Earlier versions stored only the case path.
+      const path = typeof entry === "string" ? entry : entry?.path;
+      if (typeof path !== "string" || entries.has(path)) continue;
+      const date = entry.savedAt;
+      const savedAt = Number.isFinite(date) && Number.isFinite(new Date(date).getTime()) ? date : null;
+      entries.set(path, { path, savedAt });
+    }
+  } catch {
+    // Storage can be unavailable in restricted browsing contexts.
+  }
+  return entries;
+}
+
+function persistFavorites(entries) {
+  try {
+    localStorage.setItem(favoritesKey, JSON.stringify(entries));
+  } catch {
+    window.alert(t("浏览器未能保存收藏，请检查本地存储设置。", "Could not save favorites. Check your browser storage settings."));
+    return false;
+  }
+  updateFavorites();
+  return true;
+}
+
+function updateFavorites() {
+  const saved = readFavorites();
+  const button = main.querySelector("#favorite-case");
+  if (button) {
+    const selected = saved.has(button.dataset.path);
+    button.setAttribute("aria-pressed", String(selected));
+    button.querySelector("span").textContent = selected ? t("已收藏", "Saved") : t("收藏", "Save");
+  }
+  const list = main.querySelector("#favorite-list");
+  if (!list) return;
+  const formatter = new Intl.DateTimeFormat(english ? "en" : "zh-CN", {
+    year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
+  });
+  const rows = [];
+  for (const { path, savedAt } of saved.values()) {
+    const { collection, item } = resolveRoute(path);
+    if (!item) continue;
+    const time = savedAt === null ? t("未记录", "Unknown") :
+      `<time datetime="${new Date(savedAt).toISOString()}">${formatter.format(savedAt)}</time>`;
+    const removeLabel = t("取消收藏", "Remove favorite");
+    const titleId = `favorite-title-${rows.length}`;
+    rows.push(`<tr><td><a id="${titleId}" href="${libraryHref(collection, item)}">${item.title}</a>
+      <small>${collection.title}</small></td><td>${time}</td><td>
+        <button type="button" class="case-header-action remove-favorite" data-path="${libraryHref(collection, item, "zh-CN")}"
+          title="${removeLabel}" aria-label="${removeLabel}" aria-describedby="${titleId}">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg>
+        </button></td></tr>`);
+  }
+  list.innerHTML = rows.length ? `<table><thead><tr>
+    <th scope="col">${t("案例", "Case")}</th><th scope="col">${t("收藏时间", "Date saved")}</th><th scope="col" aria-label="${t("操作", "Actions")}"></th>
+    </tr></thead><tbody>${rows.join("")}</tbody></table>` : `<p>${t("暂无收藏。", "No favorites yet.")}</p>`;
+}
+
+window.addEventListener("storage", event => {
+  if (event.key === favoritesKey || event.key === null) updateFavorites();
+});
+
 function renderCase(collection, active) {
   const referenceOnly = active.kind === "official-reference";
   const motionExample = active.kind === "motion-primitives";
   const interactiveDemo = interactiveDemos[active.demo];
+  const fullscreenIntro = `<div class="case-fullscreen-intro">
+    <h2>${active.title}</h2><p>${active.tip}</p>
+  </div>`;
   const cases = collectionCases(collection);
-  const pricingDetails = renderPricingDetails(collection);
-  const showMeta = pricingDetails || githubRepository(collection) || (cases.length === 1 && active.kind === "interactive");
   const index = cases.findIndex((item) => item.id === active.id);
   const previous = cases[index - 1];
   const next = cases[index + 1];
@@ -155,18 +229,22 @@ function renderCase(collection, active) {
       <div class="page-context">
         ${breadcrumbs(collection, active)}
         <div class="case-header-actions">
-          ${active.reference ? `<a class="case-header-action" href="${active.reference}">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M9 2h5v5m0-5L7 9m-1-6H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/>
-            </svg>
-            ${t("来源", "Source")}
-          </a>` : ""}
+          <button type="button" id="favorite-case" class="case-header-action" data-path="${libraryHref(collection, active, "zh-CN")}" aria-label="${t("收藏案例", "Save case")}">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg>
+            <span></span>
+          </button>
           <button type="button" id="share-case" class="case-header-action" aria-labelledby="case-share-label">
             <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
               <path d="M8 10V2m-3 3 3-3 3 3M4 7H3v7h10V7h-1"/>
             </svg>
             <span id="case-share-label" aria-live="polite">${t("分享", "Share")}</span>
           </button>
+          ${active.reference ? `<a class="case-header-action" href="${active.reference}">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M9 2h5v5m0-5L7 9m-1-6H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/>
+            </svg>
+            ${t("来源", "Source")}
+          </a>` : ""}
         </div>
       </div>
       <label class="case-share-manual" hidden>${t("手动复制链接", "Copy link manually")}
@@ -174,8 +252,10 @@ function renderCase(collection, active) {
       </label>
       <h1 id="case-title" tabindex="-1">${active.title}</h1>
       <p class="intro">${active.tip}</p>
-      ${showMeta ? renderCollectionMeta(collection, cases.length) : ""}
-      ${pricingDetails}
+      <dl class="case-tags">
+        <dt>${t("标签", "Tags")}</dt>
+        ${active.tags.map(tag => `<dd><button type="button" data-case-tag="${tag}" aria-haspopup="dialog" aria-controls="search-dialog">${t(...tagLabels[tag])}</button></dd>`).join("")}
+      </dl>
     </header>
     ${referenceOnly ? "" : `
     <section class="case-workspace" aria-label="${t("案例内容", "Case content")}">
@@ -199,14 +279,15 @@ function renderCase(collection, active) {
       <div class="case-demo-panel" id="case-demo-panel" role="tabpanel" aria-labelledby="case-demo-tab" tabindex="0">
     ${
       interactiveDemo
-        ? `<div class="interactive-demo">${interactiveDemo.render(active.variant, active)}</div>`
+        ? `<div class="case-demo-heading">${fullscreenIntro}</div>
+      <div class="interactive-demo">${interactiveDemo.render(active.variant, active)}</div>`
         : active.playbookDemo
         ? `<section class="comparison playbook-comparison" aria-labelledby="playbook-demo-title">
-      <div class="comparison-bar"><div><h2 id="playbook-demo-title">${t("前后对照", "Before and after")}</h2><p>${t("用右上角的控件切换前后状态。", "Use the controls in the top right to switch states.")}</p></div></div>
+      <div class="comparison-bar">${fullscreenIntro}<div class="case-comparison-intro"><h2 id="playbook-demo-title">${t("前后对照", "Before and after")}</h2><p>${t("用右上角的控件切换前后状态。", "Use the controls in the top right to switch states.")}</p></div></div>
       <iframe class="playbook-frame" src="./demos/playbook-demo/?case=${active.id}${english ? "&amp;lang=en" : ""}" title="${active.title} · ${t("交互演示", "Interactive demo")}" sandbox="allow-scripts allow-same-origin"></iframe>
       </section>`
         : `<section class="comparison" aria-label="${t("界面前后对比", "Interface comparison")}">
-      <div class="comparison-bar"><div><h2>${active.scene}</h2><p>${motionExample ? t("在两侧做同一操作，比较反馈。", "Try the same action on both sides to compare feedback.") : active.kind === "print" ? t("编辑标题、切换辅助线或播放版式变化。", "Edit the headline, toggle guides, or play the layout transition.") : t("在左侧播放改动过程。", "Play the transition in the left panel.")}</p></div>
+      <div class="comparison-bar">${fullscreenIntro}<div class="case-comparison-intro"><h2>${active.scene}</h2><p>${motionExample ? t("在两侧做同一操作，比较反馈。", "Try the same action on both sides to compare feedback.") : active.kind === "print" ? t("编辑标题、切换辅助线或播放版式变化。", "Edit the headline, toggle guides, or play the layout transition.") : t("在左侧播放改动过程。", "Play the transition in the left panel.")}</p></div>
       ${
         motionExample
           ? ""
@@ -220,13 +301,18 @@ function renderCase(collection, active) {
           <div id="before-view">${renderScene(active, false)}</div>
           ${motionExample ? "" : `<div id="transition-view" inert>${renderScene(active, true)}</div>`}
         </div></section>
+        ${motionExample ? "" : `<div class="timeline">
+          <label for="progress">${t("播放进度", "Playback progress")}</label>
+          <input id="progress" type="range" min="0" max="100" value="0" aria-valuetext="0%" aria-controls="stage">
+          <output id="percent" for="progress" aria-hidden="true">0%</output>
+        </div>`}
         <section class="panel"><h3>${t("调整后", "After")}</h3><div class="stage">${renderScene(active, true)}</div></section>
       </div>
-      ${motionExample ? "" : `<div class="timeline"><label for="progress">${t("播放进度", "Playback progress")}</label><input id="progress" type="range" min="0" max="100" value="0"><output id="percent" for="progress">0%</output></div>`}
     </section>`
     }
       </div>
       <div class="case-prompt-panel" id="case-prompt-panel" role="tabpanel" aria-labelledby="case-prompt-tab" tabindex="0" hidden>
+        ${fullscreenIntro}
         <div class="case-prompt-field">
           <div class="case-prompt-actions">
             <button type="button" id="copy-prompt" class="case-prompt-copy" aria-label="${t("复制提示词", "Copy prompt")}">
@@ -237,8 +323,6 @@ function renderCase(collection, active) {
               <svg class="copied-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
                 <path d="m4 12 5 5L20 6" />
               </svg>
-              <span class="copy-label">${t("复制", "Copy")}</span>
-              <span class="copied-label">${t("已复制", "Copied")}</span>
             </button>
           </div>
           <pre id="case-prompt" aria-labelledby="case-prompt-tab" tabindex="0"></pre>
@@ -248,8 +332,18 @@ function renderCase(collection, active) {
     </section>`}
     ${active.outline.length ? `<section class="notes"><h2>${t("设计要点", "Design notes")}</h2><ul>${active.outline.map((note) => `<li>${note}</li>`).join("")}</ul></section>` : ""}
     ${active.referenceLabel ? `<p class="case-reference">${t("书中出处", "Book reference")} · ${active.referenceLabel}</p>` : ""}
-    <nav class="case-nav" aria-label="${t("相邻案例", "Adjacent cases")}">${link(previous, t("上一案例", "Previous case"), "ArrowLeft")}${link(next, t("下一案例", "Next case"), "ArrowRight")}</nav>`;
-  if (showMeta) showGitHubStars(main.querySelector(".collection-meta"), collection);
+    <nav class="case-nav" aria-label="${t("相邻案例", "Adjacent cases")}">${link(previous, t("上一案例", "Previous case"), "ArrowLeft")}${link(next, t("下一案例", "Next case"), "ArrowRight")}</nav>
+    <div class="case-nav-status" role="status"></div>`;
+  updateFavorites();
+  main.querySelector("#favorite-case").addEventListener("click", ({ currentTarget }) => {
+    const saved = readFavorites();
+    const path = currentTarget.dataset.path;
+    const next = saved.delete(path) ? [...saved.values()] : [{ path, savedAt: Date.now() }, ...saved.values()];
+    persistFavorites(next);
+  });
+  for (const button of main.querySelectorAll("[data-case-tag]")) {
+    button.addEventListener("click", () => openSearch(button.dataset.caseTag));
+  }
   connectCaseShare(libraryUrl(collection, active), active.title);
   if (referenceOnly) {
     renderCatalog();
@@ -263,6 +357,7 @@ function renderCase(collection, active) {
   } else if (!active.playbookDemo && !motionExample) {
     connectPlayer();
   }
+  positionDemoActions = connectDemoActions();
   connectCaseViews();
   const prompt = document.querySelector("#case-prompt");
   const copyStatus = document.querySelector("#copy-status");
@@ -337,6 +432,30 @@ function connectCaseShare(url, title) {
   });
 }
 
+// Move the existing toolbar so controls retain their values and event handlers.
+function connectDemoActions() {
+  const heading = main.querySelector(".case-demo-heading");
+  if (!heading) return;
+
+  const controls = main.querySelector(".case-view-actions .demo-actions");
+  const fullscreenButton = main.querySelector(".case-fullscreen");
+  const extras = Array.from(main.querySelectorAll("[data-demo-fullscreen-action]"), control => {
+    const home = document.createComment("demo control");
+    control.before(home);
+    return { control, home };
+  });
+  return expanded => {
+    if (expanded === (controls.parentElement === heading)) return;
+    if (expanded) {
+      heading.append(controls);
+      controls.prepend(...extras.map(({ control }) => control));
+    } else {
+      fullscreenButton.before(controls);
+      for (const { control, home } of extras) home.after(control);
+    }
+  };
+}
+
 function connectCaseViews() {
   const tablist = main.querySelector(".case-view-tabs");
   const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
@@ -347,7 +466,7 @@ function connectCaseViews() {
     for (const tab of tabs) {
       document.getElementById(tab.getAttribute("aria-controls")).hidden = tab !== selected;
     }
-    toolbar.hidden = selected !== demoTab || !toolbar.childElementCount;
+    toolbar.hidden = selected !== demoTab;
   });
 }
 
@@ -355,12 +474,14 @@ function connectCaseViews() {
 // in the top layer so browsing cases does not require another fullscreen request.
 const canUsePopover = typeof main.showPopover === "function";
 let fullscreenScrollTop;
+let positionDemoActions;
 
 function syncCaseFullscreen() {
   const popoverOpen = canUsePopover && main.matches(":popover-open");
   const expanded = main.matches(":fullscreen") || popoverOpen;
   if (!popoverOpen) main.removeAttribute("popover");
   main.toggleAttribute("data-expanded", expanded);
+  positionDemoActions?.(expanded);
   const button = main.querySelector(".case-fullscreen");
   if (button) {
     button.hidden = !document.fullscreenEnabled && !canUsePopover;
@@ -405,6 +526,7 @@ function connectPlayer() {
   const transition = document.querySelector("#transition-view");
   const label = document.querySelector("#before-label");
   const before = document.querySelector("#before-view");
+  const cropPreview = before.querySelector(".route-crop");
   const animatedSelectors =
     ".widget, .mock-title, .field, .mock-actions, .metric-meta, .metric-value, .metric-hint, .article-widget h2, .article-widget h3, .article-widget p, .mock-tile, .swatches span, .status-row, .depth-layer, .picture-frame img, .picture-text, .ledger-row, .print-headline, .card-contact, .flyer-event, .flyer-registration, .postcard-caption, .resume-entry, .study-unit, .study-rows li, .hacker-shapes i";
   const targets = [...transition.querySelectorAll(animatedSelectors)];
@@ -444,7 +566,11 @@ function connectPlayer() {
     const rounded = Math.round(value * 100);
     progress.value = rounded;
     percent.value = rounded + "%";
-    transition.style.opacity = value;
+    progress.setAttribute("aria-valuetext", percent.value);
+    // The crop can be scrubbed directly without crossfading two copies of the photo.
+    if (cropPreview) cropPreview.style.setProperty("--crop-progress", value);
+    const blend = cropPreview ? Number(value === 1) : value;
+    transition.style.opacity = blend;
     if (layoutChanged || measuredWidth !== transition.clientWidth) {
       for (const element of targets) element.style.translate = "";
       moves = measureChanges();
@@ -458,7 +584,7 @@ function connectPlayer() {
         : "";
     }
     transition.inert = value < 1;
-    before.style.opacity = 1 - value;
+    before.style.opacity = 1 - blend;
     before.inert = value > 0;
     label.lastChild.textContent =
       value === 0 ? t("调整前", "Before") : value === 1 ? t("已显示调整后", "After") : t("变化预览", "Preview");
@@ -495,24 +621,29 @@ function connectPlayer() {
     }
     update();
   });
-  progress.addEventListener("input", () => {
+  function pauseForSeek() {
+    if (!playing) return;
     cancelAnimationFrame(frame);
     playing = false;
+    update();
+  }
+  progress.addEventListener("pointerdown", event => {
+    if (event.button === 0) pauseForSeek();
+  });
+  progress.addEventListener("input", () => {
+    pauseForSeek();
     seek(Number(progress.value) / 100);
     update();
   });
 }
 
-function breadcrumbs(collection, item) {
-  return `<nav class="breadcrumbs" aria-label="${t("面包屑导航", "Breadcrumbs")}">
-    <a href="${libraryHref()}">${t("案例库", "Library")}</a>
-    ${item ? `<span aria-hidden="true">›</span>
-    <a href="${libraryHref(collection)}">${collection.title}</a>
-    <span aria-hidden="true">›</span>
-    <span>${item.category}</span>` : ""}
-  </nav>`;
+function breadcrumbs(collection, item, pageTitle) {
+  const separator = `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4.5 7.5 7.5L9 19.5"/></svg>`;
+  const parts = [`<a href="${libraryHref()}">${t("案例库", "Library")}</a>`];
+  if (item) parts.push(`<a href="${libraryHref(collection)}">${collection.title}</a>`);
+  parts.push(`<span>${pageTitle ?? item?.category ?? collection.title}</span>`);
+  return `<nav class="breadcrumbs" aria-label="${t("面包屑导航", "Breadcrumbs")}">${parts.join(separator)}</nav>`;
 }
-
 
 function connectChapterGrid(grid) {
   const cards = [...grid.children];
@@ -599,6 +730,26 @@ function renderOverview(collection) {
   main.innerHTML = renderLibraryHome();
 }
 
+function renderFavorites() {
+  const title = t("收藏", "Favorites");
+  document.title = `${title} · UI Lab`;
+  main.innerHTML = `${breadcrumbs(null, null, title)}
+    <h1 id="case-title" tabindex="-1">${title}</h1>
+    <div id="favorite-list"></div>`;
+  const list = main.querySelector("#favorite-list");
+  list.addEventListener("click", event => {
+    const button = event.target.closest(".remove-favorite");
+    if (!button) return;
+    const index = button.closest("tr").sectionRowIndex;
+    const saved = readFavorites();
+    saved.delete(button.dataset.path);
+    if (!persistFavorites([...saved.values()])) return;
+    const buttons = list.querySelectorAll(".remove-favorite");
+    (buttons[index] ?? buttons[index - 1] ?? main.querySelector("#case-title")).focus();
+  });
+  updateFavorites();
+}
+
 function renderSitemap() {
   const sources = collections.map((collection) => {
     const chapters = collection.categories.map((category) => `
@@ -614,7 +765,7 @@ function renderSitemap() {
       </details>`;
   }).join("");
   main.innerHTML = `
-    <div class="breadcrumbs"><a href="${libraryHref()}">${t("设计案例库", "Design Case Library")}</a></div>
+    ${breadcrumbs(null, null, t("站点地图", "Sitemap"))}
     <div class="sitemap-heading">
       <h1 id="case-title" tabindex="-1">${t("站点地图", "Sitemap")}</h1>
       <a href="/sitemap.xml" aria-label="${t("XML 版站点地图", "XML sitemap")}">${t("XML 版", "XML")}</a>
@@ -624,6 +775,7 @@ function renderSitemap() {
 }
 
 function renderRoute() {
+  positionDemoActions = undefined;
   if (artworkDialog.open) artworkDialog.close();
   cancelAnimationFrame(frame);
   route = resolveRoute(location.pathname);
@@ -634,7 +786,9 @@ function renderRoute() {
   document.title = collection
     ? `${collection.title} · ${t("设计案例库", "Design Case Library")}`
     : t("设计案例库", "Design Case Library");
-  if (sitemap) {
+  if (route.favorites) {
+    renderFavorites();
+  } else if (sitemap) {
     document.title = `${t("站点地图", "Sitemap")} · ${t("设计案例库", "Design Case Library")}`;
     renderSitemap();
   } else if (missing) {
@@ -653,6 +807,7 @@ document.querySelector(".skip-link").addEventListener("click", (event) => {
   event.preventDefault();
   main.focus();
 });
+let caseNavStatusTimer;
 function handleCaseArrows(event) {
   if (!route.item || event.defaultPrevented || event.repeat || event.isComposing ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
@@ -670,9 +825,17 @@ function handleCaseArrows(event) {
   if (document.querySelector("dialog[open]") || (canUsePopover && main.querySelector(":popover-open"))) return;
 
   const adjacentCase = main.querySelector(`.case-nav a[aria-keyshortcuts="${direction}"]`);
-  if (!adjacentCase) return;
   event.preventDefault();
-  adjacentCase.click();
+  if (adjacentCase) {
+    adjacentCase.click();
+    return;
+  }
+  const status = main.querySelector(".case-nav-status");
+  status.textContent = direction === "ArrowLeft"
+    ? t("已经是第一个案例了", "This is the first case.")
+    : t("已经是最后一个案例了", "This is the last case.");
+  clearTimeout(caseNavStatusTimer);
+  caseNavStatusTimer = setTimeout(() => { status.textContent = ""; }, 2200);
 }
 document.addEventListener("keydown", handleCaseArrows);
 

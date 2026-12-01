@@ -10,5 +10,5 @@ body { color: #fff; background: black; }
 .tabs svg { flex: none; height: 24px; width: 24px; stroke: currentColor; stroke-width: var(--icon-stroke-width); stroke-linecap: round; stroke-linejoin: round; fill: none; }
 .caption { overflow: hidden; display: block; }
 .caption-inner { display: flex; align-items: center; gap: 6px; padding-left: 7px; width: max-content; white-space: nowrap; }
-.chevron { width: 7px; height: 7px; margin-right: 2px; border: solid #929292; border-width: 0 var(--icon-stroke-width) var(--icon-stroke-width) 0; transform: translateY(-2px) rotate(45deg); }
+.chevron { width: 6px; height: 6px; margin-right: 2px; border: solid #929292; border-width: 0 var(--icon-stroke-width) var(--icon-stroke-width) 0; transform: translateY(-2px) rotate(45deg); }
 .indicator { position: absolute; left: 0; bottom: 0; height: 2px; border-radius: 2px; background: white; pointer-events: none; }

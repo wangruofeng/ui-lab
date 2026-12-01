@@ -30,6 +30,7 @@ Switch between the table, sphere, helix, and grid to see how the 118 element car
 - **Try the demos.** Switch between the two versions of the [event poster](https://ui-lab.wangruofeng007.com/en/non-designers-design-book/easy-design) and see how quickly you can find the event time and sign-up details. In the [checkbox demo](https://ui-lab.wangruofeng007.com/en/transitions-dev/checkbox-check), select “Notify me” to watch the check mark take shape.
 - **Copy a case prompt.** Each case with an on-site demo has a Prompt tab. Copy the Markdown into your agent to give it design guidance for your interface and criteria for checking the result.
 - **Let your agent find and apply a case.** With `ui-lab-polish` installed, ask your agent: “When an upload fails, users struggle to find the retry button. Find a similar case in UI Lab, use it to improve our upload list, and link to the case.” [Skill setup](#install-the-skill-for-an-agent)
+- **Save and share cases.** Save a case from its detail page and revisit it through Favorites in the header. Both languages share the same favorites in this browser. Use Share to share the canonical case link.
 - **Switch languages.** Use the language link in the header to keep reading the same case or browsing the same collection in English or Simplified Chinese.
 
 ## Quick start
@@ -59,6 +60,7 @@ The command installs the skill in the current project by default. Add `-g` to us
 ## More documentation
 
 - [Case sources and asset licenses](./docs/sources.en.md)
+- [Interface design guidelines and tokens](./design.en.md)
 - [Development, builds, and demo maintenance](./docs/maintenance.en.md)
 
 Original code is available under the [MIT License](./LICENSE). See the [disclaimer](./DISCLAIMER.en.md) for third-party materials and how to submit feedback.

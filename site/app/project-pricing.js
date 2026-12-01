@@ -160,13 +160,14 @@ const pricing = {
   },
 };
 
-export function renderCaseUsage(collection, count) {
+function pricingLabel(collection) {
   const offer = pricing[collection.id];
-  let usage = caseCount(count);
-  if (offer) {
-    const label = offer.usageLabel ?? (offer.paid ? t("有付费版", "Free + paid") : t("完全免费", "Free"));
-    usage += ` · ${label}`;
-  }
+  if (!offer) return "";
+  return offer.usageLabel ?? (offer.paid ? t("有付费版", "Free + paid") : t("完全免费", "Free"));
+}
+
+export function renderCaseUsage(collection, count) {
+  const usage = [caseCount(count), pricingLabel(collection)].filter(Boolean).join(" · ");
   return `<span class="card-usage">${usage}</span>`;
 }
 

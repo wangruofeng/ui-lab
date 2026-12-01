@@ -148,6 +148,6 @@ The [disclaimer](../DISCLAIMER.en.md) covers the project's purpose, third-party 
 
 Book cases use independently drawn interface examples and curated exercises. Book covers and project logos identify their sources and belong to their respective rights holders. The English collection for *The Non-Designer's Design Book* uses [Peachpit's fourth-edition cover](https://www.peachpit.com/store/non-designers-design-book-4th-edition-9780133966152). The valley photos and abstract illustrations used in demos were AI-generated.
 
-The UI Skills Playbook demos come from ibelick/ui-skills. The upstream MIT license and bundled dependency licenses are included with the demos. [Upstream repository](https://github.com/ibelick/ui-skills) · [Bundled demos](../site/demos/playbook-demo/)
+UI Lab implements the member profile popover comparison. The other UI Skills Playbook demos come from ibelick/ui-skills. The upstream MIT license and bundled dependency licenses are included with the demos. [Upstream repository](https://github.com/ibelick/ui-skills) · [Bundled demos](../site/demos/playbook-demo/)
 
 Inter and Roboto Mono are distributed under the SIL Open Font License 1.1. [Inter license](../site/assets/fonts/Inter-OFL.txt) · [Roboto Mono license](../site/assets/fonts/RobotoMono-OFL.txt)

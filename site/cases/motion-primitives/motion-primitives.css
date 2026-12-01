@@ -183,6 +183,11 @@
   color: inherit;
 }
 
+.motion-note-layer textarea:focus {
+  outline: none;
+  border-color: var(--muted);
+}
+
 .motion-note-actions {
   display: flex;
   justify-content: flex-end;

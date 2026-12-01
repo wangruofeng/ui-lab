@@ -30,6 +30,7 @@
 - **交互演示**　在[海报重排](https://ui-lab.wangruofeng007.com/non-designers-design-book/easy-design)里切换改版前后，看看哪一版更容易找到活动时间和报名入口。在[复选框动效](https://ui-lab.wangruofeng007.com/transitions-dev/checkbox-check)里勾选「通知我」，观察对勾如何从起点画出。
 - **复制案例提示词**　有站内演示的案例都提供「提示词」页签。复制其中的 Markdown，交给你的 Agent，它就能参照案例里的设计要点修改界面，并按附带的验收条件检查结果。
 - **让 Agent 找案例、打磨界面**　安装 `ui-lab-polish` 后，可以直接告诉 Agent：「上传失败后，用户很难找到重试按钮。请在 UI Lab 找一个类似案例，参照它改进上传列表，并附上案例链接。」[Skill 安装步骤](#为-agent-安装-skill)
+- **收藏与分享**　在详情页收藏案例，从页头的「收藏」找回；收藏保存在当前浏览器，中英文共用。使用「分享」可分享案例的正式链接。
 - **中英文切换**　在页头切换语言后，可以接着读同一个案例或浏览同一份目录。
 
 ## 快速开始
@@ -59,6 +60,7 @@ npx skills add wangruofeng/ui-lab
 ## 更多文档
 
 - [案例来源与素材许可](./docs/sources.md)
+- [界面设计规范与设计 token](./design.md)
 - [开发、构建与演示维护](./docs/maintenance.md)
 
 原创代码采用 [MIT 许可证](./LICENSE)。第三方素材的使用范围和反馈方式见 [免责声明](./DISCLAIMER.md)。

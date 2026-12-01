@@ -8,6 +8,16 @@ body {
   padding: clamp(.75rem, 2vw, 1.25rem);
 }
 
+/* The detail page already supplies the gutters around the embedded demo. */
+.embedded-case-body > main {
+  max-width: none;
+  padding-inline: 0;
+}
+
+.embedded-case-body :is(button, summary, input, select):focus-visible {
+  outline-offset: -2px;
+}
+
 .pro-controls {
   display: flex;
   flex-wrap: wrap;

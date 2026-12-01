@@ -13,7 +13,9 @@ const text = {
 };
 
 const labels = {
+  ".favorites-link": "Favorites",
   ".site-navigation": "Main navigation",
+  ".source-menu summary": "Switch source",
   ".source-options": "Switch source",
   ".open-search": "Search cases",
   ".github-link": "GitHub repository",
@@ -21,6 +23,7 @@ const labels = {
   "#catalog": "Browse by chapter",
   ".site-footer a[href$=\"/LICENSE\"]": "MIT license for original UI Lab code",
   "#search-dialog .dialog-close": "Close search",
+  "#search-tag": "Filter by tag",
   "#global-search": "Search cases",
   "#search-results": "Search results",
   ".search-suggestions": "Suggested searches",
@@ -44,7 +47,7 @@ export function localizeShell() {
     element.setAttribute("aria-label", label);
     if (element.hasAttribute("title")) element.title = label;
   }
-  document.querySelector("#global-search").placeholder = "Case name, source, or keyword";
+  document.querySelector("#global-search").placeholder = "Case, source, tag, or keyword";
   document.querySelector('meta[name="description"]').content =
     "UI cases from design books and reference projects, with comparisons and interactive demos.";
 
@@ -56,6 +59,7 @@ export function localizeShell() {
 }
 
 export function updateLocaleLinks() {
+  document.querySelector(".favorites-link").href = localePath("/favorites");
   document.querySelector(".brand").href = localePath("/");
   document.querySelector(".sitemap-link").href = localePath("/sitemap");
   const { pathname, search, hash } = location;

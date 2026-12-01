@@ -153,7 +153,22 @@ function depth({ id, scene }) {
   return `<div class="widget depth-widget"><div class="depth-top"><strong>${scene}</strong></div><div class="depth-layer"><strong>${id === "light" ? t("添加附件", "Add attachment") : t("团队工作区", "Team workspace")}</strong><small>${t("最后更新 · 10 分钟前", "Last updated · 10 minutes ago")}</small>${id === "light" ? `${button(t("选择文件", "Choose file"), { action: "file" })}<input type="file" hidden>` : button(t("查看详情", "View details"), { action: "details" })}${feedback}</div></div>`;
 }
 
-function picture({ id, scene }) {
+function picture({ id, scene }, after) {
+  if (id === "asset") {
+    const photo = "./cases/refactoring-ui/lighthouse.webp";
+    const thumbnailAlt = after ? t("完整的灯塔和塔下的小屋", "The lighthouse and its keeper’s cottage")
+      : t("海面和岩岸", "Open water and rocky shoreline");
+    return `<figure class="route-crop">
+      <div class="route-crop-source">
+        <img src="${photo}" width="1080" height="450" alt="${t("红白灯塔立在海岸全景的右侧", "A red and white lighthouse stands on the right of a coastal panorama")}">
+      </div>
+      <figcaption class="route-crop-listing">
+        <span class="route-crop-thumb"><img src="${photo}" alt="${thumbnailAlt}"></span>
+        <span><strong>${t("岬角灯塔步道", "Headland Lighthouse Trail")}</strong>
+          <small>${t("海岸环线 · 4.8 公里", "Coastal loop · 4.8 km")}</small></span>
+      </figcaption>
+    </figure>`;
+  }
   return `<div class="widget picture-widget"><div class="picture-frame"><img data-fade-on-load src="./assets/mountains.jpg" alt=""><div class="picture-text"><strong>${scene}</strong><small>${t("户外探索 · 路线精选", "Outdoor exploration · Featured routes")}</small></div></div>${id === "upload" ? `<div class="picture-caption">${t("成员上传 · 旅行记录", "Member upload · Travel journal")}</div>` : ""}</div>`;
 }
 
