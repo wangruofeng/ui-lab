@@ -192,7 +192,12 @@ input {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px 16px;
+  gap: 8px clamp(6px, 2vw, 16px);
+}
+@media (max-width: 360px) {
+  .site-footer {
+    font-size: 0.75rem;
+  }
 }
 .site-footer-meta {
   justify-content: space-between;
@@ -3906,13 +3911,9 @@ html:has(#case[popover][data-expanded]) {
   position: fixed;
   z-index: 5;
   right: calc(14px + env(safe-area-inset-right, 0px));
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  bottom: calc(56px + env(safe-area-inset-bottom, 0px));
   display: grid;
   gap: 6px;
-}
-
-.site-footer:has(+ .home-tools:not([hidden])) {
-  padding-inline-end: calc(68px + env(safe-area-inset-right, 0px));
 }
 
 .home-tools button:not([hidden]) {
