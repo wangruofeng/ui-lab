@@ -67,30 +67,32 @@
   position: absolute;
   left: 14px;
   right: 14px;
-  top: 38px;
-  height: 8px;
-  border-radius: 4px;
-  background: rgba(115, 115, 115, 0.2);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.02);
+  top: 50%;
+  transform: translateY(-50%);
+  height: var(--range-track-size);
+  border-radius: 999px;
+  --stop: calc(var(--offset) + var(--range-thumb-size) / 2);
+  background: linear-gradient(to right, var(--range-fill) var(--stop), var(--range-rail) var(--stop));
   /* Below the goo layer (svg sits at z -1): the liquid thumb and its
      tail must paint OVER the track, not be sliced by it. */
   z-index: -2;
 }
-/* The thumb element itself must stay unstyled: its surface AND shadow
-   are the liquid blob below. */
+/* Keep the thumb visible even at blur settings that dissolve the liquid tail. */
 .sl-thumb {
   position: absolute;
   left: 14px;
-  top: 30px;
-  width: 24px;
-  height: 24px;
+  top: calc(50% - var(--range-thumb-size) / 2);
+  width: var(--range-thumb-size);
+  height: var(--range-thumb-size);
   border-radius: 50%;
+  background: var(--range-fill);
   cursor: grab;
   touch-action: none;
   user-select: none;
   -webkit-user-select: none;
 }
 .sl-thumb:active { cursor: grabbing; }
+.sl-thumb::after { content: ""; position: absolute; inset: -6px; }
 .sl-thumb:focus-visible { outline: 2px solid #ededed; outline-offset: 4px; }
 
 /* Bend: drag card (live .dgc — Figma 1221:5117 "Dropdown", 261×46 r54).

@@ -5,7 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>shadcn/ui official examples</title>
     <link rel="stylesheet" href="./demo.css?v=176758b4c4b3" />
+    <link rel="stylesheet" href="../../app/range-control.css" />
     <style>
+      [data-slot="slider-track"] {
+        height: var(--range-track-size);
+        background: var(--range-rail);
+      }
+      [data-slot="slider-range"], [data-slot="slider-thumb"] {
+        background: var(--range-fill);
+      }
+      [data-slot="slider-thumb"] {
+        width: var(--range-thumb-size);
+        height: var(--range-thumb-size);
+        border: 0;
+      }
       #official-demo [data-slot="card"]:has([data-slot="chart"]) {
         border-color: transparent;
         box-shadow: none;

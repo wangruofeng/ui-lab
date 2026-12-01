@@ -73,10 +73,8 @@ function Slider({
   format: (value: number) => string;
   ariaLabel: string;
 }) {
-  const pct = ((value - min) / (max - min)) * 100;
   return (
     <div className="pg-vslider">
-      <div className="pg-vslider-fill" style={{ width: `${pct}%` }} />
       <span className="pg-vslider-label">{ariaLabel}</span>
       <span className="pg-vslider-value">{format(value)}</span>
       <input

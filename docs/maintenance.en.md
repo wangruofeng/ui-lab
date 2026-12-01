@@ -33,6 +33,8 @@ Read the [UI Lab case curation skill](../.agents/skills/ui-lab-add/SKILL.md). Re
 
 ## Routing and case navigation
 
+The Keyboard shortcuts panel on the home page lists the available keys. Its labels live in `shortcuts` in `site/app/navigation.js`. When changing case navigation shortcuts, also check the key handlers in `site/app/app.js`. Verify that switching cases preserves fullscreen and that arrow keys still adjust a focused slider.
+
 On desktop, chapter headings and case entries in the left-hand directory share the same light gray hover background. The current case uses that background with the same text color and weight as a regular entry.
 
 - Source pages use `/source`, case pages use `/source/case`, and the site map uses `/sitemap`. Legacy fragment routes have been retired. The former `/beam` and `/orbs` paths still open Libraries.dev, and their case paths resolve by the original variant. Use the current `/libraries-dev` paths for new links.

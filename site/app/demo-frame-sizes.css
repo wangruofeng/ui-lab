@@ -59,7 +59,7 @@
 .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"]) {
   height: var(--preview-height);
 }
-.case-workspace[data-expanded] .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"]) {
+main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"]) {
   height: 100cqh;
   min-height: 0;
 }

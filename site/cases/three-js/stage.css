@@ -70,6 +70,39 @@ canvas { display: block; }
   background: transparent;
   overflow-wrap: normal;
 }
+.lil-gui .controller.number .widget .slider {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-inline: calc(var(--range-thumb-size) / 2);
+  background: transparent;
+}
+.lil-gui .controller.number .slider::before {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--range-track-size);
+  border-radius: 999px;
+  background: var(--range-rail);
+}
+.lil-gui .controller.number .slider .fill {
+  position: relative;
+  height: var(--range-track-size);
+  border: 0;
+  border-radius: 999px;
+  background: var(--range-fill);
+}
+.lil-gui .controller.number .slider .fill::after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 50%;
+  width: var(--range-thumb-size);
+  height: var(--range-thumb-size);
+  border-radius: 50%;
+  background: inherit;
+  transform: translate(50%, -50%);
+}
 @media (max-width: 640px) {
   .lil-gui.root {
     inset: auto auto 0 0;

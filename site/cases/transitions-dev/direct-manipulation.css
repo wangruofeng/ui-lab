@@ -68,20 +68,22 @@
   --level: 50%;
   position: relative;
   height: 32px;
-  padding-inline: 16px;
-  background: linear-gradient(to right, #1b1d21 16px, #e8e8eb 16px);
+  display: grid;
+  align-items: center;
+  padding-inline: calc(var(--range-thumb-size) / 2);
   border-radius: 99px;
   cursor: grab;
   touch-action: none;
   user-select: none;
 }
 .td-level-slider.is-dragging { cursor: grabbing; }
-.td-level-track { position: relative; height: 100%; }
+.td-level-track { position: relative; height: var(--range-track-size); border-radius: inherit; background: var(--range-rail); }
 .td-level-fill {
   position: absolute;
   inset: 0 auto 0 0;
   width: var(--level);
-  background: #1b1d21;
+  border-radius: inherit;
+  background: var(--range-fill);
   transition: width 320ms cubic-bezier(.2,1.45,.4,1);
 }
 .td-level-stops {
@@ -99,14 +101,13 @@
 }
 .td-level-thumb {
   position: absolute;
-  top: 2px;
+  top: 50%;
   left: var(--level);
-  width: 28px;
-  height: 28px;
+  width: var(--range-thumb-size);
+  height: var(--range-thumb-size);
   border-radius: 50%;
-  background: white;
-  box-shadow: 0 1px 4px #0004;
-  translate: -50% 0;
+  background: var(--range-fill);
+  translate: -50% -50%;
   transition: left 320ms cubic-bezier(.2,1.45,.4,1);
 }
 .is-dragging :is(.td-level-fill, .td-level-thumb) { transition: none; }

@@ -447,6 +447,27 @@
         </div>
       </div>
     </footer>
+    <div class="home-tools" hidden>
+      <button type="button" id="back-to-top" aria-label="回到顶部" title="回到顶部" hidden>
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 16V4m-6 6 6-6 6 6"/></svg>
+      </button>
+      <button type="button" id="show-shortcuts" aria-label="键盘快捷键" title="键盘快捷键" aria-haspopup="dialog" aria-controls="shortcuts-dialog">
+        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="M6.5 6.5a3.5 3.5 0 0 1 7 0c0 2.5-3.5 3-3.5 5.5M10 16h.01"/></svg>
+      </button>
+    </div>
+    <dialog id="shortcuts-dialog" class="nav-dialog" aria-labelledby="shortcuts-title">
+      <div class="shortcuts-inner">
+        <header class="nav-dialog-header">
+          <h2 id="shortcuts-title">键盘快捷键</h2>
+          <form method="dialog">
+            <button class="dialog-close" aria-label="关闭快捷键说明" autofocus>
+              <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="m4 4 10 10m0-10L4 14"/></svg>
+            </button>
+          </form>
+        </header>
+        <dl class="shortcut-list"></dl>
+      </div>
+    </dialog>
     <dialog
       id="search-dialog"
       class="nav-dialog"
@@ -470,6 +491,20 @@
           autofocus
         />
         <p id="search-status" role="status"></p>
+        <div class="search-start">
+          <div class="search-start-content">
+            <div class="search-books" aria-hidden="true">
+              <img src="./assets/source-art/refactoring-ui.webp" width="82" height="104" alt="" />
+              <img src="./assets/source-art/design-for-hackers.webp" width="82" height="104" alt="" />
+              <div class="search-notebook">
+                <img src="./assets/brand-mark.svg" width="34" height="34" alt="" />
+                <span>UI Lab</span>
+              </div>
+            </div>
+            <p class="search-scope"></p>
+            <div class="search-suggestions" role="group" aria-label="试搜关键词"></div>
+          </div>
+        </div>
         <ul id="search-results" aria-label="搜索结果"></ul>
       </div>
     </dialog>

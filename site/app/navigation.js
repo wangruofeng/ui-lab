@@ -10,12 +10,50 @@ const searchDialog = document.querySelector("#search-dialog");
 const queryInput = document.querySelector("#global-search");
 const searchResults = document.querySelector("#search-results");
 const searchStatus = document.querySelector("#search-status");
+const searchStart = searchDialog.querySelector(".search-start");
 const catalogButton = header.querySelector(".catalog-jump");
 const catalogDialog = document.querySelector("#catalog-dialog");
 const sidebar = document.querySelector(".sidebar");
 const shell = document.querySelector(".shell");
 const caseMain = document.querySelector("#case");
 const narrow = matchMedia("(max-width: 760px)");
+const homeTools = document.querySelector(".home-tools");
+const backToTop = document.querySelector("#back-to-top");
+const shortcutsDialog = document.querySelector("#shortcuts-dialog");
+let currentRoute = {};
+let sidebarCollapsed = false;
+
+const shortcuts = [
+  [t("搜索案例", "Search cases"), "⌘ K / Ctrl+K"],
+  [t("在搜索框中聚焦首个结果", "Focus the first result from the search field"), "↓"],
+  [t("在搜索框中打开首个结果", "Open the first result from the search field"), "Enter"],
+  [t("展开或折叠项目首页、案例详情页的目录", "Toggle the directory on source and case pages"), "⌘ B / Ctrl+B"],
+  [t("上一个 / 下一个案例", "Previous / next case"), "← / →"],
+  [t("全屏时切换到上一个 / 下一个案例", "Previous / next case in fullscreen"), "↑ / ↓"],
+  [t("切换当前标签页", "Switch tabs in a tab list"), "← / →"],
+  [t("跳到首个 / 末个标签页", "Select the first / last tab"), "Home / End"],
+  [t("在提示词区域全选文本", "Select all text in the prompt"), "⌘ A / Ctrl+A"],
+  [t("关闭弹窗、来源菜单或退出全屏", "Close a dialog or source menu, or exit fullscreen"), "Esc"],
+];
+
+shortcutsDialog.querySelector(".shortcut-list").innerHTML = shortcuts.map(([action, keys]) =>
+  `<div><dt>${action}</dt><dd>${keys.split(" / ").map(key => `<kbd>${key}</kbd>`).join(" / ")}</dd></div>`
+).join("");
+
+document.querySelector("#show-shortcuts").addEventListener("click", () => {
+  closeNavigation();
+  shortcutsDialog.showModal();
+});
+function updateBackToTop() {
+  if (!homeTools.hidden) backToTop.toggleAttribute("hidden", window.scrollY < window.innerHeight);
+}
+
+window.addEventListener("scroll", updateBackToTop, { passive: true });
+window.addEventListener("resize", updateBackToTop);
+backToTop.addEventListener("click", () => {
+  document.querySelector("#case-title").focus({ preventScroll: true });
+  window.scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+});
 
 const caseIndex = collections.flatMap((collection, index) => {
   const originalCollection = originalCollections[index];
@@ -62,28 +100,63 @@ sourceList.innerHTML = collections
   )
   .join("");
 
+searchStart.querySelector(".search-scope").textContent = t(
+  `搜索 ${collections.length} 个来源中的 ${caseIndex.length} 个设计案例`,
+  `Search ${caseIndex.length} design cases across ${collections.length} sources`,
+);
+const suggestions = searchStart.querySelector(".search-suggestions");
+for (const term of [t("排版", "Typography"), t("拖动", "Drag"), t("配色", "Color")]) {
+  const button = document.createElement("button");
+  button.type = "button";
+  button.textContent = term;
+  button.addEventListener("click", () => {
+    queryInput.value = term;
+    queryInput.focus();
+    renderSearchResults();
+  });
+  suggestions.append(button);
+}
+
 function closeNavigation() {
   sourceMenu.open = false;
   if (searchDialog.open) searchDialog.close();
   if (catalogDialog.open) catalogDialog.close();
+  if (shortcutsDialog.open) shortcutsDialog.close();
+}
+
+function syncCatalog() {
+  const { collection } = currentRoute;
+  const collapsed = Boolean(collection && !narrow.matches && sidebarCollapsed);
+  sidebar.hidden = !collection || collapsed;
+  shell.classList.toggle("catalog-collapsed", collapsed);
+  catalogButton.hidden = !collection;
+  catalogButton.setAttribute("aria-controls", narrow.matches ? "catalog-dialog" : "catalog");
+  catalogButton.setAttribute("aria-expanded", String(narrow.matches ? catalogDialog.open : !sidebar.hidden));
+  if (narrow.matches) catalogButton.setAttribute("aria-haspopup", "dialog");
+  else catalogButton.removeAttribute("aria-haspopup");
+  if (collection) catalogButton.setAttribute("aria-keyshortcuts", "Meta+B Control+B");
+  else catalogButton.removeAttribute("aria-keyshortcuts");
 }
 
 function placeCatalog() {
-  catalogButton.hidden = !narrow.matches || sidebar.hidden;
   if (narrow.matches) {
     catalogDialog.querySelector(".catalog-content").append(sidebar);
   } else {
     if (catalogDialog.open) catalogDialog.close();
     shell.insertBefore(sidebar, caseMain);
   }
+  syncCatalog();
 }
 
-export function updateNavigation(collection, item, missing) {
+export function updateNavigation(route) {
   closeNavigation();
+  currentRoute = route;
+  const { collection, item, missing, sitemap } = route;
   sourceMenu.hidden = !item;
-  sidebar.hidden = !collection;
-  catalogButton.hidden = !narrow.matches || !collection;
-  if (!collection && !missing) homeLink.setAttribute("aria-current", "page");
+  syncCatalog();
+  homeTools.hidden = Boolean(collection || missing || sitemap);
+  updateBackToTop();
+  if (!homeTools.hidden) homeLink.setAttribute("aria-current", "page");
   else homeLink.removeAttribute("aria-current");
   for (const link of sourceList.querySelectorAll("a")) {
     if (link.dataset.sourceId === collection?.id) {
@@ -96,6 +169,7 @@ export function updateNavigation(collection, item, missing) {
 
 function renderSearchResults() {
   const query = queryInput.value.trim().toLowerCase();
+  searchStart.hidden = Boolean(query);
   if (!query) {
     searchResults.replaceChildren();
     searchStatus.textContent = "";
@@ -143,15 +217,26 @@ queryInput.addEventListener("keydown", (event) => {
   if (event.key === "Enter") result.click();
   else result.focus();
 });
-catalogButton.addEventListener("click", () => {
-  if (catalogButton.hidden || !catalogDialog.contains(sidebar)) return;
-  closeNavigation();
-  catalogDialog.showModal();
-});
+function toggleCatalog() {
+  if (narrow.matches) {
+    if (catalogDialog.open) catalogDialog.close();
+    else {
+      closeNavigation();
+      catalogDialog.showModal();
+    }
+  } else {
+    if (sidebar.contains(document.activeElement)) catalogButton.focus();
+    sidebarCollapsed = !sidebarCollapsed;
+  }
+  syncCatalog();
+}
+
+catalogButton.addEventListener("click", toggleCatalog);
+catalogDialog.addEventListener("close", syncCatalog);
 narrow.addEventListener("change", placeCatalog);
 placeCatalog();
 
-for (const dialog of [searchDialog, catalogDialog]) {
+for (const dialog of [searchDialog, catalogDialog, shortcutsDialog]) {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog || event.target.closest("a[href]"))
       dialog.close();
@@ -168,6 +253,21 @@ document.addEventListener("click", (event) => {
   if (sourceMenu.open && !sourceMenu.contains(event.target))
     sourceMenu.open = false;
 });
+function handleCatalogShortcut(event) {
+  if (currentRoute.collection && (event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "b" &&
+      !event.altKey && !event.shiftKey && !event.isComposing && !event.defaultPrevented &&
+      !document.querySelector("dialog[open]:not(#catalog-dialog), #case[data-expanded]")) {
+    event.preventDefault();
+    if (!event.repeat) toggleCatalog();
+  }
+}
+
+document.addEventListener("keydown", handleCatalogShortcut);
+caseMain.addEventListener("load", ({ target }) => {
+  if (target instanceof HTMLIFrameElement) {
+    target.contentDocument?.addEventListener("keydown", handleCatalogShortcut);
+  }
+}, true);
 document.addEventListener("keydown", (event) => {
   if (event.key === "Escape" && sourceMenu.open) {
     sourceMenu.open = false;

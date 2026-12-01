@@ -1,0 +1,81 @@
+:root {
+  --range-fill: #626262;
+  --range-rail: #e8e8e8;
+  --range-track-size: 4px;
+  --range-thumb-size: 12px;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --range-fill: Highlight;
+    --range-rail: GrayText;
+  }
+}
+
+/* Overlay inputs let users scrub a waveform or a rating directly. */
+@media (forced-colors: none) {
+  input[type="range"]:not([data-range-overlay], [data-slot="slider"] input) {
+    appearance: none;
+    min-height: 24px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+    cursor: pointer;
+    accent-color: var(--range-fill);
+
+    &::-webkit-slider-runnable-track {
+      height: var(--range-track-size);
+      border-radius: 999px;
+      background: var(--range-rail);
+    }
+
+    &::-webkit-slider-thumb {
+      --track-inset: calc((var(--range-thumb-size) - var(--range-track-size)) / 2);
+      appearance: none;
+      width: var(--range-thumb-size);
+      height: var(--range-thumb-size);
+      margin-top: calc(-1 * var(--track-inset));
+      border: 0;
+      border-radius: 50%;
+      background: var(--range-fill);
+      /* Extend a track-height stripe from the moving thumb to the input's edge. */
+      border-image: linear-gradient(var(--range-fill) 0 0) 0 1 /
+        var(--track-inset) 0 var(--track-inset) 100vmax / 0 0 0 100vmax;
+    }
+
+    &:dir(rtl)::-webkit-slider-thumb {
+      border-image-width: var(--track-inset) 100vmax var(--track-inset) 0;
+      border-image-outset: 0 100vmax 0 0;
+    }
+
+    &::-moz-range-track,
+    &::-moz-range-progress {
+      height: var(--range-track-size);
+      border-radius: 999px;
+      background: var(--range-rail);
+    }
+
+    &::-moz-range-progress,
+    &::-moz-range-thumb {
+      background: var(--range-fill);
+    }
+
+    &::-moz-range-thumb {
+      width: var(--range-thumb-size);
+      height: var(--range-thumb-size);
+      border: 0;
+      border-radius: 50%;
+    }
+
+    &:disabled {
+      cursor: default;
+      opacity: .5;
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--range-fill);
+      outline-offset: 2px;
+    }
+  }
+}

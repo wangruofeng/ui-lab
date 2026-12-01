@@ -21,14 +21,12 @@ const EASE_OPTIONS = [
 ] as const;
 type EaseName = (typeof EASE_OPTIONS)[number]["value"];
 
-/* Per-effect liquid surfaces, both themes taken from the live demo page's
-   tokens (sites/gooey/playground/styles.css): dark --modal-bg #202020 /
-   --sl-thumb #525252, light --modal-bg and --sl-thumb both #ffffff. */
+/* Use the site slider color for the liquid thumb in both themes. */
 type GooeyTheme = "dark" | "light";
 const SURFACE_DEFAULT = "default";
 const FILLS: Record<GooeyTheme, Record<EffectType, string>> = {
-  dark: { morph: "#202020", move: "#525252", bend: "#202020", melt: "#ffffff" },
-  light: { morph: "#ffffff", move: "#ffffff", bend: "#ffffff", melt: "#ffffff" },
+  dark: { morph: "#202020", move: "var(--range-fill)", bend: "#202020", melt: "#ffffff" },
+  light: { morph: "#ffffff", move: "var(--range-fill)", bend: "#ffffff", melt: "#ffffff" },
 };
 /* The liquid surface shadows, verbatim from the live page's theme.ts
    ("Figma soft"): the dark Logram dropdown spec, and light's prototype
@@ -217,11 +215,8 @@ export function MorphDemo({ group, knobs, theme = "dark", filter }: { group: Gro
   );
 }
 
-/* ── Move demo: the live Slider, verbatim ─────────────────────── */
-
-/* Track spans 14..226 (240 − 14px insets each side); the 24px thumb's left
-   offset travels 0..188 to stay flush with the track ends. */
-const THUMB_MAX = 188;
+/* The thumb travels across the 212px track, inset by its radius at each end. */
+const THUMB_MAX = 200;
 
 /* Live Slider defaults (demos/Slider.tsx). Wobble is the library default. */
 interface MoveKnobs {
@@ -262,7 +257,7 @@ export function MoveDemo({ group, knobs, theme = "dark", filter }: { group: Grou
       waviness={group.waviness}
       className="sl"
     >
-      <div className="sl-track" aria-hidden="true" />
+      <div className="sl-track" aria-hidden="true" style={{ "--offset": `${x}px` } as CSSProperties} />
       <Liquid.Item effect="move" move={knobs}>
         <div
           className="sl-thumb"
@@ -277,6 +272,13 @@ export function MoveDemo({ group, knobs, theme = "dark", filter }: { group: Grou
           onPointerMove={onPointerMove}
           onPointerUp={endDrag}
           onPointerCancel={endDrag}
+          onKeyDown={event => {
+            const step = THUMB_MAX / 100;
+            const next = { ArrowLeft: x - step, ArrowDown: x - step, ArrowRight: x + step, ArrowUp: x + step, Home: 0, End: THUMB_MAX };
+            if (!Object.hasOwn(next, event.key)) return;
+            event.preventDefault();
+            setX(Math.min(THUMB_MAX, Math.max(0, next[event.key as keyof typeof next])));
+          }}
         />
       </Liquid.Item>
     </Liquid>

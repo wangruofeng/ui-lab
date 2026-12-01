@@ -9,6 +9,7 @@ const text = {
   ".third-party-link": "Third-party licenses",
   "#search-dialog-title": "Search cases",
   "#catalog-dialog-title": "Case directory",
+  "#shortcuts-title": "Keyboard shortcuts",
 };
 
 const labels = {
@@ -22,9 +23,13 @@ const labels = {
   "#search-dialog .dialog-close": "Close search",
   "#global-search": "Search cases",
   "#search-results": "Search results",
+  ".search-suggestions": "Suggested searches",
   "#catalog-dialog .dialog-close": "Close contents",
   "#artwork-dialog": "Image preview",
   ".artwork-close": "Close preview",
+  "#show-shortcuts": "Keyboard shortcuts",
+  "#back-to-top": "Back to top",
+  "#shortcuts-dialog .dialog-close": "Close keyboard shortcuts",
 };
 
 export function localizeShell() {

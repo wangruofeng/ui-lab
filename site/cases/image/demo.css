@@ -664,8 +664,6 @@ html[data-theme="dark"] .btn-animate:disabled:hover {
 }
 .pg-teaser-group { display: flex; flex-direction: column; gap: 14px; }
 .pg-teaser-sep { height: 1px; background: rgba(255, 255, 255, 0.04); }
-.pg-teaser-locked .pg-vslider:hover { background: rgba(255, 255, 255, 0.06); }
-.pg-teaser-locked .pg-vslider-fill::after { display: none; }
 .pg-teaser-locked .pg-tab { display: inline-flex; align-items: center; }
 .pg-teaser-scrim {
   position: absolute;
@@ -873,78 +871,20 @@ html[data-theme="dark"] {
   --tt-fg: #e3e3e3;
 }
 .pg-vslider {
-  position: relative;
-  display: flex;
+  display: grid;
+  grid-template-columns: auto minmax(36px, 1fr) auto;
   align-items: center;
-  height: 32px;
-  border-radius: 8px;
-  background: var(--pg-control-bg);
-  transition: background-color 0.15s ease;
-}
-.pg-vslider:hover { background: var(--pg-control-bg-hover); }
-.pg-vslider-fill {
-  position: absolute;
-  left: 0;
-  top: 0;
-  bottom: 0;
-  min-width: 32px;
-  border-radius: 8px;
-  background: var(--pg-control-active-bg);
-  box-shadow: var(--pg-control-active-shadow);
-  transition: background-color 0.15s ease;
-}
-.pg-vslider:hover .pg-vslider-fill,
-.pg-vslider:active .pg-vslider-fill { background: var(--pg-control-active-bg); }
-.pg-vslider-fill::after {
-  content: "";
-  position: absolute;
-  right: 8px;
-  top: 6px;
-  bottom: 6px;
-  width: 2px;
-  border-radius: 2px;
-  background: var(--pg-grab);
-  opacity: 0;
-  transition: opacity 0.15s ease;
-}
-.pg-vslider:hover .pg-vslider-fill::after { opacity: 0.6; }
-.pg-vslider:active .pg-vslider-fill::after { opacity: 1; }
-.pg-vslider-label {
-  position: relative;
-  z-index: 1;
-  flex: 1;
-  min-width: 0;
-  padding-left: 12px;
+  gap: 8px;
+  min-height: 32px;
   font-size: 13px;
-  font-weight: 500;
-  line-height: 14px;
   color: var(--pg-control-active-text);
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  pointer-events: none;
 }
-.pg-vslider-value {
-  position: relative;
-  z-index: 1;
-  padding: 0 12px 0 8px;
-  font-size: 13px;
-  font-weight: 500;
-  line-height: 14px;
-  color: var(--pg-control-active-text);
-  white-space: nowrap;
-  pointer-events: none;
-}
-.pg-vslider input[type="range"] {
-  position: absolute;
-  inset: 0;
+.pg-vslider input {
+  grid-area: 1 / 2;
   width: 100%;
-  height: 100%;
-  opacity: 0;
-  cursor: ew-resize;
   margin: 0;
 }
-.pg-vslider:has(input:focus-visible) { outline: 2px solid var(--text-muted); outline-offset: 2px; }
+.pg-vslider-value { font-variant-numeric: tabular-nums; }
 .pg-stage .btn-animate,
 .pg-toolbar .btn-animate {
   height: 32px;

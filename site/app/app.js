@@ -264,7 +264,6 @@ function renderCase(collection, active) {
     connectPlayer();
   }
   connectCaseViews();
-  connectCaseFullscreen(main.querySelector(".case-workspace"));
   const prompt = document.querySelector("#case-prompt");
   const copyStatus = document.querySelector("#copy-status");
   const markdown = buildPrompt(collection, active);
@@ -352,70 +351,52 @@ function connectCaseViews() {
   });
 }
 
-function connectCaseFullscreen(workspace) {
-  const button = workspace.querySelector(".case-fullscreen");
-  const label = button.querySelector("span");
-  const canUsePopover = typeof workspace.showPopover === "function";
-  button.hidden = !document.fullscreenEnabled && !canUsePopover;
-  let scrollTop;
+// The route renderer replaces the workspace on each case change. Keep its parent
+// in the top layer so browsing cases does not require another fullscreen request.
+const canUsePopover = typeof main.showPopover === "function";
+let fullscreenScrollTop;
 
-  // Keyboard events inside a demo iframe do not bubble to the enclosing popover.
-  function onFrameEscape(event) {
-    if (event.key !== "Escape" || event.defaultPrevented || !workspace.hasAttribute("popover")) return;
-    if (workspace.querySelector(":popover-open") || event.currentTarget.querySelector("dialog[open], :popover-open")) return;
-    event.preventDefault();
-    workspace.hidePopover();
-    sync();
+function syncCaseFullscreen() {
+  const popoverOpen = canUsePopover && main.matches(":popover-open");
+  const expanded = main.matches(":fullscreen") || popoverOpen;
+  if (!popoverOpen) main.removeAttribute("popover");
+  main.toggleAttribute("data-expanded", expanded);
+  const button = main.querySelector(".case-fullscreen");
+  if (button) {
+    button.hidden = !document.fullscreenEnabled && !canUsePopover;
+    button.querySelector("span").textContent = expanded ? t("退出全屏", "Exit fullscreen") : t("全屏", "Fullscreen");
   }
-
-  function connectFrame(frame) {
-    frame.contentDocument?.addEventListener("keydown", onFrameEscape);
+  if (!expanded && fullscreenScrollTop !== undefined) {
+    button?.focus({ preventScroll: true });
+    window.scrollTo({ top: fullscreenScrollTop, behavior: "instant" });
+    fullscreenScrollTop = undefined;
   }
-
-  workspace.addEventListener("load", event => {
-    if (workspace.hasAttribute("popover") && event.target instanceof HTMLIFrameElement) connectFrame(event.target);
-  }, true);
-
-  function sync() {
-    const popoverOpen = canUsePopover && workspace.matches(":popover-open");
-    const expanded = workspace.matches(":fullscreen") || popoverOpen;
-    if (!popoverOpen) workspace.removeAttribute("popover");
-    workspace.toggleAttribute("data-expanded", expanded);
-    label.textContent = expanded ? t("退出全屏", "Exit fullscreen") : t("全屏", "Fullscreen");
-    if (!expanded && scrollTop !== undefined && workspace.isConnected) {
-      button.focus({ preventScroll: true });
-      window.scrollTo({ top: scrollTop, behavior: "instant" });
-      scrollTop = undefined;
-    }
-  }
-
-  workspace.addEventListener("fullscreenchange", sync);
-  workspace.addEventListener("toggle", event => {
-    if (event.target === workspace) sync();
-  });
-  button.addEventListener("click", async () => {
-    if (workspace.hasAttribute("popover")) {
-      workspace.hidePopover();
-      sync();
-      return;
-    }
-    if (document.fullscreenElement === workspace) {
-      await document.exitFullscreen();
-      return;
-    }
-    scrollTop = window.scrollY;
-    try {
-      await workspace.requestFullscreen();
-    } catch {
-      if (!workspace.isConnected || !canUsePopover) return;
-      workspace.setAttribute("popover", "auto");
-      workspace.showPopover();
-      workspace.querySelectorAll("iframe").forEach(connectFrame);
-    }
-    sync();
-    button.focus({ preventScroll: true });
-  });
 }
+
+main.addEventListener("fullscreenchange", syncCaseFullscreen);
+main.addEventListener("toggle", event => {
+  if (event.target === main) syncCaseFullscreen();
+});
+main.addEventListener("click", async event => {
+  const button = event.target.closest(".case-fullscreen");
+  if (!button) return;
+  if (main.hasAttribute("popover")) {
+    main.hidePopover();
+  } else if (document.fullscreenElement === main) {
+    await document.exitFullscreen();
+  } else {
+    fullscreenScrollTop = window.scrollY;
+    try {
+      await main.requestFullscreen();
+    } catch {
+      if (!button.isConnected || !canUsePopover) return;
+      main.setAttribute("popover", "auto");
+      main.showPopover();
+    }
+    button.focus({ preventScroll: true });
+  }
+  syncCaseFullscreen();
+});
 
 function connectPlayer() {
   const play = document.querySelector("#play");
@@ -463,7 +444,6 @@ function connectPlayer() {
     const rounded = Math.round(value * 100);
     progress.value = rounded;
     percent.value = rounded + "%";
-    progress.style.setProperty("--progress", percent.value);
     transition.style.opacity = value;
     if (layoutChanged || measuredWidth !== transition.clientWidth) {
       for (const element of targets) element.style.translate = "";
@@ -649,7 +629,7 @@ function renderRoute() {
   route = resolveRoute(location.pathname);
   updateLocaleLinks();
   const { collection, item, missing, sitemap } = route;
-  updateNavigation(collection, item, missing);
+  updateNavigation(route);
   shell.classList.toggle("library-shell", !collection);
   document.title = collection
     ? `${collection.title} · ${t("设计案例库", "Design Case Library")}`
@@ -665,6 +645,7 @@ function renderRoute() {
     renderOverview(collection);
     renderCatalog();
   }
+  syncCaseFullscreen();
   prepareMotionExamples(main);
 }
 
@@ -672,20 +653,69 @@ document.querySelector(".skip-link").addEventListener("click", (event) => {
   event.preventDefault();
   main.focus();
 });
-document.addEventListener("keydown", (event) => {
-  if (!route.item || (event.key !== "ArrowLeft" && event.key !== "ArrowRight")) return;
-  if (event.defaultPrevented || event.repeat || event.isComposing ||
+function handleCaseArrows(event) {
+  if (!route.item || event.defaultPrevented || event.repeat || event.isComposing ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
-  if (event.target.closest("input, textarea, select, [contenteditable], .case-workspace, .source-menu") ||
-      document.querySelector("dialog[open]")) return;
+  const expanded = main.hasAttribute("data-expanded");
+  let direction = event.key;
+  if (expanded && direction === "ArrowUp") direction = "ArrowLeft";
+  if (expanded && direction === "ArrowDown") direction = "ArrowRight";
+  if (direction !== "ArrowLeft" && direction !== "ArrowRight") return;
+  const target = event.composedPath()[0];
+  if (target.isContentEditable || target.closest?.(
+    'input, textarea, select, video, audio, [role="slider"], [role="spinbutton"], [role="listbox"], [role="menu"], [role="grid"], [role="tree"], [role="radiogroup"], .source-menu'
+  )) return;
+  if (!expanded && target.closest?.(".case-workspace")) return;
+  if (document.fullscreenElement && document.fullscreenElement !== main) return;
+  if (document.querySelector("dialog[open]") || (canUsePopover && main.querySelector(":popover-open"))) return;
 
-  const adjacentCase = main.querySelector(`.case-nav a[aria-keyshortcuts="${event.key}"]`);
+  const adjacentCase = main.querySelector(`.case-nav a[aria-keyshortcuts="${direction}"]`);
   if (!adjacentCase) return;
   event.preventDefault();
   adjacentCase.click();
-});
+}
+document.addEventListener("keydown", handleCaseArrows);
+
+// Key events stay inside their browsing context, including nested demo frames.
+function connectDemoFrame(frame) {
+  const doc = frame.contentDocument;
+  if (!doc) return;
+  doc.addEventListener("load", onDemoFrameLoad, true);
+  doc.addEventListener("keydown", handleFrameKey);
+  doc.querySelectorAll("iframe").forEach(connectDemoFrame);
+}
+function onDemoFrameLoad({ target }) {
+  if (target.tagName === "IFRAME") connectDemoFrame(target);
+}
+function handleFrameKey(event) {
+  if (!main.hasAttribute("data-expanded") || event.defaultPrevented ||
+      event.currentTarget.querySelector("dialog[open]") ||
+      (canUsePopover && event.currentTarget.querySelector(":popover-open"))) return;
+  if (event.key === "Escape" && main.hasAttribute("popover")) {
+    event.preventDefault();
+    main.hidePopover();
+    syncCaseFullscreen();
+  } else {
+    handleCaseArrows(event);
+  }
+}
+main.addEventListener("load", onDemoFrameLoad, true);
+
 function navigateToRoute() {
+  const wasExpanded = main.hasAttribute("data-expanded");
+  const showPrompt = wasExpanded && main.querySelector("#case-prompt-tab")?.ariaSelected === "true";
   renderRoute();
+  if (wasExpanded) {
+    const button = main.querySelector(".case-fullscreen");
+    if (button) {
+      if (showPrompt) main.querySelector("#case-prompt-tab").click();
+      button.focus({ preventScroll: true });
+      return;
+    }
+    if (document.fullscreenElement === main) document.exitFullscreen();
+    if (main.hasAttribute("popover")) main.hidePopover();
+    fullscreenScrollTop = undefined;
+  }
   document.querySelector("#case-title").focus({ preventScroll: true });
   window.scrollTo(0, 0);
 }
