@@ -1,3 +1,5 @@
+import { iconGroups } from "./icon-catalog.js";
+
 const guide = "https://lucide.dev/contribute/icons/design-principles";
 
 function example(id, title, tip, criterion, reference) {
@@ -8,7 +10,7 @@ export const lucideCollection = {
   id: "lucide", title: "Lucide", type: "参考项目", author: "Lucide",
   artwork: { kind: "logo", src: "./assets/source-art/lucide.svg" },
   url: "https://github.com/lucide-icons/lucide",
-  description: "检查笔画与像素对齐，组合扫描框与人像，并用半颗星显示评分。",
+  description: "按用途浏览 100 枚常用图标，调整线宽和尺寸，或在设计练习中检查像素对齐、图标组合与评分。",
   categories: [{ title: "线性图标设计", items: [
     example("stroke-scaling", "图标放大，线条要不要一起变粗？", "把相机从 24px 放大到 48px，再切换固定线宽。", "线宽设为 2px 时，48px 相机的默认笔画宽 4px，开启固定线宽后宽 2px。", "https://lucide.dev/icons/camera"),
     example("spacing-probe", "用一颗 2px 圆点检查图标留白", "在放大图中拖动圆点到两条笔画之间，也可用方向键移动。", "直径 2px 的圆点应能放入 2px 间隙；将间隙缩小到 1px 后观察重叠。", guide + "#_8-keep-at-least-2-pixels-between-elements"),
@@ -30,5 +32,14 @@ export const lucideCollection = {
     example("inherit-color", "让图标跟随文字换色", "调整父元素的文字颜色，比较两个收件箱标签的文字和信封描边。", "两个标签文字一起换色，只有使用 currentColor 的信封跟随文字变化。", "https://lucide.dev/guide/react/basics/color#using-parent-elements-text-color-value"),
     example("folder-family", "找出一组文件夹图标共用的轮廓", "在添加、移除和基础文件夹间切换，淡化共用轮廓以检查变化的笔画。", "三种变体使用同一条文件夹路径；添加和移除分别叠加加号与减号。", guide + "#_14-reuse-established-shapes"),
     example("accessible-icon-button", "隐藏文字后，按钮还能被认出来吗？", "切换到纯图标，用 Tab 聚焦收藏按钮、空格切换状态，观察名称与按下状态。", "隐藏文字后按钮仍叫「收藏」，星形图标对辅助技术隐藏，按下状态独立更新。", "https://lucide.dev/guide/react/advanced/accessibility#accessible-icon-buttons"),
-  ] }],
+  ] }, ...iconGroups.map(({ title, icons }) => ({
+    title,
+    items: icons.map(([id, name, detail]) => ({
+      ...example(id, name, `调节图标尺寸，观察${detail}。开启固定线宽后再放大，对照笔画粗细。`,
+        `放大 ${id} 时图形保持居中。固定线宽设为 2px 时，24px 和 48px 两种尺寸的描边均为 2px。`,
+        `https://lucide.dev/icons/${id}`),
+      variant: "icon-preview",
+      thumbnail: `./cases/lucide/icons/${id}.svg`,
+    })),
+  }))],
 };

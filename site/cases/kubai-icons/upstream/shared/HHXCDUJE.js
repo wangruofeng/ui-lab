@@ -1,0 +1,2 @@
+/* kubai-icons 0.19.0 | MIT | see site/licenses/kubai-icons-LICENSE.txt */
+import{p as h}from"./DVE4K66Q.js";function o(r,i,f,s,e=15.5){let a=[e-r,e-r/3,e+r/3,e+r],t=[[a[0],f+i],[a[1],f],[a[2],f+i],[a[3],f],[a[3],s-i],[a[2],s],[a[1],s-i],[a[0],s]];return{x:a,pts:t}}var g={body:h([[-10.8,-2.2],[7,-2.2],[11.6,.2],[7,2.4],[-9.4,2.4]],[1,2.2,2,2.2,1.4])+h([[-10.8,-1.2],[-9.6,-8],[-7,-8],[-4.4,-1.2]],[0,.8,.8,0]),wing:h([[-2.6,.4],[3.4,.4],[-1.4,7.4],[-4.8,7.4]],[.6,.8,1,.8])};export{o as a,g as b};

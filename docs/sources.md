@@ -28,14 +28,38 @@
 | [Libraries.dev](https://libraries.dev/) | 19 | Border Beam 边框动效、Thinking Orbs 九种状态及各自的试验台、Distortion Waves 波纹转场、Voice Ring 语音光环、[Metal 液态金属（本地交互）](https://libraries.dev/metal) · [Gooey 液态交互（本地演示）](https://libraries.dev/gooey) · [Image](https://libraries.dev/image) |
 | [React Bits Pro](https://pro.reactbits.dev/) | 16 | Blur Highlight、3D Letter Swap、Cipher Reveal、Keycaps、Receipt Printer、Comparison Slider、Hover Preview、Text Morph、Glass Coins、Arc List、Instrument Dial、Pin Screen、Signature、Waveform Player、Scratch Card 和 Page Flip，均为本地独立交互演示 |
 | [dnd kit](https://github.com/clauderic/dnd-kit) | 29 | 移动约束、放置目标、排序、反馈、滚动、树形目录、表格与跨文档拖放 |
-| [Lucide](https://lucide.dev/) | 17 | 线宽缩放、2px 留白测量和视觉重量、像素对齐、端点与连接及画布安全区、嵌套图标及半星评分、曲线衔接、圆角半径与未读标记、图标按钮的无障碍名称、描边位置、颜色继承和变体轮廓、用途检索与文件类型排字 |
+| [Lucide](https://lucide.dev/icons/) | 117 | 100 枚图标按 10 个界面场景分组，可调颜色、线宽与尺寸。另有 17 个图标设计练习，涵盖像素对齐、笔画、图标组合与无障碍。 |
 | [Recharts](https://recharts.github.io/en-US/examples/) | 15 | 区间选择与联动、多指标比较、占比与树图下钻 |
-| [Anime.js](https://github.com/juliangarnier/anime/tree/01b81be1df6843ccfe0a71c0699a746bf740dd77/examples) | 6 | Bouncy 编辑器与 5 个官方交互示例，覆盖待办移组、网格换列、粒子跟随、吸附轮播和数字时钟。示例使用本地 Anime.js 4.5.0，适配双语控件、字体和窄屏布局。轮播为分散的滚轮输入补上吸附，轮播和指针方阵均可用方向键操作。 [MIT](../site/licenses/animejs-LICENSE.txt) · [Logo](https://animejs.com/assets/images/favicon.png) |
+| [Anime.js](https://github.com/juliangarnier/anime/tree/01b81be1df6843ccfe0a71c0699a746bf740dd77/examples) | 37 | Bouncy 编辑器、29 个仓库演示（来自 28 个官方示例页），以及铃鹿赛道、点击烟花和滚动翻屏，涵盖布局切换、两种轮播、滚动翻牌、时钟、打字、图表与点阵动画。示例使用本地 Anime.js 4.5.0，适配双语控件、字体和窄屏布局。吸附轮播为分散的滚轮输入补上吸附。两种轮播和指针方阵均可用方向键操作，打字、字标和粒子拖尾支持重播。另收录行星卡片的五种布局、六种文字悬停反馈、按压萤火粒子、几何形变和椋鸟群。文字卡片保留官方英日文样例，随站提供 [Noto Sans JP 字体子集与许可](../site/licenses/animejs-noto-sans-jp-OFL.txt)。 拖动实验场拆出列表排序与立体转盘。转盘保留 30° 吸附，显式按旋转、深度位移的顺序分布卡片。滚动代码重排取自 onScroll 版本，乱码字幕保留三屏时间轴，使用站内重播控件。 下文另列四个作者 CodePen 示例。 [MIT](../site/licenses/animejs-LICENSE.txt) · [官方 SVG 字标](https://animejs.com/assets/images/anime-js-logo-v4.svg) |
 | [GSAP](https://github.com/greensock/GSAP) | 40 | 卡片筛选、相册切换、指针反馈、滚动分屏和文字转场 |
+| [60fps](https://60fps.design/snippets) | 16 | 参照官方公开录像独立实现价格与卡面切换、导航菜单展开、表单验证、评分与操作确认，以及录音波形拖动。 |
+| [Kubai Icons](https://github.com/kubai087/kubai-icons) | 102 | 文件夹、书签及覆盖 26 个官方分类的 100 个分层动效图标。演示按需加载 [0.19.0 官方实现](https://github.com/kubai087/kubai-icons/tree/40e3339a54ca8649a1251a2e0e4ea35b9222fecf/icons)，目录预览来自同版 SVG。 [MIT](../site/licenses/kubai-icons-LICENSE.txt) |
+| [Phosphor Icons](https://phosphoricons.com/) | 101 | 从 Phosphor 2.1 下载包选取 18 类、100 个图标，每个保留六份原始 SVG。原有幽灵案例使用 core 2b75f3a。 [MIT](../site/licenses/phosphor-icons-LICENSE.txt) |
+| [Remotion](https://www.remotion.dev) | 24 | 按官方预览独立实现 8 个转场、2 个文字动效、3 个动态图案、2 个字幕、2 个叙事、4 个图表与数据案例，以及共用同一录音的 3 个音频可视化案例。 [素材出处](../site/licenses/remotion-assets.txt) |
+| [three.js](https://threejs.org/examples/) | 29 | r187 官方场景涵盖空间编辑与导航、笔刷雕刻、机器人动作衔接和遮罩转场。另收录三轴剖切、逐球辉光和沿曲线乘行。可组合立体、驱散鸟群、推球、驾驶、在点云上留迹，以及拖动目标控制角色手臂。立体字使用原版五套字体，曲面贴花使用 Lee Perry-Smith 的 CC BY 3.0 头部扫描，落地声使用 michorvath 的 CC0 录音。鞋款模型采用 CC BY 4.0，采石场环境和机器人采用 CC0，Ammo.js 采用 zlib。[代码与素材许可](../site/licenses/three-js-LICENSE.txt) |
+| [p5.js](https://p5js.org/examples/) | 8 | 参照官方示例，用 Canvas 独立实现画布笔迹、指针响应、模拟与游戏。原示例采用 CC BY-NC-SA 4.0，网站标识的许可另列。 [出处与许可](../site/licenses/p5-js-examples-LICENSE.txt) |
+| [three.quarks](https://demo.quarks.art/) | 10 | 回弹轨迹、扰动粒子流、跟拍、拼字、翻转叶片、闪光烟团、子发射器、点阵波面、八种发射形状与三种粒子朝向。采用 three.quarks 0.18.0 和 three.js r187；爆发画笔按官网预览重绘。 [MIT 与字体许可](../site/licenses/three-quarks-LICENSE.txt) |
+| [mapcn](https://www.mapcn.dev/) | 20 | 查找门店和社区成员，比较驾车路线，用热力图和运营看板观察地理数据。 |
+| [MicroKit UI](https://microkit.co/) | 10 | 观察操作确认、任务状态、数值输入与菜单切换的细节。 |
+| [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | 切换视角与材质，比较十件立体图标的轮廓。 |
+| [Beautiful UI](https://www.beautifului.dev/) | 10 | 查看助手执行过程、审阅表格变更、查找和调整数据。 |
+| [Kinetics](https://kinetics.colorion.co/) | 10 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
+| [AnimateIcons](https://animateicons.in/) | 10 | 逐个观察通知、状态及操作图标的关键动作。 |
+| [Bencho](https://bencho.dev/) | 10 | 用公开示例体验手势、输入、数据读数与音频编辑。 |
+
+React 演示包含 [mapcn 原组件](https://github.com/AnmolSaini16/mapcn/tree/fd8ce8f7581a80376d7a9426364edeed17c99f35)、[MicroKit 控件](https://github.com/henriquegpb/microkit/tree/0afe639b2d9bb2c16220964e8a9f865f1a81111b)、[Beautiful UI 审批卡注册表](https://www.beautifului.dev/r/approval-card.json)和 [AnimateIcons 图标](https://github.com/Avijit07x/animateicons/tree/5ae3ff16c57ca3d20f84c5a5bddb9eea7168fdef)。安装 shadcn 构建依赖后，运行 `node scripts/build-component-examples.mjs` 重新打包。地图使用 MapLibre GL JS 6.3.0、官方[地震数据](https://maplibre.org/maplibre-gl-js/docs/assets/earthquakes.geojson)、本地 [Natural Earth 底图](https://www.naturalearthdata.com/about/terms-of-use/)和 [Open Sans 字形](https://github.com/openmaptiles/fonts)。街道细节与官方 CARTO 底图有差异。 荷兰路线图另含 Natural Earth 1:10m 道路、河流、城市与海岸。路线使用 OSRM 返回的固定快照。
+
+3dicons V1 收录十个 CC0 图标，每个图标提供三个视角和四种材质，十二张预览图均为 400 × 400 像素。Kinetics 的十个交互依据公开预览独立实现。Bencho 的九个组件取自[官方 MIT 发布版](https://github.com/cabralorenzo/bencho/tree/2702ce8f983519794a9268bb61abd8c282b66fa7)。音频裁剪依据 Pro 公开预览独立实现，使用站内生成的示例语音。城市地图补入[美国人口普查局 2024 TIGER/Line 道路与水域](https://www2.census.gov/geo/tiger/TIGER2024/)。
+
+更新 Kubai Icons 选集后，从项目根目录运行 `npm ci --prefix vendor-src/kubai-icons` 和 `npm run build --prefix vendor-src/kubai-icons`。脚本按官方分类核对图标 ID，生成每个图标的动效模块及静态缩略图。
 
 重建下列 Libraries.dev 演示前，先在项目根目录运行 `npm ci --prefix vendor-src/shadcn-official-src --legacy-peer-deps`，安装共用的 esbuild 和 React 依赖。日常站点构建直接使用已打包的演示。
 
 Metal 演示打包 metal-fx@2.0.11，使用官网提交 4eb9191 的 React Preview、Metal 专用样式和 macOS 演示指针。演示内保留官网英文控件。 `npm ci --prefix vendor-src/metal --legacy-peer-deps` · `node vendor-src/metal/build.mjs`
+
+更新 three.js 的 WebGL 演示依赖时，在项目根目录运行 `npm install --prefix vendor-src/three-js` 和 `npm run build --prefix vendor-src/three-js`。WebGL 演示共享 r187 运行文件，日常站点构建直接使用仓库内产物。
+
+更新 three.quarks 依赖时，运行 `npm install --prefix vendor-src/three-quarks` 和 `npm run build --prefix vendor-src/three-quarks`。十个场景共用同一份渲染库。
 
 Image 试验台使用官网提交 4eb9191 的 img-fx 0.5.2 源码、Three.js 0.149.0 和三张原始示例照片。 `npm ci --prefix vendor-src/image` · `node vendor-src/image/build.mjs` · [Source](https://github.com/Jakubantalik/Libraries.dev/blob/4eb9191ded60c1384ee100ae4c5ecf3c92fcba58/sites/home/src/image.tsx)
 
@@ -62,7 +86,7 @@ dnd kit 收录版本为 `ccaf3d5`，采用官方 `@dnd-kit/dom` 和 `@dnd-kit/re
 
 该版本五套 Storybook 共 111 个可运行条目，其中 React 63、Vanilla 10、Solid 12、Vue 13、Svelte 13。React 的 10 个基础条目由原有 7 个案例覆盖，包括默认传感器与自由拖动、手柄、单目标与多目标、入门与纵向列表、横向列表和网格。其他框架中的动态反馈、嵌套滚动等按相同行为合并。统计范围为该提交的现行示例，历史 API 另存于上游 legacy 文档。 [ccaf3d5](https://github.com/clauderic/dnd-kit/tree/ccaf3d583903a5d0b68616310a24aec891ee0d69/apps)
 
-[Lucide Logo](https://lucide.dev/logo.light.svg) · 图形来自 lucide-react 0.474.0，交互根据官方定制器与设计指南在本地实现。 [License](../site/licenses/lucide-LICENSE.txt)
+[Lucide Logo](https://lucide.dev/logo.light.svg) · 原有设计练习的图形来自 lucide-react 0.474.0，交互根据官方定制器与设计指南在本地实现。 [License](../site/licenses/lucide-LICENSE.txt) 新增图标取自 [lucide-static 1.84.0](https://www.npmjs.com/package/lucide-static/v/1.84.0)，目录缩略图和详情预览共用同一份 SVG。[发布包许可](../site/licenses/lucide-static-LICENSE.txt)
 
 Radix 演示取自官网源码 402e749（MIT）。重新打包时，在 `vendor-src/radix-primitives` 运行 `npm ci && npm run build`。
 
@@ -78,6 +102,25 @@ GSAP 案例选自 Demo Hub 的 Explore 目录。FLIP gallery modal 与 Simple Gr
 
 40 个 GSAP 案例中，28 个使用本地 GSAP 3.15.1 和相应插件运行，公开 Pen 的代码附有 MIT 许可。几何图形、编号卡片和纹理由 UI Lab 绘制。其余 12 个案例（含 Apple 产品滚动序列和滚动着色器）通过 CodePen 官方播放器展示，需联网，可直接打开原作。[GSAP 许可](https://gsap.com/community/standard-license/) · [CodePen 许可](https://blog.codepen.io/documentation/licensing/) · [Apple 网站条款](https://www.apple.com/legal/internet-services/terms/site.html) · [许可与署名](../site/licenses/gsap-LICENSE.txt)
 
+## Anime.js 收录范围
+
+按 4.5.0 对应提交核对了 `examples/` 下 36 个带独立入口的示例页。28 页迁入 29 个演示，另收录官网 Bouncy 缓动编辑器。
+
+另有三个演示使用本地 4.5.0 运行库还原。[铃鹿赛道](https://animejs.com/documentation/svg/createmotionpath)取自官网 SVG 演示。[点击烟花](https://github.com/juliangarnier/anime/blob/v2.2.0/documentation/examples/anime-canvas-fireworks.html)和[滚动翻屏](https://github.com/juliangarnier/anime/blob/v3.2.2/documentation/examples/follow-scroll.html)分别取自官方 2.2.0、3.2.2 归档。烟花补充了键盘触发，翻屏沿用本地系统字体，并在空白起始帧提示向下滚动。[旧版示例许可](../site/licenses/animejs-classics-LICENSE.txt)
+
+作者的 [v4 合集](https://codepen.io/collection/Poerqa)与 [v3 合集](https://codepen.io/collection/XLebem)提供了额外线索。圆盘拖动使用本地 v4 运行库，补充方向键操作。三个动效共用本地 3.2.2 运行库，保留原 Pen 的错峰和循环节奏。[立体周期表](https://codepen.io/juliangarnier/pen/PwzmxwR)、[文字悬停](https://codepen.io/juliangarnier/pen/MYaeQRp)和[分层几何](https://codepen.io/juliangarnier/pen/LMrddV)已有站内演示。网格变体选了方砖压成短线后依次转向的版本；[红点移动产生波纹](https://codepen.io/juliangarnier/pen/MZXQNV)的效果已在点阵案例中收录。核对时合集分页要求人机验证，以上范围限于能逐篇确认的公开 Pen。[CodePen 示例许可](../site/licenses/animejs-codepen-LICENSE.txt)
+
+[拖动圆盘，沿圆周滑动后松手](https://codepen.io/juliangarnier/pen/ogXLddR) · [看椭圆切片叠成呼吸球](https://codepen.io/juliangarnier/pen/LMrRNW) · [看白色方砖展开为交错线纹](https://codepen.io/juliangarnier/pen/XvjWvx) · [看圆角方环从中心一圈圈向外涌出](https://codepen.io/juliangarnier/pen/vegXmz)
+
+其余 8 个 4.5.0 页面按下列理由跳过。
+
+| 官方目录 | 处理依据 |
+| --- | --- |
+| `auto-layout/cards`、`auto-layout/code` | 行星卡片已展示列表与网格互换。代码重排选用可滚动往返的 `auto-layout/onscroll`。 |
+| `stagger`、`timeline-stress-test` | 点阵错峰和彩环传播已有独立演示。这两个变体分别侧重错峰配置和大量元素的时间轴负载。 |
+| `text/scramble`、`text/split-effects`、`text/split-playground` | 三屏字幕和六张悬停卡片已展示解码与拆字反馈。其余页面主要用于调整参数、拆分、还原或调试。 |
+| `threejs/transforms` | 主要演示 Three.js 对象、材质和实例的动画属性映射。 |
+
 ## Motion
 
 8 个演示由 UI Lab 根据官方示例的交互行为独立编写，使用本地打包的 Motion 12.43.0。UI Lab 翻译了控件文字，为开关和标签提供键盘操作，并适配窄屏和减少动态效果偏好。在 `vendor-src/motion` 运行 `npm ci && npm run build` 可重新打包。[官方示例](https://motion.dev/examples) · [依赖许可](../site/licenses/motion-LICENSE.txt)
@@ -86,8 +129,10 @@ GSAP 案例选自 Demo Hub 的 Explore 目录。FLIP gallery modal 与 Simple Gr
 
 来源标识用于指明所引用的项目。作者头像、品牌图形和示例媒体分别核对分发依据，缺少依据时使用项目名称。
 
+- UI Skills 的双星和 Stageshow 的播放标识根据原图重绘为 SVG。Anime.js 的图标取自官方字标的首字母，沿用站点图标的黑白红配色。Remotion 使用官方三角形路径。[UI Skills 原图](https://github.com/ibelick/ui-skills/blob/995847c9bde008ff461859f81c9308b3e7524a9c/public/uiskills-logo-light.webp) · [Anime.js 站点图标](https://animejs.com/assets/images/favicon.png) · [Remotion 素材来源](../site/licenses/remotion-assets.txt)
 - loading.dev 和 shadcn/ui 的图形取自官方组件。GSAP 使用官方绿色字标。[loading.dev](https://github.com/jakubkrehel/loading/blob/main/apps/web/src/components/ui/logo.tsx) · [shadcn/ui](https://github.com/shadcn-ui/ui/blob/main/apps/v4/components/icons.tsx) · [GSAP](https://gsap.com/demo-assets/gsap-logo-green.svg)
-- React Bits Pro 的来源卡使用 [SVG 字标](../site/assets/source-art/react-bits-pro.svg)。Arc List 的十张建筑图来自[官网公开演示](https://pro.reactbits.dev/docs/components/arc-list)，作品名与作者署名沿用演示中的标注。Hover Preview 的三个品牌标识沿用[公开预览](https://pro.reactbits.dev/docs/components/hover-preview)展示的 React、TypeScript 和 Motion 图片。Page Flip 的十张建筑照片按[官方画册](https://pro.reactbits.dev/docs/components/page-flip)的顺序取自 Unsplash，保存在案例目录中。[Unsplash 许可](https://unsplash.com/license)
+- React Bits Pro 的来源卡使用 [SVG 字标](../site/assets/source-art/react-bits-pro.svg)。Arc List 的十张建筑图来自[官网公开演示](https://pro.reactbits.dev/docs/components/arc-list)，作品名与作者署名沿用演示中的标注。Page Flip 的十张建筑照片按[官方画册](https://pro.reactbits.dev/docs/components/page-flip)的顺序取自 Unsplash，保存在案例目录中。[Unsplash 许可](https://unsplash.com/license)
+- Hover Preview 使用 React、TypeScript 和 Motion 的矢量标识，保留了公开演示中的底色和留白。[公开演示](https://pro.reactbits.dev/docs/components/hover-preview) · [React 标识](https://github.com/reactjs/legacy.reactjs.org/blob/main/src/icons/logo.svg) · [TypeScript 品牌素材](https://www.typescriptlang.org/branding/) · [Motion 矢量标识](https://github.com/pheralb/svgl/blob/main/static/library/motion.svg)
 - Magic UI 的标识来自官方项目。[Magic UI 源码](https://github.com/magicuidesign/magicui)
 - Motion 使用 SVGL 收录的矢量标识。Break UI 使用 Emil Kowalski 为所属技能插件发布的图标，本地缩小为 WebP。[Motion SVG](https://github.com/pheralb/svgl/blob/main/static/library/motion.svg) · [Break UI 插件图标](https://github.com/emilkowalski/skills/blob/cdc447ac47ade70daa931b5134a56f9ba0b26e95/.claude-plugin/icon.png)
 - Transitions.dev、Aceternity UI、Utopia 和文章 *Details that make interfaces feel better* 使用 UI Lab 按来源名称排版的 SVG 字标。

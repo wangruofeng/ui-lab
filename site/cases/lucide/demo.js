@@ -13,11 +13,14 @@ function svg(content, size = 24, extra = "") {
   return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" ${extra}>${content}</svg>`;
 }
 
-function contentFor(variant) {
+function contentFor(variant, item) {
   if (experiments[variant]) return experiments[variant].render();
   let content;
-  if (variant === "stroke-scaling") {
-    content = `<div class="luc-stage">${svg(shapes.camera)}</div>
+  if (variant === "stroke-scaling" || variant === "icon-preview") {
+    const preview = variant === "icon-preview"
+      ? `<figure>${svg(`<use href="${item.thumbnail}#glyph"></use>`)}<figcaption>${item.id}</figcaption></figure>`
+      : svg(shapes.camera);
+    content = `<div class="luc-stage">${preview}</div>
       <div class="luc-controls">
         <label>${t("颜色", "Color")} <input type="color" value="#242424"></label>
         <label>${t("线宽", "Stroke")} <input name="stroke" type="range" min="0.5" max="4" step=".5" value="2"><output></output></label>
@@ -89,8 +92,8 @@ function connectProbe(root) {
 }
 
 export const lucideDemo = {
-  render(variant) {
-    return `<button type="button" data-demo-toolbar>${t("重置", "Reset")}</button><form class="luc-demo">${contentFor(variant)}</form>`;
+  render(variant, item) {
+    return `<button type="button" data-demo-toolbar>${t("重置", "Reset")}</button><form class="luc-demo">${contentFor(variant, item)}</form>`;
   },
   connect(root, variant) {
     const form = root.querySelector("form");

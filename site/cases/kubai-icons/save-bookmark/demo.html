@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubai Icons · Bookmark</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../demo.css">
+<body>
+<button type="button" class="icon-trigger" data-kubai-trigger aria-label="收藏" aria-pressed="false"></button>
+<script type="module">
+  import { createIcon, Bookmark } from "../kubai-icons.js";
+
+  const button = document.querySelector("button");
+  if (new URLSearchParams(location.search).get("lang") === "en") {
+    document.documentElement.lang = "en";
+    button.setAttribute("aria-label", "Bookmark");
+  }
+  const icon = createIcon(Bookmark, { size: 32, color: "#22C55E", trigger: "parent" });
+  button.append(icon);
+  // The upstream parent trigger attaches once the SVG has entered the button.
+  queueMicrotask(() => {
+    button.addEventListener("click", () => {
+      button.setAttribute("aria-pressed", String(icon.kubai.active));
+    });
+  });
+</script>
+</body>
+</html>

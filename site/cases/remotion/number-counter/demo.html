@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>减速计数器</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../elements.css">
+  <link rel="stylesheet" href="../chart-scenes.css">
+  <script type="module" src="../elements.js"></script>
+</head>
+<body data-element="number-counter">
+  <main>
+    <header class="demo-actions"><button type="button" class="demo-trigger playback">暂停</button></header>
+    <section class="player" aria-label="减速计数器">
+      <div class="art checked" role="img" aria-label="减速计数器">
+        <div class="composition" lang="en">
+          <div class="counter">0</div>
+        </div>
+      </div>
+      <div class="transport">
+        <input type="range" min="0" max="119" value="0" step="1" aria-label="播放进度">
+        <div class="tools">
+          <output></output>
+          <button type="button" class="demo-trigger background" aria-pressed="true">棋盘格</button>
+          <button type="button" class="demo-trigger fullscreen">全屏</button>
+        </div>
+        <span class="player-status" role="status"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

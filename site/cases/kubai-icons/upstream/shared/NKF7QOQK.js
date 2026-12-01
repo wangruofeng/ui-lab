@@ -1,0 +1,2 @@
+/* kubai-icons 0.19.0 | MIT | see site/licenses/kubai-icons-LICENSE.txt */
+import{a as i,f as t,n as e,q as r,r as h}from"./DVE4K66Q.js";var c=h(15.5,12.5,11.5),f=r(5.2,2.2,20.6,20.6,i),p=r(4,3.3,23,18.4,i),g=(a,s,$=a.loS)=>`<g filter="${a.sh}"><g filter="${a.hi}"><path d="${s}" fill="${$}"/></g></g><path d="${s}" ${t}/>`,u=(a,s,$=a.upS)=>`<g filter="${a.hi}"><path d="${s}" fill="${$}"/></g><path d="${s}" ${t}/>`,M=`fill="none" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" ${e}`;export{f as a,p as b,g as c,u as d};

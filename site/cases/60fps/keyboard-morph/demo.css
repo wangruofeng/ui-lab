@@ -1,0 +1,41 @@
+body { background: white; color: #171717; }
+.stage { display: grid; place-items: center; min-height: 468px; }
+.screen { position: relative; overflow: hidden; width: min(100%, 393px); height: 468px; --keys: 73%; }
+.screen button { border: 0; color: inherit; font: inherit; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.screen button:focus-visible, .screen input:focus-visible { outline: 2px solid #5688bd; outline-offset: -2px; }
+.screen svg { width: 22px; height: 22px; flex: none; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke-width); stroke-linecap: round; stroke-linejoin: round; }
+.card { margin: -42px auto 0; padding: 66px 20px 20px; width: 84%; background: white; border-radius: 0 0 24px 24px; box-shadow: 0 3px 18px #0002; }
+.card span { display: grid; height: 39px; place-items: center; background: #f6f6f6; border-radius: 12px; font-size: 15px; font-weight: 550; }
+.backdrop { position: absolute; inset: 0; width: 100%; background: #fffc; }
+.toolbar, .composer, .keyboard { position: absolute; transition: transform .36s cubic-bezier(.22,.8,.2,1), opacity .22s; }
+.toolbar { bottom: 8%; inset-inline: 4%; display: flex; align-items: center; justify-content: space-between; pointer-events: none; }
+.toolbar button { pointer-events: auto; display: grid; place-items: center; background: #fff; border-radius: 50%; width: 46px; height: 46px; box-shadow: 0 4px 14px #0001; transition: transform .3s,opacity .24s; }
+.toolbar button:first-child svg { width: 25px; height: 25px; }
+.toolbar .mic { width: 100px; height: 50px; border-radius: 28px; color: white; background: #181818; border: 3px solid #fff; box-shadow: 0 6px 16px #0003; }
+.toolbar .mic svg { width: 18px; height: 18px; }
+.screen.open .toolbar button { opacity: 0; pointer-events: none; }
+.screen.open .toolbar button:first-child { transform: translateX(-60px); }
+.screen.open .toolbar button:last-child { transform: translateX(60px); }
+.composer { bottom: calc(var(--keys) + 7px); inset-inline: 4%; opacity: 0; padding: 12px 14px 9px; border-radius: 22px; background: #f9f9f9; box-shadow: 0 3px 12px #00000008; transform: translateY(240%) scale(.45,.55); transform-origin: center bottom; pointer-events: none; }
+.screen.open .composer { transform: none; opacity: 1; pointer-events: auto; }
+.composer input { width: 100%; min-width: 0; height: 25px; padding: 0; border: 0; font-size: 16px; caret-color: #328be6; background: transparent; }
+.composer input::placeholder { color: #aaa; }
+.actions { display: flex; gap: 12px; align-items: center; margin-top: 9px; }
+.actions button, .foot button { width: 30px; height: 35px; display: grid; place-items: center; padding: 0; background: transparent; }
+.actions button:active, .toolbar .mic:active { transform: scale(.92); }
+.actions .send { color: white; margin-left: auto; border-radius: 50%; width: 35px; height: 35px; background: #222; }
+.actions .send:disabled { background: #cfcfcf; cursor: default; }
+.keyboard { inset-inline: 0; bottom: 0; height: var(--keys); background: #dedee6; border: 1px solid #ccccd4; border-radius: 23px 23px 30px 30px; transform: translateY(102%); display: flex; flex-direction: column; padding: 0 5px 12px; color: #131318; user-select: none; }
+.screen.open .keyboard { transform: none; }
+.predictions { display: flex; flex: 1; min-height: 28px; align-items: center; justify-content: space-around; font-size: 14px; color: #4f4e59; }
+.predictions span { flex: 1; text-align: center; }
+.predictions span + span { border-left: 1px solid #c9c8d0; }
+.rows { display: grid; gap: 10px; }
+.keyrow { display: flex; justify-content: center; gap: clamp(3px,1vw,6px); }
+.screen .key { flex: 0 1 9%; min-width: 0; height: 43px; background: #fff; border-radius: 7px; padding: 0; font-size: 18px; line-height: 1; }
+.screen .key.wide { flex-grow: 1; }
+.screen .key.space { flex-basis: 50%; }
+.screen .key:active { background: #f3f1fa; }
+.foot { flex: 1; min-height: 34px; display: flex; align-items: end; justify-content: space-between; padding-inline: 16px; color: #383840; }
+.foot span { display: grid; width: 30px; height: 35px; place-items: center; }
+@media (prefers-reduced-motion: reduce) { .screen * { transition: none !important; } }

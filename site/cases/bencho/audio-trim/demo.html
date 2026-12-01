@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bencho · Audio trim</title>
+<style>@import url("../../../app/styles.css") layer(site);</style>
+<link rel="stylesheet" href="../stage.css">
+<link rel="stylesheet" href="./trim.css">
+<body><main id="root"><div class="component"><article data-effect="Card">
+<header><strong>Voice memo</strong><button id="save">Save</button><button id="play" aria-label="Play selection">▶</button></header>
+<div class="wave" id="wave"><div id="bars"></div><div id="selection">
+<button class="handle start" role="slider" aria-label="Selection start"></button>
+<button class="handle end" role="slider" aria-label="Selection end"></button>
+</div></div>
+<footer><output id="start"></output><output id="end"></output></footer>
+</article></div>
+<aside class="settings" aria-label="Settings">
+  <label>Colour <span class="select-control"><select id="tone"><option>Colour</option><option>Mono</option></select></span></label>
+  <label>Effect <span class="select-control"><select id="effect"><option>Card</option><option>Bars</option></select></span></label>
+  <label>Volume <output id="volume-value">100%</output><input aria-label="Volume" id="volume" type="range" min="0" max="100" value="100"></label>
+</aside></main>
+<script type="module" src="./trim.js"></script></body></html>

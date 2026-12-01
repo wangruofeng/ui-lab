@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>拍立得照片入场</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../elements.css">
+  <link rel="stylesheet" href="../story-scenes.css">
+  <script type="module" src="../elements.js"></script>
+</head>
+<body data-element="polaroid-pictures">
+  <main>
+    <header class="demo-actions"><button type="button" class="demo-trigger playback">暂停</button></header>
+    <section class="player" aria-label="拍立得照片入场">
+      <div class="art checked" role="img" aria-label="拍立得照片入场">
+        <div class="composition" lang="en">
+          <div class="album-window">
+            <div class="album">
+              <figure class="photo">
+                <div class="print"><img src="../blue.jpg" alt=""><span>A</span></div>
+                <figcaption>scene A</figcaption>
+              </figure>
+              <figure class="photo">
+                <div class="print"><img src="../pink.jpg" alt=""><span>B</span></div>
+                <figcaption>scene B</figcaption>
+              </figure>
+              <figure class="photo">
+                <div class="print"><img src="../blue.jpg" alt=""><span>C</span></div>
+                <figcaption>scene C</figcaption>
+              </figure>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="transport">
+        <input type="range" min="0" max="149" value="0" step="1" aria-label="播放进度">
+        <div class="tools">
+          <output></output>
+          <button type="button" class="demo-trigger background" aria-pressed="true">棋盘格</button>
+          <button type="button" class="demo-trigger fullscreen">全屏</button>
+        </div>
+        <span class="player-status" role="status"></span>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

@@ -359,6 +359,64 @@ h1 {
   margin: 0;
 }
 
+.case-header-actions {
+  display: flex;
+  align-items: center;
+  margin-inline-start: auto;
+  gap: 4px;
+}
+
+.case-header-action {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-height);
+  padding: 0 10px;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 13px;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.case-header-action:is(:hover, :focus-visible) {
+  background: var(--brand-soft);
+  color: var(--ink);
+}
+
+.case-header-action:active {
+  background: var(--control-pressed);
+}
+
+.case-header-action svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.case-share-manual:not([hidden]) {
+  display: grid;
+  gap: 4px;
+  margin-bottom: 12px;
+  color: var(--muted);
+  font-size: 13px;
+}
+
+.case-share-manual input {
+  width: 100%;
+  min-width: 0;
+  padding: 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font: inherit;
+  color: var(--ink);
+}
+
 :is(.case-header, .collection-header) h1 {
   margin: 0 0 8px;
   font-size: clamp(25px, 3.2vw, 38px);
@@ -390,6 +448,84 @@ h1 {
   align-items: center;
   gap: 8px 12px;
   margin-bottom: 12px;
+}
+
+.case-view-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: center;
+  gap: 8px;
+  margin-inline-start: auto;
+  max-width: 100%;
+}
+
+.case-fullscreen:not([hidden]) {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.case-fullscreen svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.case-workspace:not([data-expanded]) .collapse-icon,
+.case-workspace[data-expanded] .expand-icon {
+  display: none;
+}
+
+.case-workspace[data-expanded] {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  border: 0;
+  padding: 0;
+  background: var(--page);
+  color: var(--ink);
+}
+
+/* Keep the side gutters inside the scrolling panel so a gesture can start beside the demo. */
+.case-workspace[data-expanded] > :is(.case-view-bar, [role="tabpanel"]) {
+  padding-left: max(var(--page-gutter), env(safe-area-inset-left));
+  padding-right: max(var(--page-gutter), env(safe-area-inset-right));
+}
+
+.case-workspace[data-expanded] > .case-view-bar {
+  padding-top: max(12px, env(safe-area-inset-top));
+}
+
+.case-workspace[data-expanded] > [role="tabpanel"] {
+  min-height: 0;
+  padding-bottom: max(12px, env(safe-area-inset-bottom));
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.case-workspace[data-expanded] > .case-demo-panel:not([hidden]) {
+  display: grid;
+  align-items: safe center;
+  container-type: size;
+}
+
+/* Keep background links out of keyboard navigation in the in-page fullscreen view. */
+body:has(.case-workspace[popover][data-expanded]) :is(.skip-link, .site-header, .sidebar, .site-footer),
+main:has(> .case-workspace[popover][data-expanded]) > :not(.case-workspace) {
+  visibility: hidden;
+}
+
+html:has(.case-workspace[popover][data-expanded]) {
+  overflow: hidden;
 }
 
 .sliding-tabs {
@@ -2124,7 +2260,7 @@ h1 {
 }
 
 .github-stars {
-  white-space: nowrap;
+  overflow-wrap: anywhere;
   font-variant-numeric: tabular-nums;
 }
 

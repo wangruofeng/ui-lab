@@ -1,0 +1,189 @@
+export const collection = {
+  id: "beautiful-ui",
+  title: "Beautiful UI",
+  type: "参考项目",
+  author: "Shane Levine",
+  url: "https://www.beautifului.dev/",
+  artwork: {
+    kind: "logo",
+    src: "./assets/source-art/beautiful-ui.png"
+  },
+  description: "查看助手执行过程、审阅表格变更、查找和调整数据。",
+  categories: [
+    {
+      title: "AI 界面",
+      items: [
+        {
+          id: "approval-card",
+          title: "逐题确认助手的执行方案",
+          tip: "为冰淇淋产品选择口味数、配料和销售渠道。可返回修改，也可跳过当前问题。",
+          criterion: "单选后自动前进，多选等待 Continue；填写自定义答案后按 Enter。最后一题提交后可重新开始。",
+          reference: "https://www.beautifului.dev/#approval-card",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/approval-card",
+          outline: []
+        },
+        {
+          id: "tool-chips",
+          title: "展开工具调用与文件差异",
+          tip: "点击运行摘要展开各步，再打开文件差异。",
+          criterion: "可逐项查看调用，选择文件后能区分新增和删除的代码行。",
+          reference: "https://www.beautifului.dev/#tool-chips",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/tool-chips",
+          outline: []
+        },
+        {
+          id: "task-rows",
+          title: "切换任务胶囊与列表",
+          tip: "点击任务查看细节，再切换 Capsules 或 List。",
+          criterion: "两种布局保留相同的任务内容，每行可以独立展开。",
+          reference: "https://www.beautifului.dev/#task-rows",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/task-rows",
+          outline: []
+        },
+        {
+          id: "context-cards",
+          title: "分批呈现检索片段与出处",
+          tip: "观察两张检索卡进入，再点击 Replay 重看。",
+          criterion: "卡片依次上移，正文先于出处标签出现。",
+          reference: "https://www.beautifului.dev/#context-cards",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/context-cards",
+          outline: []
+        }
+      ]
+    },
+    {
+      title: "表格与编辑",
+      items: [
+        {
+          id: "diff-table",
+          title: "确认表格中的待应用变更",
+          tip: "查看口味表的差异，勾选或排除 Pistachio 后应用。",
+          criterion: "勾选状态影响本次提交的变更，完成后可查看结果。",
+          reference: "https://www.beautifului.dev/#diff-table",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/diff-table",
+          outline: []
+        },
+        {
+          id: "records-table",
+          title: "调整公司记录表的列与行",
+          tip: "勾选公司记录，在表头排序或拖动列边界。",
+          criterion: "可以独立改变行选择、列次序的排序结果及列宽，窄屏可在表内横向浏览。",
+          reference: "https://www.beautifului.dev/#records-table",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/records-table",
+          outline: []
+        },
+        {
+          id: "filter-table",
+          title: "用状态标签筛选任务表",
+          tip: "切换 To do、In Progress 和 Completed，再返回 All。",
+          criterion: "三个状态分别显示 2、2、1 条记录，All 恢复五行。",
+          reference: "https://www.beautifului.dev/#filter-table",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/filter-table",
+          outline: []
+        },
+        {
+          id: "fine-tune-card",
+          title: "微调卡片的尺寸与布局",
+          tip: "修改宽高、圆角或透明度，再切换布局和类型。",
+          criterion: "数值和布局保留各自的选择，类型菜单可选择 Seasonal、Classic 或 Limited。",
+          reference: "https://www.beautifului.dev/#fine-tune-card",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/fine-tune-card",
+          outline: []
+        },
+        {
+          id: "search",
+          title: "即时筛选工作项并清空搜索",
+          tip: "输入工作项标题的一部分，再输入不匹配的文字。",
+          criterion: "搜索列表实时缩小，清空输入后恢复完整列表。",
+          reference: "https://www.beautifului.dev/#search",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/search",
+          outline: []
+        },
+        {
+          id: "code-block",
+          title: "在代码与差异视图间切换",
+          tip: "在 Code 与 Diff 之间切换，在代码视图点击 Copy。",
+          criterion: "代码视图可复制原文，差异视图显示增删行和统计。",
+          reference: "https://www.beautifului.dev/#code-block",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/code-block",
+          outline: []
+        }
+      ]
+    }
+  ]
+};
+
+export const sourceEn = ["Beautiful UI", "Inspect assistant activity, review proposed edits and interact with data.", ["AI interfaces", "Tables and editing"]];
+
+export const copyEn = {
+  "approval-card": {
+    title: "Review an assistant’s plan one question at a time",
+    tip: "Choose a flavor count, mix-ins and a sales channel for an ice cream launch. Go back to revise an answer or skip a question.",
+    criterion: "A radio answer advances automatically. Multiple choices wait for Continue. Enter submits custom text, and the final confirmation offers a fresh start."
+  },
+  "tool-chips": {
+    title: "Inspect tool calls and file diffs",
+    tip: "Expand the run summary and open a file diff.",
+    criterion: "Individual calls expand and the diff distinguishes added and removed lines."
+  },
+  "task-rows": {
+    title: "Explore tasks as capsules or rows",
+    tip: "Expand a task and switch between Capsules and List.",
+    criterion: "Both layouts expose the same steps with per-row disclosure."
+  },
+  "context-cards": {
+    title: "Reveal retrieved passages and their sources",
+    tip: "Watch both context cards enter, then press Replay.",
+    criterion: "The cards rise in sequence and their source chips appear after the passages."
+  },
+  "diff-table": {
+    title: "Review proposed table changes",
+    tip: "Toggle the Pistachio addition before applying the changes.",
+    criterion: "The selection controls which changes are included in the result."
+  },
+  "records-table": {
+    title: "Sort, select and resize company records",
+    tip: "Select companies, sort by a header or drag a column boundary.",
+    criterion: "Selection, sorting and column widths respond independently. The table scrolls horizontally."
+  },
+  "filter-table": {
+    title: "Filter task rows by status",
+    tip: "Switch status chips, then return to All.",
+    criterion: "The three filtered views show two, two and one task respectively. All restores five."
+  },
+  "fine-tune-card": {
+    title: "Fine-tune card dimensions and layout",
+    tip: "Adjust dimensions or opacity and switch the layout and type.",
+    criterion: "Fields keep their values and the type menu offers Seasonal, Classic and Limited."
+  },
+  search: {
+    title: "Filter a list of work items",
+    tip: "Type part of a work item title, then a query with no matches.",
+    criterion: "The results narrow immediately and clearing the field restores the list."
+  },
+  "code-block": {
+    title: "Switch between source code and a diff",
+    tip: "Select Code or Diff and use Copy in the code view.",
+    criterion: "The code view copies the source while the diff highlights edits and their counts."
+  }
+};

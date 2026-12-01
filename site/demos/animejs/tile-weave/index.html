@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grid staggering · Anime.js</title>
+  <link rel="stylesheet" href="../examples.css">
+  <style>
+    html { font-size: min(16px, 4.3vmin); }
+    body { height: 100dvh; display: grid; place-items: center; background: #ff4b4b; }
+    .tiles { display: grid; grid-template-columns: repeat(17, 1rem); }
+    .tiles div { width: 1rem; height: 1rem; background: white; border: 1px solid white; }
+  </style>
+</head>
+<body>
+  <div class="tiles" role="img" aria-label="White tiles unfolding into a field of lines" data-zh-label="白色方砖依次展开为倾斜线纹"></div>
+  <script src="../anime-3.2.2.min.js"></script>
+  <script type="module">
+    import '../example-locale.js';
+
+    const tiles = document.querySelector('.tiles');
+    const grid = [17, 17];
+    for (let i = 0; i < grid[0] * grid[1]; i++) tiles.append(document.createElement('div'));
+    const center = { grid, from: 'center' };
+    const along = (step, axis) => anime.stagger(step, { ...center, axis });
+    const fan = axis => ['-.1rem', '.1rem'].map(step => ({ value: along(step, axis) }));
+    anime.timeline({ targets: tiles.children, easing: 'easeInOutSine', loop: true })
+      .add({
+        translateX: fan('x'), translateY: fan('y'), scale: .5,
+        duration: 1000, delay: anime.stagger(100, center),
+      })
+      .add({
+        translateX: () => anime.random(-10, 10), translateY: () => anime.random(-10, 10),
+        delay: anime.stagger(8, { from: 'last' }),
+      })
+      .add({
+        translateX: along('.25rem', 'x'), translateY: along('.25rem', 'y'),
+        rotate: 0, scaleX: 2.5, scaleY: .25, delay: anime.stagger(4, { from: 'center' }),
+      })
+      .add({ rotate: anime.stagger([90, 0], center), delay: anime.stagger(50, center) })
+      .add({
+        translateX: 0, translateY: 0, scale: .5, scaleX: 1, rotate: 180,
+        duration: 1000, delay: anime.stagger(100, center),
+      })
+      .add({ scaleY: 1, scale: 1, delay: anime.stagger(20, center) });
+  </script>
+</body>
+</html>

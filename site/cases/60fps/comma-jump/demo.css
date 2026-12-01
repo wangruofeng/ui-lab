@@ -1,0 +1,35 @@
+.wallet-demo { background: black; color: white; padding-block: 30px; }
+.number {
+  display: flex;
+  justify-content: center;
+  align-items: baseline;
+  max-width: 100%;
+  font-size: min(var(--size, 64px), var(--fit, 17vw));
+  line-height: 1.2;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: -.04em;
+}
+.number .currency { font-size: .62em; transform: translateY(-.28em); }
+.number span { display: inline-block; }
+.conversion {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  height: 30px;
+  font-size: 15px;
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+.conversion[data-error="true"] { color: #ec536d; }
+.eth { display: inline-block; width: 8px; height: 14px; }
+.eth::before, .eth::after { content: ""; display: block; background: currentColor; }
+.eth::before { height: 9px; clip-path: polygon(50% 0,100% 77%,50% 100%,0 77%); }
+.eth::after { height: 5px; clip-path: polygon(0 0,50% 36%,100% 0,50% 100%); }
+.direction { font-size: 14px; }
+.keypad { width: min(330px, 88vw); display: grid; grid-template-columns: repeat(3, 1fr); margin-top: 32px; }
+.keypad button { height: 56px; border-radius: 14px; font-size: 24px; font-weight: 500; }
+.keypad button:active { background: #232323; }
+.backspace::before { content: ""; display: inline-block; width: 11px; height: 11px; border: solid currentColor; border-width: 0 0 var(--icon-stroke-width) var(--icon-stroke-width); transform: rotate(45deg); }
+.sr-only { position: absolute; height: 1px; width: 1px; overflow: hidden; clip-path: inset(50%); }

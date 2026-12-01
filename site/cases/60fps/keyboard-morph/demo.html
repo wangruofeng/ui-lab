@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>底栏变为输入框</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main class="stage">
+    <section class="screen">
+      <div class="card" aria-hidden="true"><span data-en="Connect">连接</span></div>
+      <button type="button" class="backdrop" aria-label="关闭输入框" hidden></button>
+      <div class="toolbar">
+        <button type="button" data-icon="plus" data-label="添加附件" data-en-label="Add attachment"></button>
+        <button type="button" class="mic" data-icon="mic" data-label="语音输入" data-en-label="Voice input"></button>
+        <button type="button" data-icon="keyboard" data-label="打开键盘" data-en-label="Open keyboard"></button>
+      </div>
+      <div class="composer" role="group" inert>
+        <input type="text" inputmode="none" autocomplete="off" spellcheck="false" aria-label="消息" placeholder="输入内容">
+        <div class="actions">
+          <button type="button" data-icon="photo" data-label="照片" data-en-label="Photo"></button>
+          <button type="button" data-icon="camera" data-label="相机" data-en-label="Camera"></button>
+          <button type="button" data-icon="note" data-label="笔记" data-en-label="Note"></button>
+          <button type="button" class="send" data-icon="send" data-label="发送消息" data-en-label="Send message" disabled></button>
+        </div>
+      </div>
+      <div class="keyboard" inert>
+        <div class="predictions" aria-hidden="true"><span>I</span><span>The</span><span>And</span></div>
+        <div class="rows"></div>
+        <div class="foot">
+          <button type="button" data-icon="smile" data-label="表情" data-en-label="Emoji"></button>
+          <span aria-hidden="true" data-icon="mic"></span>
+        </div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

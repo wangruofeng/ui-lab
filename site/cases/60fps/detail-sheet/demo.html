@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>从钱包选项展开详情</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body><main>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="key" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="15" rx="2"/><path d="M6 8h10M6 12h6"/></symbol>
+    <symbol id="grid" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M2 10h20M2 15h20M9 4v16m6-16v16"/></symbol>
+    <symbol id="warning" viewBox="0 0 24 24"><path d="m10 4-8 15a1.5 1.5 0 0 0 1.4 2h17.2a1.5 1.5 0 0 0 1.4-2L14 4a2.3 2.3 0 0 0-4 0Z"/><path d="M12 8v5m0 3v.5"/></symbol>
+    <symbol id="shield" viewBox="0 0 24 24"><path d="m12 2 8 4v6c0 4-3 7-8 10-5-3-8-6-8-10V6z"/><path d="m8.5 12.5 2.5 2.5 4.5-6"/></symbol>
+    <symbol id="message" viewBox="0 0 24 24"><path d="M3 4h18v13H10l-4 4v-4H3z"/><path d="M7 8h10M7 12h6"/></symbol>
+    <symbol id="deny" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m5.5 5.5 13 13"/></symbol>
+    <symbol id="eye" viewBox="0 0 24 24"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7S1 12 1 12z"/><circle cx="12" cy="12" r="2.5"/></symbol>
+    <symbol id="face" viewBox="0 0 24 24"><path d="M3 9V4h5m8 0h5v5m0 6v5h-5M8 20H3v-5m5-6v2m8-2v2m-8 4q4 4 8 0"/></symbol>
+  </svg>
+  <div class="stage">
+    <div class="settings" aria-hidden="true">
+      <p><svg><use href="#grid"/></svg><span data-en="Connections">连接</span> <b>›</b></p>
+      <p><svg><use href="#shield"/></svg><span data-en="Backup">备份</span> <b>›</b></p>
+      <p><svg><use href="#shield"/></svg><span data-en="Approvals">授权</span> <b>›</b></p>
+    </div>
+    <div class="sheet">
+      <div class="options page">
+        <header><h1 data-en="Options">选项</h1><span class="x" aria-hidden="true">×</span></header>
+        <div class="rows">
+          <button type="button" data-detail="key"><svg aria-hidden="true"><use href="#key"/></svg><span data-en="View Private Key">查看私钥</span></button>
+          <button type="button" data-detail="phrase"><svg aria-hidden="true"><use href="#grid"/></svg><span data-en="View Recovery Phrase">查看恢复短语</span></button>
+          <div class="remove"><svg aria-hidden="true"><use href="#warning"/></svg><span data-en="Remove Wallet">移除钱包</span></div>
+        </div>
+      </div>
+      <section class="details page" inert>
+        <div class="detail-mark" aria-hidden="true"><svg><use href="#key"/></svg><svg><use href="#eye"/></svg></div>
+        <button class="x close" type="button" aria-label="关闭">×</button>
+        <h2 tabindex="-1"></h2><p class="description"></p>
+        <ul class="warnings">
+          <li><svg aria-hidden="true"><use href="#shield"/></svg><span></span></li>
+          <li><svg aria-hidden="true"><use href="#message"/></svg><span data-en="Never share it with anyone.">请勿与他人分享。</span></li>
+          <li><svg aria-hidden="true"><use href="#deny"/></svg><span data-en="It cannot be recovered if lost.">丢失后无法找回。</span></li>
+        </ul>
+        <div class="actions"><button class="cancel" type="button" data-en="Cancel">取消</button><span class="reveal"><svg aria-hidden="true"><use href="#face"/></svg><span data-en="Reveal">显示</span></span></div>
+      </section>
+    </div>
+  </div>
+</main></body></html>

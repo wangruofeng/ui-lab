@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>animateicons · buttons-tooltips</title>
+<style>@import url("../../../app/styles.css") layer(site);</style>
+
+<style>
+  body { margin: 0; min-height: 0; }
+  body { background: #0b0b0b; color: #e5e7eb; font-family: "Inter Variable", sans-serif; }
+  .example { height: 176px; display: grid; place-items: center; }
+  .example + .example { border-top: 1px solid #202020; }
+  button { display:inline-flex; align-items:center; justify-content:center; gap:8px; height:36px; border:0; border-radius:100px; cursor:pointer; }
+  button div, button svg { display: flex; }
+  button:focus-visible { outline: 3px solid #9f9f9f; outline-offset: 2px; }
+  .download { background:#f45b48; color:white; font:600 14px "Inter Variable", sans-serif; padding: 0 16px; min-width:123px; }
+  .delete { width:36px; background:#161616; color:#e5e7eb; }
+  .delete:hover { background: #252525; }
+  .tooltip { border-radius:6px; background:#e5e7eb; color:#151515; padding:5px 10px; font:12px/1.5 "Inter Variable", sans-serif; }
+  .tooltip svg { fill:#e5e7eb; }
+</style>
+<body>
+<div id="root"></div>
+<script type="module" src="../../../demos/component-examples/buttons-tooltips.js"></script>
+</body></html>

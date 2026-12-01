@@ -1,0 +1,7 @@
+{
+  "name": "ui-lab-kubai-icons",
+  "private": true,
+  "type": "module",
+  "scripts": { "build": "node build.mjs" },
+  "dependencies": { "kubai-icons": "0.19.0", "esbuild": "0.28.2" }
+}

@@ -1,0 +1,26 @@
+/* The iframe fits its content. Let wheel and touch scrolling reach the case page. */
+html { overscroll-behavior-y: auto; }
+body { margin:0; min-height:0; background:white; color:#171717; font:14px "Inter Variable",sans-serif; }
+.maplibregl-popup-content { padding:0; background:transparent; box-shadow:none; }
+.maplibregl-popup-tip { display:none; }
+.maplibregl-map { border:1px solid #e5e5e5; border-radius:9px; }
+@media (pointer: coarse) {
+  /* Browsers can target the draggable canvas even when a touch starts just outside it.
+     Only the rim takes page gestures. The center stays open to map interactions. */
+  .maplibregl-map:not(:fullscreen, .maplibregl-pseudo-fullscreen)::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    --near: 12px;
+    --far: calc(100% - var(--near));
+    clip-path: polygon(evenodd, 0 0, 100% 0, 100% 100%, 0 100%, 0 0,
+      var(--near) var(--near), var(--near) var(--far), var(--far) var(--far),
+      var(--far) var(--near), var(--near) var(--near));
+    touch-action: pan-y pinch-zoom;
+  }
+}
+button { cursor:pointer; }
+
+.map-data-credit { background: white; color: #525252; padding: 3px 8px; font: 10px/1.4 system-ui, sans-serif; text-align: right; }
+.map-data-credit a { text-decoration: underline; }

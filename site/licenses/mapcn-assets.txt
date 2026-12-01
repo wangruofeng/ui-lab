@@ -1,0 +1,22 @@
+mapcn demo assets
+
+The map blocks and documentation examples are from Anmoldeep Singh's mapcn
+at fd8ce8f7581a80376d7a9426364edeed17c99f35 (MIT, see mapcn-LICENSE.txt).
+The UI primitives are also covered by the shadcn/ui MIT license.
+
+The route-planning and delivery-tracker examples use local OSRM route
+responses from router.project-osrm.org for the upstream example endpoints.
+Route data © OpenStreetMap contributors, ODbL 1.0.
+https://www.openstreetmap.org/copyright
+https://opendatacommons.org/licenses/odbl/1-0/
+
+Community Globe uses the official example's 28 Notionists avatars by Zoish,
+generated with DiceBear 9.x. Each SVG retains its attribution metadata.
+https://www.dicebear.com/styles/notionists/
+https://creativecommons.org/publicdomain/zero/1.0/
+
+Rich Popups uses the three photographs selected by the upstream example.
+Unsplash License: https://unsplash.com/license
+https://images.unsplash.com/photo-1575223970966-76ae61ee7838
+https://images.unsplash.com/photo-1496588152823-86ff7695e68f
+https://images.unsplash.com/photo-1534430480872-3498386e7856

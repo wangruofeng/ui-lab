@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Follow scroll · Anime.js</title>
+  <link rel="stylesheet" href="../examples.css">
+  <style>
+    body { height: 700vh; color: white; font-family: "Helvetica Neue", Arial, sans-serif; }
+    .stage { position: fixed; inset: 0; overflow: hidden; display: grid; place-items: center; }
+    .hint { color: var(--fg-3); font-size: .875rem; }
+    .pane { position: absolute; inset: 100% 0 auto; height: 100%; display: grid; place-items: center;
+      background: #000; font-size: min(40vw, 72vh); font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body tabindex="0" aria-label="Scroll through fourteen panels" data-zh-label="滚动浏览十四屏数字">
+  <div class="stage"><span class="hint" data-zh="向下滚动 ↓">Scroll down ↓</span></div>
+  <script type="module" src="./index.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Auto layout / onScroll / anime.js</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="../examples.css" rel="stylesheet">
+
+<style>
+  body {
+    --ruler-width: clamp(6rem, 22vw, 12rem);
+    --gutter: clamp(.5rem, 2vw, 1.5rem);
+    --top: min(8rem, 12vh);
+    display: grid;
+    grid-template-columns: var(--ruler-width) minmax(0, 66ch);
+    gap: var(--gutter);
+    padding: var(--top) var(--gutter);
+    justify-content: center;
+    min-height: 300lvh;
+  }
+
+  /* Anime.js positions the ruler absolutely and sizes both halves inline. */
+  .animejs-onscroll-debug {
+    grid-column: 1 / 2;
+    left: 0 !important;
+    width: 100% !important;
+  }
+  .animejs-onscroll-debug > div {
+    width: 50% !important;
+  }
+  .animejs-onscroll-debug > div:first-child {
+    background-size: 10px 100px, 10px 10px !important;
+    background-position: right 2px !important;
+  }
+  .animejs-onscroll-debug > div > div {
+    width: 100% !important;
+  }
+  .animejs-onscroll-debug > div > div > div {
+    height: auto !important;
+    white-space: normal !important;
+    line-height: 1.1 !important;
+  }
+
+  .fn   { color: var(--red-1); }     /* functions */
+  .str  { color: var(--citrus-1); }    /* strings */
+  .var  { color: var(--orange-1); }  /* variables / identifiers */
+
+  .container {
+    --code-padding: clamp(.5rem, 2vw, 1.5rem);
+    grid-column: 2;
+    align-self: start;
+    position: sticky;
+    top: var(--top);
+    min-width: 0;
+    padding: 1rem var(--code-padding);
+    overflow-x: clip;
+    background: var(--orange-6);
+    color: var(--corail-1);
+    border-radius: 1rem;
+    font-size: clamp(.75rem, 1.8vw, 1rem);
+    will-change: height;
+  }
+
+  pre { white-space: pre-wrap; overflow-wrap: anywhere; }
+  .container .waapi,
+  .container.show-animejs .animejs {
+    position: relative;
+    top: 0;
+    left: 0;
+  }
+
+  .container .animejs,
+  .container.show-animejs .waapi {
+    position: absolute;
+    top: 1rem;
+    inset-inline: var(--code-padding);
+  }
+
+  .container .waapi span,
+  .container.show-animejs .animejs span {
+    display: inline-block;
+  }
+
+  .container .animejs span,
+  .container.show-animejs .waapi span {
+    display: none;
+  }
+
+  </style>
+
+</head>
+<body tabindex="0" aria-label="Scroll to rearrange the code" data-zh-label="滚动重排代码">
+<div class="container">
+
+<pre class="waapi">
+<code>
+/* WAAPI */
+
+document.querySelectorAll('.circle').forEach(($el, i) => {
+  el.animate({
+    translate: '100px',
+  }, {
+    duration: 1000,
+    delay: i * 100,
+    easing: 'ease-out',
+  }).finished.then(() => {
+    $el.style.translate = '100px';
+  })
+});
+</code>
+</pre>
+
+<pre class="animejs">
+<code>
+/* ANIMEJS */
+
+waapi.animate('.circle', {
+  translate: '100px',
+  duration: 1000,
+  delay: stagger(100),
+  ease: 'ease-out',
+});
+</code>
+</pre>
+
+</div>
+
+<script type="module" src="./index.js"></script>
+</body>
+</html>

@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>长按确认并点亮进度</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head><body>
+  <main>
+    <div class="scene">
+      <div class="light" aria-hidden="true"></div>
+      <div class="week" aria-hidden="true">
+        <span>✓</span><span>✓</span><i>−</i><span>✓</span><i>↑</i><i>↓</i><span>✓</span>
+      </div>
+      <button class="hold" type="button"><span class="fill"></span><span class="label">长按确认</span><span class="check" aria-hidden="true">✓</span></button>
+      <output aria-live="polite" class="sr-only"></output>
+    </div>
+  </main>
+</body></html>

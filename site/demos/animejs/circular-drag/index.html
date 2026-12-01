@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Circular draggable container · Anime.js</title>
+  <link rel="stylesheet" href="../examples.css">
+  <style>
+    body { height: 100dvh; display: grid; place-items: center; }
+    .boundary { width: 200px; aspect-ratio: 1; border-radius: 50%; box-shadow: inset 0 0 0 1px #ff4b4b; display: grid; place-items: center; }
+    .knob { width: 50%; aspect-ratio: 1; border-radius: 50%; background: #ff4b4b; touch-action: none; }
+    .knob:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+  </style>
+</head>
+<body>
+  <div class="boundary">
+    <div class="knob" tabindex="0" role="group" aria-label="Drag the disc or hold an arrow key, then release" data-zh-label="拖动圆盘或按住方向键，松开回到圆心"></div>
+  </div>
+  <script type="module">
+    import '../example-locale.js';
+    import { createDraggable, spring } from '../anime.esm.min.js';
+
+    const knob = document.querySelector('.knob');
+    const radius = knob.parentElement.clientWidth / 2;
+    const drag = createDraggable(knob, {
+      container: [0, 0, 0, 0],
+      containerFriction: 0,
+      onUpdate(handle) {
+        const distance = Math.hypot(handle.x, handle.y);
+        if (!handle.released && distance > radius) {
+          handle.setX(handle.x * radius / distance, true);
+          handle.setY(handle.y * radius / distance, true);
+        }
+      },
+    });
+
+    const arrows = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, -1], ArrowDown: [0, 1] };
+    const held = new Set();
+    function positionFromKeys() {
+      let x = 0, y = 0;
+      for (const key of held) {
+        x += arrows[key][0];
+        y += arrows[key][1];
+      }
+      const scale = radius / (Math.hypot(x, y) || 1);
+      drag.stop();
+      const ease = held.size ? 'outQuad' : spring({ bounce: .3 });
+      drag.animate.translateX(x * scale, held.size ? 140 : 550, ease);
+      drag.animate.translateY(y * scale, held.size ? 140 : 550, ease);
+    }
+    knob.addEventListener('keydown', event => {
+      if (!Object.hasOwn(arrows, event.key)) return;
+      event.preventDefault();
+      if (held.has(event.key) || drag.grabbed) return;
+      held.add(event.key);
+      positionFromKeys();
+    });
+    knob.addEventListener('keyup', event => {
+      if (held.delete(event.key)) positionFromKeys();
+    });
+    knob.addEventListener('blur', () => {
+      if (!held.size) return;
+      held.clear();
+      positionFromKeys();
+    });
+    knob.addEventListener('pointerdown', () => held.clear());
+  </script>
+</body>
+</html>

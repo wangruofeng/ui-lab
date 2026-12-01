@@ -1,0 +1,60 @@
+body { background: white; }
+main { container-type: inline-size; max-width: 780px; margin: auto; padding: clamp(12px, 3vw, 24px); }
+header { display: flex; justify-content: flex-end; margin-bottom: 12px; }
+.wipe-preview {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  aspect-ratio: 540 / 280;
+  border-radius: 6px;
+  container-type: inline-size;
+}
+.wipe-scene {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background-size: cover;
+  background-position: center;
+  color: white;
+  font: 900 18.52cqw/1 sans-serif;
+  text-shadow: 0 0.74cqw 5.56cqw rgb(0 0 0 / 55%);
+}
+.first { background-image: url("./blue.jpg"); }
+.second { background-image: url("./pink.jpg"); }
+[data-effect="clock-wipe"] .second {
+  mask-image: conic-gradient(#000 0deg var(--angle, 0deg), transparent var(--angle, 0deg) 360deg);
+}
+[data-effect="iris"] .second { clip-path: circle(var(--radius, 0%) at center); }
+.direction-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-top: 12px;
+  font-size: 14px;
+}
+.direction-control select {
+  min-height: 32px;
+  padding-inline-start: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: inherit;
+  background: var(--surface);
+  font: inherit;
+}
+:is([data-effect="flip"], [data-effect="cube"]) .wipe-preview {
+  /* Scale the official composition's 1000px perspective with its 540px width. */
+  perspective: 185.185cqw;
+}
+:is([data-effect="flip"], [data-effect="cube"]) .wipe-scene {
+  backface-visibility: hidden;
+}
+[data-effect="push-cut"] .wipe-preview::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f5f2ed;
+  opacity: var(--flash, 0);
+  pointer-events: none;
+}

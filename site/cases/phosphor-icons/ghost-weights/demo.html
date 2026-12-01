@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Phosphor Icons · Ghost</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="./demo.css">
+<body>
+  <div class="controls">
+    <label><span data-en="Weight">字重</span>
+      <span class="select-control"><select id="weight">
+        <option value="thin">Thin</option>
+        <option value="light">Light</option>
+        <option value="regular" selected>Regular</option>
+        <option value="bold">Bold</option>
+        <option value="fill">Fill</option>
+        <option value="duotone">Duotone</option>
+      </select></span>
+    </label>
+    <label><span data-en="Size">尺寸</span>
+      <input type="range" id="size" min="16" max="96" step="4" value="32">
+      <output for="size" id="pixels">32px</output>
+    </label>
+    <label><span data-en="Color">颜色</span>
+      <input type="color" id="color" value="#000000">
+      <output for="color" id="hex">#000000</output>
+    </label>
+  </div>
+  <figure>
+    <span class="glyph" aria-hidden="true"></span>
+    <figcaption>ghost</figcaption>
+  </figure>
+  <script type="module">
+    const glyph = document.querySelector(".glyph");
+    const weight = document.querySelector("#weight");
+    const size = document.querySelector("#size");
+    const color = document.querySelector("#color");
+
+    if (new URLSearchParams(location.search).get("lang") === "en") {
+      document.documentElement.lang = "en";
+      document.querySelectorAll("[data-en]").forEach(el => el.textContent = el.dataset.en);
+    }
+
+    weight.addEventListener("change", () => {
+      glyph.style.maskImage = `url(./ghost-${weight.value}.svg)`;
+    });
+    size.addEventListener("input", () => {
+      glyph.style.setProperty("--size", size.value + "px");
+      document.querySelector("#pixels").value = size.value + "px";
+    });
+    color.addEventListener("input", () => {
+      glyph.style.color = color.value;
+      document.querySelector("#hex").value = color.value.toUpperCase();
+      const [r, g, b] = color.value.slice(1).match(/../g).map(channel => parseInt(channel, 16));
+      document.body.classList.toggle("dark", (299 * r + 587 * g + 114 * b) / 1000 >= 128);
+    });
+  </script>
+</body>
+</html>

@@ -1,7 +1,7 @@
 <div align="center">
-  <h1><sup><img src="./site/assets/brand-mark.png" alt="" width="32" height="32" align="middle"></sup>&nbsp; UI&nbsp;Lab</h1>
+  <h1><sup><img src="./site/assets/brand-mark.svg" alt="" width="32" height="32" align="middle"></sup>&nbsp; UI&nbsp;Lab</h1>
   <p><strong>A hands-on library of UI design cases.</strong></p>
-  <p>621 cases · 26 sources · v1.2.0</p>
+  <p>1,122 cases · 40 sources · v1.2.0</p>
   <p>
     <a href="./README.md" lang="zh-CN">简体中文</a> · English
   </p>
@@ -14,13 +14,23 @@
   </a>
 </div>
 
+## Official Three.js example · Periodic table
+
+Switch between the table, sphere, helix, and grid to see how the 118 element cards move into place. Drag to rotate the view.
+
+<a href="https://ui-lab.wangruofeng007.com/en/three-js/periodic-table">
+  <img src="./docs/images/periodic-table-en.webp" alt="Open the periodic table demo showing 118 element cards arranged in a sphere" width="1000">
+</a>
+
+[Try the periodic table in UI Lab](https://ui-lab.wangruofeng007.com/en/three-js/periodic-table) · [View the original Three.js example](https://threejs.org/examples/css3d_periodictable.html)
+
 ## Features
 
-- **Browse by chapter or search across sources.** Explore cases from design books, component libraries, and motion projects, or press `⌘K` or `Ctrl+K` to search the whole library.
-- **Compare before and after.** Edit the poster headline, toggle layout guides, and play the transition to see how alignment and visual hierarchy affect readability. [Try the poster redesign](https://ui-lab.wangruofeng007.com/en/non-designers-design-book/easy-design)
-- **Try motion in context.** Select the checkbox to watch the check mark draw itself, then clear it. [Try the checkbox animation](https://ui-lab.wangruofeng007.com/en/transitions-dev/checkbox-check)
-- **Apply a case to your own project.** Cases with a demo on UI Lab include a Prompt tab. Copy its Markdown to give your agent the case link, design guidance, and acceptance criteria.
-- **Switch languages on the same page.** Use the header link to switch between Simplified Chinese and English while viewing the same source or case.
+- **Browse and search.** Browse a book or reference project by chapter, or press `⌘K` or `Ctrl+K` to search the library with English or Chinese keywords such as “checkbox” or “对齐” (alignment).
+- **Try the demos.** Switch between the two versions of the [event poster](https://ui-lab.wangruofeng007.com/en/non-designers-design-book/easy-design) and see how quickly you can find the event time and sign-up details. In the [checkbox demo](https://ui-lab.wangruofeng007.com/en/transitions-dev/checkbox-check), select “Notify me” to watch the check mark take shape.
+- **Copy a case prompt.** Each case with an on-site demo has a Prompt tab. Copy the Markdown into your agent to give it design guidance for your interface and criteria for checking the result.
+- **Let your agent find and apply a case.** With `ui-lab-polish` installed, ask your agent: “When an upload fails, users struggle to find the retry button. Find a similar case in UI Lab, use it to improve our upload list, and link to the case.” [Skill setup](#install-the-skill-for-an-agent)
+- **Switch languages.** Use the language link in the header to keep reading the same case or browsing the same collection in English or Simplified Chinese.
 
 ## Quick start
 

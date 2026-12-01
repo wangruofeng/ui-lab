@@ -7,7 +7,7 @@ export const librariesDevCollection = {
   type: "参考项目",
   title: "Libraries.dev",
   author: "Jakub Antalik、Alexandr Brinza",
-  description: "体验 Border Beam 的边框光效、Thinking Orbs 的思考球动效、Distortion Waves 的波纹转场、Voice Ring 的语音光环、Metal 的液态金属反射、Gooey 的按钮黏合效果和 Image 的像素显影。",
+  description: "一组交互动效组件，涵盖边框光效、语音光环和波纹转场等效果。",
   url: "https://libraries.dev/",
   categories: [
     { title: "Border Beam", items: beamCases },

@@ -1,0 +1,16 @@
+{
+  "name": "ui-lab-three-quarks",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild vendor.js --bundle --format=esm --minify --outfile=../../site/cases/three-quarks/vendor.js"
+  },
+  "dependencies": {
+    "three": "0.187.0",
+    "three.quarks": "0.18.0",
+    "quarks.core": "0.18.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>验证码自动填充与成功反馈</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main class="stage">
+    <section class="screen" data-step="waiting">
+      <div class="heading">
+        <h2>请输入发送到你手机上的<br>六位验证码。</h2>
+        <div class="countdown"><span>剩余时间</span><time>02:00</time></div>
+      </div>
+      <div class="center">
+        <div class="slots" aria-hidden="true"></div>
+        <div class="badge" aria-hidden="true">
+          <svg viewBox="0 0 32 32"><path d="m7 16 6 6L25 9" pathLength="1"/></svg>
+        </div>
+        <strong class="success">验证成功！</strong>
+      </div>
+      <button type="button" class="replay" hidden aria-label="重新播放验证过程"></button>
+      <output class="sr-only" aria-live="polite"></output>
+    </section>
+  </main>
+</body>
+</html>

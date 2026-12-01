@@ -1,0 +1,3 @@
+/* kubai-icons 0.19.0 | MIT | see site/licenses/kubai-icons-LICENSE.txt */
+import{d as r,e,f as n,w as f,x as u}from"./DVE4K66Q.js";var o={L:[8.8,11.4,4.8],T:[15.1,7.2,6.4],Rc:[22,11.8,4.4],chord:13.8};function p(a,s="",c=""){let $=f(o.L,o.T,o.Rc),h=u(o.L,o.Rc,o.chord,2);return`${s}<g filter="${a.sh}"><g filter="${a.hi}"><path d="${$}" fill="${a.loS}"/></g></g><path d="${$}" ${n}/>
+    <g filter="${a.hi}"><path d="${h}" fill="${a.upS}"/></g><path d="${h}" ${n}/>${c}`}function C(a,s,c=12.4,$=3){let h=s+$-c,M=((s-c)/h+a)%1,t=c+M*h;return{dy:t-s,op:e(1-Math.max(0,t-s)/$)}}var d=(a,s)=>`M0 0C${r(-s*.62)} ${r(-a*.08)} ${r(-s*.66)} ${r(-a*.6)} 0 ${r(-a)}C${r(s*.66)} ${r(-a*.6)} ${r(s*.62)} ${r(-a*.08)} 0 0Z`;export{p as a,C as b,d as c};

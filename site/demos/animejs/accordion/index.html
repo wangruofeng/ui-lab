@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <title>Auto layout / Accordion / Anime.js</title>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link href="../examples.css" rel="stylesheet">
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-start;
+      align-items: center;
+      width: 100%;
+      padding: 1rem;
+      min-height: 100lvh;
+    }
+    .accordion {
+      --padding: 1.25rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: flex-start;
+      width: 100%;
+      max-width: 32rem;
+      border-radius: 1rem;
+      overflow: hidden;
+      background-color: var(--bg-3);
+    }
+    .accordion section {
+      perspective: 1000px;
+      overflow: hidden;
+      width: 100%;
+      color: var(--color-1);
+      font-size: .825rem;
+    }
+    .accordion section:not(:last-child) {
+      border-bottom: 1px solid var(--bg-1);
+    }
+    .accordion button {
+      display: flex;
+      justify-content: space-between;
+      background: transparent;
+      height: auto;
+      width: 100%;
+      font-size: 1rem;
+      color: var(--fg-2);
+      cursor: pointer;
+      padding: var(--padding);
+      border-radius: 0;
+      transition: background-color .15s ease-out;
+    }
+    .accordion button .icon {
+      display: inline-block;
+      transform: rotate(45deg);
+    }
+    .accordion .content {
+      transform-style: preserve-3d;
+      display: none;
+      width: 100%;
+      padding: 0 var(--padding) var(--padding) var(--padding);
+      transform-origin: 50% 0px;
+    }
+    .accordion section.is-open .content {
+      display: block;
+    }
+    .accordion button:focus-visible,
+    .accordion section:hover button,
+    .accordion section.is-open button,
+    .accordion section:hover,
+    .accordion section.is-open {
+      color: var(--color-1);
+      background: var(--color-5);
+      outline: none;
+      transition-duration: none;
+    }
+    .accordion section.is-open button .icon {
+      transform: rotate(0deg);
+    }
+    .accordion { margin-block: auto; }
+    .accordion button:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
+  </style>
+</head>
+<body>
+  <div class="accordion">
+    <section data-color="1">
+      <button aria-expanded="false"><span data-zh="水星">Mercury</span> <span class="icon" aria-hidden="true">×</span></button>
+      <div class="content"><p data-zh="水星绕太阳一周只需 88 天。白天，没有大气遮蔽的地表暴露在辐射下，入夜后又迅速变冷。密集的撞击坑彼此重叠，铁核冷却时整颗行星收缩，地壳上留下绵延的陡崖。尽管向阳处酷热，雷达仍在极区终年无光的陨石坑中探测到水冰。探测器还发现了磁场、古老的火山遗迹和独特的洼地。">Circles the Sun in only eighty-eight days, so its airless surface is blasted by radiation before plunging into frigid darkness each night. Craters overlap in chaotic mosaics and vast scarps wrinkle the crust where the entire planet shrank as its iron core cooled. Despite furnace-like daytime temperatures, radar has detected bright deposits of water ice tucked inside permanently shadowed polar craters. Spacecraft measurements show that this tiny world still hosts an active magnetic field, remnant volcanism, and intriguing hollows, proving that Mercury is far more dynamic than its cratered face suggests.</p></div>
+    </section>
+    <section data-color="2">
+      <button aria-expanded="false"><span data-zh="金星">Venus</span> <span class="icon" aria-hidden="true">×</span></button>
+      <div class="content"><p data-zh="金星的硫酸云反射阳光，使它在暮色中格外明亮。厚厚的云层也困住热量，让地表温度超过 470°C。那里的气压相当于地球海面下近一公里，多数着陆器只能坚持几小时。雷达揭示了交错的高地、扁平的火山穹丘和熔岩流道。浓雾中有闪电，高空狂风呼啸，与缓慢自转的地表形成鲜明对照。">Glows brilliantly in twilight because sunlight reflects off clouds packed with sulfuric acid droplets, yet those same clouds trap enough heat to bake the surface hotter than 470 °C. Atmospheric pressure equals standing nearly a kilometer under Earth’s oceans, crushing most landers within hours. Radar mapping uncovered tessera highlands, pancake domes, and channels carved by lava, revealing a world periodically resurfaced by massive eruptions. Lightning flashes inside the dense haze, and hurricane-strength winds race around the planet despite its extremely slow rotation, creating a greenhouse furnace unlike anywhere else in the Solar System.</p></div>
+    </section>
+    <section data-color="6">
+      <button aria-expanded="false"><span data-zh="地球">Earth</span> <span class="icon" aria-hidden="true">×</span></button>
+      <div class="content"><p data-zh="地球拥有液态水、磁场和富氧大气，孕育了复杂生命。板块运动让地壳循环再生，形成火山和山脉。海洋调节气候，运送养分。从深海热泉到两极冰面，生物不断与大气交换气体。臭氧层过滤紫外线，磁场使太阳风偏转。地貌、天气和生态系统彼此影响，使地球成为太空中的生命绿洲。">The only known planet where liquid water, protective magnetism, and an oxygen-rich atmosphere coexist to support complex life. Plate tectonics recycle crust, drive volcanism, and sculpt mountain ranges while oceans regulate climate and shuttle nutrients. The biosphere stretches from deep-sea vents to polar ice, constantly exchanging gases with the atmosphere. Our planet’s ozone layer filters harmful ultraviolet radiation, and the magnetic field deflects solar wind particles that would otherwise strip the air away. Earth’s constantly evolving landscapes, weather systems, and ecosystems are tightly coupled, making it a rare, self-sustaining oasis in space.</p></div>
+    </section>
+    <section data-color="0">
+      <button aria-expanded="false"><span data-zh="火星">Mars</span> <span class="icon" aria-hidden="true">×</span></button>
+      <div class="content"><p data-zh="火星是一片被稀薄二氧化碳大气包裹的寒冷荒漠，沙尘暴有时会席卷全球。奥林匹斯山远高于珠穆朗玛峰，水手谷横跨的距离与北美洲的宽度相当。轨道探测器拍下了干涸的三角洲、层状沉积物和季节性斜坡纹路。火星车在黏土露头中钻探，找到了有机分子和古湖泊长期存在的矿物证据。地下冻土与冰仍保存着往日环境的化学记录。">A cold desert wrapped in a thin carbon-dioxide atmosphere that kicks up dust storms capable of engulfing the entire planet. Towering shield volcanoes like Olympus Mons dwarf Everest, while Valles Marineris carves a canyon system stretching the width of North America. Orbiters have mapped dry river deltas, layered sedimentary rocks, and recurring slope streaks hinting at seasonal brines. Rovers continue to drill into clay-rich outcrops, finding organic molecules and mineral evidence that ancient lakes existed for millions of years. Today, permafrost and buried ice preserve a chemical record of Mars’s more hospitable past.</p></div>
+    </section>
+    <section data-color="3">
+      <button aria-expanded="false"><span data-zh="木星">Jupiter</span> <span class="icon" aria-hidden="true">×</span></button>
+      <div class="content"><p data-zh="木星主要由氢和氦构成，内部热量和约十小时一周的自转驱动着条带状风暴。大红斑已持续数百年，雷电和氨雪席卷翻滚的云层。彩色云带之下，导电的金属氢产生了绵延数百万公里的磁场。木卫一、木卫二、木卫三和木卫四构成一个小型行星系统，木星的引力塑造了卫星上的火山活动和地下海洋。">A colossal gas giant composed mainly of hydrogen and helium, with storm belts powered by deep internal heat and breakneck ten-hour rotation. The Great Red Spot, a spinning cyclone wider than Earth, has raged for centuries, while lightning and ammonia blizzards illuminate the turbulent cloud decks. Beneath the pastel bands lies a mantle of metallic hydrogen that conducts electricity and generates an enormous magnetic field extending millions of kilometers. Four large moons—Io, Europa, Ganymede, and Callisto—form a miniature planetary system whose volcanic eruptions and subsurface oceans are shaped by Jupiter’s immense gravity.</p></div>
+    </section>
+    <section data-color="4">
+      <button aria-expanded="false"><span data-zh="土星">Saturn</span> <span class="icon" aria-hidden="true">×</span></button>
+      <div class="content"><p data-zh="土星淡色的大气中藏着强劲的急流。数十亿颗冰粒绕它运行，组成仅数十米厚的光环，牧羊卫星在环中刻出空隙和波纹。较低的密度和快速自转使土星两极扁平，深处的金属氢驱动着磁场。土卫六有甲烷海，土卫二的喷流为暗淡的 E 环补充物质。这些现象让人得以研究行星内部和卫星形成的过程。">Pastel atmosphere hides fierce jet streams, but its shimmering rings steal the show: billions of icy grains orbiting within a disk only tens of meters thick. Shepherd moons sculpt gaps and produce ripples, demonstrating how gravity organizes material around planets. Saturn’s low density and rapid spin flatten the poles, while a deep layer of metallic hydrogen drives a magnetic field offset from the planet’s center. Moons like Titan and Enceladus harbor methane seas and geysering plumes that feed the faint E ring, making Saturn a laboratory for understanding both planetary interiors and moon-forming disks.</p></div>
+    </section>
+    <section data-color="8">
+      <button aria-expanded="false"><span data-zh="天王星">Uranus</span> <span class="icon" aria-hidden="true">×</span></button>
+      <div class="content"><p data-zh="天王星几乎侧躺着自转，两极会交替经历长达数十年的白昼和黑夜。高空甲烷吸收红光，使它呈现青蓝色，其间偶尔可见明亮风暴和极区涡旋。暗淡的行星环和小型牧羊卫星环绕赤道，较大的卫星则留下了峡谷和平原。倾斜且偏离中心的磁场让极光和带电粒子带的位置不断改变。">An ice giant tipped almost completely on its side, so its poles alternately bask in decades of continuous sunlight before plunging into equally long winters. Methane high in the atmosphere absorbs red light, giving the planet a calm cyan appearance occasionally punctuated by bright storms and polar vortices. A set of faint dark rings and small shepherd moons circle the equator, while larger moons display tectonic canyons and resurfaced plains that hint at ancient internal heat. Uranus’s magnetic field is wildly tilted and offset, causing auroras and charged-particle belts to wander unpredictably.</p></div>
+    </section>
+    <section data-color="10">
+      <button aria-expanded="false"><span data-zh="海王星">Neptune</span> <span class="icon" aria-hidden="true">×</span></button>
+      <div class="content"><p data-zh="海王星上接收到的阳光只有地球的大约九百分之一，超音速的风却能驱动比大陆还大的风暴。甲烷云与高空薄雾形成深蓝色外观，其间会出现短暂的暗色涡旋和明亮卷云。它的磁层偏离中心，最大卫星海卫一逆向运行并喷出氮气。暗淡的行星环和牧羊卫星为研究遥远的冰质行星提供了线索。">Orbits so far from the Sun that daylight is nine hundred times dimmer than on Earth, yet supersonic winds power storms bigger than continents. Methane clouds and high-altitude hazes create a deep sapphire hue interrupted by transient dark vortices and bright cirrus. A complex magnetosphere, offset from the planet’s center, produces wandering auroras, while the largest moon Triton orbits backward and erupts with nitrogen geysers. Neptune’s faint rings and small shepherd moons round out a system that continues to reveal surprises, offering the clearest glimpse of what icy exoplanets might look like.</p></div>
+    </section>
+  </div>
+  <script type="module" src="./index.js"></script>
+</body>
+</html>

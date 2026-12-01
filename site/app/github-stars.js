@@ -1,7 +1,21 @@
 import { t } from "./locale.js";
 
-// Counts from GitHub on 2026-11-30, used on first paint and offline.
+// GitHub snapshots for first paint and offline use.
 const repositories = {
+  mapcn: { repo: "AnmolSaini16/mapcn", stars: 12415 },
+  microkit: { repo: "henriquegpb/microkit", stars: 121 },
+  "3dicons": { repo: "realvjy/3dicons", stars: 66 },
+  "beautiful-ui": { repo: "slev12397/beautiful-ui", stars: 394 },
+  kinetics: { repo: "ckissi/kinetics", stars: 649 },
+  animateicons: { repo: "Avijit07x/animateicons", stars: 1570 },
+  bencho: { repo: "cabralorenzo/bencho", stars: 177 },
+  remotion: { repo: "remotion-dev/remotion", stars: 76881 },
+  "three-js": { repo: "mrdoob/three.js", stars: 119923 },
+  "p5-js": { repo: "processing/p5.js", stars: 24462 },
+  "three-quarks": { repo: "Alchemist0823/three.quarks", stars: 1380 },
+  "phosphor-icons": { repo: "phosphor-icons/core", stars: 413 },
+  "kubai-icons": { repo: "kubai087/kubai-icons", stars: 1571 },
+  animejs: { repo: "juliangarnier/anime", stars: 75294 },
   motion: { repo: "motiondivision/motion", stars: 35847 },
   gsap: { repo: "greensock/GSAP", stars: 31528 },
   "ui-skills": { repo: "ibelick/ui-skills", stars: 11547 },
@@ -11,7 +25,7 @@ const repositories = {
   "transitions-dev": { repo: "Jakubantalik/transitions.dev", stars: 6576 },
   "shadcn-ui": { repo: "shadcn-ui/ui", stars: 129481 },
   "motion-primitives": { repo: "ibelick/motion-primitives", stars: 7072 },
-  lucide: { repo: "lucide-icons/lucide", stars: 26109 },
+  lucide: { repo: "lucide-icons/lucide", stars: 26155 },
   "break-ui": { repo: "emilkowalski/skills", stars: 61322 },
   "make-interfaces-feel-better": { repo: "jakubkrehel/make-interfaces-feel-better", stars: 4395 },
   stageshow: { repo: "benjitaylor/skills", stars: 4299 },
@@ -24,10 +38,14 @@ const repositories = {
   recharts: { repo: "recharts/recharts", stars: 27797 },
 };
 
+export function githubRepository(collection) {
+  return repositories[collection.id]?.repo ?? collection.url?.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)(?:\/|$)/i)?.[1];
+}
+
 export async function showGitHubStars(container, collection) {
-  const snapshot = repositories[collection.id];
-  const repo = snapshot?.repo ?? collection.url?.match(/^https:\/\/github\.com\/([\w.-]+\/[\w.-]+)(?:\/|$)/i)?.[1];
+  const repo = githubRepository(collection);
   if (!repo) return;
+  const snapshot = repositories[collection.id];
 
   const link = document.createElement("a");
   link.className = "github-stars";
@@ -40,8 +58,9 @@ export async function showGitHubStars(container, collection) {
 
   function display(count) {
     const number = count < 1000 ? "<1k" : `${Math.round(count / 100) / 10}k`;
-    link.textContent = `GitHub ★ ${number}`;
-    link.title = t(`${repo} · ${number} 个 GitHub Star`, `${repo} · ${number} GitHub stars`);
+    link.textContent = `GitHub · ${repo} ★ ${number}`;
+    const exact = count.toLocaleString(t("zh-CN", "en-US"));
+    link.title = t(`${repo} · ${exact} 个 GitHub Star`, `${repo} · ${exact} GitHub stars`);
     link.setAttribute("aria-label", link.title);
     if (!link.parentNode) container.append(link);
   }

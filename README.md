@@ -1,7 +1,7 @@
 <div align="center">
-  <h1><sup><img src="./site/assets/brand-mark.png" alt="" width="32" height="32" align="middle"></sup>&nbsp; UI&nbsp;Lab</h1>
+  <h1><sup><img src="./site/assets/brand-mark.svg" alt="" width="32" height="32" align="middle"></sup>&nbsp; UI&nbsp;Lab</h1>
   <p><strong>一个可以动手体验的 UI 设计案例库。</strong></p>
-  <p>621 个案例 · 26 个来源 · v1.2.0</p>
+  <p>1,122 个案例 · 40 个来源 · v1.2.0</p>
   <p>
     简体中文 · <a href="./README.en.md" lang="en">English</a>
   </p>
@@ -14,13 +14,23 @@
   </a>
 </div>
 
+## Three.js 官方案例 · 元素周期表
+
+在表格、球体、螺旋和网格之间切换，观察 118 张元素卡片如何移动到新的位置。拖动可以旋转视角。
+
+<a href="https://ui-lab.wangruofeng007.com/three-js/periodic-table">
+  <img src="./docs/images/periodic-table.webp" alt="打开元素周期表案例，图中 118 张元素卡片排列成球体" width="1000">
+</a>
+
+[在 UI Lab 体验元素周期表](https://ui-lab.wangruofeng007.com/three-js/periodic-table) · [查看 Three.js 官方原版](https://threejs.org/examples/css3d_periodictable.html)
+
 ## 功能
 
-- **按章节浏览，跨来源搜索。** 从设计书籍、组件库和动效项目的目录逐章浏览，也可以按 `⌘K` 或 `Ctrl+K` 全站搜索案例。
-- **对照改版前后。** 在海报重排案例中编辑标题、开关辅助线，再播放版式变化，观察对齐和视觉层级如何影响阅读。 [试试海报重排](https://ui-lab.wangruofeng007.com/non-designers-design-book/easy-design)
-- **亲手触发交互动效。** 勾选「通知我」，观察对勾如何从起点画出，再点击一次取消勾选。[试试复选框动效](https://ui-lab.wangruofeng007.com/transitions-dev/checkbox-check)
-- **把案例用到自己的项目。** 有站内演示的案例可在「提示词」页签复制 Markdown，将案例链接、设计要点和验收条件交给 Agent。
-- **在当前页面切换中英文。** 通过页头切换简体中文和英文，继续查看同一来源或案例。
+- **浏览与搜索**　按书籍或参考项目逐章浏览，也可以按 `⌘K` 或 `Ctrl+K`，用「对齐」「checkbox」这样的中英文关键词搜索整个案例库。
+- **交互演示**　在[海报重排](https://ui-lab.wangruofeng007.com/non-designers-design-book/easy-design)里切换改版前后，看看哪一版更容易找到活动时间和报名入口。在[复选框动效](https://ui-lab.wangruofeng007.com/transitions-dev/checkbox-check)里勾选「通知我」，观察对勾如何从起点画出。
+- **复制案例提示词**　有站内演示的案例都提供「提示词」页签。复制其中的 Markdown，交给你的 Agent，它就能参照案例里的设计要点修改界面，并按附带的验收条件检查结果。
+- **让 Agent 找案例、打磨界面**　安装 `ui-lab-polish` 后，可以直接告诉 Agent：「上传失败后，用户很难找到重试按钮。请在 UI Lab 找一个类似案例，参照它改进上传列表，并附上案例链接。」[Skill 安装步骤](#为-agent-安装-skill)
+- **中英文切换**　在页头切换语言后，可以接着读同一个案例或浏览同一份目录。
 
 ## 快速开始
 

@@ -1,0 +1,32 @@
+.wallet-demo { padding: 32px 10px; min-height: 360px; background: #fcfafd; }
+.player { --charcoal: #211e22; --yellow: #fbdf0a; display:flex; align-items:center; gap:7px; width:min(368px, calc(100vw - 20px)); color:white; }
+.capsule { isolation:isolate; height:51px; flex:1; min-width:0; position:relative; }
+.capsule::before { content:""; position:absolute; z-index:-1; inset:0; background:var(--charcoal); border-radius:100px; box-shadow:0 5px 16px #20182032; transition:background .18s; }
+.seeking .capsule::before { background:#000; }
+.badge { position:absolute; z-index:-2; top:0; left:69.3%; min-width:94px; height:30px; padding-top:6px; color:#100e00; background:var(--yellow); border-radius:11px 11px 0 0; font:500 12px/18px ui-monospace,monospace; text-align:center; transform:translate(-50%,0); transition:transform .18s ease-out; }
+.seeking .badge { transform:translate(-50%,-25px); }
+.player button { display:grid; place-content:center; padding:0; }
+.player button:focus-visible, .seek:focus-visible { outline:2px solid #938300; outline-offset:2px; }
+.player .play { position:absolute; left:5px; top:5.5px; width:40px; height:40px; border-radius:50%; border:1px solid #ffffff75; background:linear-gradient(135deg,#f9add9,#d64ace 84%); }
+.play span { width:13px; height:15px; margin-left:2px; background:white; clip-path:polygon(5% 0,100% 50%,5% 100%); }
+.play.playing span { width:12px; height:15px; margin:0; background:linear-gradient(90deg,#fff 0 35%,transparent 35% 65%,#fff 65%); clip-path:none; border-radius:1px; }
+.title { position:absolute; left:52px; top:50%; max-width:calc(55% - 52px); transform:translateY(-50%); white-space:nowrap; }
+.title strong,.title small { display:block; font-weight:400; overflow:hidden; text-overflow:ellipsis; }
+.title strong { font-size:13px; line-height:17px; }
+.title small { color:#a09ba3; font-size:12px; line-height:14px; letter-spacing:.02em; }
+.seek { position:absolute; top:0; bottom:0; left:69.3%; transform:translateX(-50%); width:18%; min-width:37px; display:grid; place-items:center; cursor:ew-resize; touch-action:none; user-select:none; transition:width .18s ease-out; }
+.seeking .seek { width:33%; }
+.seek canvas { width:100%; height:38px; }
+.head { position:absolute; width:1.5px; height:30px; background:var(--yellow); transition:height .18s ease-out; }
+.seeking .head { height:100%; }
+.player .share { position:absolute; inset:0 4px 0 auto; width:40px; }
+.share svg { stroke-width:var(--icon-stroke-width); stroke-linecap:round; stroke-linejoin:round; }
+.player .add { width:51px; height:51px; border-radius:50%; background:var(--charcoal); }
+.add span,.add span::after { display:block; width:14px; height:var(--icon-stroke-width); border-radius:2px; background:white; }
+.add span::after { content:""; transform:rotate(90deg); }
+.add:active,.add.pressed { transform:scale(.94); }
+dialog { max-width:calc(100vw - 36px); border:0; box-shadow:0 6px 24px #0002; border-radius:18px; text-align:center; color:#19171a; }
+dialog::backdrop { background:#0004; }
+dialog p { font-size:14px; }
+.wallet-demo dialog button { border-radius:18px; background:#eee; padding:5px 18px; }
+@media (prefers-reduced-motion: reduce) { .badge,.head,.seek,.capsule::before { transition:none; } }

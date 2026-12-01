@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>rotating-carousel / Anime.js</title>
+  <link href="../examples.css" rel="stylesheet">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; }
+      .draggable::after {
+      content: "";
+      display: block;
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin-left: -10px;
+      margin-top: -10px;
+      background-size: 5px 5px;
+      background-image:
+        radial-gradient(circle at center, var(--black-1) 1px, transparent 0),
+        radial-gradient(circle at center, var(--black-1) 1px, transparent 0);
+    }
+
+    #map-props {
+      overflow: initial;
+      perspective: 1000px;
+      touch-action: pan-y;
+      width: 100%;
+      height: calc((var(--one-cell) * 1));
+      margin-top: 2rem;
+      margin-bottom: 2rem;
+    }
+
+    #map-props .carousel {
+      position: relative;
+      transform-style: preserve-3d;
+      height: 100%;
+    }
+
+    #map-props .carousel-item {
+      pointer-events: none;
+      position: absolute;
+      transform-style: preserve-3d;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%) rotateY(var(--angle)) translateZ(min(40vw, 200px));
+      width: min(25%, 105px);
+      height: calc((var(--one-cell) * 1));
+      border-radius: 10px;
+      background: var(--yellow-1);
+      backface-visibility: hidden;
+    }
+
+    body { --one-cell: 100px; background: var(--red-1); overflow: hidden; }
+    .carousel { list-style: none; }
+    .carousel-buttons { position: absolute; bottom: 1rem; inset-inline: 2rem; }
+    .button { width: 6rem; }
+
+  </style>
+</head>
+<body>
+      <div id="map-props">
+        <ul class="carousel">
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+          <li class="draggable carousel-item"></li>
+        </ul>
+      </div>
+      <fieldset class="carousel-buttons">
+        <button class="button carousel-prev" data-zh="上一张">PREV</button>
+        <button class="button carousel-next" data-zh="下一张">NEXT</button>
+      </fieldset>
+  <script type="module" src="./index.js"></script>
+</body>
+</html>

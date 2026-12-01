@@ -1,3 +1,17 @@
+import { collection as mapcnCollection } from "../cases/mapcn/cases.js";
+import { collection as microkitCollection } from "../cases/microkit/cases.js";
+import { collection as threeDIconsCollection } from "../cases/3dicons/cases.js";
+import { collection as beautifulUiCollection } from "../cases/beautiful-ui/cases.js";
+import { collection as kineticsCollection } from "../cases/kinetics/cases.js";
+import { collection as animateiconsCollection } from "../cases/animateicons/cases.js";
+import { collection as benchoCollection } from "../cases/bencho/cases.js";
+import { sixtyFpsCollection } from "../cases/60fps/cases.js";
+import { collection as kubaiCollection } from "../cases/kubai-icons/cases.js";
+import { collection as phosphorCollection } from "../cases/phosphor-icons/cases.js";
+import { collection as remotionCollection } from "../cases/remotion/cases.js";
+import { collection as threeCollection } from "../cases/three-js/cases.js";
+import { collection as p5Collection } from "../cases/p5-js/cases.js";
+import { collection as quarksCollection } from "../cases/three-quarks/cases.js";
 import { librariesDevCollection } from "../cases/libraries-dev/cases.js";
 import { motionCollection } from "../cases/motion/cases.js";
 import { dndKitCollection } from "../cases/dnd-kit/cases.js";
@@ -67,7 +81,7 @@ export const originalCollections = [
   },
   {
     id: "ui-skills",
-    artwork: { kind: "logo", src: "./assets/source-art/ui-skills.webp" },
+    artwork: { kind: "logo", src: "./assets/source-art/ui-skills.svg" },
     type: "参考项目",
     title: "UI Skills Playbook",
     author: "Julien Thibeaut",
@@ -191,6 +205,20 @@ export const originalCollections = [
   gsapCollection,
   animeCollection,
   motionCollection,
+  sixtyFpsCollection,
+  kubaiCollection,
+  phosphorCollection,
+  remotionCollection,
+  threeCollection,
+  p5Collection,
+  quarksCollection,
+  mapcnCollection,
+  microkitCollection,
+  threeDIconsCollection,
+  beautifulUiCollection,
+  kineticsCollection,
+  animateiconsCollection,
+  benchoCollection,
 ];
 
 export const englishCollections = originalCollections.map(localizeCollection);

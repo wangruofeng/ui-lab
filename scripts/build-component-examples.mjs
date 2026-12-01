@@ -1,0 +1,158 @@
+// Reuse the locked React, esbuild and Tailwind versions of the shadcn demos.
+import { createRequire } from "node:module";
+import { fileURLToPath } from "node:url";
+import { join, resolve } from "node:path";
+import { readdir, readFile, unlink, writeFile } from "node:fs/promises";
+import { writeBundleNotices } from "./bundle-notices.mjs";
+
+const root = fileURLToPath(new URL("../", import.meta.url));
+const deps = join(root, "vendor-src/shadcn-official-src");
+const require = createRequire(join(deps, "package.json"));
+const { build } = require("esbuild");
+const { compile, optimize } = require("@tailwindcss/node");
+const { Scanner } = require("@tailwindcss/oxide");
+const output = join(root, "site/demos/component-examples");
+const upstream = join(root, "vendor-src");
+const entries = {
+  "signature": ["bencho/signature/Signature.tsx", "Signature"],
+  "liq-create": ["bencho/liq-create/Create.tsx", "Create"],
+  "time-scrubber": ["bencho/time-scrubber/Scrub.tsx", "Scrub"],
+  "one-time-code": ["bencho/one-time-code/Otp.tsx", "Otp"],
+  "slide-confirm": ["bencho/slide-confirm/SlideConfirm.tsx", "SlideConfirm"],
+  "voice-note": ["bencho/voice-note/VoiceNote.tsx", "VoiceNote"],
+  "checklist": ["bencho/checklist/Checklist.tsx", "Checklist"],
+  "stacked-bars": ["bencho/stacked-bars/StackedBars.tsx", "StackedBars"],
+  "rolling-counter": ["bencho/rolling-counter/Counter.tsx", "Counter"],
+  "progress-ring-check": ["microkit/progress-ring-check/component.tsx", "ProgressRingCheckList"],
+  "bounce-checkbox": ["microkit/bounce-checkbox/component.tsx", "BounceCheckboxList"],
+  "rolling-number-stepper": ["microkit/rolling-number-stepper/component.tsx", "RollingNumberStepper"],
+  "hold-to-delete-button": ["microkit/hold-to-delete-button/component.tsx", "HoldToDeleteButton"],
+  "sliding-content-tabs": ["microkit/sliding-content-tabs/component.tsx", "SlidingContentTabs"],
+  "focus-input": ["microkit/focus-input/component.tsx", "FocusField"],
+  "blur-glide-menu": ["microkit/blur-glide-menu/component.tsx", "BlurGlideMenu"],
+  "secure-purchase-button": ["microkit/secure-purchase-button/component.tsx", "SecurePurchaseButton"],
+  "tool-chips": ["beautiful-ui/ToolChips.tsx", "default"],
+  "task-rows": ["beautiful-ui/TaskRows.tsx", "default"],
+  "diff-table": ["beautiful-ui/DiffTable.tsx", "default"],
+  "records-table": ["beautiful-ui/RecordsTable.tsx", "default"],
+  "filter-table": ["beautiful-ui/FilterTable.tsx", "default"],
+  "fine-tune-card": ["beautiful-ui/FineTuneCard.tsx", "default"],
+  "search": ["beautiful-ui/SearchList.tsx", "default"],
+  "context-cards": ["beautiful-ui/ContextCards.tsx", "default"],
+  "code-block": ["beautiful-ui/CodeBlock.tsx", "default"],
+  "bell-ring": ["animateicons/bell-ring-icon.tsx", "BellRingIcon"],
+  "battery-charging": ["animateicons/battery-charging-icon.tsx", "BatteryChargingIcon"],
+  "camera": ["animateicons/camera-icon.tsx", "CameraIcon"],
+  "hourglass": ["animateicons/hourglass-icon.tsx", "HourglassIcon"],
+  "folder-open": ["animateicons/folder-open-icon.tsx", "FolderOpenIcon"],
+  "scan-line": ["animateicons/scan-line-icon.tsx", "ScanLineIcon"],
+  "heart-pulse": ["animateicons/heart-pulse-icon.tsx", "HeartPulseIcon"],
+  "send": ["animateicons/send-icon.tsx", "SendIcon"],
+  "refresh-cw": ["animateicons/refresh-cw-icon.tsx", "RefreshCwIcon"],
+  "markers": ["mapcn/markers-example.tsx", "MarkersExample"],
+  "draggable-marker": ["mapcn/draggable-marker-example.tsx", "DraggableMarkerExample"],
+  "route": ["mapcn/route-example.tsx", "RouteExample"],
+  "route-progress": ["mapcn/route-progress-example.tsx", "RouteProgressExample"],
+  "arc": ["mapcn/arc-example.tsx", "ArcExample"],
+  "interactive-arc": ["mapcn/interactive-arc-example.tsx", "InteractiveArcExample"],
+  "map-overlay": ["mapcn/map-overlay-example.tsx", "MapOverlayExample"],
+  "standalone-popup": ["mapcn/standalone-popup-example.tsx", "StandalonePopupExample"],
+  "custom-layer": ["mapcn/custom-layer-example.tsx", "CustomLayerExample"],
+  "fuse-undo-button": ["microkit/fuse-undo-button/component.tsx", "FuseUndoButton"],
+  "scrub-number-field": ["microkit/scrub-number-field/component.tsx", "ScrubNumberField"],
+  "approval-card": ["beautiful-ui/ApprovalCard.tsx", "default"],
+  "buttons-tooltips": ["animateicons/buttons.tsx", "default"],
+  "analytics-map": ["mapcn/blocks/analytics-map/page.tsx", "default"],
+  "uptime-monitor": ["mapcn/blocks/uptime-monitor/page.tsx", "default"],
+  "choropleth": ["mapcn/blocks/choropleth/page.tsx", "default"],
+  "heatmap": ["mapcn/blocks/heatmap/page.tsx", "default"],
+  "delivery-tracker": ["mapcn/blocks/delivery-tracker/page.tsx", "default"],
+  "logistics-network": ["mapcn/blocks/logistics-network/page.tsx", "default"],
+  "community-globe": ["mapcn/blocks/community-globe/page.tsx", "default"],
+  "store-locator": ["mapcn/blocks/store-locator/page.tsx", "default"],
+  "rich-popups": ["mapcn/popup-example.tsx", "PopupExample"],
+  "route-planning": ["mapcn/osrm-route-example.tsx", "OsrmRouteExample"],
+  clusters: ["mapcn/clusters.tsx", "default"],
+};
+const bundle = await build({
+  absWorkingDir: root, outdir: output, entryPoints: Object.keys(entries),
+  nodePaths: [join(deps, "node_modules")], format: "esm", splitting: true,
+  bundle: true, minify: true, jsx: "automatic", metafile: true, legalComments: "eof",
+  chunkNames: "shared/[name]-[hash]", define: { "process.env.NODE_ENV": '"production"' },
+  plugins: [{ name: "case-entries", setup(plugin) {
+    plugin.onResolve({ filter: /.*/ }, ({ path, kind }) => {
+      if (kind === "entry-point") return { path, namespace: "entry" };
+      if (path === "@/lib/utils") return { path, namespace: "utils" };
+      if (path.startsWith("@/components/")) return { path: join(upstream, "beautiful-ui", path.split("/").pop() + ".tsx") };
+    });
+    plugin.onLoad({ filter: /.*/, namespace: "entry" }, ({ path }) => {
+      const [file, name] = entries[path];
+      const variants = {
+        "task-rows": ["Capsules", "List"],
+        "code-block": ["Code", "Diff"],
+        "context-cards": ["Replay"],
+      }[path];
+      let imports = "";
+      let preview = "<Demo />";
+      if (file.startsWith("bencho/")) {
+        imports = `import "./bencho/tokens.css";
+                   import "./${file.replace(".tsx", ".css")}";
+                   import { BlockPreview } from "./bencho/BlockPreview.tsx";`;
+        preview = `<BlockPreview id="${path}" Component={Demo} />`;
+      } else if (file.endsWith("-icon.tsx")) {
+        imports = 'import { IconPreview } from "./animateicons/IconPreview.tsx";';
+        preview = "<IconPreview Icon={Demo} />";
+      } else if (variants) {
+        imports = 'import { Variants } from "./beautiful-ui/Variants.tsx";';
+        preview = `<Variants options={${JSON.stringify(variants)}} Component={Demo} />`;
+      }
+      return { loader: "jsx", resolveDir: upstream, contents:
+        `import { createRoot } from "react-dom/client";
+         import { ${name} as Demo } from "./${file}";
+         ${imports}
+         createRoot(document.getElementById("root")).render(${preview});` };
+    });
+    plugin.onLoad({ filter: /.*/, namespace: "utils" }, () => ({
+      resolveDir: deps, contents: 'import { clsx } from "clsx"; import { twMerge } from "tailwind-merge"; export const cn = (...values) => twMerge(clsx(values));',
+    }));
+  } }],
+});
+await writeBundleNotices({
+  metafile: bundle.metafile,
+  cwd: root,
+  extraPackages: [join(deps, "node_modules/tailwindcss"), join(deps, "node_modules/tw-animate-css")],
+  fallbackFiles: { "react-remove-scroll-bar": join(deps, "upstream/licenses/react-remove-scroll-bar.txt") },
+  output: join(output, "NOTICES.txt"),
+});
+
+// Remove superseded shared chunks after all component entry points have been rebuilt.
+const currentOutputs = new Set(Object.keys(bundle.metafile.outputs).map(file => resolve(root, file)));
+const shared = join(output, "shared");
+for (const file of await readdir(shared)) {
+  const chunk = join(shared, file);
+  if (/^chunk-[A-Z0-9]{8}\.js$/.test(file) && !currentOutputs.has(chunk)) await unlink(chunk);
+}
+
+async function utilities(entry, css, files) {
+  const compiler = await compile(css, { base: deps, onDependency() {} });
+  const candidates = await Promise.all(files.map(async path => ({ extension: "tsx", content: await readFile(resolve(upstream, path), "utf8") })));
+  const classes = new Scanner({ sources: [] }).scanFiles(candidates);
+  await writeFile(join(output, entry + ".css"), optimize(compiler.build(classes), { minify: true }).code);
+}
+const foundation = await readFile(join(upstream, "beautiful-ui/foundation.css"), "utf8");
+const shadows = await readFile(join(upstream, "beautiful-ui/shadows.css"), "utf8");
+await utilities("approval-card", foundation.replace('@import "shadow-plugin/unprefixed";', shadows), ["beautiful-ui/ApprovalCard.tsx", "beautiful-ui/Button.tsx", "beautiful-ui/GlideMenu.tsx"]);
+await utilities("clusters", '@import "tailwindcss"; @theme { --color-background:white; --color-popover:white; --color-popover-foreground:#171717; --color-foreground:#171717; --color-muted-foreground:#737373; --color-border:#e5e5e5; --color-accent:#f5f5f5; --color-ring:#737373; }', ["mapcn/clusters.tsx", "mapcn/map.tsx"]);
+
+const newBeautiful = Object.entries(entries).filter(([key, [file]]) => file.startsWith("beautiful-ui/") && key !== "approval-card");
+for (const [key, [file]] of newBeautiful) {
+  const extra = key === "records-table" ? await readFile(join(upstream, "beautiful-ui/records-table.css"), "utf8") : "";
+  await utilities(key, foundation.replace('@import "shadow-plugin/unprefixed";', shadows) + "\n" + extra, [file, "beautiful-ui/Button.tsx", "beautiful-ui/GlideMenu.tsx"]);
+}
+const mapFiles = Object.values(entries).map(([file]) => file).filter(file => file.startsWith("mapcn/") && !file.startsWith("mapcn/blocks/"));
+await utilities("map-examples", '@import "tailwindcss"; @theme { --color-background:white; --color-popover:white; --color-popover-foreground:#171717; --color-foreground:#171717; --color-primary:#171717; --color-primary-foreground:white; --color-secondary:#f3f3f3; --color-muted:#ededed; --color-muted-foreground:#737373; --color-input:#dedede; --color-border:#e5e5e5; --color-accent:#f5f5f5; --color-ring:#737373; }', [...mapFiles, "mapcn/map.tsx", "mapcn/button.tsx", "mapcn/slider.tsx"]);
+
+const mapBlockFiles = (await readdir(join(upstream, "mapcn"), { recursive: true }))
+  .filter(file => /\.tsx?$/.test(file))
+  .map(file => "mapcn/" + file);
+await utilities("map-blocks", await readFile(join(upstream, "mapcn/block-theme.css"), "utf8"), mapBlockFiles);

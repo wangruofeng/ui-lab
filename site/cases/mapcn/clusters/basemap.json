@@ -1,0 +1,113 @@
+{
+  "version": 8,
+  "name": "Natural Earth",
+  "glyphs": "../clusters/fonts/{fontstack}/{range}.pbf",
+  "sources": {
+    "countries": {
+      "type": "geojson",
+      "data": "../clusters/countries.json",
+      "attribution": "Natural Earth"
+    },
+    "states": {
+      "type": "geojson",
+      "data": "../clusters/states.json"
+    },
+    "cities": {
+      "type": "geojson",
+      "data": "../clusters/cities.json"
+    },
+    "lakes": {
+      "type": "geojson",
+      "data": "../clusters/lakes.json"
+    }
+  },
+  "layers": [
+    {
+      "id": "ocean",
+      "type": "background",
+      "paint": {
+        "background-color": "#d4dadc"
+      }
+    },
+    {
+      "id": "land",
+      "type": "fill",
+      "source": "countries",
+      "paint": {
+        "fill-color": "#faf9f6"
+      }
+    },
+    {
+      "id": "borders",
+      "type": "line",
+      "source": "countries",
+      "paint": {
+        "line-color": "#d5d2d0",
+        "line-width": 1
+      }
+    },
+    {
+      "id": "state-lines",
+      "type": "line",
+      "source": "states",
+      "paint": {
+        "line-color": "#dedbd6",
+        "line-width": 1
+      }
+    },
+    {
+      "id": "inland-water",
+      "type": "fill",
+      "source": "lakes",
+      "paint": {
+        "fill-color": "#d4dadc"
+      }
+    },
+    {
+      "id": "labels",
+      "type": "symbol",
+      "source": "cities",
+      "minzoom": 2,
+      "filter": [
+        "<=",
+        [
+          "get",
+          "rank"
+        ],
+        [
+          "step",
+          [
+            "zoom"
+          ],
+          1,
+          3,
+          3,
+          5,
+          5,
+          7,
+          10
+        ]
+      ],
+      "layout": {
+        "text-field": [
+          "get",
+          "name"
+        ],
+        "text-font": [
+          "Open Sans Semibold"
+        ],
+        "text-size": 10,
+        "symbol-sort-key": [
+          "get",
+          "rank"
+        ],
+        "text-padding": 7
+      },
+      "paint": {
+        "text-color": "#888d90",
+        "text-halo-color": "#faf9f6",
+        "text-halo-width": 1.4
+      }
+    }
+  ]
+}

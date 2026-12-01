@@ -1,0 +1,1 @@
+import{d as o,g as t,h as i}from"./shared/chunk-PDJXSTJ4.js";var r=o(t());var e=o(i(),1);function d(){return(0,e.jsxs)("label",{className:"demo-input",children:[(0,e.jsx)("span",{children:"Project name"}),(0,e.jsx)("input",{placeholder:"e.g. microkit-web"})]})}var n=o(i());(0,r.createRoot)(document.getElementById("root")).render((0,n.jsx)(d,{}));

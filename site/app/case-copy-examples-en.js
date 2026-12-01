@@ -1,3 +1,18 @@
+import { copyEn as mapcnCopyEn } from "../cases/mapcn/cases.js";
+import { copyEn as microkitCopyEn } from "../cases/microkit/cases.js";
+import { copyEn as threeDIconsCopyEn } from "../cases/3dicons/cases.js";
+import { copyEn as beautifulUiCopyEn } from "../cases/beautiful-ui/cases.js";
+import { copyEn as kineticsCopyEn } from "../cases/kinetics/cases.js";
+import { copyEn as animateiconsCopyEn } from "../cases/animateicons/cases.js";
+import { copyEn as benchoCopyEn } from "../cases/bencho/cases.js";
+import { copyEn as sixtyFpsCopyEn } from "../cases/60fps/cases.js";
+import { iconCopyEn } from "../cases/lucide/icon-catalog.js";
+import { copyEn as kubaiCopyEn } from "../cases/kubai-icons/cases.js";
+import { copyEn as phosphorCopyEn } from "../cases/phosphor-icons/cases.js";
+import { copyEn as remotionCopyEn } from "../cases/remotion/cases.js";
+import { copyEn as threeCopyEn } from "../cases/three-js/cases.js";
+import { copyEn as p5CopyEn } from "../cases/p5-js/cases.js";
+import { copyEn as quarksCopyEn } from "../cases/three-quarks/cases.js";
 import { motionCopyEn } from "../cases/motion/copy-en.js";
 import { gsapEnglish } from "../cases/gsap/catalog.js";
 
@@ -12,6 +27,20 @@ function motion(scene, tip, additionalChecks, before = "") {
 }
 
 export const caseCopyExamplesEn = {
+  "mapcn": mapcnCopyEn,
+  "microkit": microkitCopyEn,
+  "3dicons": threeDIconsCopyEn,
+  "beautiful-ui": beautifulUiCopyEn,
+  "kinetics": kineticsCopyEn,
+  "animateicons": animateiconsCopyEn,
+  "bencho": benchoCopyEn,
+  "60fps": sixtyFpsCopyEn,
+  "kubai-icons": kubaiCopyEn,
+  "phosphor-icons": phosphorCopyEn,
+  "remotion": remotionCopyEn,
+  "three-js": threeCopyEn,
+  "p5-js": p5CopyEn,
+  "three-quarks": quarksCopyEn,
   motion: motionCopyEn,
   "libraries-dev": {
     gooey: {
@@ -193,6 +222,161 @@ export const caseCopyExamplesEn = {
     },
   },
   animejs: {
+    "periodic-table": {
+      title: "Inspecting an element in a 3D periodic table",
+      tip: "Open hydrogen in the table, dismiss it with Escape, then switch to the sphere or helix. Move the pointer to tilt the scene.",
+      criterion: "Four arrangements share one set of elements. Selecting a card reveals its mass, density, melting point and boiling point. Select it again or press Escape to close it.",
+    },
+    "additive-creature": {
+      title: "Steering a pulsing particle creature",
+      tip: "Watch it swim, then move toward a corner and stop. Follow the trailing body until the creature starts swimming on its own again.",
+      criterion: "169 glowing points pulse out from the center. Moving the pointer takes over, and automatic movement resumes after about 1.5 seconds of inactivity.",
+    },
+    "circular-drag": {
+      title: "Dragging a disc against a circular boundary",
+      tip: "Drag the red disc past the right edge, trace the rim upward, then release. You can also focus the disc and hold an arrow key.",
+      criterion: "While dragging, the center of the disc stays within 100 pixels of the origin. Dragging farther sideways moves it along the rim. Releasing brings it back to the center.",
+    },
+    "canvas-fireworks": {
+      title: "Launching fireworks at the pointer",
+      tip: "Watch the center, then tap two distant points. Compare how the white ring and the colored sparks fade.",
+      criterion: "The first press stops automatic bursts. Each press releases 40 sparks and a fading white ring at that point. Focus the canvas and press Space or Enter to launch at the center.",
+    },
+    "scroll-panels": {
+      title: "Scrolling through fourteen numbered panels",
+      tip: "Scroll through the first five panels. Watch 02 slide sideways, 04 expand and 05 rotate into place. Scroll back to revisit a handoff.",
+      criterion: "The panels run from 01 to 14. Each entrance overlaps the previous one, and reversing the scroll retraces the transition.",
+    },
+    "breathing-sphere": {
+      title: "Watching a sphere breathe in slices",
+      tip: "Follow a red edge as it traces a slice. Once the whole sphere is drawn, watch the highlight travel across neighboring layers.",
+      criterion: "The outlines of 21 tilted ellipses appear in sequence. Once drawn, the slices continue shifting as a red highlight travels across the sphere.",
+    },
+    "tile-weave": {
+      title: "Watching tiles unfold into a field of lines",
+      tip: "Watch the middle of the white square. Follow the tiles as gaps open and they flatten into dashes, then compare the angle of the center and corner dashes.",
+      criterion: "A 17 × 17 grid opens from the center. The tiles scatter, flatten and turn through different angles before closing into a solid white square.",
+    },
+    "ripple-tunnel": {
+      title: "Following rounded rings rippling outward",
+      tip: "Watch the smallest outline, then one near the edge. Follow a single corner as it rounds off and fades.",
+      criterion: "72 outlines appear in order of increasing size. Each rounded square turns a quarter turn, becomes circular, then reverses and fades as the next wave begins.",
+    },
+    "suzuka-circuit": {
+      title: "Tracing the Suzuka circuit with a car",
+      tip: "Follow the white car through the hairpin and the crossing. Watch where the line starts again on the next lap.",
+      criterion: "The car follows a closed circuit at constant speed and turns with the bends. Each lap lasts five seconds and the stroke advances with the car.",
+    },
+    "sortable-list": {
+      title: "Reordering a list with spring-loaded neighbors",
+      tip: "Grab a dotted handle, cross two rows and release. Alternatively, focus a row with Tab and use the arrow keys.",
+      criterion: "Ten rows snap at fixed intervals. The grabbed row grows slightly, its neighbors spring aside and the new order persists on release.",
+    },
+    "rotating-carousel": {
+      title: "Dragging a carousel around a cylinder",
+      tip: "Drag across the yellow cards, release, then use the previous and next buttons. Watch the edge-on cards move forward.",
+      criterion: "Twelve cards form a ring. Dragging rotates the ring, releasing snaps in 30-degree steps and each button advances one card.",
+    },
+    "onscroll": {
+      title: "Tracking matching tokens through a code rewrite",
+      tip: "Scroll down over the code, following matching tokens to their new positions in the shorter snippet. Scroll back up to retrace them.",
+      criterion: "Scrolling shrinks the block. Shared tokens move, removed tokens scatter and new tokens fade in. Reverse scrolling retraces the change.",
+    },
+    "onscroll-responsive-scope": {
+      title: "Gathering cards differently in wide and tall stages",
+      tip: "Scroll inside the stage, change its width and repeat. Follow the first card to see which edge it comes from.",
+      criterion: "On wide stages the cards enter from the left and fan out. On tall stages they rise from below at alternating angles and gather into a stack.",
+    },
+    "svg-line-drawing": {
+      title: "Drawing pulsing lines and concentric arcs",
+      tip: "Follow the vertical strokes as they grow from their midpoints, then watch where the strokes start on the concentric rings.",
+      criterion: "One hundred vertical lines extend and retract from their centers. Fifty concentric circles draw and withdraw their arcs with staggered timing.",
+    },
+    "scramble-tl": {
+      title: "Revealing a title sequence through scrambled characters",
+      tip: "Watch the central Introducing resolve, followed by its neighbors and the colored words on the next slide. Replay to compare the three passages.",
+      criterion: "Three slides resolve and clear in sequence. The central title emerges outward from its middle and the final version number dissolves.",
+    },
+    "timeline-50k-stars": {
+      title: "Watching a star button reach fifty thousand",
+      tip: "Replay and follow the first star, the crowd of cursors and the final press. Watch how the count slows near the milestone.",
+      criterion: "Simulated clicks launch stars while the count accelerates and slows. After a pause at 49,999 one final press brings it to 50,000.",
+    },
+    "planets": {
+      title: "Rearranging planet cards across five layouts",
+      tip: "Add Jupiter and Saturn, then switch from the grid to stripes and a stack. Open a card and close its detail view.",
+      criterion: "Four planets start in a grid. Five layouts share the same collection, which can be shuffled, expanded to eight or reduced. Closing the details returns focus to its card.",
+    },
+    "additive-fireflies": {
+      title: "Scattering fireflies around a held light",
+      tip: "Move the light to one side, hold it, then release. Compare the center with the particles around it.",
+      criterion: "225 particles follow the pointer. Holding shrinks and brightens the center while widening the particle field. Releasing restores the center and draws the swarm closer.",
+    },
+    "hover-effects": {
+      title: "Hovering six animated text cards",
+      tip: "Enter the wave, rotating words and exploding characters in turn, then move away. On touchscreens, press and release. On a keyboard, Tab between cards.",
+      criterion: "The six cards slide, ripple, drop, highlight, rotate or scatter their text. On exit the letters settle into place or return to their original brightness.",
+    },
+    "animejs-v4-logo-animation": {
+      title: "Assembling the Anime.js wordmark from a falling line",
+      tip: "Follow the falling stroke into the bouncing letters, then watch the 4 and the caption appear. Replay the sequence to catch the transitions.",
+      criterion: "The stroke falls and bends, the letters spring up and the js strokes draw in. The 4 sharpens, the caption resolves from the center outward, and the lockup exits.",
+    },
+    "layered-css-transforms": {
+      title: "Following solid and outlined shapes",
+      tip: "Track an outlined shape, then find its smaller solid counterpart. Compare when each changes direction or shape.",
+      criterion: "A circle, rectangle and triangle each appear in solid and outline form. Each moves and rotates independently as its radius, sides or vertices change.",
+    },
+    "canvas-2d": {
+      title: "Watching warm particles spread and leave trails",
+      tip: "Watch the bright center, then follow a single particle as it changes direction. Replay to see the initial burst again.",
+      criterion: "Four thousand warm particles start at the same point and move toward successive random targets. Trails fade over several frames and overlapping lights brighten.",
+    },
+    "timeline-refresh-starlings": {
+      title: "Following a flock of starlings through a turn",
+      tip: "Watch the outline of the flock, then follow a small cluster at its tail as the front turns.",
+      criterion: "Against a gradient sky, 2,500 dark points pursue a moving center with a changing radius. Their staggered movement gathers and stretches the flock.",
+    },
+    "accordion": {
+      title: "Expanding multiple planets in an accordion",
+      tip: "Open Mercury, then Venus, and close Mercury. Follow the next heading as each paragraph appears.",
+      criterion: "All eight sections start closed and toggle independently. The plus turns into a cross as the paragraph fades into focus.",
+    },
+    "nav": {
+      title: "Moving a shared highlight between planets",
+      tip: "Switch from Mercury to Mars, then Neptune. Watch the highlight travel as the description changes below it.",
+      criterion: "Mercury starts selected. A single highlight moves and changes color between eight buttons as the active description crossfades.",
+    },
+    "draggable-infinite-auto-carousel": {
+      title: "Taking over an auto-scrolling carousel",
+      tip: "Hold a red card until it slows down, drag the other way and release. Follow the sequence past card four.",
+      criterion: "Four cards of different widths travel left in a repeating strip. Holding slows the automatic motion, releasing resumes it, and the wheel shifts the strip.",
+    },
+    "onscroll-sticky": {
+      title: "Fanning out a deck as the page scrolls",
+      tip: "Scroll inside the stage until the deck sticks, then reverse direction. Follow the individual cards as their faces turn into view.",
+      criterion: "The deck turns and fans out with scroll progress. Scrolling back closes it, and hovering an exposed card lifts it farther.",
+    },
+    "irregular-playback-typewriter": {
+      title: "Typing a greeting with uneven keystrokes",
+      tip: "Follow the red caret across words and spaces. Replay the line and watch for pauses between keystrokes.",
+      criterion: "Letters appear in order while the caret advances one cell at a time. The completed sentence stays visible as the caret blinks.",
+    },
+    "svg-graph": {
+      title: "Revealing a traffic chart alongside its counter",
+      tip: "Watch the count in the top right as the curve unfolds. Follow the edge that disappears first at the end of the cycle.",
+      criterion: "The curve reveals from left to right as the count reaches 1,145,097. After a hold it wipes away from the left, the number fades and the cycle repeats.",
+    },
+    "advanced-grid-staggering": {
+      title: "Following a ripple across a dot grid",
+      tip: "Follow the red dot and watch the nearest white dots move first. Compare the next ripple after the red dot changes position.",
+      criterion: "A 41 × 41 grid displaces, grows and settles in order of distance from the red marker. Each cycle starts at a new random position.",
+    },
+    "timeline-seamless-loop": {
+      title: "Tracking a wave around a color wheel",
+      tip: "Pick a strip at the top and watch it brighten, move outward and return. Follow the same crest around the rim.",
+      criterion: "Five hundred colored strips bend, extend and settle in sequence. The crest makes a continuous circuit in about six seconds.",
+    },
     "todo-list": {
       title: "Moving tasks between two lists",
       tip: "Add two tasks, check one and uncheck it. Follow the same row as the two lists make room for it.",
@@ -369,6 +553,7 @@ export const caseCopyExamplesEn = {
   }
 },
   lucide: {
+    ...iconCopyEn,
     "find-by-tag": {title: "Find icons by use and preview with the keyboard", tip: "Search for lens, navigate with Up or Down, and press Enter to preview.", criterion: "Names and tags match in the six-icon sample. Clearing an empty search result restores the list."},
     "file-type-label": {title: "Fit a file type inside an icon", tip: "Replace JS with PDF or HTML and compare the 48px and 24px previews.", criterion: "Long labels shrink within the outline. Clearing the label leaves the file shape visible."},
     "stroke-placement": {title: "Place a stroke relative to its path", tip: "Compare the ring diameters as you move the stroke inside, outside or across the dashed circle.", criterion: "For a 14px reference diameter and a 2px stroke, centered, inside and outside placement produce outer diameters of 16, 14 and 18px."},

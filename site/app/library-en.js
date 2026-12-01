@@ -1,3 +1,18 @@
+import { sourceEn as mapcnSourceEn } from "../cases/mapcn/cases.js";
+import { sourceEn as microkitSourceEn } from "../cases/microkit/cases.js";
+import { sourceEn as threeDIconsSourceEn } from "../cases/3dicons/cases.js";
+import { sourceEn as beautifulUiSourceEn } from "../cases/beautiful-ui/cases.js";
+import { sourceEn as kineticsSourceEn } from "../cases/kinetics/cases.js";
+import { sourceEn as animateiconsSourceEn } from "../cases/animateicons/cases.js";
+import { sourceEn as benchoSourceEn } from "../cases/bencho/cases.js";
+import { sourceEn as sixtyFpsSourceEn } from "../cases/60fps/cases.js";
+import { iconGroups as lucideIconGroups } from "../cases/lucide/icon-catalog.js";
+import { sourceEn as kubaiSourceEn } from "../cases/kubai-icons/cases.js";
+import { sourceEn as phosphorSourceEn } from "../cases/phosphor-icons/cases.js";
+import { sourceEn as remotionSourceEn } from "../cases/remotion/cases.js";
+import { sourceEn as threeSourceEn } from "../cases/three-js/cases.js";
+import { sourceEn as p5SourceEn } from "../cases/p5-js/cases.js";
+import { sourceEn as quarksSourceEn } from "../cases/three-quarks/cases.js";
 import { groups as gsapGroups } from "../cases/gsap/catalog.js";
 import {storyGroups} from "../cases/dnd-kit/story-catalog.js";
 import { caseCopyBooksEn } from "./case-copy-books-en.js";
@@ -6,16 +21,30 @@ import { caseCopyUiEn } from "./case-copy-ui-en.js";
 import { refactoringTips } from "./refactoring-en.js";
 
 const sources = {
-  "libraries-dev": ["Libraries.dev", "Explore glowing borders with Border Beam, animated status indicators with Thinking Orbs, voice-reactive rings with Voice Ring, wave transitions with Distortion Waves, liquid reflections with Metal, merging buttons with Gooey, and image reveals with Image.", ["Border Beam", "Thinking Orbs", "Voice Ring", "Distortion Waves", "Metal", "Gooey", "Image"]],
+  "mapcn": mapcnSourceEn,
+  "microkit": microkitSourceEn,
+  "3dicons": threeDIconsSourceEn,
+  "beautiful-ui": beautifulUiSourceEn,
+  "kinetics": kineticsSourceEn,
+  "animateicons": animateiconsSourceEn,
+  "bencho": benchoSourceEn,
+  "60fps": sixtyFpsSourceEn,
+  "kubai-icons": kubaiSourceEn,
+  "phosphor-icons": phosphorSourceEn,
+  "remotion": remotionSourceEn,
+  "three-js": threeSourceEn,
+  "p5-js": p5SourceEn,
+  "three-quarks": quarksSourceEn,
+  "libraries-dev": ["Libraries.dev", "Interactive motion components for glowing borders, voice-reactive rings, wave transitions, and more.", ["Border Beam", "Thinking Orbs", "Voice Ring", "Distortion Waves", "Metal", "Gooey", "Image"]],
   "react-bits-pro": ["React Bits Pro", "Explore text morphing, curved navigation, instrument dials, waveform seeking, pen replay, glass effects, and tactile interactions.", ["Text effects", "Backgrounds · Glass & Chrome", "Interface components", "Image interactions", "3D & Tactile"]],
   motion: ["Motion", "Drag shapes, switch tabs and scroll cards to see how gestures, layout and scroll position drive animation.", ["Drag and pointer feedback", "Layout, entrances and exits", "Scroll progress"]],
-  animejs: ["Anime.js", "Tune spring easing, follow tasks and cards through layout changes, and control motion with a pointer, wheel or timeline.", ["Spring easing", "Layout changes", "Pointer and drag", "Timeline controls"]],
+  animejs: ["Anime.js", "Open planet descriptions, take over a carousel, scroll through a deck and follow the timing of text, charts and grid animations.", ["Spring easing", "Layout changes", "Pointer and drag", "Timeline controls", "Scroll choreography", "Animation timing"]],
   gsap: ["GSAP", "Filter cards, expand gallery photos and swipe between sections to explore layout transitions and pointer feedback.", gsapGroups.map(([, , name]) => name)],
   "dnd-kit": ["dnd kit", "Explore pointer and keyboard dragging in lists, tables, trees and across iframes.", [storyGroups[0].english, "Drop targets", ...storyGroups.slice(1).map(group => group.english)]],
   "magic-ui": ["Magic UI", "Explore button feedback, gradient lettering and grid backgrounds in official demos.", ["Button feedback", "Text animation", "Background patterns"]],
   recharts: ["Recharts", "Select a range, link charts and drill into a treemap to explore the underlying values.", ["Range selection and synchronization", "Comparing multiple measures", "Proportions and hierarchies", "Reading values and adapting layouts"]],
   "embla-carousel": ["Embla Carousel", "Explore every official predefined carousel, from basic navigation to plugins, tweens and time pickers.", ["Basic Examples", "Plugin Examples", "Tween Examples", "Miscellaneous Examples"]],
-  lucide: ["Lucide", "Inspect strokes and pixel alignment, position a portrait inside a scanner, and build half-star ratings.", ["Outline icon design", "Paths and pixel grids", "Composition and ratings", "Using and exporting icons"]],
+  lucide: ["Lucide", "Browse 100 common icons by use, adjust their size and stroke, and explore pixel alignment, composition and ratings.", ["Outline icon design", "Paths and pixel grids", "Composition and ratings", "Using and exporting icons", ...lucideIconGroups.map(group => group.titleEn)]],
   "radix-primitives": ["Radix Primitives", "Explore keyboard navigation, overlays and form states in official Radix examples.", ["Keyboard navigation", "Overlays and feedback", "Form states", "Browsing content"]],
   "utopia": ["Utopia", "Explore how heading and body sizes change across viewport widths.", ["Fluid typography"]],
   "cubic-bezier": ["cubic-bezier.com", "Edit a timing curve and compare it with a preset over the same duration.", ["Motion timing"]],

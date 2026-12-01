@@ -47,7 +47,7 @@ const groups = [
 
 export const stageshowCollection = {
   id: "stageshow",
-  artwork: { kind: "logo", src: "./assets/source-art/stageshow.png" },
+  artwork: { kind: "logo", src: "./assets/source-art/stageshow.svg" },
   type: "参考项目",
   title: "Stageshow",
   author: "Benji Taylor",

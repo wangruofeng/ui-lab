@@ -1,0 +1,53 @@
+body {
+  margin: 0;
+  min-height: 250px;
+  padding: 22px 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  background: #fff;
+  color: #343330;
+}
+body.dark { background: #343330; color: #fff; color-scheme: dark; }
+.controls, .controls label {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+.controls { gap: 8px 18px; }
+.controls label { gap: 6px; font-size: 13px; }
+.controls .select-control > select {
+  height: 32px;
+  padding: 0 32px 0 10px;
+  font: inherit;
+  color: inherit;
+  background: transparent;
+  border: 1px solid #85847e;
+  border-radius: 7px;
+}
+.controls .select-control::after { border-color: currentColor; }
+.controls input[type=range] { width: 78px; accent-color: currentColor; }
+.controls input[type=color] { width: 30px; height: 28px; padding: 0; background: none; border: 0; }
+.controls :focus-visible { outline: 2px solid #4b7fea; outline-offset: 3px; }
+output { font-variant-numeric: tabular-nums; }
+figure {
+  margin: 0;
+  width: 160px;
+  height: 160px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+}
+.glyph {
+  --size: 32px;
+  width: var(--size);
+  height: var(--size);
+  background: currentColor;
+  color: black;
+  mask: url(./ghost-regular.svg) center / contain no-repeat;
+}
+figcaption { margin-top: 12px; font-size: 12px; line-height: 16px; }

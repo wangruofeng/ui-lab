@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>sortable-list / Anime.js</title>
+  <link href="../examples.css" rel="stylesheet">
+  <style>
+    body { display: grid; place-items: center; min-height: 100vh; }
+      .draggable::after {
+      content: "";
+      display: block;
+      pointer-events: none;
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 20px;
+      height: 20px;
+      margin-left: -10px;
+      margin-top: -10px;
+      background-size: 5px 5px;
+      background-image:
+        radial-gradient(circle at center, var(--black-1) 1px, transparent 0),
+        radial-gradient(circle at center, var(--black-1) 1px, transparent 0);
+    }
+
+
+    #onsnap-callback { position: relative; width: min(300px, 90vw); height: 300px; padding: 10px; overflow: auto; overscroll-behavior: contain; border-radius: 20px; border: 1px solid #aaa; }
+    .list { position: relative; }
+    .list-item { display: block; position: absolute; width: 100%; height: 50px; border-radius: 10px; background: var(--red-1); }
+    .list-item:nth-child(even) { background: var(--yellow-1); }
+    .list-item:focus-visible { outline-offset: -4px; }
+
+  </style>
+</head>
+<body>
+        <div id="onsnap-callback" class="container margin overflow">
+          <ul class="list">
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+            <li class="draggable list-item"></li>
+          </ul>
+        </div>
+  <script type="module" src="./index.js"></script>
+</body>
+</html>

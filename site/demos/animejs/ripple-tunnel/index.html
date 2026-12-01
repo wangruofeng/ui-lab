@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Seamless looping rings · Anime.js</title>
+  <link rel="stylesheet" href="../examples.css">
+  <style>
+    body { position: relative; height: 100dvh; overflow: hidden; background: #121212; }
+    main { position: absolute; inset: 0; overflow: clip; }
+    .ring {
+      position: absolute; top: 50%; left: 50%; opacity: 0;
+      width: var(--diameter); height: var(--diameter);
+      margin: calc(var(--diameter) / -2); border: 2px solid currentColor;
+    }
+  </style>
+</head>
+<body>
+  <main role="img" aria-label="Concentric outlines rounding and rotating outward" data-zh-label="从中心向外依次旋转变圆的彩环"></main>
+  <script src="../anime-3.2.2.min.js"></script>
+  <script type="module">
+    import '../example-locale.js';
+
+    const stage = document.querySelector('main');
+    const count = 72;
+    const beat = 3000 / count;
+    const sequence = anime.timeline({ duration: beat, complete: timeline => timeline.restart() });
+    for (let i = 0; i < count; i++) {
+      const ring = document.createElement('div');
+      ring.className = 'ring';
+      ring.style.setProperty('--diameter', (i + 1) * 10 + 'px');
+      ring.style.zIndex = count - i;
+      stage.append(ring);
+      const hue = Math.round(180 * i / count);
+      sequence.add({
+        begin() {
+          anime({
+            targets: ring,
+            opacity: [0, 1],
+            color: ['hsl(' + hue + ',10%,10%)', 'hsl(' + hue + ',50%,50%)'],
+            translateY: [0, -(count - i) / 2],
+            rotate: [0, 90],
+            borderRadius: { value: ['30%', '50%'], easing: 'easeInOutQuad' },
+            easing: 'easeInOutSine', direction: 'alternate', duration: 1500,
+          });
+        },
+      });
+    }
+  </script>
+</body>
+</html>

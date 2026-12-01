@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>搜索建议滚入输入框</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo.css">
+  <link rel="stylesheet" href="./demo.css">
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <main class="stage">
+    <div class="sheet">
+      <div class="field">
+        <input type="text" autocomplete="off" spellcheck="false" value="Bangalore" aria-label="搜索内容">
+        <div class="ticker" aria-hidden="true"><span></span><span></span></div>
+        <button class="clear" type="button" aria-label="清空搜索">×</button>
+      </div>
+      <div class="suggestions" aria-label="搜索建议" role="group"></div>
+    </div>
+    <output class="sr-only" aria-live="polite"></output>
+  </main>
+</body>
+</html>

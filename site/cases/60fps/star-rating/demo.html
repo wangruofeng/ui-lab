@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>滑动星级并填写反馈</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="demo.css">
+  <script type="module" src="demo.js"></script>
+</head>
+<body>
+  <main>
+    <form class="card">
+      <div class="badge" aria-hidden="true"><span>★</span><i>⊘</i></div>
+      <h1>评价你的体验</h1>
+      <div class="rating">
+        <span class="glow" aria-hidden="true"></span>
+        <div class="stars" aria-hidden="true"></div>
+        <input type="range" min="0" max="5" value="0" step="1" aria-label="评分">
+      </div>
+      <section class="details" inert>
+        <div class="fields">
+          <h2></h2><div class="topics"></div>
+          <label class="comment"><span aria-hidden="true">⊘</span><input type="text" aria-label="评论" placeholder="写下评论"></label>
+        </div>
+      </section>
+      <button class="action" type="submit">取消</button>
+    </form>
+  </main>
+</body></html>

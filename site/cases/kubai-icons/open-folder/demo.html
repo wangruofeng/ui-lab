@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubai Icons · Folder</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../demo.css">
+<body>
+<button type="button" class="icon-trigger" data-kubai-trigger><span>打开</span></button>
+<script type="module">
+  import { createIcon, Folder } from "../kubai-icons.js";
+
+  const button = document.querySelector("button");
+  if (new URLSearchParams(location.search).get("lang") === "en") {
+    document.documentElement.lang = "en";
+    button.querySelector("span").textContent = "Open";
+  }
+  button.prepend(createIcon(Folder, { size: 18, trigger: "parent" }));
+</script>
+</body>
+</html>

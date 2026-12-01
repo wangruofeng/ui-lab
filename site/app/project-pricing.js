@@ -2,6 +2,77 @@ import { caseCount, t } from "./locale.js";
 
 // Pricing applies to the listed project. Each record links to its official terms or offering.
 const pricing = {
+  mapcn: {
+    license: "https://www.mapcn.dev/terms",
+    notices: "/licenses/mapcn-assets.txt",
+    scope: t("地图组件采用 MIT。使用示例中的地图数据、照片和字形时，须遵循各自的许可和署名要求。", "The map components use MIT. The map data, photos and glyphs in the examples have their own licensing and attribution requirements."),
+  },
+  microkit: {
+    license: "/licenses/microkit-LICENSE.txt",
+    scope: t("MicroKit 控件采用 MIT，可修改及商用，分发时须保留版权和许可声明。", "MicroKit components use MIT. You can modify them and use them commercially. Keep the copyright and license notices when distributing them."),
+  },
+  "3dicons": {
+    paid: true,
+    terms: "https://3dicons.co/pro",
+    license: "https://github.com/realvjy/3dicons/blob/develop/LICENSE",
+    scope: t("收录的 V1 图标采用 CC0 1.0，可修改及商用，无需署名。在线编辑器另有 Pro 套餐。", "The V1 icons shown here use CC0 1.0. You can modify them and use them commercially without attribution. The online editor also offers a Pro plan."),
+  },
+  "beautiful-ui": {
+    license: "https://www.beautifului.dev/license",
+    scope: t("收录的 Beautiful UI 组件采用 MIT，可修改及商用，分发时须保留版权和许可声明。", "These Beautiful UI components use MIT. You can modify them and use them commercially. Keep the copyright and license notices when distributing them."),
+  },
+  kinetics: {
+    usageLabel: t("免费预览", "Free preview"),
+    terms: "https://kinetics.colorion.co/",
+    scope: t("官方仓库未注明开源许可证。本站根据公开预览独立实现了这些交互。", "The official repository does not specify an open-source license. UI Lab independently implemented these interactions from the public previews."),
+  },
+  animateicons: {
+    license: "https://github.com/Avijit07x/animateicons/blob/main/LICENSE",
+    notices: "/licenses/animateicons-shapes.txt",
+    scope: t("图标动画代码采用 MIT。分发图标时，还须保留 Lucide、Feather 或 Hugeicons 图形所附的版权与许可声明。", "The icon animation code uses MIT. When distributing icons, also keep the applicable Lucide, Feather or Hugeicons notices for the shapes."),
+  },
+  bencho: {
+    paid: true,
+    license: "https://bencho.dev/licence",
+    notices: "/licenses/bencho-LICENSE.txt",
+    scope: t("九个案例采用 MIT 版组件。音频裁剪属于 Bencho Pro，站内依据公开预览独立实现。", "Nine cases use MIT blocks. The local audio trimmer is an independent implementation based on the public Bencho Pro preview."),
+  },
+  "60fps": {
+    paid: true,
+    terms: "https://60fps.design/pro",
+    license: "https://60fps.design/terms",
+    scope: t("官网公开预览，完整 SwiftUI 片段需订阅 Pro。条款允许参考交互开发自己的产品，并限制镜像或重新分发案例库。", "Previews are public. The full SwiftUI snippets require Pro. The terms allow studying interactions for your own products and restrict mirroring or redistributing the library."),
+  },
+  "kubai-icons": {
+    license: "https://icons.kubai.design/license/",
+    scope: t("动效图标按 MIT 许可免费使用。", "The animated icons are free to use under the MIT license."),
+  },
+  "phosphor-icons": {
+    license: "https://github.com/phosphor-icons/core/blob/main/LICENSE",
+    scope: t("六种字重的图标均采用 MIT 许可。", "All six icon weights are available under the MIT license."),
+  },
+  remotion: {
+    paid: true,
+    terms: "https://www.remotion.dev/pricing",
+    license: "https://github.com/remotion-dev/remotion/blob/main/LICENSE.md",
+    scope: t("Remotion 采用自定义许可。个人、非营利组织及最多三名员工的公司可免费使用，其他组织可免费评估，商用须购买公司许可。本站独立实现了这些演示。", "Remotion uses a custom license. Individuals, nonprofits and companies with up to three employees qualify for free use. Other organizations may evaluate it for free and need a company license for commercial use. UI Lab built these demos independently."),
+  },
+  "three-js": {
+    license: "https://github.com/mrdoob/three.js/blob/r187/LICENSE",
+    notices: "/licenses/three-js-LICENSE.txt",
+    scope: t("三维引擎与示例代码采用 MIT，Ammo.js 采用 zlib，Rapier 采用 Apache-2.0。机器人与采石场环境采用 CC0，鞋款采用 CC BY 4.0，头部扫描采用 CC BY 3.0。", "The engine and example code use MIT, Ammo.js uses zlib, and Rapier uses Apache-2.0. The robot and quarry environment are CC0, the shoe uses CC BY 4.0, and the head scan uses CC BY 3.0."),
+  },
+  "p5-js": {
+    license: "https://creativecommons.org/licenses/by-nc-sa/4.0/",
+    notices: "/licenses/p5-js-examples-LICENSE.txt",
+    scope: t("p5.js 核心库采用 LGPL-2.1。所选官方示例采用 CC BY-NC-SA 4.0，站内演示以 Canvas 独立实现。", "The p5.js library uses LGPL-2.1. The selected original examples use CC BY-NC-SA 4.0. UI Lab implements these sketches independently in Canvas."),
+  },
+  "three-quarks": {
+    paid: true,
+    terms: "https://quarks.art/",
+    license: "/licenses/three-quarks-LICENSE.txt",
+    scope: t("粒子引擎采用 MIT 许可。官方云端特效编辑器另有付费套餐。", "The particle engine uses the MIT license. Paid plans are available for the cloud VFX editor."),
+  },
   motion: {
     paid: true,
     terms: "https://motion.dev/plus",
@@ -30,8 +101,8 @@ const pricing = {
     scope: t("基础动效组件免费，Pro 组件、页面区块和模板单独收费。", "The base motion components are free. Pro components, blocks and templates are sold separately."),
   },
   lucide: {
-    terms: "https://lucide.dev/license",
-    scope: t("图标可免费商用，分发时须保留相应的 ISC 或 MIT 许可声明。", "The icons are free for commercial use. Keep the applicable ISC or MIT notices when distributing them."),
+    license: "https://lucide.dev/license",
+    scope: t("Lucide 原创图标采用 ISC，源自 Feather 的图标采用 MIT。两者均可商用，分发时须保留相应声明。", "Lucide’s original icons use ISC. Icons derived from Feather use MIT. Both allow commercial use and require the applicable notices when distributing the icons."),
   },
   "break-ui": {
     terms: "https://aiforui.dev/skills/break-ui",
@@ -80,8 +151,8 @@ const pricing = {
     scope: t("图表库按 MIT 许可免费使用。", "The charting library is free to use under the MIT license."),
   },
   animejs: {
-    terms: "https://github.com/juliangarnier/anime/blob/master/LICENSE.md",
-    scope: t("Anime.js 动画引擎按 MIT 许可免费使用。", "The Anime.js animation engine is free to use under the MIT license."),
+    license: "https://github.com/juliangarnier/anime/blob/master/LICENSE.md",
+    scope: t("Anime.js 引擎、仓库示例和收录的作者公开 CodePen 代码均采用 MIT。文字悬停示例的 Noto Sans JP 字体采用 SIL OFL 1.1。", "The Anime.js engine, repository examples and the author’s public CodePen code featured here use MIT. The Noto Sans JP font in the text hover example uses SIL OFL 1.1."),
   },
   gsap: {
     terms: "https://gsap.com/community/standard-license/",
@@ -93,7 +164,7 @@ export function renderCaseUsage(collection, count) {
   const offer = pricing[collection.id];
   let usage = caseCount(count);
   if (offer) {
-    const label = offer.paid ? t("有付费版", "Free + paid") : t("完全免费", "Free");
+    const label = offer.usageLabel ?? (offer.paid ? t("有付费版", "Free + paid") : t("完全免费", "Free"));
     usage += ` · ${label}`;
   }
   return `<span class="card-usage">${usage}</span>`;
@@ -104,5 +175,9 @@ export function renderPricingDetails(collection) {
   if (!offer) return "";
 
   const linkText = offer.paid ? t("官方定价", "View pricing") : t("官方说明", "Project details");
-  return `<p class="project-pricing">${offer.scope} <a href="${offer.terms}">${linkText}</a></p>`;
+  const links = [];
+  if (offer.license) links.push(`<a href="${offer.license}">${t("使用协议", "License")}</a>`);
+  if (offer.notices) links.push(`<a href="${offer.notices}">${t("第三方声明", "Third-party notices")}</a>`);
+  if (offer.terms) links.push(`<a href="${offer.terms}">${linkText}</a>`);
+  return `<p class="project-pricing">${offer.scope} ${links.join(" · ")}</p>`;
 }

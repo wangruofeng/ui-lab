@@ -1,0 +1,149 @@
+html, body { margin: 0; min-height: 0; overflow: hidden; }
+body {
+  position: relative;
+  height: 100dvh;
+  background: #f0f0f0;
+  color: #444;
+  font: 13px/24px monospace;
+  touch-action: none;
+}
+canvas { display: block; }
+:focus-visible { outline: 2px solid #1676b9; outline-offset: -3px; }
+#instructions {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 1;
+  margin: 0;
+  padding: 10px;
+  text-align: center;
+  pointer-events: none;
+  user-select: none;
+}
+.unavailable { position: absolute; inset: 40% 10% auto; text-align: center; }
+.selectBox { position: fixed; border: 1px solid #55aaff; background: rgb(75 160 255 / 30%); }
+.comparison-stage { position: absolute; inset: 0; }
+.comparison-stage > .slider {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  transform: translate(-50%, -50%);
+  background: #f32196;
+  opacity: .7;
+  border-radius: 50%;
+  cursor: ew-resize;
+  touch-action: none;
+}
+.ascii { background: #000; color: white; }
+
+.touch-tools { display: none; }
+@media (any-pointer: coarse) {
+  .touch-tools {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    display: flex;
+    gap: 6px;
+    z-index: 1;
+  }
+  .touch-tools button { padding: 8px 14px; border: 0; border-radius: 999px; background: #eee; color: #222; }
+  .touch-tools button[aria-pressed="true"] { background: #222; color: white; }
+  body:has(.touch-tools) #instructions { display: none; }
+}
+
+#drawing-canvas {
+  position: absolute;
+  inset: 0 0 auto auto;
+  z-index: 1;
+  background: white;
+  cursor: crosshair;
+  touch-action: none;
+}
+/* Three.js GUI inputs sit in .widget, also used by the site’s comparison cards. */
+.lil-gui .controller .widget {
+  max-width: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  overflow-wrap: normal;
+}
+@media (max-width: 640px) {
+  .lil-gui.root {
+    inset: auto auto 0 0;
+    max-width: 80%;
+    max-height: 50%;
+  }
+}
+#coordinates {
+  width: min(440px, 90%);
+  border: 0;
+  border-radius: 8px;
+  padding: 16px;
+}
+#coordinates textarea {
+  display: block;
+  width: 100%;
+  margin: 8px 0;
+  font: 12px/1.5 monospace;
+}
+#coordinates button { float: right; }
+
+#instructions.drawing-hint { right: 128px; color: white; }
+
+.lil-gui .controller.option .select-control { width: 100%; }
+.lil-gui .controller.option .display { display: none; }
+.lil-gui .controller.option .select-control > select {
+  position: static;
+  width: 100%;
+  height: var(--widget-height);
+  padding: 0 32px 0 6px;
+  opacity: 1;
+  background: var(--widget-color);
+  color: var(--text-color);
+  border: 0;
+  border-radius: var(--widget-border-radius);
+  font: inherit;
+  color-scheme: dark;
+}
+.lil-gui .select-control > select:focus-visible {
+  outline: 2px solid #80cbff;
+  outline-offset: 1px;
+}
+
+.molecule-stage { background: radial-gradient(ellipse at center, #2b2d30 0%, black 100%); }
+.molecule-stage .bond { display: block; width: 5px; background: #eee; }
+
+@media (any-pointer: coarse) {
+  .touch-tools.direction-pad { display: grid; grid-template-columns: repeat(3, 40px); gap: 4px; }
+  .direction-pad button { padding: 4px; height: 36px; touch-action: none; user-select: none; }
+  .direction-pad button:first-child { grid-column: 2; }
+  .direction-pad button:nth-child(2) { grid-column: 1; }
+  .direction-pad button:active { background: #222; color: white; }
+}
+
+.type-stage, .decal-stage, .bounce-stage { background: black; color: white; }
+#text-entry { display: none; }
+@media (any-pointer: coarse) {
+  #text-entry {
+    position: absolute;
+    right: 8px;
+    top: 40px;
+    display: block;
+    width: min(10rem, 32%);
+    padding: 5px 8px;
+    border: 1px solid #999;
+    border-radius: 5px;
+    background: #171717;
+    color: white;
+    font: 16px/1.4 sans-serif;
+  }
+}
+#audio-start { position: absolute; inset: 0; display: grid; place-items: center; }
+
+@media (any-pointer: coarse) {
+  .touch-tools.vehicle-actions { right: auto; left: 12px; }
+  .vehicle-actions button { touch-action: none; user-select: none; }
+}

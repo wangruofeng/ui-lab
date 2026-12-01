@@ -1,0 +1,82 @@
+.phosphor-demo {
+  container-type: inline-size;
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 16px clamp(8px, 3%, 24px) 24px;
+}
+.phosphor-preview {
+  width: 100%;
+  min-height: 184px;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  position: relative;
+  background: var(--stage-fill);
+  border-radius: 10px;
+}
+.phosphor-preview.light-ink { background: #343330; color: #fff; }
+.phosphor-glyph {
+  width: var(--glyph-size, 32px);
+  height: var(--glyph-size, 32px);
+  background-color: #000;
+  mask-position: center;
+  mask-repeat: no-repeat;
+  mask-size: contain;
+}
+.phosphor-preview figcaption {
+  position: absolute;
+  bottom: 10px;
+  font: 12px/1.4 "Roboto Mono", monospace;
+}
+.phosphor-weights {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  gap: 4px;
+  min-inline-size: 0;
+}
+.phosphor-weights legend, .phosphor-weights input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  overflow: hidden;
+}
+.phosphor-weights label {
+  display: grid;
+  place-items: center;
+  min-width: 62px;
+  padding: 8px 5px;
+  gap: 4px;
+  font-size: 12px;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  cursor: pointer;
+}
+@container (max-width: 395px) {
+  .phosphor-weights { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+.phosphor-weights label:hover { background: var(--brand-soft); }
+.phosphor-weights label:has(:checked) {
+  background: var(--brand-soft);
+  border-color: var(--brand-border);
+}
+.phosphor-weights label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 1px; }
+.phosphor-controls, .phosphor-controls label {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+}
+.phosphor-controls input[type=range] { width: 82px; accent-color: var(--ink); }
+.phosphor-controls output { min-width: 4ch; font-variant-numeric: tabular-nums; }
+.phosphor-controls input[type=color] { width: 30px; height: 28px; padding: 0; border: 0; background: none; }
+.collection-chapters a:has(.case-thumbnail) { display: flex; align-items: center; gap: 10px; }
+.case-thumbnail { flex: none; }

@@ -1,0 +1,43 @@
+:root { --amber:#ff8a00; --inset:#232326; --line:#2a2a2e; --spring:cubic-bezier(.34,1.56,.64,1); color-scheme:dark; }
+* { box-sizing:border-box; }
+body { margin:0; min-height:0; color:#ede9e0; background:#1a1a1d; font:14px/1.5 "Inter Variable",system-ui,sans-serif; }
+main { display:grid; place-items:center; position:relative; height:310px; }
+small { position:absolute; top:14px; left:16px; color:#a8a6a0; font:11px ui-monospace,monospace; }
+button,input { font:inherit; color:inherit; } button { border:0; background:transparent; cursor:pointer; }
+:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+.card,.accordion section,.tabs,.ripple,.field input { background:var(--inset); border:1px solid var(--line); }
+.card { text-align:left; width:220px; height:64px; padding:16px 18px; border-radius:10px; overflow:hidden; transition:height .48s var(--spring); }
+.card span { display:block; margin-top:10px; font-size:12px; color:#a8a6a0; opacity:0; transition:opacity .3s; }
+.card[aria-expanded=true] { height:124px; }.card[aria-expanded=true] span { opacity:1; }
+.zone { display:grid; place-items:center; width:240px; height:140px; }
+.magnet,.push { background:var(--amber); color:#0e0e10; font-weight:650; }
+.magnet { padding:16px 24px; border-radius:40px; transition:transform .15s ease-out; }
+.tabs { display:flex; position:relative; gap:4px; padding:5px; border-radius:30px; }
+.tabs i { position:absolute; inset-block:5px; left:0; background:var(--amber); border-radius:22px; transition:transform .4s var(--spring),width .4s; }
+.tabs button { position:relative; z-index:1; border-radius:18px; padding:7px 13px; }.tabs [aria-pressed=true] { color:#111; }
+.accordion { width:230px; display:grid; gap:8px; }
+.accordion section { border-radius:9px; overflow:hidden; }
+.accordion button { display:flex; justify-content:space-between; width:100%; padding:11px 14px; font-size:13px; }
+.accordion b { color:var(--amber); transition:transform .35s var(--spring); }
+.accordion [aria-expanded=true] b { transform:rotate(180deg); }
+.accordion p { font-size:12px; color:#a8a6a0; margin:0; padding:0 14px; max-height:0; overflow:hidden; transition:max-height .45s,padding .45s; }
+.accordion [aria-expanded=true] + p { max-height:100px; padding-bottom:12px; }
+.ripple { position:relative; overflow:hidden; border-radius:10px; padding:14px 24px; font-weight:600; }
+.ripple i { position:absolute; border-radius:50%; background:#ff8a0075; pointer-events:none; animation:spread .6s ease-out forwards; }
+@keyframes spread { from { transform:translate(-50%,-50%) scale(0); } to { transform:translate(-50%,-50%) scale(1); opacity:0; } }
+.push { border-radius:12px; padding:12px 26px; box-shadow:0 6px #b36200; transition:transform 60ms,box-shadow 60ms; }
+.push:active { transform:translateY(5px); box-shadow:0 1px #b36200; }
+.field { position:relative; width:220px; }
+.field input { width:100%; padding:16px 12px 9px; border-radius:8px; outline:none; }
+.field label { position:absolute; left:12px; top:50%; color:#a8a6a0; transform:translateY(-50%); pointer-events:none; transition:all .22s; }
+.field input:focus { border-color:var(--amber); }
+.field input:focus + label,.field input:not(:placeholder-shown) + label { transform:translateY(-22px) scale(.82); color:var(--amber); }
+[role=switch] { width:54px; height:30px; border-radius:20px; background:var(--inset); border:1px solid var(--line); padding:3px; transition:background .3s; }
+[role=switch] i { display:block; width:22px;height:22px;background:#a8a6a0;border-radius:50%;transition:transform .4s var(--spring),background .3s; }
+[role=switch][aria-checked=true] { background:#b36200;border-color:var(--amber); }
+[aria-checked=true] i { transform:translateX(24px);background:#0e0e10; }
+.depth { perspective:650px; }.flip { width:150px;height:110px;position:relative;transform-style:preserve-3d;transition:transform .6s var(--spring); }
+.flip[aria-pressed=true] { transform:rotateY(180deg); }
+.flip span { position:absolute;inset:0;display:grid;place-items:center;backface-visibility:hidden;border-radius:12px;background:var(--inset);border:1px solid var(--line);font-weight:650; }
+.flip span + span { background:var(--amber);color:#171717;transform:rotateY(180deg); }
+@media(prefers-reduced-motion:reduce) { *,*::after { transition-duration:.001ms!important; animation-duration:.001ms!important; } }

@@ -2,7 +2,7 @@ import {dndStoryDemo} from "../cases/dnd-kit/story-demo.js";
 import { caseCount, english, t } from "./locale.js";
 import { localizeShell, updateLocaleLinks } from "./locale-shell.js";
 import { renderArtwork, renderLibraryHome } from "./library-home.js";
-import { showGitHubStars } from "./github-stars.js";
+import { githubRepository, showGitHubStars } from "./github-stars.js";
 import { renderCaseUsage, renderPricingDetails } from "./project-pricing.js";
 import { connectSlidingTabs } from "./sliding-tabs.js";
 import { prepareMotionExamples } from "../cases/motion-primitives/motion-primitives-examples.js";
@@ -12,6 +12,7 @@ import { buildPrompt, renderPromptSource } from "./prompts.js";
 import {
   collectionCases,
   libraryHref,
+  libraryUrl,
   resolveRoute,
   collections,
 } from "./library.js";
@@ -23,6 +24,7 @@ import { connectBreakUiDemo, renderBreakUiDemo } from "../cases/break-ui/break-u
 import { connectInterfaceDetails, renderInterfaceDetails } from "../cases/interface-details/interface-details-demo.js";
 import { connectStageshowDemo, renderStageshowDemo } from "../cases/stageshow/stageshow-demo.js";
 
+import { phosphorDemo } from "../cases/phosphor-icons/demo.js";
 import { lucideDemo } from "../cases/lucide/demo.js";
 
 import { animeDemo } from "../cases/animejs/demo.js";
@@ -39,6 +41,12 @@ const interactiveDemos = {
   animejs: animeDemo,
   gsap: gsapDemo,
   lucide: lucideDemo,
+  "phosphor-icons": phosphorDemo,
+  "kubai-icons": {
+    render(name, item) {
+      return `<iframe class="embedded-case-frame kubai-preview-frame" title="${item.title} · Kubai Icons" src="./cases/kubai-icons/preview.html?icon=${name}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+    },
+  },
   recharts: {
     render(variant) {
       const height = { SynchronizedLineChart: 540, SunburstChartThemeColors: 480, XAxisAutoHeightExample: 600 }[variant] ?? 440;
@@ -47,7 +55,10 @@ const interactiveDemos = {
   },
   "embedded-case": {
     render(source) {
-      return `<iframe class="embedded-case-frame" aria-busy="true" data-case="${source}" title="${t("交互演示", "Interactive demo")}" data-src="./cases/${source}/demo.html${english ? "?lang=en" : ""}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+      let sandbox = "allow-scripts allow-same-origin";
+      if (["three-js/surface-sculpt", "bencho/audio-trim"].includes(source)) sandbox += " allow-downloads";
+      if (source.startsWith("3dicons/")) sandbox += " allow-popups allow-popups-to-escape-sandbox";
+      return `<iframe class="embedded-case-frame" aria-busy="true" data-case="${source}" title="${t("交互演示", "Interactive demo")}" data-src="./cases/${source}/demo.html${english ? "?lang=en" : ""}" sandbox="${sandbox}"${source === "mapcn/store-locator" ? " allowfullscreen" : ""}${source === "beautiful-ui/code-block" ? ' allow="clipboard-write"' : ""}></iframe>`;
     },
     connect(section) {
       const frame = section.querySelector("iframe");
@@ -111,12 +122,20 @@ function renderCatalog() {
       .join("");
 }
 
+function renderCollectionMeta(collection, count) {
+  return `<p class="collection-meta">
+    <span>${collection.type} · ${collection.author} · ${renderCaseUsage(collection, count)}</span>
+    ${collection.edition ? `<span>${collection.edition}</span>` : ""}
+  </p>`;
+}
+
 function renderCase(collection, active) {
   const referenceOnly = active.kind === "official-reference";
   const motionExample = active.kind === "motion-primitives";
   const interactiveDemo = interactiveDemos[active.demo];
-  const referenceLabel = active.demo === "transitions" ? t("官方演示", "Official demo") : t("原始出处", "Original source");
   const cases = collectionCases(collection);
+  const pricingDetails = renderPricingDetails(collection);
+  const showMeta = pricingDetails || githubRepository(collection) || (cases.length === 1 && active.kind === "interactive");
   const index = cases.findIndex((item) => item.id === active.id);
   const previous = cases[index - 1];
   const next = cases[index + 1];
@@ -135,15 +154,30 @@ function renderCase(collection, active) {
     <header class="case-header">
       <div class="page-context">
         ${breadcrumbs(collection, active)}
-        ${active.reference && !referenceOnly ? `<a class="source-reference" href="${active.reference}">${referenceLabel}</a>` : ""}
+        <div class="case-header-actions">
+          ${active.reference ? `<a class="case-header-action" href="${active.reference}">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M9 2h5v5m0-5L7 9m-1-6H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/>
+            </svg>
+            ${t("来源", "Source")}
+          </a>` : ""}
+          <button type="button" id="share-case" class="case-header-action" aria-labelledby="case-share-label">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path d="M8 10V2m-3 3 3-3 3 3M4 7H3v7h10V7h-1"/>
+            </svg>
+            <span id="case-share-label" aria-live="polite">${t("分享", "Share")}</span>
+          </button>
+        </div>
       </div>
+      <label class="case-share-manual" hidden>${t("手动复制链接", "Copy link manually")}
+        <input type="url" readonly>
+      </label>
       <h1 id="case-title" tabindex="-1">${active.title}</h1>
       <p class="intro">${active.tip}</p>
-      ${cases.length === 1 && active.kind === "interactive" ? `
-        <p class="collection-meta">${renderCaseUsage(collection, cases.length)}</p>
-        ${renderPricingDetails(collection)}` : ""}
+      ${showMeta ? renderCollectionMeta(collection, cases.length) : ""}
+      ${pricingDetails}
     </header>
-    ${referenceOnly ? `<p class="case-reference"><a class="source-reference" href="${active.reference}">${t(`前往 ${collection.title} 查看官方示例`, `View the example on ${collection.title}`)}</a></p>` : `
+    ${referenceOnly ? "" : `
     <section class="case-workspace" aria-label="${t("案例内容", "Case content")}">
       <div class="case-view-bar">
         <div class="case-view-tabs sliding-tabs" role="tablist" aria-label="${t("案例视图", "Case views")}">
@@ -151,7 +185,16 @@ function renderCase(collection, active) {
           <button type="button" id="case-demo-tab" role="tab" aria-selected="true" aria-controls="case-demo-panel">${t("演示", "Demo")}</button>
           <button type="button" id="case-prompt-tab" role="tab" aria-selected="false" aria-controls="case-prompt-panel" tabindex="-1">${t("提示词", "Prompt")}</button>
         </div>
-        <div class="demo-actions" hidden></div>
+        <div class="case-view-actions">
+          <div class="demo-actions" hidden></div>
+          <button type="button" class="case-fullscreen demo-trigger">
+            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+              <path class="expand-icon" d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/>
+              <path class="collapse-icon" d="M6 2v4H2m12 0h-4V2m0 12v-4h4M2 10h4v4"/>
+            </svg>
+            <span>${t("全屏", "Fullscreen")}</span>
+          </button>
+        </div>
       </div>
       <div class="case-demo-panel" id="case-demo-panel" role="tabpanel" aria-labelledby="case-demo-tab" tabindex="0">
     ${
@@ -206,6 +249,8 @@ function renderCase(collection, active) {
     ${active.outline.length ? `<section class="notes"><h2>${t("设计要点", "Design notes")}</h2><ul>${active.outline.map((note) => `<li>${note}</li>`).join("")}</ul></section>` : ""}
     ${active.referenceLabel ? `<p class="case-reference">${t("书中出处", "Book reference")} · ${active.referenceLabel}</p>` : ""}
     <nav class="case-nav" aria-label="${t("相邻案例", "Adjacent cases")}">${link(previous, t("上一案例", "Previous case"), "ArrowLeft")}${link(next, t("下一案例", "Next case"), "ArrowRight")}</nav>`;
+  if (showMeta) showGitHubStars(main.querySelector(".collection-meta"), collection);
+  connectCaseShare(libraryUrl(collection, active), active.title);
   if (referenceOnly) {
     renderCatalog();
     return;
@@ -219,6 +264,7 @@ function renderCase(collection, active) {
     connectPlayer();
   }
   connectCaseViews();
+  connectCaseFullscreen(main.querySelector(".case-workspace"));
   const prompt = document.querySelector("#case-prompt");
   const copyStatus = document.querySelector("#copy-status");
   const markdown = buildPrompt(collection, active);
@@ -257,6 +303,41 @@ function renderCase(collection, active) {
   renderCatalog();
 }
 
+function connectCaseShare(url, title) {
+  const button = main.querySelector("#share-case");
+  const label = button.querySelector("#case-share-label");
+  const shareLabel = label.textContent;
+  const manual = main.querySelector(".case-share-manual");
+  let feedbackTimer;
+  button.addEventListener("click", async () => {
+    clearTimeout(feedbackTimer);
+    label.textContent = shareLabel;
+    manual.hidden = true;
+    if (navigator.share && matchMedia("(pointer: coarse) and (hover: none)").matches) {
+      try {
+        await navigator.share({ title, url });
+        return;
+      } catch (error) {
+        if (error.name === "AbortError" || !button.isConnected) return;
+      }
+    }
+    try {
+      await navigator.clipboard.writeText(url);
+      if (!button.isConnected) return;
+      label.textContent = t("已复制", "Copied");
+      clearTimeout(feedbackTimer);
+      feedbackTimer = setTimeout(() => { label.textContent = shareLabel; }, 2000);
+    } catch {
+      if (!button.isConnected) return;
+      const input = manual.querySelector("input");
+      input.value = url;
+      manual.hidden = false;
+      input.focus();
+      input.select();
+    }
+  });
+}
+
 function connectCaseViews() {
   const tablist = main.querySelector(".case-view-tabs");
   const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
@@ -268,6 +349,71 @@ function connectCaseViews() {
       document.getElementById(tab.getAttribute("aria-controls")).hidden = tab !== selected;
     }
     toolbar.hidden = selected !== demoTab || !toolbar.childElementCount;
+  });
+}
+
+function connectCaseFullscreen(workspace) {
+  const button = workspace.querySelector(".case-fullscreen");
+  const label = button.querySelector("span");
+  const canUsePopover = typeof workspace.showPopover === "function";
+  button.hidden = !document.fullscreenEnabled && !canUsePopover;
+  let scrollTop;
+
+  // Keyboard events inside a demo iframe do not bubble to the enclosing popover.
+  function onFrameEscape(event) {
+    if (event.key !== "Escape" || event.defaultPrevented || !workspace.hasAttribute("popover")) return;
+    if (workspace.querySelector(":popover-open") || event.currentTarget.querySelector("dialog[open], :popover-open")) return;
+    event.preventDefault();
+    workspace.hidePopover();
+    sync();
+  }
+
+  function connectFrame(frame) {
+    frame.contentDocument?.addEventListener("keydown", onFrameEscape);
+  }
+
+  workspace.addEventListener("load", event => {
+    if (workspace.hasAttribute("popover") && event.target instanceof HTMLIFrameElement) connectFrame(event.target);
+  }, true);
+
+  function sync() {
+    const popoverOpen = canUsePopover && workspace.matches(":popover-open");
+    const expanded = workspace.matches(":fullscreen") || popoverOpen;
+    if (!popoverOpen) workspace.removeAttribute("popover");
+    workspace.toggleAttribute("data-expanded", expanded);
+    label.textContent = expanded ? t("退出全屏", "Exit fullscreen") : t("全屏", "Fullscreen");
+    if (!expanded && scrollTop !== undefined && workspace.isConnected) {
+      button.focus({ preventScroll: true });
+      window.scrollTo({ top: scrollTop, behavior: "instant" });
+      scrollTop = undefined;
+    }
+  }
+
+  workspace.addEventListener("fullscreenchange", sync);
+  workspace.addEventListener("toggle", event => {
+    if (event.target === workspace) sync();
+  });
+  button.addEventListener("click", async () => {
+    if (workspace.hasAttribute("popover")) {
+      workspace.hidePopover();
+      sync();
+      return;
+    }
+    if (document.fullscreenElement === workspace) {
+      await document.exitFullscreen();
+      return;
+    }
+    scrollTop = window.scrollY;
+    try {
+      await workspace.requestFullscreen();
+    } catch {
+      if (!workspace.isConnected || !canUsePopover) return;
+      workspace.setAttribute("popover", "auto");
+      workspace.showPopover();
+      workspace.querySelectorAll("iframe").forEach(connectFrame);
+    }
+    sync();
+    button.focus({ preventScroll: true });
   });
 }
 
@@ -437,7 +583,7 @@ function renderOverview(collection) {
     const chapterCards = chapters.map(({ title, items, headingId }) => `
       <section class="chapter-card">
         <h2 id="${headingId}" tabindex="-1">${title} <small>${caseCount(items.length)}</small></h2>
-        <ul>${items.map((item) => `<li><a href="${libraryHref(collection, item)}">${item.title}</a></li>`).join("")}</ul>
+        <ul>${items.map((item) => `<li><a href="${libraryHref(collection, item)}">${item.thumbnail ? `<img class="case-thumbnail" src="${item.thumbnail}" width="24" height="24" loading="lazy" alt="">` : ""}${item.title}</a></li>`).join("")}</ul>
       </section>`).join("");
     const chapterJumps = chapters.map(({ title, headingId }) =>
       `<button type="button" aria-controls="${headingId}">${title}</button>`,
@@ -452,10 +598,7 @@ function renderOverview(collection) {
           <h1 id="case-title" tabindex="-1">${collection.title}</h1>
           ${renderArtwork(collection.artwork, true)}
           <p class="intro">${collection.description}</p>
-          <p class="collection-meta">
-            <span>${collection.type} · ${collection.author} · ${renderCaseUsage(collection, collectionCases(collection).length)}</span>
-            ${collection.edition ? `<span>${collection.edition}</span>` : ""}
-          </p>
+          ${renderCollectionMeta(collection, collectionCases(collection).length)}
           ${renderPricingDetails(collection)}
         </div>
       </header>

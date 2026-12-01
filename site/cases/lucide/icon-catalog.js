@@ -1,0 +1,153 @@
+// Each entry pairs the upstream SVG name with its label and a detail to inspect.
+export const iconGroups = [
+  {
+    title: "导航与布局", titleEn: "Navigation and layout",
+    icons: [
+      ["house", "首页", "屋顶下方的门洞", "the doorway beneath the roof"],
+      ["menu", "菜单", "三条横线的间距", "the gaps between the three bars"],
+      ["search", "搜索", "镜圈与斜柄的接点", "the joint between the lens and handle"],
+      ["arrow-left", "返回", "箭头尖端与横杆的连接", "where the arrowhead meets the shaft"],
+      ["chevron-down", "展开", "两条斜线构成的开口", "the opening between the two diagonals"],
+      ["external-link", "外部链接", "方框留给斜箭头的开口", "the opening in the box around the arrow"],
+      ["layout-dashboard", "仪表盘", "两列面板的高度差", "the different panel heights in each column"],
+      ["panel-left", "侧边栏", "竖分隔线两侧的宽度", "the widths on either side of the divider"],
+      ["ellipsis", "更多操作", "三个圆点之间的空隙", "the space between the three dots"],
+      ["settings", "设置", "齿轮中央的圆孔", "the hole at the center of the gear"],
+    ],
+  }, {
+    title: "编辑与排版", titleEn: "Editing and typography",
+    icons: [
+      ["pencil", "编辑", "笔尖与笔杆的轮廓", "the point and the outline of the pencil"],
+      ["scissors", "剪切", "刀刃交点与两个指环", "the crossing blades and finger loops"],
+      ["copy", "复制", "前后两张纸露出的边缘", "the exposed edges of the two sheets"],
+      ["clipboard", "剪贴板", "顶部夹子与底板的衔接", "the clip at the top of the board"],
+      ["undo-2", "撤销", "回弯箭头朝左的尖端", "the left-facing tip of the curved arrow"],
+      ["bold", "粗体", "字母上下两个封闭空间", "the two counters in the letter B"],
+      ["italic", "斜体", "斜笔画与上下横线的夹角", "the angle between the stem and its horizontal ends"],
+      ["underline", "下划线", "字母底部与横线之间的留白", "the gap under the letter U"],
+      ["list-ordered", "编号列表", "左侧数字与每行横线的对应关系", "how the numbers line up with the text rows"],
+      ["link", "插入链接", "两段链环相扣的位置", "where the two links interlock"],
+    ],
+  }, {
+    title: "文件与存储", titleEn: "Files and storage",
+    icons: [
+      ["file-text", "文本文档", "折角与正文横线", "the folded corner and the text lines"],
+      ["folder-open", "打开文件夹", "前盖的斜边与后侧标签", "the slanted front cover and the rear tab"],
+      ["save", "保存", "磁盘外框中的上下两块区域", "the two inset areas of the disk"],
+      ["download", "下载", "向下箭头与托盘的间距", "the gap between the downward arrow and the tray"],
+      ["upload", "上传", "向上箭头与下方托盘", "the upward arrow above the tray"],
+      ["archive", "归档", "盒盖与盒身的宽度差", "the difference in width between the lid and the box"],
+      ["trash-2", "删除", "桶盖下方的竖线", "the upright strokes beneath the lid"],
+      ["hard-drive", "硬盘", "盘体正面的指示灯", "the indicators on the front of the drive"],
+      ["database", "数据库", "叠层圆柱的弧形分界", "the curved boundaries between the layers"],
+      ["paperclip", "附件", "回形针内外两道弯折", "the inner and outer bends of the wire"],
+    ],
+  }, {
+    title: "沟通与社交", titleEn: "Communication and social",
+    icons: [
+      ["mail", "邮件", "信封翻盖的两条斜线", "the diagonals of the envelope flap"],
+      ["send", "发送", "纸飞机的尖端与折线", "the tip and fold of the paper plane"],
+      ["message-circle", "对话", "气泡尾部与圆弧的连接", "where the tail meets the curved bubble"],
+      ["at-sign", "提及", "内圈与外侧弧线", "the inner loop and the surrounding curve"],
+      ["bell", "通知", "铃身下方的铃舌", "the clapper below the bell"],
+      ["phone", "电话", "听筒两端与弯柄", "the ends of the handset and its curved grip"],
+      ["share-2", "分享", "三枚节点与两条连线", "the three nodes and their connecting lines"],
+      ["thumbs-up", "赞", "竖起的拇指与袖口", "the raised thumb and the cuff"],
+      ["heart", "喜欢", "顶部凹口与底部尖角", "the notch at the top and the point below"],
+      ["bookmark", "收藏", "书签底边的 V 形缺口", "the V-shaped notch at the bottom"],
+    ],
+  }, {
+    title: "账户与安全", titleEn: "Accounts and security",
+    icons: [
+      ["user", "个人资料", "头部与肩部之间的间隙", "the gap between the head and shoulders"],
+      ["users", "成员", "后排人像露出的轮廓", "the partial silhouette behind the first person"],
+      ["log-in", "登录", "朝向门框的箭头", "the arrow pointing into the doorway"],
+      ["log-out", "退出登录", "指向门外的箭头", "the arrow pointing out of the doorway"],
+      ["lock", "锁定", "锁梁内部的空间", "the space inside the shackle"],
+      ["key-round", "密钥", "钥匙柄的圆孔与末端齿口", "the hole in the bow and the teeth at the tip"],
+      ["shield-check", "安全验证", "盾牌内的对勾", "the check inside the shield"],
+      ["fingerprint-pattern", "指纹识别", "指纹弧线之间的间隙", "the gaps between the curved ridges"],
+      ["eye", "显示密码", "眼睑外框与瞳孔", "the pupil inside the eye outline"],
+      ["eye-off", "隐藏密码", "斜杠穿过眼睛时的断口", "the breaks in the eye around the diagonal slash"],
+    ],
+  }, {
+    title: "状态与反馈", titleEn: "Status and feedback",
+    icons: [
+      ["check", "确认", "对勾两臂的长度差", "the different lengths of the two strokes"],
+      ["x", "关闭", "两条斜线的交点", "the crossing point of the two diagonals"],
+      ["info", "信息", "圆圈内的点与竖线", "the dot and stem inside the circle"],
+      ["triangle-alert", "警告", "三角外框与感叹号", "the exclamation mark inside the triangle"],
+      ["circle-question-mark", "帮助", "问号下方独立的圆点", "the separate dot beneath the hook"],
+      ["loader-circle", "加载中", "圆环上的开口", "the break in the ring"],
+      ["ban", "禁止", "贯穿圆环的斜线", "the diagonal across the ring"],
+      ["refresh-cw", "刷新", "两个顺时针箭头的朝向", "the tips of the two clockwise arrows"],
+      ["wifi-off", "网络断开", "信号弧线与斜杠的交界", "where the signal arcs meet the slash"],
+      ["battery-low", "低电量", "电池内剩余电量与外侧触点", "the remaining charge and the terminal outside the case"],
+    ],
+  }, {
+    title: "影音与播放", titleEn: "Media and playback",
+    icons: [
+      ["camera", "相机", "圆形镜头与机顶凸起", "the circular lens and raised camera housing"],
+      ["image", "图片", "画框中的山形与圆点", "the mountain and dot inside the frame"],
+      ["video", "摄像机", "机身与侧面镜头", "the camera body and the lens at its side"],
+      ["mic", "麦克风", "拾音头与底部支架", "the capsule and its stand"],
+      ["headphones", "耳机", "头梁两端的耳罩", "the ear cups at the ends of the headband"],
+      ["music", "音乐", "横梁与下方两个音符头", "the beam and the two noteheads"],
+      ["play", "播放", "朝右三角形的三个转角", "the three corners of the right-facing triangle"],
+      ["pause", "暂停", "两根竖条之间的距离", "the spacing between the two bars"],
+      ["skip-forward", "下一曲", "三角形与末端竖线", "the triangle and its trailing bar"],
+      ["volume-2", "音量", "扬声器前方的声波弧线", "the sound waves in front of the speaker"],
+    ],
+  }, {
+    title: "时间与出行", titleEn: "Time and travel",
+    icons: [
+      ["calendar-days", "日历", "日期点阵与顶部装订环", "the date grid and binding rings"],
+      ["clock", "时钟", "两根指针在圆心的夹角", "the angle between the hands at the center"],
+      ["alarm-clock", "闹钟", "表盘上方的两只铃", "the two bells above the clock face"],
+      ["timer", "计时器", "顶端按钮与表盘指针", "the top button and the hand on the dial"],
+      ["map-pin", "地点", "定位尖端与中心圆孔", "the pointed tip and central hole"],
+      ["map", "地图", "三折地图的折痕", "the folds between the three panels"],
+      ["compass", "指南针", "圆盘内倾斜的指针", "the tilted needle inside the dial"],
+      ["navigation", "导航方向", "导航箭头内侧的折角", "the recessed corner of the direction arrow"],
+      ["plane", "航班", "机翼与尾翼的形状", "the shapes of the wings and tail"],
+      ["train-front", "列车", "正面车窗与下方轨道", "the front window and the tracks below"],
+    ],
+  }, {
+    title: "购物与支付", titleEn: "Shopping and payments",
+    icons: [
+      ["shopping-cart", "购物车", "车篮与下方两只车轮", "the basket and the two wheels below"],
+      ["shopping-bag", "购物袋", "提手弧线与袋身", "the curved handle and the bag"],
+      ["store", "店铺", "店面上方的分段遮阳篷", "the scalloped awning above the storefront"],
+      ["tag", "价格标签", "标签斜边旁的小孔", "the hole near the angled end of the tag"],
+      ["credit-card", "银行卡", "卡面磁条与外框", "the stripe across the card"],
+      ["wallet", "钱包", "钱包侧面的扣带", "the tab on the side of the wallet"],
+      ["receipt-text", "收据", "票面横线与锯齿边缘", "the text lines and serrated edges"],
+      ["package", "包裹", "顶面封口与侧面的折线", "the top seam and the folds down the sides"],
+      ["truck", "配送", "货厢、驾驶室与车轮", "the cargo box, cab and wheels"],
+      ["gift", "礼物", "礼盒顶部的蝴蝶结", "the bow on top of the gift box"],
+    ],
+  }, {
+    title: "开发与数据", titleEn: "Development and data",
+    icons: [
+      ["code", "代码", "左右尖括号之间的空隙", "the space between the angle brackets"],
+      ["terminal", "终端", "命令提示符与下划线光标", "the prompt and underscore cursor"],
+      ["git-branch", "代码分支", "分叉曲线与节点", "the branching curve and its nodes"],
+      ["git-pull-request", "合并请求", "弯折连线与提交节点", "the bent connector and the commit nodes"],
+      ["bug", "缺陷", "虫身两侧的短足", "the legs on either side of the body"],
+      ["braces", "花括号", "左右括号中段的内折", "the middle bends of the two braces"],
+      ["chart-column", "柱状图", "各根柱线的高度差", "the different heights of the columns"],
+      ["chart-pie", "饼图", "扇区与圆盘的分界", "the boundary between the slice and the disk"],
+      ["trending-up", "增长趋势", "上升折线末端的箭头", "the arrowhead at the end of the rising line"],
+      ["workflow", "工作流", "两个方框之间的连线", "the connector between the two boxes"],
+    ],
+  },
+];
+
+export const iconCopyEn = Object.fromEntries(iconGroups.flatMap(({ icons }) =>
+  icons.map(([id, , , detail]) => [id, {
+    title: id.split("-").join(" ").replace(/^./, first => first.toUpperCase())
+      .replace(/^Wifi /, "Wi-Fi "),
+    tip: `Resize the icon to inspect ${detail}. Enable fixed stroke and enlarge it again to compare the line weight.`,
+    criterion: `The ${id} icon stays centered as it scales. With a fixed 2px stroke, the lines remain 2px wide at both 24px and 48px.`,
+  }])
+));

@@ -15,7 +15,7 @@ Local preview startup and builds generate an [XML sitemap](http://127.0.0.1:4322
 - `site/index.html` is the site entry point. `site/app/` contains routing, navigation, rendering, and shared styles.
 - `site/cases/` organizes case data, interactions, and styles by source.
 - `site/assets/` contains images and fonts. `site/demos/` contains bundled demos, and `site/licenses/` contains third-party licenses.
-- `scripts/` contains site checks, the site build, and the Playbook bundler. `vendor-src/` contains source for separately bundled demos. See [Case sources](./sources.en.md) for the Motion, Radix, Recharts, and dnd kit rebuild commands. Magic UI shares the shadcn/ui build dependencies. From the repository root, run `npm ci --prefix vendor-src/shadcn-official-src --legacy-peer-deps`, then `node vendor-src/magic-ui/build.mjs`.
+- `scripts/` contains site checks and build scripts for the site and its demos. `vendor-src/` contains source for separately bundled demos. See [Case sources](./sources.en.md) for source-specific rebuild commands. Magic UI and the shared React component demos use the shadcn/ui dependencies. From the repository root, run `npm ci --prefix vendor-src/shadcn-official-src --legacy-peer-deps`. Use `node vendor-src/magic-ui/build.mjs` for Magic UI or `node scripts/build-component-examples.mjs` for the Bencho, MicroKit UI, Beautiful UI, AnimateIcons, and mapcn component demos.
 
 ## Build and deployment
 
@@ -81,8 +81,8 @@ Unprefixed paths use Simplified Chinese. English pages use the `/en` prefix, as 
 
 English typography is configured by page language in `site/app/styles.css`. Body text and navigation use self-hosted Inter. Code in prompts uses Roboto Mono. Page titles use Saans Medium when it is installed on the visitor's device and fall back to Inter.
 
-Maintain static site copy in `site/index.html` and `site/app/locale-shell.js`. The English source, chapter, and case names live in `site/app/library-en.js`. English case descriptions, design notes, book references, and acceptance criteria live in `site/app/case-copy-*-en.js`. Maintain demo copy in each module with `t(Chinese, English)`. Embedded Playbook demos use `lang=en` to show the original English copy. When adding or updating a case, provide descriptions, demo copy, and prompts in both languages. The build checks English case navigation, metadata, and prompts for remaining Chinese characters.
+Maintain static site copy in `site/index.html` and `site/app/locale-shell.js`. `site/app/library-en.js` assembles English source, chapter, and case titles and merges case copy from `site/app/case-copy-*-en.js`. Follow the imports to edit an existing source. For example, `site/cases/three-js/cases.js` exports the English catalog as `sourceEn` and case copy as `copyEn`. Edit demo text in the corresponding demo module. Embedded Playbook demos use `lang=en` to show the original English copy. When adding or updating a case, provide descriptions, demo copy, and prompts in both languages. The build checks English case navigation, metadata, and prompts for remaining Chinese characters.
 
 ## Documentation languages
 
-The default project documentation is in Simplified Chinese. English versions use the `.en.md` suffix. Update both versions together and link to the matching language when adding documentation links. The README images are stored in `docs/images/`.
+The default project documentation is in Simplified Chinese. English versions use the `.en.md` suffix. Update both versions together and link to the matching language when adding documentation links. The README home page screenshots for both languages live in `docs/images/`. When the home page counts or layout change, refresh the screenshots from `/` and `/en` in the local build preview.

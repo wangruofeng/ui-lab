@@ -1,0 +1,50 @@
+{
+  "signature": [
+    ["pen", "Pen", 40, [0, 100]],
+    ["ink", "Ink", "Black", ["Black", "Blue"]],
+    ["smooth", "Smoothing", 50, [0, 100]],
+    ["rewind", "Rewind", 50, [0, 100]],
+    ["corner", "Corner", 20, [0, 28]]
+  ],
+  "liq-create": [
+    ["corner", "Corner", 20, [0, 40]]
+  ],
+  "time-scrubber": [
+    ["step", "Step", "15", ["5", "15", "30"]],
+    ["momentum", "Momentum", 50, [0, 100]],
+    ["format", "Format", "12h", ["12h", "24h"]],
+    ["corner", "Corner", 20, [0, 32]]
+  ],
+  "one-time-code": [
+    ["answer", "Answer", "Accept", ["Accept", "Reject"]],
+    ["length", "Length", "4", ["4", "6"]],
+    ["corner", "Corner", 12, [0, 22]]
+  ],
+  "slide-confirm": [
+    ["width", "Width", 280, [220, 380]],
+    ["corner", "Corner", 28, [0, 28]],
+    ["speed", "Speed", 50, [0, 100]]
+  ],
+  "voice-note": [
+    ["bars", "Bars", 28, [12, 48]],
+    ["gain", "Sensitivity", 60, [0, 100]],
+    ["bounce", "Bounce", 40, [0, 100]],
+    ["corner", "Corner", 28, [0, 28]]
+  ],
+  "checklist": [
+    ["corner", "Corner", 20, [0, 40]],
+    ["box", "Box", 18, [14, 28]],
+    ["bounce", "Bounce", 50, [0, 100]]
+  ],
+  "stacked-bars": [
+    ["colour", "Colour", "Colour", ["Mono", "Colour"]],
+    ["bars", "Bars", 20, [12, 30]],
+    ["gap", "Gap", 6, [2, 6]]
+  ],
+  "rolling-counter": [
+    ["bounce", "Bounce", 45, [0, 100]],
+    ["stagger", "Stagger", 45, [0, 120]],
+    ["blur", "Blur", 50, [0, 100]],
+    ["corner", "Corner", 16, [0, 28]]
+  ]
+}

@@ -18,12 +18,13 @@
       }
     </script>
     <style>html[data-localizing] body { visibility: hidden; }</style>
-    <link rel="icon" type="image/png" sizes="96x96" href="./assets/brand-mark.png" />
+    <link rel="icon" type="image/svg+xml" sizes="any" href="./assets/brand-mark.svg" />
     <link rel="stylesheet" href="./app/styles.css" />
     <link rel="stylesheet" href="./app/demo-frame-sizes.css" />
     <link rel="stylesheet" href="./cases/transitions-dev/transitions-demo.css" />
     <link rel="stylesheet" href="./cases/transitions-dev/transitions-official-numbers.css" />
     <link rel="stylesheet" href="./cases/transitions-dev/direct-manipulation.css" />
+    <link rel="stylesheet" href="./cases/phosphor-icons/demo.css" />
     <link rel="stylesheet" href="./cases/shadcn-ui/shadcn-demo.css" />
     <link rel="stylesheet" href="./cases/kill-ai-slop/kill-slop.css" />
     <link rel="stylesheet" href="./cases/design-hackers/design-hackers.css" />
@@ -41,7 +42,7 @@
         <a href="/" class="brand">
           <img
             class="brand-mark"
-            src="./assets/brand-mark.png"
+            src="./assets/brand-mark.svg"
             width="22"
             height="22"
             alt=""
@@ -97,7 +98,7 @@
           <!-- library-loading:start -->
           <header class="library-overview">
             <h1 id="case-title" tabindex="-1">设计案例库</h1>
-            <p class="intro">通过前后对照和交互演示，探索来自 <strong>26</strong> 个来源的 <strong>621</strong> 个设计案例。</p>
+            <p class="intro">通过前后对照和交互演示，探索来自 <strong>40</strong> 个来源的 <strong>1122</strong> 个设计案例。</p>
           </header>
           <div class="library-grid library-skeleton" role="status" aria-label="正在加载案例来源">
             <article class="library-card" aria-hidden="true">
@@ -176,8 +177,8 @@
               <div class="library-artwork"></div>
               <div class="library-card-copy">
                 <h2><span>Lucide</span></h2>
-                <p class="library-card-description">检查笔画与像素对齐，组合扫描框与人像，并用半颗星显示评分。</p>
-                <p class="card-meta"><span>参考项目 · <span class="card-usage">17 个案例 · 完全免费</span></span><span>Lucide</span></p>
+                <p class="library-card-description">按用途浏览 100 枚常用图标，调整线宽和尺寸，或在设计练习中检查像素对齐、图标组合与评分。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">117 个案例 · 完全免费</span></span><span>Lucide</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -240,7 +241,7 @@
               <div class="library-artwork"></div>
               <div class="library-card-copy">
                 <h2><span>Libraries.dev</span></h2>
-                <p class="library-card-description">体验 Border Beam 的边框光效、Thinking Orbs 的思考球动效、Distortion Waves 的波纹转场、Voice Ring 的语音光环、Metal 的液态金属反射、Gooey 的按钮黏合效果和 Image 的像素显影。</p>
+                <p class="library-card-description">一组交互动效组件，涵盖边框光效、语音光环和波纹转场等效果。</p>
                 <p class="card-meta"><span>参考项目 · <span class="card-usage">19 个案例</span></span><span>Jakub Antalik、Alexandr Brinza</span></p>
               </div>
             </article>
@@ -296,8 +297,8 @@
               <div class="library-artwork"></div>
               <div class="library-card-copy">
                 <h2><span>Anime.js</span></h2>
-                <p class="library-card-description">调节弹簧曲线，观察任务和卡片如何换位，用指针、滚轮和时间轴控制动画。</p>
-                <p class="card-meta"><span>参考项目 · <span class="card-usage">6 个案例 · 完全免费</span></span><span>Julian Garnier</span></p>
+                <p class="library-card-description">展开行星介绍、拖动轮播、滚动翻牌，观察文字、图表和点阵的动画节奏。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">37 个案例 · 完全免费</span></span><span>Julian Garnier</span></p>
               </div>
             </article>
             <article class="library-card" aria-hidden="true">
@@ -306,6 +307,118 @@
                 <h2><span>Motion</span></h2>
                 <p class="library-card-description">拖动方块、切换标签、滚动卡片，观察手势、布局和滚动位置如何驱动动画。</p>
                 <p class="card-meta"><span>参考项目 · <span class="card-usage">8 个案例 · 有付费版</span></span><span>Motion Division</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>60fps</span></h2>
+                <p class="library-card-description">观察价格、卡片和菜单怎样随手势变化，体验输入验证、操作确认和录音播放的反馈。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">16 个案例 · 有付费版</span></span><span>60fps</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Kubai Icons</span></h2>
+                <p class="library-card-description">从邮件开封、日历翻页到剪刀合拢，逐个体验分层图标的动作，并对照不同尺寸下的细节。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">102 个案例 · 完全免费</span></span><span>Kubai087</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Phosphor Icons</span></h2>
+                <p class="library-card-description">浏览 18 类精选 SVG，在同一尺寸下比较细线、粗线、实心和双色图标。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">101 个案例 · 完全免费</span></span><span>Helena Zhang、Tobias Fried</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Remotion</span></h2>
+                <p class="library-card-description">逐帧观察转场、文字、图案、字幕和叙事动效，比较图表的入场节奏，听同一段录音怎样带动波形和频谱。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">24 个案例 · 有付费版</span></span><span>Remotion AG</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>three.js</span></h2>
+                <p class="library-card-description">重排三维布局，编辑曲线与曲面，探索场景中的视角、角色动作与转场。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">29 个案例 · 完全免费</span></span><span>Three.js Authors</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>p5.js</span></h2>
+                <p class="library-card-description">在画布上画镜像图案、引导视线与软体运动，或挑战不断缩小的圆点。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">8 个案例 · 完全免费</span></span><span>Processing Foundation</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>three.quarks</span></h2>
+                <p class="library-card-description">环绕观察粒子轨迹、点阵波面和爆发效果，在同一视角下对照八种发射形状与三种粒子朝向。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">10 个案例 · 有付费版</span></span><span>Forrest Sun</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>mapcn</span></h2>
+                <p class="library-card-description">查找门店和社区成员，比较驾车路线，用热力图和运营看板观察地理数据。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">20 个案例 · 完全免费</span></span><span>Anmoldeep Singh</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>MicroKit UI</span></h2>
+                <p class="library-card-description">观察操作确认、任务状态、数值输入与菜单切换的细节。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">10 个案例 · 完全免费</span></span><span>Henrique Barone</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>3dicons V1</span></h2>
+                <p class="library-card-description">切换视角与材质，比较十件立体图标的轮廓。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">10 个案例 · 有付费版</span></span><span>Vijay Verma</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Beautiful UI</span></h2>
+                <p class="library-card-description">查看助手执行过程、审阅表格变更、查找和调整数据。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">10 个案例 · 完全免费</span></span><span>Shane Levine</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Kinetics</span></h2>
+                <p class="library-card-description">观察弹性、按压、焦点和翻转如何反馈操作。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">10 个案例 · 免费预览</span></span><span>Colorion</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>AnimateIcons</span></h2>
+                <p class="library-card-description">逐个观察通知、状态及操作图标的关键动作。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">10 个案例 · 完全免费</span></span><span>Avijit Dey</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>Bencho</span></h2>
+                <p class="library-card-description">用公开示例体验手势、输入、数据读数与音频编辑。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">10 个案例 · 有付费版</span></span><span>Bencho</span></p>
               </div>
             </article>
           </div>

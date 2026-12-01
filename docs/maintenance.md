@@ -15,7 +15,7 @@
 - `site/index.html` 是站点入口，`site/app/` 存放全站路由、导航、渲染和公共样式。
 - `site/cases/` 按来源组织案例数据、交互代码和专用样式。
 - `site/assets/` 存放图片和字体，`site/demos/` 存放随站点分发的演示，`site/licenses/` 存放第三方许可。
-- `scripts/` 存放站点校验、构建和 Playbook 打包脚本。`vendor-src/` 存放需要单独打包的演示源码。Motion、Radix、Recharts 和 dnd kit 的重建命令见[案例来源](./sources.md)。Magic UI 复用 shadcn/ui 的构建依赖，在项目根目录运行 `npm ci --prefix vendor-src/shadcn-official-src --legacy-peer-deps` 后执行 `node vendor-src/magic-ui/build.mjs`。
+- `scripts/` 存放站点校验、构建和演示打包脚本。`vendor-src/` 存放需要单独打包的演示源码。各来源的重建命令见[案例来源](./sources.md)。Magic UI 和共享 React 组件演示复用 shadcn/ui 的依赖。在项目根目录运行 `npm ci --prefix vendor-src/shadcn-official-src --legacy-peer-deps` 后，用 `node vendor-src/magic-ui/build.mjs` 更新 Magic UI，或用 `node scripts/build-component-examples.mjs` 更新 Bencho、MicroKit UI、Beautiful UI、AnimateIcons 和 mapcn 的组件演示。
 
 ## 构建与部署
 
@@ -81,8 +81,8 @@ npm run build --prefix vendor-src/stageshow-src
 
 英文界面的字体在 `site/app/styles.css` 中按页面语言配置。正文和导航使用本地托管的 Inter，提示词中的代码使用 Roboto Mono。主标题优先使用访客设备上已安装的 Saans Medium，缺少该字体时使用 Inter。
 
-站点静态文案在 `site/index.html` 和 `site/app/locale-shell.js` 中维护。来源、章节和案例的英文名称在 `site/app/library-en.js` 中维护。案例英文说明、设计要点、书中出处和验收条件在 `site/app/case-copy-*-en.js` 中维护。演示文案用 `t(中文, 英文)` 在各自模块里维护。Playbook 内嵌演示通过 `lang=en` 使用原版英文文案。新增或改动案例时补齐两种语言的说明、演示和提示词。构建会检查英文目录、案例元数据和提示词是否仍混有汉字。
+站点静态文案在 `site/index.html` 和 `site/app/locale-shell.js` 中维护。`site/app/library-en.js` 汇总英文来源、章节与案例名称，并合入 `site/app/case-copy-*-en.js` 的英文案例文案。修改已有来源时，沿导入找到原始条目。例如，three.js 在 `site/cases/three-js/cases.js` 中分别以 `sourceEn` 和 `copyEn` 维护英文目录和案例说明。演示文案在对应演示模块中维护。Playbook 内嵌演示通过 `lang=en` 使用原版英文文案。新增或改动案例时补齐两种语言的说明、演示和提示词。构建会检查英文目录、案例元数据和提示词是否仍混有汉字。
 
 ## 文档语言
 
-项目文档默认使用简体中文，英文版使用 `.en.md` 后缀。修改文档时同步更新两种语言，新加的文档链接指向对应语言版本。README 截图存放在 `docs/images/`。
+项目文档默认使用简体中文，英文版使用 `.en.md` 后缀。修改文档时同步更新两种语言，新加的文档链接指向对应语言版本。两种语言的 README 首页截图存放在 `docs/images/`。首页统计或布局变动时，从本地构建预览的 `/` 和 `/en` 更新对应截图。

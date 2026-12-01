@@ -1,0 +1,17 @@
+{
+  "name": "ui-lab-three-js-webgl",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "esbuild webgl-vendor=webgl.js editing-vendor=editing.js --bundle --format=esm --minify --splitting --chunk-names=webgl-shared --outdir=../../site/cases/three-js && esbuild node_modules/@dimforge/rapier3d-compat/dist/rapier.mjs --format=esm --minify --outfile=../../site/cases/three-js/character-collision/rapier.js"
+  },
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "0.21.0",
+    "three": "0.187.0",
+    "three-bvh-csg": "0.0.18",
+    "three-mesh-bvh": "0.9.10"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

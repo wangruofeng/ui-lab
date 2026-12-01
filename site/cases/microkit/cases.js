@@ -1,0 +1,189 @@
+export const collection = {
+  id: "microkit",
+  title: "MicroKit UI",
+  type: "参考项目",
+  author: "Henrique Barone",
+  url: "https://microkit.co/",
+  artwork: {
+    kind: "logo",
+    src: "./assets/source-art/microkit.png"
+  },
+  description: "观察操作确认、任务状态、数值输入与菜单切换的细节。",
+  categories: [
+    {
+      title: "按钮与数值输入",
+      items: [
+        {
+          id: "fuse-undo-button",
+          title: "沿按钮边缘倒计时撤销归档",
+          tip: "点击 Archive，沿按钮边缘观察剩余时间。悬停会暂停计时，离开后继续。",
+          criterion: "点击 Undo 或等五秒让倒计时结束，按钮均恢复 Archive。用 Tab 聚焦 Undo 时倒计时也会暂停。",
+          reference: "https://microkit.co/components/fuse-undo-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/fuse-undo-button",
+          outline: []
+        },
+        {
+          id: "scrub-number-field",
+          title: "拖动或键入精确数值",
+          tip: "从 48 开始横拖修改数值。按住 Shift 加大步长，按住 Alt 微调，单击则切到键入。",
+          criterion: "拖动不能越过 0 和 100。键入后按 Enter 提交，按 Escape 放弃修改，方向键可微调。",
+          reference: "https://microkit.co/components/scrub-number-field",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/scrub-number-field",
+          outline: []
+        },
+        {
+          id: "rolling-number-stepper",
+          title: "按数量方向滚动票数",
+          tip: "用加减按钮调整 Tickets，按住可连续改变数量。",
+          criterion: "增加和减少时数字沿相反方向切换，到达边界后对应按钮失效。",
+          reference: "https://microkit.co/components/rolling-number-stepper",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/rolling-number-stepper",
+          outline: []
+        },
+        {
+          id: "hold-to-delete-button",
+          title: "长按删除与提前取消",
+          tip: "按住删除按钮，先提前松开，再完整按住一次。",
+          criterion: "提前松手清空进度，持续 1.6 秒才显示删除完成。",
+          reference: "https://microkit.co/components/hold-to-delete-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/hold-to-delete-button",
+          outline: []
+        },
+        {
+          id: "secure-purchase-button",
+          title: "购买按钮的处理与完成状态",
+          tip: "点击购买按钮，等待像素波纹播放完毕。",
+          criterion: "处理中显示加载动效，成功后显示盾牌，最后恢复可点击状态。",
+          reference: "https://microkit.co/components/secure-purchase-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/secure-purchase-button",
+          outline: []
+        },
+        {
+          id: "focus-input",
+          title: "项目名输入框的焦点反馈",
+          tip: "点击 Project name 并输入文字，然后移出焦点。",
+          criterion: "外框在聚焦时强调，失焦后文字保留，再按 Tab 可返回。",
+          reference: "https://microkit.co/components/focus-input",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/focus-input",
+          outline: []
+        }
+      ]
+    },
+    {
+      title: "任务与导航",
+      items: [
+        {
+          id: "bounce-checkbox",
+          title: "复选框与文字划线联动",
+          tip: "点击发布清单中的复选框，再取消勾选。",
+          criterion: "方框填色、对勾和文字划线依次出现，第二项可独立操作。",
+          reference: "https://microkit.co/components/bounce-checkbox",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/bounce-checkbox",
+          outline: []
+        },
+        {
+          id: "progress-ring-check",
+          title: "用进度环区分任务状态",
+          tip: "点击三行任务中的一行，观察环形图标如何切换。",
+          criterion: "各行状态独立，虚线、进度弧及完成标记随该行变化。",
+          reference: "https://microkit.co/components/progress-ring-check",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/progress-ring-check",
+          outline: []
+        },
+        {
+          id: "sliding-content-tabs",
+          title: "切换带内容的活动标签",
+          tip: "在 Audience、Reactions 和 Saved 间切换。",
+          criterion: "选中背景和正文一同过渡，再次返回可读到原标签对应的数据。",
+          reference: "https://microkit.co/components/sliding-content-tabs",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/sliding-content-tabs",
+          outline: []
+        },
+        {
+          id: "blur-glide-menu",
+          title: "带搜索的多级滑动菜单",
+          tip: "进入一个带箭头的子菜单，使用搜索再返回上一层。",
+          criterion: "切换层级时面板调整高度并滑动，Escape 可以返回或关闭。",
+          reference: "https://microkit.co/components/blur-glide-menu",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/blur-glide-menu",
+          outline: []
+        }
+      ]
+    }
+  ]
+};
+
+export const sourceEn = ["MicroKit UI", "Explore action feedback, task states, inputs and navigating menus.", ["Actions and numeric inputs", "Tasks and navigation"]];
+
+export const copyEn = {
+  "fuse-undo-button": {
+    title: "Undo an archive before the fuse runs out",
+    tip: "Click Archive and watch the remaining time along the edge. Hover to pause the fuse and move away to resume.",
+    criterion: "Undo or let the five-second fuse expire to return to Archive. Tabbing to Undo also pauses the timer."
+  },
+  "scrub-number-field": {
+    title: "Drag or type an exact number",
+    tip: "Drag horizontally from 48. Hold Shift for coarse steps or Alt for fine steps, or click to type.",
+    criterion: "Dragging stays between 0 and 100. Enter commits typed input, Escape discards it and the arrow keys nudge the value."
+  },
+  "rolling-number-stepper": {
+    title: "Roll ticket digits in the direction of change",
+    tip: "Click or hold either ticket button.",
+    criterion: "Digits move in opposite directions for increments and decrements, with limits at either end."
+  },
+  "hold-to-delete-button": {
+    title: "Hold to delete or release to cancel",
+    tip: "Release early on one attempt, then hold through the fill.",
+    criterion: "An early release cancels. A 1.6-second hold reaches the completion mark."
+  },
+  "secure-purchase-button": {
+    title: "Follow a purchase through processing",
+    tip: "Press the purchase button and wait for the pixel wave.",
+    criterion: "Processing gives way to a shield before the action resets."
+  },
+  "focus-input": {
+    title: "Focus a project name field",
+    tip: "Click Project name, type a value, then move focus away.",
+    criterion: "The focus treatment clears on blur while preserving the typed name."
+  },
+  "bounce-checkbox": {
+    title: "Coordinate a checkbox with its strike-through",
+    tip: "Toggle either release task.",
+    criterion: "The fill, check mark and strike-through animate together and each task remains independent."
+  },
+  "progress-ring-check": {
+    title: "Cycle a task through ring states",
+    tip: "Click any of the three tasks.",
+    criterion: "Only that row changes between its dashed ring, progress arc and terminal state."
+  },
+  "sliding-content-tabs": {
+    title: "Slide between activity panels",
+    tip: "Switch between Audience, Reactions and Saved.",
+    criterion: "The active indicator and panel text follow the selected activity."
+  },
+  "blur-glide-menu": {
+    title: "Navigate a searchable nested menu",
+    tip: "Open a submenu, filter its choices and go back.",
+    criterion: "The panel slides and adjusts its height. Escape backs out or dismisses it."
+  }
+};

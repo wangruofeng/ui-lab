@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>three.js · Navigate Obstacles and Push Balls</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../stage.css">
+  <script type="importmap">
+    { "imports": { "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs": "./rapier.js" } }
+  </script>
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <p id="instructions" data-zh="用方向键或 WASD 移动角色" data-en="Use the arrow keys or WASD to move"></p>
+  <div class="touch-tools direction-pad">
+    <button type="button" data-key="w">↑</button>
+    <button type="button" data-key="a">←</button>
+    <button type="button" data-key="s">↓</button>
+    <button type="button" data-key="d">→</button>
+  </div>
+</body>
+</html>

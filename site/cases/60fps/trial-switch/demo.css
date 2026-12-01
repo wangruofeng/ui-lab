@@ -1,0 +1,20 @@
+.trial-demo { min-height: 360px; display: grid; place-items: center; padding: 10px; background: #f7f7f7; color: #171717; }
+.trial-offer { width: min(100%, 430px); margin: auto; padding-bottom: 22px; background: white; border-radius: 25px; overflow: hidden; text-align: center; }
+.trial-art { height: 85px; border-radius: 0 0 40px 0; background: radial-gradient(ellipse at 5% 190%, #25adc1, transparent 55%), linear-gradient(116deg, #021315 25%, #041513 64%, #5f7300 82%, #e9ff00 96%); }
+.trial-toggle { position: relative; isolation: isolate; overflow: hidden; display: flex; justify-content: space-between; align-items: center; width: min(62%, 236px); height: 47px; margin: -34px auto 0; padding: 6px 8px 6px 17px; border: 1px solid #ffffff52; border-radius: 28px; background: #26322fe8; backdrop-filter: blur(10px); color: white; box-shadow: inset 0 0 5px #ffffff29; cursor: pointer; font-family: inherit; font-size: 15px; font-weight: 600; }
+.trial-toggle:focus-visible { outline: 3px solid #1887c2; outline-offset: 2px; }
+.trial-track { position: relative; width: 63px; height: 28px; border-radius: 99px; background: #76817980; transition: background .24s; }
+.trial-track::before { content: ''; position: absolute; top: 2px; left: 2px; width: 36px; height: 24px; border-radius: inherit; background: white; box-shadow: 0 1px 5px #0004; transition: transform .34s cubic-bezier(.2,.82,.25,1.15); }
+.trial-track::after { content: '○'; position: absolute; right: 8px; top: 2px; color: #c0c4c0; font: 18px/24px sans-serif; }
+.trial-toggle[aria-checked=true] .trial-track { background: #19c250; }
+.trial-toggle[aria-checked=true] .trial-track::before { transform: translateX(23px); }
+.trial-toggle[aria-checked=true] .trial-track::after { content: 'ı'; right: auto; left: 9px; color: #fff; }
+.trial-quote { position: relative; display: flex; justify-content: center; align-items: baseline; gap: 7px; margin: 24px auto 12px; white-space: nowrap; }
+.trial-quote del { color: #777; font-size: clamp(15px,5vw,22px); font-weight: 650; }
+.trial-quote strong { font-size: clamp(26px,8vw,37px); line-height: 1.1; }
+.trial-quote small { color: #333; font-size: 14px; }
+.trial-action { width: 89%; margin: 0 auto; padding: 12px 4px; border-radius: 99px; color: white; background: #181818; font-size: 15px; font-weight: 600; }
+.trial-action span { display: inline-block; white-space: pre; }
+.trial-foot { display: flex; width: 82%; gap: 8px; margin: 13px auto 0; padding: 0; color: #444; background: transparent; }
+.trial-foot span { flex: 1; padding: 4px 2px; border: 1px solid #ddd; border-radius: 99px; font-size: 12px; }
+@media (prefers-reduced-motion: reduce) { .trial-track, .trial-track::before { transition: none; } }

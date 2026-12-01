@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>双面翻转</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../demo.css">
+  <script type="module" src="../demo.js"></script>
+</head>
+<body data-effect="flip">
+  <main>
+    <header class="demo-actions"><button type="button" class="demo-trigger">暂停</button></header>
+    <div class="wipe-preview" role="img" aria-label="双面翻转">
+      <div class="wipe-scene first" lang="en" aria-hidden="true">A</div>
+      <div class="wipe-scene second" lang="en" aria-hidden="true">B</div>
+    </div>
+    <label class="direction-control">
+      <span class="direction-label">方向</span>
+      <span class="select-control"><select></select></span>
+    </label>
+  </main>
+</body>
+</html>

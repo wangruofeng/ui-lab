@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>three.js · Steer and Brake a Vehicle</title>
+  <link rel="stylesheet" href="../../../app/styles.css">
+  <link rel="stylesheet" href="../stage.css">
+  <script type="importmap">
+    { "imports": { "https://cdn.jsdelivr.net/npm/@dimforge/rapier3d-compat@0.21.0/dist/rapier.mjs": "../character-collision/rapier.js" } }
+  </script>
+  <script type="module" src="./demo.js"></script>
+</head>
+<body>
+  <p id="instructions" data-zh="方向键或 WASD 驾驶，空格刹车，R 复位" data-en="WASD or arrows to drive, Space to brake, R to reset"></p>
+  <div class="touch-tools direction-pad">
+    <button type="button" data-key="w">↑</button>
+    <button type="button" data-key="a">←</button>
+    <button type="button" data-key="s">↓</button>
+    <button type="button" data-key="d">→</button>
+  </div>
+  <div class="touch-tools vehicle-actions">
+    <button type="button" data-key="brake"></button>
+    <button type="button" id="vehicle-reset"></button>
+  </div>
+</body>
+</html>

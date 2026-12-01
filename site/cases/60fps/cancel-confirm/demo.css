@@ -1,0 +1,57 @@
+.recorder {
+  display: grid;
+  place-items: center;
+  min-height: 360px;
+  padding: 20px 10px;
+  background: linear-gradient(160deg, #d4dad7, #cbcecd 60%, #bfc5c5);
+}
+.record-actions {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  align-items: center;
+  position: relative;
+  width: min(100%, 350px);
+}
+.record-actions button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  height: 49px;
+  padding: 0 6px;
+  border: none;
+  border-radius: 99px;
+  background: transparent;
+  color: #151617;
+  font: 600 14px/1 -apple-system, BlinkMacSystemFont, sans-serif;
+  white-space: nowrap;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.record-actions button:focus-visible { outline: 2px solid #1b3d70; outline-offset: 2px; }
+.record-actions svg {
+  width: 16px;
+  height: 16px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: var(--icon-stroke-width);
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.record-actions .cancel {
+  position: absolute;
+  inset-inline-start: 0;
+  z-index: 1;
+  width: calc((100% - 20px) / 3);
+  color: #c3152a;
+  transition: width .4s cubic-bezier(.21,.86,.23,1.06), color .2s, background-color .23s;
+}
+.cancel[aria-expanded="true"] { width: 100%; background: #ee102a; color: white; }
+.record-actions .save { grid-column: 2; background: white; }
+.save, .retry { transition: opacity .16s, transform .3s; }
+.record-actions [inert] { opacity: 0; transform: scale(.94); }
+.save:active, .retry:active { transform: scale(.95); }
+@media (prefers-reduced-motion: reduce) {
+  .record-actions button { transition: none; }
+}

@@ -1,0 +1,25 @@
+body {
+  margin: 0;
+  min-width: 0;
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+}
+.wallet-demo {
+  display: grid;
+  min-height: 360px;
+  place-content: center;
+  justify-items: center;
+  box-sizing: border-box;
+  padding: 24px 12px;
+}
+.wallet-demo button {
+  color: inherit;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  -webkit-tap-highlight-color: transparent;
+}
+.wallet-demo button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}

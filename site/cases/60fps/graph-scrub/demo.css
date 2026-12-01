@@ -1,0 +1,36 @@
+:root { color-scheme: dark; --floor: #1c191c; --muted: #898589; --line: #32a78f; }
+.wallet-demo { min-height: 390px; padding: 0; background: var(--floor); color: #fcfafd; }
+.quote { width: min(390px, 100vw); }
+.quote header { position: relative; height: 99px; padding: 11px 14px 0; font-size: 14px; font-weight: 500; }
+.price { display: block; font-size: 28px; font-weight: 700; line-height: 1.24; letter-spacing: -.55px; font-variant-numeric: tabular-nums; }
+.movement, .date { color: var(--muted); font-size: 12px; line-height: 18px; font-weight: 450; }
+.movement { margin-top: 2px; }
+.percent { color: var(--line); }
+.percent.loss { color: #eb485c; }
+.coin { position: absolute; top: 9px; right: 14px; width: 51px; height: 51px; display: grid; place-content: center; border-radius: 50%; background: #ff8905; color: white; font-size: 34px; font-weight: 800; transform: rotate(12deg); }
+.chart { width: 100%; height: auto; display: block; overflow: visible; touch-action: none; cursor: crosshair; }
+.chart:focus-visible { outline-offset: -2px; }
+.chart.pointer-scrub:focus { outline: none; }
+.chart path { fill: none; }
+.baseline { stroke: #635f64; stroke-width: 1; stroke-dasharray: 1 4; }
+.base-tag rect { fill: #090709; }
+.chart text { font: 12px -apple-system, BlinkMacSystemFont, Arial, sans-serif; fill: var(--muted); }
+.base-tag text { fill: #bfbac1; }
+.series { stroke: var(--line); stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; transition: opacity 180ms ease-out; }
+.inspection { opacity: 0; transition: opacity 190ms ease-out; pointer-events: none; }
+.chart.scrubbing .inspection { opacity: 1; transition-duration: 110ms; }
+.chart.scrubbing .series { opacity: .47; }
+.chart.scrubbing .base-tag { visibility: hidden; }
+.cursor { stroke: #dedbe0; stroke-width: .8; }
+.shine, .bloom { stroke-linecap: round; stroke-linejoin: round; }
+.shine { stroke: #98ffe0; stroke-width: 2.5; }
+.bloom { stroke: #45ffbf; stroke-width: 8; }
+.quote footer { display: flex; align-items: center; gap: 14px; padding: 11px 14px 14px; color: #a39fa2; }
+.periods { display: flex; flex: 1; min-width: 0; padding: 1px; border-radius: 24px; background: #302d30; }
+.periods button, .style-button { height: 33px; }
+.periods button { flex: 1; min-width: 0; padding: 0; border-radius: 100px; font-size: 12px; }
+.periods button[aria-pressed="true"] { background: #424043; color: white; }
+.wallet-demo .style-button { display: grid; width: 33px; padding: 0; place-content: center; border-radius: 100%; background: #302d30; }
+.style-button svg { stroke-linecap: round; stroke-width: var(--icon-stroke-width); }
+.style-button[aria-pressed="true"] { color: white; }
+@media (prefers-reduced-motion: reduce) { .series, .inspection { transition: none; } }

@@ -1,0 +1,63 @@
+Remotion · Clock Wipe, Iris, Wipe, Fade, Slide, Push Cut, Flip and Cube
+
+UI Lab implements these previews with HTML, CSS and JavaScript. The original
+preview settings are from Remotion's documentation at commit 5dc79e68.
+https://github.com/remotion-dev/remotion/tree/5dc79e68/packages/docs/components/transitions
+https://github.com/remotion-dev/remotion/blob/5dc79e68/packages/docs/components/demos/types.ts
+
+Push Cut was created by Tom Vaillant.
+https://www.remotion.dev/docs/transitions/presentations/push-cut
+
+Sample background images from Remotion's royalty-free test media:
+https://remotion.media/transition-bg-blue.jpg
+https://remotion.media/transition-bg-pink.jpg
+https://remotion.media/
+
+The project mark identifies Remotion AG. The SVG uses the official triangle
+path with the blue color and square framing of the documentation favicon.
+https://github.com/remotion-dev/remotion/blob/5dc79e68/packages/design/src/Triangle.tsx
+https://github.com/remotion-dev/remotion/blob/5dc79e68/packages/docs/static/img/favicon.png
+
+Remotion's software licensing terms: https://www.remotion.dev/pricing
+
+Remotion Elements · Independent HTML, CSS, SVG and JavaScript implementations.
+Preview composition, timing and example data checked against revision 5dc79e68:
+https://github.com/remotion-dev/remotion/tree/5dc79e68/packages/docs/elements
+https://www.remotion.dev/elements/text/text-marker
+https://www.remotion.dev/elements/text/spinning-text-wheel (Jonny Burger)
+https://www.remotion.dev/elements/backgrounds/rotating-starburst
+https://www.remotion.dev/elements/backgrounds/moving-waves
+https://www.remotion.dev/elements/storytelling/speed-lines
+
+Latin bold webfonts from @fontsource/cormorant-garamond and @fontsource/mona-sans
+version 5.3.0. Distributed under the SIL Open Font License 1.1.
+See remotion-cormorant-garamond-OFL.txt and remotion-mona-sans-OFL.txt.
+
+Captions and storytelling · Independent implementations of the 5dc79e68
+Elements previews. Sample caption text, word timing and grouping follow the
+two official caption demos by Jonny Burger:
+https://www.remotion.dev/elements/captions/moving-pill-captions
+https://www.remotion.dev/elements/captions/popping-word-captions
+https://www.remotion.dev/elements/storytelling/on-screen-messages
+https://www.remotion.dev/elements/storytelling/polaroid-pictures
+
+The photo cards use the blue and pink test photographs credited above.
+Montserrat Latin 700 and Caveat Latin 600 come from the @fontsource/montserrat
+and @fontsource/caveat 5.3.0 packages. See remotion-montserrat-OFL.txt and
+remotion-caveat-OFL.txt. The message bubbles use the site's bundled Inter font.
+
+Charts & Data · Independent implementations of the 5dc79e68 Elements previews.
+Data, timing, colors and labels follow the individual examples:
+https://www.remotion.dev/elements/data/vertical-bar-chart
+https://www.remotion.dev/elements/data/line-chart
+https://www.remotion.dev/elements/data/pie-chart
+https://www.remotion.dev/elements/data/number-counter (KapishDima)
+These four demos use the site's bundled Inter font.
+
+Audio · Independent SVG and Web Audio implementations, following revision
+5dc79e68. The three previews use the same recording from Remotion's test media.
+https://remotion.media/elements/remotion-made-this-picture-move.mp3
+https://remotion.media/
+https://www.remotion.dev/elements/audio/oscilloscope (samohovets)
+https://www.remotion.dev/elements/audio/waveform-progress (Voice Note, samohovets)
+https://www.remotion.dev/elements/audio/mirrored-spectrum (Jonny Burger)
