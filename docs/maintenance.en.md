@@ -34,7 +34,7 @@ Read the [UI Lab case curation skill](../.agents/skills/ui-lab-add/SKILL.md). Re
 
 ## Routing and case navigation
 
-The Keyboard shortcuts panel on the home page lists the available keys. Its labels live in `shortcuts` in `site/app/navigation.js`. When changing case navigation shortcuts, also check the key handlers in `site/app/app.js`. Left and Right move between cases in the same collection. Up and Down also work in fullscreen. Check the boundary message at the first and last case, fullscreen persistence after navigation, and arrow key adjustment on a focused slider.
+The Keyboard shortcuts panel on the home page lists the available keys. Its labels live in `shortcuts` in `site/app/navigation.js`. Devices with a coarse primary pointer and no hover hide the “?” button. External keyboards can still use shortcuts. When changing case navigation shortcuts, also check the key handlers in `site/app/app.js`. Left and Right move between cases in the same collection. Up and Down also work in fullscreen. Check the boundary message at the first and last case, fullscreen persistence after navigation, and arrow key adjustment on a focused slider.
 
 On desktop, chapter headings and case entries in the left-hand directory share the same light gray hover background. The current case uses that background with the same text color and weight as a regular entry.
 
