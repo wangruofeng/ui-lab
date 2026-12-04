@@ -47,13 +47,13 @@ npm start
 
 ### 为 Agent 安装 Skill
 
-在目标项目中运行以下命令，选择用于检索已有案例、打磨界面的技能，再选择要安装到的 Agent。Skills CLI 需要 Node.js 22.20 或更高版本。[安装文档](https://github.com/vercel-labs/skills#install-a-skill)
+全局安装 `ui-lab-polish` 后，可以在任意项目中让 Agent 检索 UI Lab 案例、打磨界面。运行以下命令并选择要安装到的 Agent。Skills CLI 需要 Node.js 22.20 或更高版本。[安装文档](https://github.com/vercel-labs/skills#install-a-skill)
 
 ```sh
-npx skills add wangruofeng/ui-lab
+npx skills add wangruofeng/ui-lab --skill ui-lab-polish -g
 ```
 
-默认安装到当前项目。需要跨项目使用时加 `-g`。也可以将 [UI Lab 界面打磨技能](./.agents/skills/ui-lab-polish/) 整个目录复制到所用 Agent 的技能目录。
+`ui-lab-add` 随 UI Lab 仓库提供，仅在本项目中用于收录案例，无需单独安装。
 
 > 在 UI Lab 里找一个适合优化上传失败反馈的案例。
 

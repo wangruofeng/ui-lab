@@ -13,6 +13,6 @@ UI Lab 是一个静态设计案例库，用于按书籍和参考项目浏览可�
 - 站点新增线性图标统一使用 `site/app/styles.css` 中的 `--icon-stroke-width`（1.5px）。CSS 图标通过 `var(--icon-stroke-width)` 设置笔画厚度，内联 SVG 通过 CSS 的 `stroke-width` 引用同一 token，并确保缩放后的可见线宽一致。
 - 播放进度和参数调节等滑杆使用原生 `input[type="range"]`，复用 `site/app/range-control.css` 的 4px 轨道和 12px 圆形手柄。主站样式已引入该文件，独立演示可单独引入。多手柄等自定义滑杆复用同一组尺寸与颜色变量，直接在波形或评分上操作的透明输入层使用 `data-range-overlay`。
 - 演示内容里的独立触发按钮复用 `.demo-trigger`。按钮位置、全屏标题和静态案例的播放控件按设计规范中的 Layout 与 Components 验收。
-- 项目技能统一在 `.agents/skills/` 下维护并纳入 Git 版本控制。`.claude/skills` 使用指向该目录的相对软链接，`.codex/skills/` 下的每个技能使用指向对应基准技能目录的相对软链接。新增或改名技能时同步更新入口，并在根目录 `.gitignore` 中保留 `/.claude/skills` 和 `/.codex/skills/` 两条忽略规则。
+- 项目技能统一在 `.agents/skills/` 下维护并纳入 Git 版本控制。`.claude/skills` 和 `.codex/skills` 均通过相对软链接 `../.agents/skills` 引用整个目录，新增或改名技能会自动反映在两个入口。根目录 `.gitignore` 保留 `/.claude/skills` 和 `/.codex/skills` 两条忽略规则。
 - 筛选或新增案例来源时，使用 [UI Lab 案例收录技能](./.agents/skills/ui-lab-add/SKILL.md)。
 - 查找已有案例来指导 UI 优化、视觉审查或去 AI 风格时，使用 [UI Lab 界面打磨技能](./.agents/skills/ui-lab-polish/SKILL.md)。

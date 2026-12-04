@@ -10,4 +10,4 @@ dist/
 
 # Local agent skill links
 /.claude/skills
-/.codex/skills/
+/.codex/skills

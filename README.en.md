@@ -47,13 +47,13 @@ Open [127.0.0.1:4322/en](http://127.0.0.1:4322/en). The local preview runs witho
 
 ### Install the skill for an agent
 
-Run the following command in the target project. Select the skill for finding existing cases and improving interfaces, then choose your agent. The Skills CLI requires Node.js 22.20 or later. [Installation documentation](https://github.com/vercel-labs/skills#install-a-skill)
+Install `ui-lab-polish` globally to find UI Lab cases and improve interfaces from any project. Run the command below and select your agent. The Skills CLI requires Node.js 22.20 or later. [Installation documentation](https://github.com/vercel-labs/skills#install-a-skill)
 
 ```sh
-npx skills add wangruofeng/ui-lab
+npx skills add wangruofeng/ui-lab --skill ui-lab-polish -g
 ```
 
-The command installs the skill in the current project by default. Add `-g` to use it across projects, or copy the entire [UI improvement skill](./.agents/skills/ui-lab-polish/) directory to your agent's skills directory.
+`ui-lab-add` ships with the UI Lab repository for curating cases within this project. It requires no separate installation.
 
 > Find a UI Lab case that could improve upload failure feedback.
 
