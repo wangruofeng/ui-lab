@@ -1,3 +1,13 @@
+.member-guide {
+  margin: 12px auto 0;
+  max-width: 52ch;
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.6;
+  text-align: center;
+  text-wrap: pretty;
+}
+
 .member-stage {
   display: grid;
   place-content: center;

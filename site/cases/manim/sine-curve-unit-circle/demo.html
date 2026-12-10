@@ -17,7 +17,7 @@
   .drag-area { touch-action: none; cursor: grab; }
   .drag-area:active { cursor: grabbing; }
   svg text { fill: #515965; font: 15px system-ui, sans-serif; }
-  .controls { display: grid; grid-template-columns: auto minmax(0, 1fr) 4ch; align-items: center; gap: 12px; }
+  .controls { display: grid; grid-template-columns: auto auto minmax(0, 1fr) 4ch; align-items: center; gap: 12px; }
   output { text-align: end; font-variant-numeric: tabular-nums; }
 </style>
 <body>
@@ -40,8 +40,8 @@
     <circle class="point" id="handle" r="7"/>
     <circle class="drag-area" cx="94" cy="96" r="66" stroke="transparent" stroke-width="52" fill="none"/>
   </svg>
-  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
   <div class="controls">
+    <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
     <label for="angle" data-en="Angle">角度</label>
     <input id="angle" type="range" min="0" max="360" value="0">
     <output aria-live="off" for="angle">0°</output>

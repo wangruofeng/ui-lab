@@ -1,9 +1,9 @@
-import { t } from "../../app/locale.js";
+import { locale, t } from "../../app/locale.js";
 import { previewHeight } from "./preview-size.js";
 
 export function renderStageshowDemo(variant) {
   return `<div class="stageshow-preview" data-state="loading">
-    <iframe class="stageshow-frame" data-src="./demos/stageshow-demo/?example=${encodeURIComponent(variant)}"
+    <iframe class="stageshow-frame" data-src="./demos/stageshow-demo/?example=${encodeURIComponent(variant)}&amp;lang=${locale}"
       title="Stageshow · ${variant}" sandbox="allow-scripts allow-same-origin" inert></iframe>
     <div class="stageshow-placeholder">
       <div class="stageshow-skeleton" aria-hidden="true"><span></span><span></span><span></span><span></span></div>

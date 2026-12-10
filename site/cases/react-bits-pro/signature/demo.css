@@ -50,6 +50,5 @@
   color: #6a6e76;
 }
 .signature-settings { margin-top: 1rem; }
-.signature-settings summary { cursor: pointer; }
-.signature-settings .pro-controls { justify-content: flex-start; margin: 1rem 0 0; }
+.signature-settings .pro-controls { justify-content: center; margin: 0; }
 .signature-settings input[type="range"] { width: min(28vw, 8rem); }

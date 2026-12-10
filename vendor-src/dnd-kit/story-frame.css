@@ -15,6 +15,7 @@
 body { background: #fcfcfc; margin: 0; }
 #root { min-width: 0; }
 #root[data-story^="react-draggable"] { min-height: calc(100vh - 2em); display: grid; place-items: center; }
+#root:is([data-story^="react-sortable-horizontal-list"], [data-story^="react-sortable-virtualized"]) > div { max-width: 100%; }
 #root [data-container] { width: min(80vw, 560px); min-width: 0; margin: 0; }
 #root :focus-visible { outline: 2px solid #3975dd; outline-offset: 2px; }
 @media (max-width: 600px) {

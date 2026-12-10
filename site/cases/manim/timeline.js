@@ -8,5 +8,5 @@ export function playTimeline(draw) {
   bindControl(percent => {
     draw(percent / 100);
     return `${percent}%`;
-  }, [100]);
+  }, [100], { timeline: true });
 }

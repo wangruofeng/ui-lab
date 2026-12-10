@@ -1,6 +1,6 @@
+@import "./playback-row.css";
 body { background: white; }
 main { container-type: inline-size; max-width: 780px; margin: auto; padding: clamp(12px, 3vw, 24px); }
-header { display: flex; justify-content: flex-end; margin-bottom: 12px; }
 .wipe-preview {
   position: relative;
   isolation: isolate;

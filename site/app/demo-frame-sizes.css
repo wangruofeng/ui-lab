@@ -50,6 +50,7 @@
 @container (max-width: 639px) {
   .kubai-preview-frame { --preview-height: 200px; }
 }
+[data-case="60fps/balance-privacy"] { --preview-height: 300px; }
 [data-case="60fps/topic-menu"] { --preview-height: min(107.6924cqw, 420px); }
 [data-case="60fps/detail-sheet"] { --preview-height: 490px; }
 [data-case="60fps/card-color-picker"] { --preview-height: clamp(360px, 165.9cqw, 647px); }
@@ -109,19 +110,21 @@ main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three
 [data-case="aceternity-ui/direction-aware-hover"] { --preview-height: min(calc(100cqw + 60px), calc(450px + clamp(48px, 10cqw, 84px))); }
 
 [data-case="react-bits-pro/3d-letter-swap"],
-[data-case="react-bits-pro/cipher-reveal"],
 [data-case="react-bits-pro/blur-highlight"] { --preview-height: calc(clamp(260px, 55cqw, 450px) + clamp(120px, calc(96px + 4cqw), 130px)); }
+[data-case="react-bits-pro/cipher-reveal"] { --preview-height: 0px; }
+[data-case="react-bits-pro/cipher-reveal"][aria-busy="true"] { --preview-height: calc(clamp(144px, 20cqw, 208px) + 224px); }
 [data-case="react-bits-pro/signature"] { --preview-height: calc(clamp(280px, 64cqw, 460px) + clamp(120px, calc(96px + 4cqw), 130px)); }
 [data-case="react-bits-pro/scratch-card"] { --preview-height: calc(clamp(350px, 65cqw, 522px) + clamp(116px, calc(93px + 4cqw), 124px)); }
-[data-case="react-bits-pro/arc-list"] { --preview-height: calc(636px + clamp(16px, 3cqw, 32px)); }
-[data-case="react-bits-pro/glass-coins"] { --preview-height: calc(647px + clamp(16px, 3cqw, 32px)); }
+[data-case="react-bits-pro/arc-list"] { --preview-height: calc(clamp(360px, 52cqw, 480px) + 36px + clamp(16px, 3cqw, 32px)); }
+[data-case="react-bits-pro/glass-coins"] { --preview-height: calc(clamp(360px, 52cqw, 480px) + 47px + clamp(16px, 3cqw, 32px)); }
 [data-case="react-bits-pro/waveform-player"] { --preview-height: calc(487px + clamp(24px, 4cqw, 40px)); }
 [data-case="react-bits-pro/keycaps"] { --preview-height: calc(358px + clamp(24px, 4cqw, 40px)); }
 [data-case="react-bits-pro/receipt-printer"] { --preview-height: 442px; }
 [data-case="react-bits-pro/comparison-slider"] { --preview-height: calc(clamp(270px, 64cqw, 418px) + clamp(96px, 20cqw, 120px)); }
 [data-case="react-bits-pro/page-flip"] { --preview-height: calc(556px + clamp(24px, 4cqw, 40px)); }
 [data-case="react-bits-pro/pin-screen"] { --preview-height: max(288px, calc(52cqw + 100px)); }
-[data-case="react-bits-pro/text-morph"] { --preview-height: calc(clamp(208px, 47cqw, 460px) + 480px); }
+[data-case="react-bits-pro/text-morph"] { --preview-height: 0px; }
+[data-case="react-bits-pro/text-morph"][aria-busy="true"] { --preview-height: calc(clamp(144px, 20cqw, 208px) + 480px); }
 [data-case="react-bits-pro/hover-preview"] { --preview-height: 864px; }
 [data-case="react-bits-pro/instrument-dial"] { --preview-height: min(calc(32cqw + 155px), 422px); }
 
@@ -134,7 +137,7 @@ main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three
   [data-case^="orbs/"]:not([data-case$="/playground"]) { --preview-height: 300px; }
 }
 @container (max-width: 680px) {
-  [data-case="react-bits-pro/text-morph"] { --preview-height: calc(clamp(208px, 47cqw, 460px) + 608px); }
+  [data-case="react-bits-pro/text-morph"][aria-busy="true"] { --preview-height: calc(clamp(144px, 20cqw, 208px) + 608px); }
 }
 @container (max-width: 650px) {
   [data-case="gooey"] { --preview-height: 1060px; }
@@ -156,7 +159,7 @@ main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three
   [data-case="react-bits-pro/hover-preview"] { --preview-height: 1088px; }
 }
 @container (max-width: 470px) {
-  [data-case="react-bits-pro/text-morph"] { --preview-height: 1264px; }
+  [data-case="react-bits-pro/text-morph"][aria-busy="true"] { --preview-height: 1264px; }
 }
 @container (max-width: 424px) {
   [data-case="beam/playground"] { --preview-height: 720px; }
@@ -176,4 +179,22 @@ main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three
   [data-case="aceternity-ui"] { --preview-height: calc(68cqw + 145px); }
   [data-case="react-bits-pro/blur-highlight"] { --preview-height: 400px; }
   [data-case="react-bits-pro/waveform-player"] { --preview-height: 528px; }
+}
+
+/* Fit the 760 × 390 pin board above its controls in the remaining fullscreen space. */
+main[data-expanded] > .case-workspace > .case-demo-panel:has([data-case="react-bits-pro/pin-screen"]) {
+  grid-template-rows: auto minmax(0, 1fr);
+  align-content: stretch;
+}
+
+main[data-expanded] .interactive-demo:has(> [data-case="react-bits-pro/pin-screen"]) {
+  container-type: size;
+  display: grid;
+  place-items: center;
+}
+
+main[data-expanded] .embedded-case-frame[data-case="react-bits-pro/pin-screen"] {
+  width: min(100%, max(15rem, calc((100cqh - 7.5rem) * 760 / 390)));
+  min-height: 0;
+  max-height: 100cqh;
 }

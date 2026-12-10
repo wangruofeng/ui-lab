@@ -1,3 +1,6 @@
+import { collection as sourceMgStyles15Collection } from "../cases/mg-styles-15/cases.js";
+import { collection as sourceHyperframesCollection } from "../cases/hyperframes/cases.js";
+import { collection as sourceHuashuMotionCollection } from "../cases/huashu-motion/cases.js";
 import { collection as glassCollection } from "../cases/liquid-glass/cases.js";
 import { tagCollection } from "./case-tags.js";
 import { collection as mapcnCollection } from "../cases/mapcn/cases.js";
@@ -211,6 +214,9 @@ export const originalCollections = [
   sixtyFpsCollection,
   kubaiCollection,
   manimCollection,
+  sourceMgStyles15Collection,
+  sourceHyperframesCollection,
+  sourceHuashuMotionCollection,
   phosphorCollection,
   remotionCollection,
   threeCollection,

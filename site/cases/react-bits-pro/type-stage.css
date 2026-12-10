@@ -1,6 +1,4 @@
 .pro-stage { min-height: clamp(260px, 55vw, 450px); padding: clamp(18px,5vw,48px); display: grid; place-items: center; background: white; color: #141414; }
-details { margin-top: 1rem; }
-summary { cursor: pointer; }
 form { display: grid; gap: .8rem 1.5rem; grid-template-columns: repeat(auto-fit,minmax(min(235px,100%),1fr)); padding: 1rem 0; }
 label { display: flex; align-items: center; gap: .5rem; font-size: .9rem; }
 label > span:first-child { margin-right: auto; }
@@ -19,3 +17,8 @@ mark { color: inherit; background: linear-gradient(var(--ink),var(--ink)) var(--
 .back { position: absolute; inset: 0; opacity: 0; }
 .cipher .cell { color: transparent; }
 .cipher .cell::after { content: attr(data-display); position: absolute; inset: 0; color: #0a0a0a; opacity: var(--opacity,1); overflow: hidden; }
+
+.cipher-stage {
+  min-height: clamp(144px, 20vw, 208px);
+  padding: clamp(16px, 3vw, 32px);
+}

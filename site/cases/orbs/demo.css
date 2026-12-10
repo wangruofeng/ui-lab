@@ -1,3 +1,5 @@
+@import url("../libraries-dev/code-copy.css");
+
 body { margin: 0; background: transparent; }
 .orb-demo { width: min(100%, 46rem); margin-inline: auto; padding: .75rem; }
 .orb-toolbar { display: flex; justify-content: flex-end; margin-bottom: .5rem; }
@@ -37,7 +39,4 @@ body { margin: 0; background: transparent; }
 .orb-options span { display: block; border: 1px solid #d7d7dc; border-radius: .5rem; padding: .3rem .55rem; font-size: .85rem; }
 .orb-options input:checked + span { border-color: #3c3c48; background: #e9e9ee; font-weight: 600; }
 .orb-options input:focus-visible + span { outline: 2px solid #505080; outline-offset: 2px; }
-.orb-code { margin-top: 1rem; }
-.orb-code pre { overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; padding: .75rem; border-radius: .5rem; background: #f2f2f4; font-size: .85rem; }
-.orb-code [role="status"], .orb-gravity-note { font-size: .85rem; }
-.orb-code [role="status"] { margin-inline-start: .5rem; }
+.orb-gravity-note { font-size: .85rem; }

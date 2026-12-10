@@ -1,3 +1,4 @@
+import { renderSelectControl } from "../../app/select-control.js";
 // Classroom reconstruction of Utopia's fluid type scale, using linear interpolation
 // between modular scales. All implementation and specimen copy are original.
 const en = new URLSearchParams(location.search).get("lang") === "en";
@@ -12,7 +13,7 @@ function endpoint(id, title, width, size, ratio) {
   return `<fieldset><legend>${title}</legend><div class="fields">
     <label>${t("宽度 (px)", "Width (px)")}<input id="${id}Width" type="number" min="1" max="10000" value="${width}" required></label>
     <label>${t("字号 (px)", "Size (px)")}<input id="${id}Size" type="number" min="1" max="100" step="any" value="${size}" required></label>
-    <label>${t("比例", "Scale")}<span class="select-control"><select id="${id}Ratio">${options}</select></span></label>
+    <label>${t("比例", "Scale")}${renderSelectControl(`<select id="${id}Ratio">${options}</select>`)}</label>
   </div></fieldset>`;
 }
 

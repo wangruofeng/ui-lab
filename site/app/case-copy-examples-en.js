@@ -1,3 +1,6 @@
+import { copyEn as sourceMgStyles15Copy } from "../cases/mg-styles-15/cases.js";
+import { copyEn as sourceHyperframesCopy } from "../cases/hyperframes/cases.js";
+import { copyEn as sourceHuashuMotionCopy } from "../cases/huashu-motion/cases.js";
 import { copyEn as glassCopyEn } from "../cases/liquid-glass/cases.js";
 import { copyEn as mapcnCopyEn } from "../cases/mapcn/cases.js";
 import { copyEn as microkitCopyEn } from "../cases/microkit/cases.js";
@@ -40,6 +43,9 @@ export const caseCopyExamplesEn = {
   "60fps": sixtyFpsCopyEn,
   "kubai-icons": kubaiCopyEn,
   manim: manimCopyEn,
+  "mg-styles-15": sourceMgStyles15Copy,
+  "hyperframes": sourceHyperframesCopy,
+  "huashu-motion": sourceHuashuMotionCopy,
   "phosphor-icons": phosphorCopyEn,
   "remotion": remotionCopyEn,
   "three-js": threeCopyEn,

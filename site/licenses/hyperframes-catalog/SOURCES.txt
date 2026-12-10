@@ -1,0 +1,1278 @@
+HyperFrames catalog · 2384578241a0ecf5c520e69ae814b06cf503ea9f
+Source: https://github.com/heygen-com/hyperframes/tree/2384578241a0ecf5c520e69ae814b06cf503ea9f/registry
+Local HTML paths reproduce individual scenes. Video paths credit their published preview.
+
+agent-cursor — HyperFrames contributors (Apache-2.0)
+registry/components/agent-cursor
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/agent-cursor.mp4
+ai-answer-rank — Tugra Avci (Apache-2.0)
+registry/blocks/ai-answer-rank
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/ai-answer-rank.mp4
+ai-chat-reveal — Miao Yang (Apache-2.0)
+registry/blocks/ai-chat-reveal
+https://static.heygen.ai/hyperframes/templates/promoted/254fe4bd8a3f00c1e70ac5e38a1bce25060f7590/ai-chat-reveal/preview.mp4
+animated-bar-chart — HyperFrames contributors (Apache-2.0)
+registry/components/animated-bar-chart
+app-showcase — HyperFrames contributors (Apache-2.0)
+registry/blocks/app-showcase
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/app-showcase.mp4
+apple-money-count — Stronkter (Apache-2.0)
+registry/blocks/apple-money-count
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/apple-money-count.mp4
+ascii-render-pass — HyperFrames contributors (Apache-2.0)
+registry/components/ascii-render-pass
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/ascii-render-pass.mp4
+ascii-trail-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/ascii-trail-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/ascii-trail-reveal.mp4
+aurora — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/aurora
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/aurora.mp4
+aurora-drift — HyperFrames contributors (Apache-2.0)
+registry/components/aurora-drift
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/aurora-drift.mp4
+avatar-cloud — HyperFrames contributors (Apache-2.0)
+registry/components/avatar-cloud
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/avatar-cloud.mp4
+avatar-match-cut — Motionboard (MIT)
+registry/blocks/avatar-match-cut
+badge-pop — HyperFrames contributors (Apache-2.0)
+registry/components/badge-pop
+bar-chart-race — HyperFrames contributors (Apache-2.0)
+registry/blocks/bar-chart-race
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/bar-chart-race.mp4
+beat-accent — HyperFrames contributors (Apache-2.0)
+registry/components/beat-accent
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/beat-accent.mp4
+beat-freeze-cut — HyperFrames contributors (Apache-2.0)
+registry/blocks/beat-freeze-cut
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/beat-freeze-cut.mp4
+beat-pulse-background — HyperFrames contributors (Apache-2.0)
+registry/components/beat-pulse-background
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/beat-pulse-background.mp4
+beat-timeline — HyperFrames contributors (Apache-2.0)
+registry/components/beat-timeline
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/beat-timeline.mp4
+before-after-wipe — HyperFrames contributors (Apache-2.0)
+registry/components/before-after-wipe
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/before-after-wipe.mp4
+blob — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/blob
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/blob.mp4
+blue-sweater-intro-video — Joe Sai (Apache-2.0)
+registry/blocks/blue-sweater-intro-video
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/blue-sweater-intro-video.mp4
+blur-in — HyperFrames contributors (Apache-2.0)
+registry/components/blur-in
+blur-out-up — HyperFrames contributors (Apache-2.0)
+registry/components/blur-out-up
+browser-device-stage — HyperFrames contributors (Apache-2.0)
+registry/components/browser-device-stage
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/browser-device-stage.mp4
+camcorder-hud — HyperFrames contributors (Apache-2.0)
+registry/blocks/camcorder-hud
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/camcorder-hud.mp4
+camera-dolly-zoom — HyperFrames contributors (Apache-2.0)
+registry/blocks/camera-dolly-zoom
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/camera-dolly-zoom.mp4
+camera-rig-depth-stack — HyperFrames contributors (Apache-2.0)
+registry/components/camera-rig-depth-stack
+camera-scan-gate — HyperFrames contributors (Apache-2.0)
+registry/components/camera-scan-gate
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/camera-scan-gate.mp4
+canopy-part-title — HyperFrames contributors (Apache-2.0)
+registry/blocks/canopy-part-title
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/canopy-part-title.mp4
+caption-camera-follow — HyperFrames contributors (Apache-2.0)
+registry/components/caption-camera-follow
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caption-camera-follow.mp4
+caption-clip-wipe — HyperFrames contributors (Apache-2.0)
+registry/components/caption-clip-wipe
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-clip-wipe/preview-v2.mp4
+caption-editorial-emphasis — HyperFrames contributors (Apache-2.0)
+registry/components/caption-editorial-emphasis
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-editorial-emphasis/preview.mp4?v=1779051416
+caption-emoji-pop — HyperFrames contributors (Apache-2.0)
+registry/components/caption-emoji-pop
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-emoji-pop/preview.mp4?v=1779051416
+caption-glitch-rgb — HyperFrames contributors (Apache-2.0)
+registry/components/caption-glitch-rgb
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-glitch-rgb/preview-v2.mp4
+caption-gradient-fill — HyperFrames contributors (Apache-2.0)
+registry/components/caption-gradient-fill
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-gradient-fill/preview-v2.mp4
+caption-highlight — HyperFrames contributors (Apache-2.0)
+registry/components/caption-highlight
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-highlight/preview-v2.mp4
+caption-kinetic-slam — HyperFrames contributors (Apache-2.0)
+registry/components/caption-kinetic-slam
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-kinetic-slam/preview.mp4?v=1779051416
+caption-matrix-decode — HyperFrames contributors (Apache-2.0)
+registry/components/caption-matrix-decode
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-matrix-decode/preview-v2.mp4
+caption-neon-accent — HyperFrames contributors (Apache-2.0)
+registry/components/caption-neon-accent
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-neon-accent/preview.mp4?v=1779051416
+caption-neon-glow — HyperFrames contributors (Apache-2.0)
+registry/components/caption-neon-glow
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-neon-glow/preview.mp4?v=1779051416
+caption-parallax-layers — HyperFrames contributors (Apache-2.0)
+registry/components/caption-parallax-layers
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-parallax-layers/preview.mp4?v=1779051692
+caption-particle-burst — HyperFrames contributors (Apache-2.0)
+registry/components/caption-particle-burst
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-particle-burst/preview.mp4?v=1779051416
+caption-pill-karaoke — HyperFrames contributors (Apache-2.0)
+registry/components/caption-pill-karaoke
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-pill-karaoke/preview.mp4?v=1779051416
+caption-texture — HyperFrames contributors (Apache-2.0)
+registry/components/caption-texture
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-texture-lava/preview.mp4?v=1779051416
+caption-weight-shift — HyperFrames contributors (Apache-2.0)
+registry/components/caption-weight-shift
+https://static.heygen.ai/hyperframes-oss/registry/components/caption-weight-shift/preview-v2.mp4
+card-resize — HyperFrames contributors (Apache-2.0)
+registry/components/card-resize
+caret-swap — Remocn (MIT AND OFL-1.1)
+registry/components/caret-swap
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/caret-swap.mp4
+carousel-circle-1 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-circle-1
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-circle-1.mp4
+carousel-circle-2 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-circle-2
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-circle-2.mp4
+carousel-circle-3 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-circle-3
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-circle-3.mp4
+carousel-circle-4 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-circle-4
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-circle-4.mp4
+carousel-circle-5 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-circle-5
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-circle-5.mp4
+carousel-orbit-1 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-orbit-1
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-orbit-1.mp4
+carousel-orbit-2 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-orbit-2
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-orbit-2.mp4
+carousel-orbit-3 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-orbit-3
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-orbit-3.mp4
+carousel-orbit-4 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-orbit-4
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-orbit-4.mp4
+carousel-orbit-5 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-orbit-5
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-orbit-5.mp4
+carousel-path-1 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-path-1
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-path-1.mp4
+carousel-path-2 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-path-2
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-path-2.mp4
+carousel-path-3 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-path-3
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-path-3.mp4
+carousel-path-4 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-path-4
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-path-4.mp4
+carousel-path-5 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-path-5
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-path-5.mp4
+carousel-text-circle-1 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-text-circle-1
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-text-circle-1.mp4
+carousel-text-circle-2 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-text-circle-2
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-text-circle-2.mp4
+carousel-text-circle-3 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-text-circle-3
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-text-circle-3.mp4
+carousel-text-circle-4 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-text-circle-4
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-text-circle-4.mp4
+carousel-text-circle-5 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-text-circle-5
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-text-circle-5.mp4
+carousel-vision-1 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-vision-1
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-vision-1.mp4
+carousel-vision-2 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-vision-2
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-vision-2.mp4
+carousel-vision-3 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-vision-3
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-vision-3.mp4
+carousel-vision-4 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-vision-4
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-vision-4.mp4
+carousel-vision-5 — Jake Moran (Apache-2.0)
+registry/blocks/carousel-vision-5
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/carousel-vision-5.mp4
+char-slam-explode — HyperFrames contributors (Apache-2.0)
+registry/components/char-slam-explode
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/char-slam-explode.mp4
+chart-story — HyperFrames contributors (Apache-2.0)
+registry/components/chart-story
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/chart-story.mp4
+chat-message — Miao Yang (Apache-2.0)
+registry/components/chat-message
+chatgpt-exchange — Jake Moran (Apache-2.0)
+registry/blocks/chatgpt-exchange
+https://static.heygen.ai/hyperframes/templates/promoted/254fe4bd8a3f00c1e70ac5e38a1bce25060f7590/chatgpt-exchange/preview.mp4
+chromatic-aberration-wipe — HyperFrames contributors (Apache-2.0)
+registry/components/chromatic-aberration-wipe
+chromatic-radial-split — HyperFrames contributors (Apache-2.0)
+registry/blocks/chromatic-radial-split
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/chromatic-radial-split.mp4
+chrome-orb — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/chrome-orb
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/chrome-orb.mp4
+cinemagraph — HyperFrames contributors (Apache-2.0)
+registry/blocks/cinemagraph
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/cinemagraph.mp4
+cinematic-zoom — HyperFrames contributors (Apache-2.0)
+registry/blocks/cinematic-zoom
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/cinematic-zoom.mp4
+claude-exchange — Jake Moran (Apache-2.0)
+registry/blocks/claude-exchange
+https://static.heygen.ai/hyperframes/templates/promoted/254fe4bd8a3f00c1e70ac5e38a1bce25060f7590/claude-exchange/preview.mp4
+code-3d-extrude — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-3d-extrude
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-3d-extrude.mp4
+code-diff — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-diff
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-diff.mp4
+code-highlight — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-highlight
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-highlight.mp4
+code-morph — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-morph
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-morph.mp4
+code-particle-assemble — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-particle-assemble
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-particle-assemble.mp4
+code-scroll — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-scroll
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-scroll.mp4
+code-shader-dissolve — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-shader-dissolve
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-shader-dissolve.mp4
+code-slice-hero — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-slice-hero
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-slice-hero.mp4
+code-snippet-apple-terminal-pro — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-snippet-apple-terminal-pro
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-snippet-apple-terminal-pro.mp4
+code-snippet-dark-2026 — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-snippet-dark-2026
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-snippet-dark-2026.mp4
+code-snippet-dark-modern — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-snippet-dark-modern
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-snippet-dark-modern.mp4
+code-terminal-run — HyperFrames contributors (Apache-2.0)
+registry/components/code-terminal-run
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/code-terminal-run.mp4
+code-typing — HyperFrames contributors (Apache-2.0)
+registry/blocks/code-typing
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/code-typing.mp4
+color-wheel — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/color-wheel
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/color-wheel.mp4
+colorama-wipe — HyperFrames contributors (Apache-2.0)
+registry/components/colorama-wipe
+comparison-split — HyperFrames contributors (Apache-2.0)
+registry/components/comparison-split
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/comparison-split.mp4
+conic-progress-ring — HyperFrames contributors (Apache-2.0)
+registry/components/conic-progress-ring
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/conic-progress-ring.mp4
+constellation-hub — HyperFrames contributors (Apache-2.0)
+registry/components/constellation-hub
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/constellation-hub.mp4
+converge-to-mark — Motionboard (MIT)
+registry/blocks/converge-to-mark
+cosmic-orb — HyperFrames contributors (Apache-2.0)
+registry/blocks/cosmic-orb
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/cosmic-orb.mp4
+count-up — HyperFrames contributors (Apache-2.0)
+registry/components/count-up
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/count-up.mp4
+cross-warp-morph — HyperFrames contributors (Apache-2.0)
+registry/blocks/cross-warp-morph
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/cross-warp-morph.mp4
+cta-close — HyperFrames contributors (Apache-2.0)
+registry/components/cta-close
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cta-close.mp4
+cta-lockup — HyperFrames contributors (Apache-2.0)
+registry/components/cta-lockup
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cta-lockup.mp4
+cuboid-carousel — HyperFrames contributors (Apache-2.0)
+registry/blocks/cuboid-carousel
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/cuboid-carousel.mp4
+cursor-annotate — HyperFrames contributors (Apache-2.0)
+registry/components/cursor-annotate
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cursor-annotate.mp4
+cursor-context-menu — HyperFrames contributors (Apache-2.0)
+registry/components/cursor-context-menu
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cursor-context-menu.mp4
+cursor-drag-drop — HyperFrames contributors (Apache-2.0)
+registry/components/cursor-drag-drop
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cursor-drag-drop.mp4
+cursor-glyph-trail — HyperFrames contributors (Apache-2.0)
+registry/components/cursor-glyph-trail
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cursor-glyph-trail.mp4
+cursor-marquee-select — HyperFrames contributors (Apache-2.0)
+registry/components/cursor-marquee-select
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cursor-marquee-select.mp4
+cursor-text-select — HyperFrames contributors (Apache-2.0)
+registry/components/cursor-text-select
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cursor-text-select.mp4
+cursor-zoom-follow — HyperFrames contributors (Apache-2.0)
+registry/components/cursor-zoom-follow
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cursor-zoom-follow.mp4
+curtain-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/curtain-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/curtain-reveal.mp4
+cut-the-curve — HyperFrames contributors (Apache-2.0)
+registry/components/cut-the-curve
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/cut-the-curve.mp4
+dart-cursor — HyperFrames contributors (Apache-2.0)
+registry/components/dart-cursor
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/dart-cursor.mp4
+data-chart — HyperFrames contributors (Apache-2.0)
+registry/blocks/data-chart
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/data-chart.mp4
+decision-tree — HyperFrames contributors (Apache-2.0)
+registry/examples/decision-tree
+https://static.heygen.ai/hyperframes-oss/docs/images/templates/decision-tree.mp4
+decline-chart — HyperFrames contributors (Apache-2.0)
+registry/components/decline-chart
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/decline-chart.mp4
+device-frame-stage — HyperFrames contributors (Apache-2.0)
+registry/components/device-frame-stage
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/device-frame-stage.mp4
+directional-wipe — HyperFrames contributors (Apache-2.0)
+registry/components/directional-wipe
+domain-warp-dissolve — HyperFrames contributors (Apache-2.0)
+registry/blocks/domain-warp-dissolve
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/domain-warp-dissolve.mp4
+drift-hold — HyperFrames contributors (Apache-2.0)
+registry/components/drift-hold
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/drift-hold.mp4
+dynamic-grid — HyperFrames contributors (Apache-2.0)
+registry/components/dynamic-grid
+echo-smear — HyperFrames contributors (Apache-2.0)
+registry/components/echo-smear
+echo-trail — HyperFrames contributors (Apache-2.0)
+registry/components/echo-trail
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/echo-trail.mp4
+editorial-flash-overlay — HyperFrames contributors (Apache-2.0)
+registry/blocks/editorial-flash-overlay
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/editorial-flash-overlay.mp4
+exploded-stack — HyperFrames contributors (Apache-2.0)
+registry/blocks/exploded-stack
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/exploded-stack.mp4
+extended-keyframe — HyperFrames contributors (Apache-2.0)
+registry/components/extended-keyframe
+extruded-logo — HyperFrames contributors (Apache-2.0)
+registry/blocks/extruded-logo
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/extruded-logo.mp4
+facet-morph — HyperFrames contributors (Apache-2.0)
+registry/components/facet-morph
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/facet-morph.mp4
+fade-through — HyperFrames contributors (Apache-2.0)
+registry/components/fade-through
+falling-lines — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/falling-lines
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/falling-lines.mp4
+filmed-screen — HyperFrames contributors (Apache-2.0)
+registry/components/filmed-screen
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/filmed-screen.mp4
+flash-through-white — HyperFrames contributors (Apache-2.0)
+registry/blocks/flash-through-white
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/flash-through-white.mp4
+flowchart — HyperFrames contributors (Apache-2.0)
+registry/blocks/flowchart
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/flowchart.mp4
+flowchart-vertical — HyperFrames contributors (Apache-2.0)
+registry/blocks/flowchart-vertical
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/flowchart-vertical.mp4
+flowing-gradient — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/flowing-gradient
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/flowing-gradient.mp4
+focus-blur-resolve — HyperFrames contributors (Apache-2.0)
+registry/components/focus-blur-resolve
+focus-rack — HyperFrames contributors (Apache-2.0)
+registry/components/focus-rack
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/focus-rack.mp4
+focus-swap — HyperFrames contributors (Apache-2.0)
+registry/components/focus-swap
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/focus-swap.mp4
+fractal-noise — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/fractal-noise
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/fractal-noise.mp4
+freeze-frame-dressing — HyperFrames contributors (Apache-2.0)
+registry/blocks/freeze-frame-dressing
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/freeze-frame-dressing.mp4
+frost — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/frost
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/frost.mp4
+frost-sequence-camera-orbit — HyperFrames contributors (Apache-2.0)
+registry/blocks/frost-sequence-camera-orbit
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/frost-sequence-camera-orbit.mp4
+gabor-noise — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/gabor-noise
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/gabor-noise.mp4
+gallery-tunnel — HyperFrames contributors (Apache-2.0)
+registry/blocks/gallery-tunnel
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/gallery-tunnel.mp4
+gesture-tap — HyperFrames contributors (Apache-2.0)
+registry/components/gesture-tap
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/gesture-tap.mp4
+glass-hero — HyperFrames contributors (Apache-2.0)
+registry/blocks/glass-hero
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/glass-hero.mp4
+glass-shard-title — HyperFrames contributors (Apache-2.0)
+registry/blocks/glass-shard-title
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/glass-shard-title.mp4
+glitch — HyperFrames contributors (Apache-2.0)
+registry/blocks/glitch
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/glitch.mp4
+gloss-sweep — HyperFrames contributors (Apache-2.0)
+registry/components/gloss-sweep
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/gloss-sweep.mp4
+godrays — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/godrays
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/godrays.mp4
+goo — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/goo
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/goo.mp4
+gooey-split — HyperFrames contributors (Apache-2.0)
+registry/blocks/gooey-split
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/gooey-split.mp4
+grade-split-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/grade-split-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/grade-split-reveal.mp4
+grain-field — HyperFrames contributors (Apache-2.0)
+registry/components/grain-field
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/grain-field.mp4
+grain-overlay — HyperFrames contributors (Apache-2.0)
+registry/components/grain-overlay
+gravitational-lens — HyperFrames contributors (Apache-2.0)
+registry/blocks/gravitational-lens
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/gravitational-lens.mp4
+grid-card-assemble — HyperFrames contributors (Apache-2.0)
+registry/components/grid-card-assemble
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/grid-card-assemble.mp4
+halftone-dissolve — HyperFrames contributors (Apache-2.0)
+registry/components/halftone-dissolve
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/halftone-dissolve.mp4
+halftone-field — HyperFrames contributors (Apache-2.0)
+registry/blocks/halftone-field
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/halftone-field.mp4
+headline-slam — HyperFrames contributors (Apache-2.0)
+registry/components/headline-slam
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/headline-slam.mp4
+heatmap — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/heatmap
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/heatmap.mp4
+heygen-avatar-promo-card — HeyGen (Apache-2.0)
+registry/blocks/heygen-avatar-promo-card
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/heygen-avatar-promo-card.mp4
+hologram — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/hologram
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/hologram.mp4
+holographic — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/holographic
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/holographic.mp4
+hw-arrow — HyperFrames contributors (Apache-2.0)
+registry/components/hw-arrow
+hw-boil — HyperFrames contributors (Apache-2.0)
+registry/components/hw-boil
+hw-box-label — HyperFrames contributors (Apache-2.0)
+registry/components/hw-box-label
+hw-callout-circle — HyperFrames contributors (Apache-2.0)
+registry/components/hw-callout-circle
+hw-frame — HyperFrames contributors (Apache-2.0)
+registry/blocks/hw-frame
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/hw-frame.mp4
+hw-path-text — HyperFrames contributors (Apache-2.0)
+registry/blocks/hw-path-text
+hw-pipeline — HyperFrames contributors (Apache-2.0)
+registry/blocks/hw-pipeline
+hw-scribble-transition — HyperFrames contributors (Apache-2.0)
+registry/blocks/hw-scribble-transition
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/hw-scribble-transition.mp4
+hw-text-cloud — HyperFrames contributors (Apache-2.0)
+registry/blocks/hw-text-cloud
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/hw-text-cloud.mp4
+hw-title — HyperFrames contributors (Apache-2.0)
+registry/blocks/hw-title
+hw-underline — HyperFrames contributors (Apache-2.0)
+registry/components/hw-underline
+hw-write-title — HyperFrames contributors (Apache-2.0)
+registry/blocks/hw-write-title
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/hw-write-title.mp4
+icon-morph-beat — HyperFrames contributors (Apache-2.0)
+registry/components/icon-morph-beat
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/icon-morph-beat.mp4
+icon-swap — HyperFrames contributors (Apache-2.0)
+registry/components/icon-swap
+ink-bleed-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/ink-bleed-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/ink-bleed-reveal.mp4
+inline-highlight — HyperFrames contributors (Apache-2.0)
+registry/components/inline-highlight
+input-feedback — HyperFrames contributors (Apache-2.0)
+registry/components/input-feedback
+instagram-follow — HyperFrames contributors (Apache-2.0)
+registry/blocks/instagram-follow
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/instagram-follow.mp4
+ios26-liquid-glass — HyperFrames contributors (Apache-2.0)
+registry/blocks/ios26-liquid-glass
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/ios26-liquid-glass.mp4
+iris-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/iris-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/iris-reveal.mp4
+keyframe-scrub-stack — HyperFrames contributors (Apache-2.0)
+registry/components/keyframe-scrub-stack
+kinetic-center-build — Remocn (MIT)
+registry/components/kinetic-center-build
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/kinetic-center-build.mp4
+kinetic-type — HyperFrames contributors (Apache-2.0)
+registry/examples/kinetic-type
+https://static.heygen.ai/hyperframes-oss/docs/images/templates/kinetic-type.mp4
+kinetic-type-swap — HyperFrames contributors (Apache-2.0)
+registry/components/kinetic-type-swap
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/kinetic-type-swap.mp4
+lens-flare — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/lens-flare
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lens-flare.mp4
+light-edge — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/light-edge
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/light-edge.mp4
+light-leak — HyperFrames contributors (Apache-2.0)
+registry/blocks/light-leak
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/light-leak.mp4
+light-sweep-pass — HyperFrames contributors (Apache-2.0)
+registry/components/light-sweep-pass
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/light-sweep-pass.mp4
+line-by-line-slide — HyperFrames contributors (Apache-2.0)
+registry/components/line-by-line-slide
+line-swap — HyperFrames contributors (Apache-2.0)
+registry/components/line-swap
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/line-swap.mp4
+liquid-glass-notification — HyperFrames contributors (Apache-2.0)
+registry/blocks/liquid-glass-notification
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/liquid-glass-notification.mp4
+liquid-glass-widgets — HyperFrames contributors (Apache-2.0)
+registry/blocks/liquid-glass-widgets
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/liquid-glass-widgets.mp4
+liquid-metal — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/liquid-metal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/liquid-metal.mp4
+locked-nucleus-orbit — HyperFrames contributors (Apache-2.0)
+registry/components/locked-nucleus-orbit
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/locked-nucleus-orbit.mp4
+logo-brand-close — HyperFrames contributors (Apache-2.0)
+registry/components/logo-brand-close
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/logo-brand-close.mp4
+logo-outro — HyperFrames contributors (Apache-2.0)
+registry/blocks/logo-outro
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/logo-outro.mp4
+logo-sting — HyperFrames contributors (Apache-2.0)
+registry/components/logo-sting
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/logo-sting.mp4
+logo-wall — HyperFrames contributors (Apache-2.0)
+registry/components/logo-wall
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/logo-wall.mp4
+lottie-character-walk — HyperFrames contributors (Apache-2.0)
+registry/blocks/lottie-character-walk
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lottie-character-walk.mp4
+lower-third-bild — HyperFrames contributors (Apache-2.0)
+registry/blocks/lower-third-bild
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lower-third-bild.mp4
+lt-accent-underline — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-accent-underline
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-accent-underline.mp4
+lt-bold-block — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-bold-block
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-bold-block.mp4
+lt-clean-bar — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-clean-bar
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-clean-bar.mp4
+lt-color-block — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-color-block
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-color-block.mp4
+lt-dark-card — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-dark-card
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-dark-card.mp4
+lt-kicker-name — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-kicker-name
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-kicker-name.mp4
+lt-mask-reveal — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-mask-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-mask-reveal.mp4
+lt-neon-border — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-neon-border
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-neon-border.mp4
+lt-side-rule — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-side-rule
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-side-rule.mp4
+lt-soft-pill — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-soft-pill
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-soft-pill.mp4
+lt-stack-bars — HyperFrames contributors (Apache-2.0)
+registry/blocks/lt-stack-bars
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/lt-stack-bars.mp4
+macos-notification — HyperFrames contributors (Apache-2.0)
+registry/blocks/macos-notification
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/macos-notification.mp4
+macos-tahoe-liquid-glass — HyperFrames contributors (Apache-2.0)
+registry/blocks/macos-tahoe-liquid-glass
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/macos-tahoe-liquid-glass.mp4
+magnetic-cursor — HyperFrames contributors (Apache-2.0)
+registry/components/magnetic-cursor
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/magnetic-cursor.mp4
+marble — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/marble
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/marble.mp4
+mark-to-wordmark — Motionboard (MIT)
+registry/blocks/mark-to-wordmark
+marker-checklist-card — Miao Yang (Apache-2.0)
+registry/components/marker-checklist-card
+marker-highlight — HyperFrames contributors (Apache-2.0)
+registry/components/marker-highlight
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/marker-highlight.mp4
+match-cut — HyperFrames contributors (Apache-2.0)
+registry/components/match-cut
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/match-cut.mp4
+matrix-decode — HyperFrames contributors (Apache-2.0)
+registry/components/matrix-decode
+menu-morph — HyperFrames contributors (Apache-2.0)
+registry/components/menu-morph
+mesh-gradient — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/mesh-gradient
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mesh-gradient.mp4
+mesh-gradient-bg — HyperFrames contributors (Apache-2.0)
+registry/components/mesh-gradient-bg
+message-thread-reveal — Miao Yang (Apache-2.0)
+registry/blocks/message-thread-reveal
+https://static.heygen.ai/hyperframes/templates/promoted/254fe4bd8a3f00c1e70ac5e38a1bce25060f7590/message-thread-reveal/preview.mp4
+micro-transitions — HyperFrames contributors (Apache-2.0)
+registry/components/micro-transitions
+mk-background — HyperFrames contributors (Apache-2.0)
+registry/blocks/mk-background
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-background.mp4
+mk-callout-highlight — HyperFrames contributors (Apache-2.0)
+registry/blocks/mk-callout-highlight
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-callout-highlight.mp4
+mk-clone-wall-transition — HyperFrames contributors (Apache-2.0)
+registry/blocks/mk-clone-wall-transition
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-clone-wall-transition.mp4
+mk-emphasis-type — HyperFrames contributors (Apache-2.0)
+registry/components/mk-emphasis-type
+mk-line-graph — HyperFrames contributors (Apache-2.0)
+registry/blocks/mk-line-graph
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-line-graph.mp4
+mk-placeholder-grid — HyperFrames contributors (Apache-2.0)
+registry/blocks/mk-placeholder-grid
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-placeholder-grid.mp4
+mk-progress-stat — HyperFrames contributors (Apache-2.0)
+registry/blocks/mk-progress-stat
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-progress-stat.mp4
+mk-specs-list — HyperFrames contributors (Apache-2.0)
+registry/blocks/mk-specs-list
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/mk-specs-list.mp4
+mk-usage-arc — HyperFrames contributors (Apache-2.0)
+registry/components/mk-usage-arc
+modal-morph — HyperFrames contributors (Apache-2.0)
+registry/components/modal-morph
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/modal-morph.mp4
+morph-swap — HyperFrames contributors (Apache-2.0)
+registry/components/morph-swap
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/morph-swap.mp4
+morph-text — HyperFrames contributors (Apache-2.0)
+registry/components/morph-text
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/morph-text.mp4
+multi-device-splay — HyperFrames contributors (Apache-2.0)
+registry/components/multi-device-splay
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/multi-device-splay.mp4
+multiplayer-cursors — HyperFrames contributors (Apache-2.0)
+registry/components/multiplayer-cursors
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/multiplayer-cursors.mp4
+native-notification-pop — HyperFrames contributors (Apache-2.0)
+registry/components/native-notification-pop
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/native-notification-pop.mp4
+nebula — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/nebula
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/nebula.mp4
+news-ticker — HyperFrames contributors (Apache-2.0)
+registry/blocks/news-ticker
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/news-ticker.mp4
+north-korea-locked-down — Stronkter (Apache-2.0)
+registry/blocks/north-korea-locked-down
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/north-korea-locked-down.mp4
+notes-reveal — Miao Yang (Apache-2.0)
+registry/blocks/notes-reveal
+https://static.heygen.ai/hyperframes/templates/promoted/254fe4bd8a3f00c1e70ac5e38a1bce25060f7590/notes-reveal/preview.mp4
+notes-typing — Miao Yang (Apache-2.0)
+registry/components/notes-typing
+notification-cascade — Miao Yang (Apache-2.0)
+registry/blocks/notification-cascade
+https://static.heygen.ai/hyperframes/templates/promoted/254fe4bd8a3f00c1e70ac5e38a1bce25060f7590/notification-cascade/preview.mp4
+notification-pileup — HyperFrames contributors (Apache-2.0)
+registry/components/notification-pileup
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/notification-pileup.mp4
+notification-stack — HyperFrames contributors (Apache-2.0)
+registry/components/notification-stack
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/notification-stack.mp4
+number-pop-in — HyperFrames contributors (Apache-2.0)
+registry/components/number-pop-in
+nyc-paris-flight — Stronkter (Apache-2.0)
+registry/blocks/nyc-paris-flight
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/nyc-paris-flight.mp4
+nyt-graph — HyperFrames contributors (Apache-2.0)
+registry/examples/nyt-graph
+https://static.heygen.ai/hyperframes-oss/docs/images/templates/nyt-graph.mp4
+obsidian — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/obsidian
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/obsidian.mp4
+offset-path-traveler — HyperFrames contributors (Apache-2.0)
+registry/components/offset-path-traveler
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/offset-path-traveler.mp4
+onboarding-stepper-flow — HyperFrames contributors (Apache-2.0)
+registry/components/onboarding-stepper-flow
+orbit-card — HyperFrames contributors (Apache-2.0)
+registry/blocks/orbit-card
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/orbit-card.mp4
+ordered-dither-pass — HyperFrames contributors (Apache-2.0)
+registry/components/ordered-dither-pass
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/ordered-dither-pass.mp4
+organic-light-leak-overlay — HyperFrames contributors (Apache-2.0)
+registry/blocks/organic-light-leak-overlay
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/organic-light-leak-overlay.mp4
+oscilloscope-trace — HyperFrames contributors (Apache-2.0)
+registry/blocks/oscilloscope-trace
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/oscilloscope-trace.mp4
+outline-draw — HyperFrames contributors (Apache-2.0)
+registry/components/outline-draw
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/outline-draw.mp4
+oversized-cursor — HyperFrames contributors (Apache-2.0)
+registry/components/oversized-cursor
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/oversized-cursor.mp4
+overwhelm-surround — HyperFrames contributors (Apache-2.0)
+registry/components/overwhelm-surround
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/overwhelm-surround.mp4
+page-slide — HyperFrames contributors (Apache-2.0)
+registry/components/page-slide
+pan-stations — HyperFrames contributors (Apache-2.0)
+registry/components/pan-stations
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/pan-stations.mp4
+panel-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/panel-reveal
+paper-collage-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/paper-collage-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/paper-collage-reveal.mp4
+parallax-device-dive — HyperFrames contributors (Apache-2.0)
+registry/components/parallax-device-dive
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/parallax-device-dive.mp4
+particle-image-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/particle-image-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/particle-image-reveal.mp4
+particle-text-dissolve — HyperFrames contributors (Apache-2.0)
+registry/components/particle-text-dissolve
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/particle-text-dissolve.mp4
+path-traced-3d — HyperFrames contributors (Apache-2.0)
+registry/examples/path-traced-3d
+pendulum-swing — HyperFrames contributors (Apache-2.0)
+registry/components/pendulum-swing
+per-word-crossfade — HyperFrames contributors (Apache-2.0)
+registry/components/per-word-crossfade
+per-word-rise — HyperFrames contributors (Apache-2.0)
+registry/components/per-word-rise
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/per-word-rise.mp4
+perspective-marquee — HyperFrames contributors (Apache-2.0)
+registry/components/perspective-marquee
+physical-exit — HyperFrames contributors (Apache-2.0)
+registry/components/physical-exit
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/physical-exit.mp4
+plasma — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/plasma
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/plasma.mp4
+plastic — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/plastic
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/plastic.mp4
+play-mode — HyperFrames contributors (Apache-2.0)
+registry/examples/play-mode
+https://static.heygen.ai/hyperframes-oss/docs/images/templates/play-mode.mp4
+press-ripple — HyperFrames contributors (Apache-2.0)
+registry/components/press-ripple
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/press-ripple.mp4
+prism — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/prism
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/prism.mp4
+product-promo — HyperFrames contributors (Apache-2.0)
+registry/examples/product-promo
+https://static.heygen.ai/hyperframes-oss/docs/images/templates/product-promo.mp4
+product-turntable — HyperFrames contributors (Apache-2.0)
+registry/blocks/product-turntable
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/product-turntable.mp4
+pull-back-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/pull-back-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/pull-back-reveal.mp4
+pull-to-refresh — HyperFrames contributors (Apache-2.0)
+registry/components/pull-to-refresh
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/pull-to-refresh.mp4
+push-in — HyperFrames contributors (Apache-2.0)
+registry/components/push-in
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/push-in.mp4
+rack-focus — HyperFrames contributors (Apache-2.0)
+registry/blocks/rack-focus
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/rack-focus.mp4
+radial-surround — HyperFrames contributors (Apache-2.0)
+registry/components/radial-surround
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/radial-surround.mp4
+reddit-post — HyperFrames contributors (Apache-2.0)
+registry/blocks/reddit-post
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/reddit-post.mp4
+rgb-glitch-text — HyperFrames contributors (Apache-2.0)
+registry/components/rgb-glitch-text
+ridged-burn — HyperFrames contributors (Apache-2.0)
+registry/blocks/ridged-burn
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/ridged-burn.mp4
+ripple-waves — HyperFrames contributors (Apache-2.0)
+registry/blocks/ripple-waves
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/ripple-waves.mp4
+ripples — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/ripples
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/ripples.mp4
+rubber-band-bumper — HyperFrames contributors (Apache-2.0)
+registry/components/rubber-band-bumper
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/rubber-band-bumper.mp4
+scan-band — HyperFrames contributors (Apache-2.0)
+registry/components/scan-band
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/scan-band.mp4
+scramble-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/scramble-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/scramble-reveal.mp4
+screen-flow-carousel — HyperFrames contributors (Apache-2.0)
+registry/components/screen-flow-carousel
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/screen-flow-carousel.mp4
+scroll-camera-story — HyperFrames contributors (Apache-2.0)
+registry/components/scroll-camera-story
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/scroll-camera-story.mp4
+scroll-feed — HyperFrames contributors (Apache-2.0)
+registry/components/scroll-feed
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/scroll-feed.mp4
+sdf-iris — HyperFrames contributors (Apache-2.0)
+registry/blocks/sdf-iris
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/sdf-iris.mp4
+segmentation-flood — HyperFrames contributors (Apache-2.0)
+registry/components/segmentation-flood
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/segmentation-flood.mp4
+separator — HyperFrames contributors (Apache-2.0)
+registry/components/separator
+settings-toggle-flow — HyperFrames contributors (Apache-2.0)
+registry/components/settings-toggle-flow
+share-sheet-carousel — Miao Yang (Apache-2.0)
+registry/blocks/share-sheet-carousel
+https://static.heygen.ai/hyperframes/templates/promoted/254fe4bd8a3f00c1e70ac5e38a1bce25060f7590/share-sheet-carousel/preview.mp4
+shared-axis-y — HyperFrames contributors (Apache-2.0)
+registry/components/shared-axis-y
+shared-axis-z — HyperFrames contributors (Apache-2.0)
+registry/components/shared-axis-z
+sheet-spring-up — Miao Yang (Apache-2.0)
+registry/components/sheet-spring-up
+shutter-slam — HyperFrames contributors (Apache-2.0)
+registry/components/shutter-slam
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/shutter-slam.mp4
+signup-flow — HyperFrames contributors (Apache-2.0)
+registry/components/signup-flow
+sine-wave — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/sine-wave
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/sine-wave.mp4
+skeleton-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/skeleton-reveal
+slack-notification-ad — HeyGen (Apache-2.0)
+registry/blocks/slack-notification-ad
+https://static.heygen.ai/hyperframes/templates/promoted/254fe4bd8a3f00c1e70ac5e38a1bce25060f7590/slack-notification-ad/preview.mp4
+slit-scan-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/slit-scan-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/slit-scan-reveal.mp4
+slot-machine-roll — HyperFrames contributors (Apache-2.0)
+registry/components/slot-machine-roll
+snow — HyperFrames contributors (Apache-2.0)
+registry/blocks/snow
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/snow.mp4
+social-proof-card — Miao Yang (Apache-2.0)
+registry/components/social-proof-card
+soft-blob-touch — HyperFrames contributors (Apache-2.0)
+registry/components/soft-blob-touch
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/soft-blob-touch.mp4
+soft-blur-in — HyperFrames contributors (Apache-2.0)
+registry/components/soft-blur-in
+spain-map — HyperFrames contributors (Apache-2.0)
+registry/blocks/spain-map
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/spain-map.mp4
+spiral — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/spiral
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/spiral.mp4
+spiral-galaxy — HyperFrames contributors (Apache-2.0)
+registry/blocks/spiral-galaxy
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/spiral-galaxy.mp4
+split-flap-board — HyperFrames contributors (Apache-2.0)
+registry/blocks/split-flap-board
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/split-flap-board.mp4
+split-tilt-cards — HyperFrames contributors (Apache-2.0)
+registry/components/split-tilt-cards
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/split-tilt-cards.mp4
+spotify-card — HyperFrames contributors (Apache-2.0)
+registry/blocks/spotify-card
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/spotify-card.mp4
+spotlight-card — HyperFrames contributors (Apache-2.0)
+registry/components/spotlight-card
+spring-pop — HyperFrames contributors (Apache-2.0)
+registry/components/spring-pop
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/spring-pop.mp4
+spring-stack-shuffle — HyperFrames contributors (Apache-2.0)
+registry/components/spring-stack-shuffle
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/spring-stack-shuffle.mp4
+stagger-cascade — HyperFrames contributors (Apache-2.0)
+registry/components/stagger-cascade
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/stagger-cascade.mp4
+stagger-lattice — HyperFrames contributors (Apache-2.0)
+registry/components/stagger-lattice
+staggered-fade-up — HyperFrames contributors (Apache-2.0)
+registry/components/staggered-fade-up
+star-rating-fill — HyperFrames contributors (Apache-2.0)
+registry/components/star-rating-fill
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/star-rating-fill.mp4
+starfield — HyperFrames contributors (Apache-2.0)
+registry/blocks/starfield
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/starfield.mp4
+state-chip-rail — HyperFrames contributors (Apache-2.0)
+registry/components/state-chip-rail
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/state-chip-rail.mp4
+sticky-mock-swap — HyperFrames contributors (Apache-2.0)
+registry/components/sticky-mock-swap
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/sticky-mock-swap.mp4
+stitched-text-draw — HyperFrames contributors (Apache-2.0)
+registry/components/stitched-text-draw
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/stitched-text-draw.mp4
+stop-motion-cadence — HyperFrames contributors (Apache-2.0)
+registry/components/stop-motion-cadence
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/stop-motion-cadence.mp4
+store-badge-lockup — HyperFrames contributors (Apache-2.0)
+registry/components/store-badge-lockup
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/store-badge-lockup.mp4
+strands — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/strands
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/strands.mp4
+streaming-text — Miao Yang (Apache-2.0)
+registry/components/streaming-text
+strikethrough-replace — HyperFrames contributors (Apache-2.0)
+registry/components/strikethrough-replace
+stripes — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/stripes
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/stripes.mp4
+success-check — HyperFrames contributors (Apache-2.0)
+registry/components/success-check
+sun-burst — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/sun-burst
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/sun-burst.mp4
+svg-line-draw-loader — HyperFrames contributors (Apache-2.0)
+registry/components/svg-line-draw-loader
+svg-mask-reveal — HyperFrames contributors (Apache-2.0)
+registry/components/svg-mask-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/svg-mask-reveal.mp4
+svg-stroke-trace — HyperFrames contributors (Apache-2.0)
+registry/components/svg-stroke-trace
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/svg-stroke-trace.mp4
+swipe-rail — HyperFrames contributors (Apache-2.0)
+registry/components/swipe-rail
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/swipe-rail.mp4
+swirl — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/swirl
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/swirl.mp4
+swirl-vortex — HyperFrames contributors (Apache-2.0)
+registry/blocks/swirl-vortex
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/swirl-vortex.mp4
+swiss-grid — HyperFrames contributors (Apache-2.0)
+registry/examples/swiss-grid
+https://static.heygen.ai/hyperframes-oss/docs/images/templates/swiss-grid.mp4
+tabs-slide-indicator — HyperFrames contributors (Apache-2.0)
+registry/components/tabs-slide-indicator
+telemetry-hud — HyperFrames contributors (Apache-2.0)
+registry/components/telemetry-hud
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/telemetry-hud.mp4
+terminal-simulator — HyperFrames contributors (Apache-2.0)
+registry/components/terminal-simulator
+testimonial-card — HyperFrames contributors (Apache-2.0)
+registry/components/testimonial-card
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/testimonial-card.mp4
+testimonial-proof-card — HyperFrames contributors (Apache-2.0)
+registry/components/testimonial-proof-card
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/testimonial-proof-card.mp4
+text-match-cut — HyperFrames contributors (Apache-2.0)
+registry/components/text-match-cut
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/text-match-cut.mp4
+text-shimmer — HyperFrames contributors (Apache-2.0)
+registry/components/text-shimmer
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/text-shimmer.mp4
+text-stagger — HyperFrames contributors (Apache-2.0)
+registry/components/text-stagger
+text-state-swap — HyperFrames contributors (Apache-2.0)
+registry/components/text-state-swap
+texture-mask-text — HyperFrames contributors (Apache-2.0)
+registry/components/texture-mask-text
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/texture-mask-text.mp4
+thermal-distortion — HyperFrames contributors (Apache-2.0)
+registry/blocks/thermal-distortion
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/thermal-distortion.mp4
+thin-film — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/thin-film
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/thin-film.mp4
+thread-message-stack — HyperFrames contributors (Apache-2.0)
+registry/blocks/thread-message-stack
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/thread-message-stack.mp4
+three-orbiting-cards — HyperFrames contributors (Apache-2.0)
+registry/components/three-orbiting-cards
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/three-orbiting-cards.mp4
+ticker-takeover — HyperFrames contributors (Apache-2.0)
+registry/components/ticker-takeover
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/ticker-takeover.mp4
+tiktok-follow — HyperFrames contributors (Apache-2.0)
+registry/blocks/tiktok-follow
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/tiktok-follow.mp4
+tilt-card — HyperFrames contributors (Apache-2.0)
+registry/components/tilt-card
+titlecard-calm — HyperFrames contributors (Apache-2.0)
+registry/components/titlecard-calm
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/titlecard-calm.mp4
+titlecard-lockup — HyperFrames contributors (Apache-2.0)
+registry/components/titlecard-lockup
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/titlecard-lockup.mp4
+toggle-flip — HyperFrames contributors (Apache-2.0)
+registry/components/toggle-flip
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/toggle-flip.mp4
+top-down-letters — HyperFrames contributors (Apache-2.0)
+registry/components/top-down-letters
+torn-paper-rip — HyperFrames contributors (Apache-2.0)
+registry/components/torn-paper-rip
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/torn-paper-rip.mp4
+touch-indicator — HyperFrames contributors (Apache-2.0)
+registry/components/touch-indicator
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/touch-indicator.mp4
+tracing-beam — HyperFrames contributors (Apache-2.0)
+registry/components/tracing-beam
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/tracing-beam.mp4
+tracking-in — HyperFrames contributors (Apache-2.0)
+registry/components/tracking-in
+transitions-3d — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-3d
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-3d.mp4
+transitions-blur — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-blur
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-blur.mp4
+transitions-cover — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-cover
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-cover.mp4
+transitions-destruction — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-destruction
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-destruction.mp4
+transitions-dissolve — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-dissolve
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-dissolve.mp4
+transitions-distortion — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-distortion
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-distortion.mp4
+transitions-grid — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-grid
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-grid.mp4
+transitions-light — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-light
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-light.mp4
+transitions-mechanical — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-mechanical
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-mechanical.mp4
+transitions-other — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-other
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-other.mp4
+transitions-push — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-push
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-push.mp4
+transitions-radial — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-radial
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-radial.mp4
+transitions-scale — HyperFrames contributors (Apache-2.0)
+registry/blocks/transitions-scale
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/transitions-scale.mp4
+trust-strip — HyperFrames contributors (Apache-2.0)
+registry/components/trust-strip
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/trust-strip.mp4
+type-match-cut — HyperFrames contributors (Apache-2.0)
+registry/components/type-match-cut
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/type-match-cut.mp4
+typed-prompt — HyperFrames contributors (Apache-2.0)
+registry/components/typed-prompt
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/typed-prompt.mp4
+typewriter — HyperFrames contributors (Apache-2.0)
+registry/components/typewriter
+typing-indicator — Miao Yang (Apache-2.0)
+registry/components/typing-indicator
+ui-3d-reveal — HyperFrames contributors (Apache-2.0)
+registry/blocks/ui-3d-reveal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/ui-3d-reveal.mp4
+ui-focus-zoom — HyperFrames contributors (Apache-2.0)
+registry/components/ui-focus-zoom
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/ui-focus-zoom.mp4
+us-map — HyperFrames contributors (Apache-2.0)
+registry/blocks/us-map
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/us-map.mp4
+us-map-bubble — HyperFrames contributors (Apache-2.0)
+registry/blocks/us-map-bubble
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/us-map-bubble.mp4
+us-map-flow — HyperFrames contributors (Apache-2.0)
+registry/blocks/us-map-flow
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/us-map-flow.mp4
+us-map-hex — HyperFrames contributors (Apache-2.0)
+registry/blocks/us-map-hex
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/us-map-hex.mp4
+variable-axis-type — HyperFrames contributors (Apache-2.0)
+registry/components/variable-axis-type
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/variable-axis-type.mp4
+variable-font-flex — HyperFrames contributors (Apache-2.0)
+registry/components/variable-font-flex
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/variable-font-flex.mp4
+vector-editor-rig — HyperFrames contributors (Apache-2.0)
+registry/components/vector-editor-rig
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/vector-editor-rig.mp4
+velocity-throw-snap — HyperFrames contributors (Apache-2.0)
+registry/components/velocity-throw-snap
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/velocity-throw-snap.mp4
+vfx-anamorphic-flare — HyperFrames contributors (Apache-2.0)
+registry/blocks/vfx-anamorphic-flare
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-anamorphic-flare.mp4
+vfx-iphone-device — HyperFrames contributors (Apache-2.0)
+registry/blocks/vfx-iphone-device
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-iphone-device.mp4
+vfx-liquid-background — HyperFrames contributors (Apache-2.0)
+registry/blocks/vfx-liquid-background
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-liquid-background.mp4
+vfx-liquid-glass — HyperFrames contributors (Apache-2.0)
+registry/blocks/vfx-liquid-glass
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-liquid-glass.mp4
+vfx-magnetic — HyperFrames contributors (Apache-2.0)
+registry/blocks/vfx-magnetic
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-magnetic.mp4
+vfx-portal — HyperFrames contributors (Apache-2.0)
+registry/blocks/vfx-portal
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-portal.mp4
+vfx-shatter — HyperFrames contributors (Apache-2.0)
+registry/blocks/vfx-shatter
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-shatter.mp4
+vfx-text-cursor — HyperFrames contributors (Apache-2.0)
+registry/blocks/vfx-text-cursor
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vfx-text-cursor.mp4
+vignelli — HyperFrames contributors (Apache-2.0)
+registry/examples/vignelli
+https://static.heygen.ai/hyperframes-oss/docs/images/templates/vignelli.mp4
+vignette — HyperFrames contributors (Apache-2.0)
+registry/components/vignette
+voronoi — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/voronoi
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/voronoi.mp4
+vox-annotate — HyperFrames contributors (Apache-2.0)
+registry/components/vox-annotate
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/vox-annotate.mp4
+vpn-youtube-spot — Stronkter (Apache-2.0)
+registry/blocks/vpn-youtube-spot
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/vpn-youtube-spot.mp4
+warm-grain — HyperFrames contributors (Apache-2.0)
+registry/examples/warm-grain
+https://static.heygen.ai/hyperframes-oss/docs/images/templates/warm-grain.mp4
+water — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/water
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/water.mp4
+waveform — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/waveform
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/waveform.mp4
+week-in-merges — HyperFrames contributors (Apache-2.0)
+registry/blocks/week-in-merges
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/week-in-merges.mp4
+weight-wave — HyperFrames contributors (OFL-1.1)
+registry/blocks/weight-wave
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/weight-wave.mp4
+whip-pan — HyperFrames contributors (Apache-2.0)
+registry/blocks/whip-pan
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/whip-pan.mp4
+whip-pan-cut — HyperFrames contributors (Apache-2.0)
+registry/components/whip-pan-cut
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/whip-pan-cut.mp4
+whiteboard-ink — HyperFrames contributors (Apache-2.0)
+registry/components/whiteboard-ink
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/whiteboard-ink.mp4
+wireframe-portal-title — HyperFrames contributors (Apache-2.0)
+registry/blocks/wireframe-portal-title
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/wireframe-portal-title.mp4
+wordmark-tiles — HyperFrames contributors (Apache-2.0)
+registry/components/wordmark-tiles
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/components/wordmark-tiles.mp4
+world-map — HyperFrames contributors (Apache-2.0)
+registry/blocks/world-map
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/world-map.mp4
+worley-noise — HyperFrames contributors (Apache-2.0 AND MIT)
+registry/blocks/worley-noise
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/worley-noise.mp4
+x-follow-card — HyperFrames contributors (Apache-2.0)
+registry/components/x-follow-card
+x-post — HyperFrames contributors (Apache-2.0)
+registry/blocks/x-post
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/x-post.mp4
+yt-camera-move — HyperFrames contributors (Apache-2.0)
+registry/components/yt-camera-move
+yt-circle-pointer — HyperFrames contributors (Apache-2.0)
+registry/components/yt-circle-pointer
+yt-comment-card — HyperFrames contributors (Apache-2.0)
+registry/blocks/yt-comment-card
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/yt-comment-card.mp4
+yt-feather-highlight — HyperFrames contributors (Apache-2.0)
+registry/components/yt-feather-highlight
+yt-lcd-background — HyperFrames contributors (Apache-2.0)
+registry/blocks/yt-lcd-background
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/yt-lcd-background.mp4
+yt-logo-intro — HyperFrames contributors (Apache-2.0)
+registry/blocks/yt-logo-intro
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/yt-logo-intro.mp4
+yt-lower-third — HyperFrames contributors (Apache-2.0)
+registry/blocks/yt-lower-third
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/yt-lower-third.mp4
+yt-prism-title — HyperFrames contributors (Apache-2.0)
+registry/blocks/yt-prism-title
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/yt-prism-title.mp4
+yt-screen-warp — HyperFrames contributors (Apache-2.0)
+registry/components/yt-screen-warp
+yt-vertical-fill — HyperFrames contributors (Apache-2.0)
+registry/blocks/yt-vertical-fill
+https://static.heygen.ai/hyperframes-oss/docs/images/catalog/blocks/yt-vertical-fill.mp4
+zoom-through-transition — HyperFrames contributors (Apache-2.0)
+registry/components/zoom-through-transition
+
+The native/ scenes use the registry and published catalog HTML at the revision above.
+Playback runtime: @hyperframes/core 0.10.29 (Apache-2.0), dist/hyperframe.runtime.iife.js.
+Relative asset paths and CDN imports were localized for offline playback. The
+vfx-shatter textures are captures of the two static panels in the official HTML.
+The interactive fracture geometry, shaders, and timeline run in the browser.
+FilmRows opens and previews local compositions using the official shelf interaction.
+The following registry templates leave their footage unspecified. Complete official
+examples are sourced from packages/producer/tests/ at the same revision:
+  play-mode -> style-9-prod/src
+  swiss-grid -> style-3-prod/src
+  warm-grain -> style-4-prod/src
+  vignelli -> vignelli-stacking/src
+Their source footage is a layer inside the composition. GPU-dependent scenes retain published previews for devices that cannot initialize them.
+Warm Grain paper texture: https://www.transparenttextures.com/patterns/natural-paper.png

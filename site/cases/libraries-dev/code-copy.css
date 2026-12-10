@@ -1,0 +1,39 @@
+:is(.beam-code, .orb-code, .ring-code, .wave-code) { position: relative; margin-top: 1rem; }
+:is(.beam-code, .orb-code, .ring-code, .wave-code) pre {
+  margin: 0;
+  padding: .85rem 3rem .85rem .85rem;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  border-radius: .5rem;
+  background: #f2f2f4;
+  font-size: .85rem;
+}
+:is(.beam-code, .orb-code, .ring-code, .wave-code) > button {
+  position: absolute;
+  inset-block-start: .4rem;
+  inset-inline-end: .4rem;
+  width: 32px;
+  min-width: 32px;
+  height: 32px;
+  min-height: 32px;
+  padding: 0;
+  font-size: 0;
+  background: #f2f2f4;
+}
+:is(.beam-code, .orb-code, .ring-code, .wave-code) > button::before,
+:is(.beam-code, .orb-code, .ring-code, .wave-code) > button::after {
+  content: "";
+  position: absolute;
+  width: 10px;
+  height: 12px;
+  border: var(--icon-stroke-width) solid currentColor;
+  border-radius: 2px;
+  background: inherit;
+}
+:is(.beam-code, .orb-code, .ring-code, .wave-code) > button::before { top: 7px; left: 8px; }
+:is(.beam-code, .orb-code, .ring-code, .wave-code) > button::after { top: 10px; left: 11px; }
+@media (hover: hover) and (pointer: fine) {
+  :is(.beam-code, .orb-code, .ring-code, .wave-code):not(:hover):not(:focus-within) > button { opacity: 0; pointer-events: none; }
+}
+:is(.beam-code, .orb-code, .ring-code, .wave-code) [role="status"]:not(:empty) { display: block; margin-top: .3rem; font-size: .85rem; }
+:is(.beam-code, .orb-code, .ring-code, .wave-code) [role="status"]:empty { display: block; }

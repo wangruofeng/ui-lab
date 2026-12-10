@@ -1,8 +1,11 @@
-import { tagLabels } from "./case-tags.js";
-import {dndStoryDemo} from "../cases/dnd-kit/story-demo.js";
+import "./range-inputs.js";
+import { syncRangeControls } from "./range-control.js";
+import { interactiveDemos } from "./case-demos.js";
+import { connectCaseShare, breadcrumbs, caseDetail } from "./case-components.js";
+import { connectPlayer } from "./comparison-player.js";
 import { caseCount, english, t } from "./locale.js";
 import { localizeShell, updateLocaleLinks } from "./locale-shell.js";
-import { renderArtwork, renderLibraryHome } from "./library-home.js";
+import { connectProjectFilters, renderArtwork, renderLibraryHome } from "./library-home.js";
 import { showGitHubStars } from "./github-stars.js";
 import { renderCaseUsage, renderPricingDetails } from "./project-pricing.js";
 import { connectSlidingTabs } from "./sliding-tabs.js";
@@ -17,88 +20,8 @@ import {
   resolveRoute,
   collections,
 } from "./library.js";
-import { renderScene } from "./scenes.js";
-import { connectLoadingDemo, renderLoadingDemo } from "../cases/loading-dev/loading-demo.js";
-import { connectTransitionsDemo, renderTransitionsDemo } from "../cases/transitions-dev/transitions-demo.js";
-import { connectShadcnDemo, renderShadcnDemo } from "../cases/shadcn-ui/shadcn-demo.js";
-import { connectBreakUiDemo, renderBreakUiDemo } from "../cases/break-ui/break-ui-demo.js";
-import { connectInterfaceDetails, renderInterfaceDetails } from "../cases/interface-details/interface-details-demo.js";
-import { connectStageshowDemo, renderStageshowDemo } from "../cases/stageshow/stageshow-demo.js";
 
-import { phosphorDemo } from "../cases/phosphor-icons/demo.js";
-import { lucideDemo } from "../cases/lucide/demo.js";
 
-import { animeDemo } from "../cases/animejs/demo.js";
-import { aceternityDemo } from "../cases/aceternity-ui/official-preview.js";
-import { memberPopoverDemo } from "../cases/ui-skills/member-popover.js";
-import { gsapDemo } from "../cases/gsap/demo.js";
-
-const interactiveDemos = {
-  motion: {
-    render(variant, item) {
-      return `<iframe class="sc-official-frame" height="440" title="Motion · ${item.title}" src="./demos/motion/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
-    },
-  },
-  "anchor-popovers-to-triggers": memberPopoverDemo,
-  "aceternity-ui": aceternityDemo,
-  animejs: animeDemo,
-  gsap: gsapDemo,
-  lucide: lucideDemo,
-  "phosphor-icons": phosphorDemo,
-  "kubai-icons": {
-    render(name, item) {
-      return `<iframe class="embedded-case-frame kubai-preview-frame" title="${item.title} · Kubai Icons" src="./cases/kubai-icons/preview.html?icon=${name}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
-    },
-  },
-  recharts: {
-    render(variant) {
-      const height = { SynchronizedLineChart: 540, SunburstChartThemeColors: 480, XAxisAutoHeightExample: 600 }[variant] ?? 440;
-      return `<iframe class="sc-official-frame" height="${height}" title="Recharts · ${variant}" src="./demos/recharts/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
-    },
-  },
-  "embedded-case": {
-    render(source) {
-      let sandbox = "allow-scripts allow-same-origin";
-      if (["three-js/surface-sculpt", "bencho/audio-trim"].includes(source)) sandbox += " allow-downloads";
-      if (["liquid-glass/input", "liquid-glass/dialog"].includes(source)) sandbox += " allow-forms";
-      if (source.startsWith("3dicons/") || source === "liquid-glass/button") sandbox += " allow-popups allow-popups-to-escape-sandbox";
-      return `<iframe class="embedded-case-frame" aria-busy="true" data-case="${source}" title="${t("交互演示", "Interactive demo")}" data-src="./cases/${source}/demo.html${english ? "?lang=en" : ""}" sandbox="${sandbox}"${source === "mapcn/store-locator" ? " allowfullscreen" : ""}${source === "beautiful-ui/code-block" ? ' allow="clipboard-write"' : ""}></iframe>`;
-    },
-    connect(section) {
-      const frame = section.querySelector("iframe");
-      frame.addEventListener("load", () => {
-        frame.removeAttribute("aria-busy");
-        const body = frame.contentDocument?.body;
-        if (!body) return;
-        body.classList.add("embedded-case-body");
-        const observer = new ResizeObserver(() => {
-          const height = Math.ceil(body.getBoundingClientRect().height);
-          if (height > 0) frame.height = String(height);
-        });
-        observer.observe(body);
-        frame.contentWindow.addEventListener("pagehide", () => observer.disconnect(), { once: true });
-      }, { once: true });
-      frame.src = frame.dataset.src;
-    },
-  },
-  "dnd-kit-story": dndStoryDemo,
-  "dnd-kit": {
-    render(variant) {
-      return `<iframe class="sc-official-frame" height="420" title="dnd kit · ${variant}" src="./demos/dnd-kit/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
-    },
-  },
-  radix: {
-    render(variant) {
-      return `<iframe class="sc-official-frame" height="420" title="Radix Primitives · ${variant}" src="./demos/radix-primitives/${variant}.html" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>`;
-    },
-  },
-  stageshow: { render: renderStageshowDemo, connect: connectStageshowDemo },
-  "interface-details": { render: renderInterfaceDetails, connect: connectInterfaceDetails },
-  "break-ui": { render: renderBreakUiDemo, connect: connectBreakUiDemo },
-  loading: { render: renderLoadingDemo, connect: connectLoadingDemo },
-  transitions: { render: renderTransitionsDemo, connect: connectTransitionsDemo },
-  shadcn: { render: renderShadcnDemo, connect: connectShadcnDemo },
-};
 
 localizeShell();
 
@@ -107,14 +30,30 @@ const main = document.querySelector("#case");
 const artworkDialog = document.querySelector("#artwork-dialog");
 const artworkPreview = artworkDialog.querySelector("img");
 installMotionPrimitives(main);
-const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
 const shell = document.querySelector(".shell");
 let route = {};
-let frame = 0;
+let stopPlayer;
 
+let catalogCollection;
 function renderCatalog() {
   const { collection, item } = route;
   if (!collection) return;
+  if (item && catalogCollection === collection) {
+    const previous = catalog.querySelector('[aria-current="page"]');
+    const current = catalog.querySelector(`a[href="${CSS.escape(libraryHref(collection, item))}"]`);
+    previous?.removeAttribute("aria-current");
+    current.setAttribute("aria-current", "page");
+    const group = current.closest("details");
+    if (!group.open) {
+      // Measure the final row position before scrolling across chapters.
+      group.classList.add("catalog-auto-open");
+      group.open = true;
+      current.getBoundingClientRect();
+      group.classList.remove("catalog-auto-open");
+    }
+    return;
+  }
+  catalogCollection = collection;
   catalog.innerHTML =
     collection.categories
       .map(
@@ -172,7 +111,7 @@ function updateFavorites() {
   if (button) {
     const selected = saved.has(button.dataset.path);
     button.setAttribute("aria-pressed", String(selected));
-    button.querySelector("span").textContent = selected ? t("已收藏", "Saved") : t("收藏", "Save");
+    button.title = selected ? t("取消收藏", "Remove favorite") : t("收藏", "Save");
   }
   const list = main.querySelector("#favorite-list");
   if (!list) return;
@@ -207,134 +146,8 @@ function renderCase(collection, active) {
   const referenceOnly = active.kind === "official-reference";
   const motionExample = active.kind === "motion-primitives";
   const interactiveDemo = interactiveDemos[active.demo];
-  const fullscreenIntro = `<div class="case-fullscreen-intro">
-    <h2>${active.title}</h2><p>${active.tip}</p>
-  </div>`;
-  const cases = collectionCases(collection);
-  const index = cases.findIndex((item) => item.id === active.id);
-  const previous = cases[index - 1];
-  const next = cases[index + 1];
   document.title = `${active.title} · ${collection.title} · ${t("设计案例库", "Design Case Library")}`;
-  const link = (item, label, shortcut) =>
-    item
-      ? `<a href="${libraryHref(collection, item)}" aria-keyshortcuts="${shortcut}" aria-labelledby="case-nav-${shortcut}-label case-nav-${shortcut}-title">
-          <span id="case-nav-${shortcut}-label" hidden>${label}</span>
-          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-            <path d="M13 8H3m4-4L3 8l4 4" />
-          </svg>
-          <span class="case-nav-title" id="case-nav-${shortcut}-title">${item.title}</span>
-        </a>`
-      : "";
-  main.innerHTML = `
-    <header class="case-header">
-      <div class="page-context">
-        ${breadcrumbs(collection, active)}
-        <div class="case-header-actions">
-          <button type="button" id="favorite-case" class="case-header-action" data-path="${libraryHref(collection, active, "zh-CN")}" aria-label="${t("收藏案例", "Save case")}">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg>
-            <span></span>
-          </button>
-          <button type="button" id="share-case" class="case-header-action" aria-labelledby="case-share-label">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M8 10V2m-3 3 3-3 3 3M4 7H3v7h10V7h-1"/>
-            </svg>
-            <span id="case-share-label" aria-live="polite">${t("分享", "Share")}</span>
-          </button>
-          ${active.reference ? `<a class="case-header-action" href="${active.reference}">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path d="M9 2h5v5m0-5L7 9m-1-6H3a1 1 0 0 0-1 1v9a1 1 0 0 0 1 1h9a1 1 0 0 0 1-1v-3"/>
-            </svg>
-            ${t("来源", "Source")}
-          </a>` : ""}
-        </div>
-      </div>
-      <label class="case-share-manual" hidden>${t("手动复制链接", "Copy link manually")}
-        <input type="url" readonly>
-      </label>
-      <h1 id="case-title" tabindex="-1">${active.title}</h1>
-      <p class="intro">${active.tip}</p>
-      <dl class="case-tags">
-        <dt>${t("标签", "Tags")}</dt>
-        ${active.tags.map(tag => `<dd><button type="button" data-case-tag="${tag}" aria-haspopup="dialog" aria-controls="search-dialog">${t(...tagLabels[tag])}</button></dd>`).join("")}
-      </dl>
-    </header>
-    ${referenceOnly ? "" : `
-    <section class="case-workspace" aria-label="${t("案例内容", "Case content")}">
-      <div class="case-view-bar">
-        <div class="case-view-tabs sliding-tabs" role="tablist" aria-label="${t("案例视图", "Case views")}">
-          <span class="sliding-tabs-indicator" aria-hidden="true"></span>
-          <button type="button" id="case-demo-tab" role="tab" aria-selected="true" aria-controls="case-demo-panel">${t("演示", "Demo")}</button>
-          <button type="button" id="case-prompt-tab" role="tab" aria-selected="false" aria-controls="case-prompt-panel" tabindex="-1">${t("提示词", "Prompt")}</button>
-        </div>
-        <div class="case-view-actions">
-          <div class="demo-actions" hidden></div>
-          <button type="button" class="case-fullscreen demo-trigger">
-            <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
-              <path class="expand-icon" d="M2 6V2h4m4 0h4v4m0 4v4h-4m-4 0H2v-4"/>
-              <path class="collapse-icon" d="M6 2v4H2m12 0h-4V2m0 12v-4h4M2 10h4v4"/>
-            </svg>
-            <span>${t("全屏", "Fullscreen")}</span>
-          </button>
-        </div>
-      </div>
-      <div class="case-demo-panel" id="case-demo-panel" role="tabpanel" aria-labelledby="case-demo-tab" tabindex="0">
-    ${
-      interactiveDemo
-        ? `<div class="case-demo-heading">${fullscreenIntro}</div>
-      <div class="interactive-demo">${interactiveDemo.render(active.variant, active)}</div>`
-        : active.playbookDemo
-        ? `<section class="comparison playbook-comparison" aria-labelledby="playbook-demo-title">
-      <div class="comparison-bar">${fullscreenIntro}<div class="case-comparison-intro"><h2 id="playbook-demo-title">${t("前后对照", "Before and after")}</h2><p>${t("用右上角的控件切换前后状态。", "Use the controls in the top right to switch states.")}</p></div></div>
-      <iframe class="playbook-frame" src="./demos/playbook-demo/?case=${active.id}${english ? "&amp;lang=en" : ""}" title="${active.title} · ${t("交互演示", "Interactive demo")}" sandbox="allow-scripts allow-same-origin"></iframe>
-      </section>`
-        : `<section class="comparison" aria-label="${t("界面前后对比", "Interface comparison")}">
-      <div class="comparison-bar">${fullscreenIntro}<div class="case-comparison-intro"><h2>${active.scene}</h2><p>${motionExample ? t("在两侧做同一操作，比较反馈。", "Try the same action on both sides to compare feedback.") : active.kind === "print" ? t("编辑标题、切换辅助线或播放版式变化。", "Edit the headline, toggle guides, or play the layout transition.") : t("在左侧播放改动过程。", "Play the transition in the left panel.")}</p></div>
-      ${
-        motionExample
-          ? ""
-          : `<div class="comparison-actions">
-        ${active.hasMotionReplay ? `<button type="button" data-demo-action="cleanup-motion">${t("同时重播动效", "Replay both animations")}</button>` : ""}
-        <button type="button" id="play">${t("播放", "Play")}</button>
-      </div>`
-      }</div>
-      <div class="pair">
-        <section class="panel"><h3 id="before-label">${t("调整前", "Before")}</h3><div class="stage" id="stage">
-          <div id="before-view">${renderScene(active, false)}</div>
-          ${motionExample ? "" : `<div id="transition-view" inert>${renderScene(active, true)}</div>`}
-        </div></section>
-        ${motionExample ? "" : `<div class="timeline">
-          <label for="progress">${t("播放进度", "Playback progress")}</label>
-          <input id="progress" type="range" min="0" max="100" value="0" aria-valuetext="0%" aria-controls="stage">
-          <output id="percent" for="progress" aria-hidden="true">0%</output>
-        </div>`}
-        <section class="panel"><h3>${t("调整后", "After")}</h3><div class="stage">${renderScene(active, true)}</div></section>
-      </div>
-    </section>`
-    }
-      </div>
-      <div class="case-prompt-panel" id="case-prompt-panel" role="tabpanel" aria-labelledby="case-prompt-tab" tabindex="0" hidden>
-        ${fullscreenIntro}
-        <div class="case-prompt-field">
-          <div class="case-prompt-actions">
-            <button type="button" id="copy-prompt" class="case-prompt-copy" aria-label="${t("复制提示词", "Copy prompt")}">
-              <svg class="copy-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13" rx="2" />
-                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
-              </svg>
-              <svg class="copied-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" aria-hidden="true">
-                <path d="m4 12 5 5L20 6" />
-              </svg>
-            </button>
-          </div>
-          <pre id="case-prompt" aria-labelledby="case-prompt-tab" tabindex="0"></pre>
-        </div>
-        <p id="copy-status" role="status"></p>
-      </div>
-    </section>`}
-    ${active.outline.length ? `<section class="notes"><h2>${t("设计要点", "Design notes")}</h2><ul>${active.outline.map((note) => `<li>${note}</li>`).join("")}</ul></section>` : ""}
-    ${active.referenceLabel ? `<p class="case-reference">${t("书中出处", "Book reference")} · ${active.referenceLabel}</p>` : ""}
-    <nav class="case-nav" aria-label="${t("相邻案例", "Adjacent cases")}">${link(previous, t("上一案例", "Previous case"), "ArrowLeft")}${link(next, t("下一案例", "Next case"), "ArrowRight")}</nav>
-    <div class="case-nav-status" role="status"></div>`;
+  main.innerHTML = caseDetail(collection, active, interactiveDemo, breadcrumbs(collection, active));
   updateFavorites();
   main.querySelector("#favorite-case").addEventListener("click", ({ currentTarget }) => {
     const saved = readFavorites();
@@ -345,7 +158,7 @@ function renderCase(collection, active) {
   for (const button of main.querySelectorAll("[data-case-tag]")) {
     button.addEventListener("click", () => openSearch(button.dataset.caseTag));
   }
-  connectCaseShare(libraryUrl(collection, active), active.title);
+  connectCaseShare(main, libraryUrl(collection, active), active.title);
   if (referenceOnly) {
     renderCatalog();
     return;
@@ -356,8 +169,9 @@ function renderCase(collection, active) {
     const buttons = section.querySelectorAll("[data-demo-toolbar]");
     main.querySelector(".demo-actions").append(...buttons);
   } else if (!active.playbookDemo && !motionExample) {
-    connectPlayer();
+    stopPlayer = connectPlayer(main);
   }
+  syncRangeControls(main);
   positionDemoActions = connectDemoActions();
   connectCaseViews();
   const prompt = document.querySelector("#case-prompt");
@@ -398,45 +212,12 @@ function renderCase(collection, active) {
   renderCatalog();
 }
 
-function connectCaseShare(url, title) {
-  const button = main.querySelector("#share-case");
-  const label = button.querySelector("#case-share-label");
-  const shareLabel = label.textContent;
-  const manual = main.querySelector(".case-share-manual");
-  let feedbackTimer;
-  button.addEventListener("click", async () => {
-    clearTimeout(feedbackTimer);
-    label.textContent = shareLabel;
-    manual.hidden = true;
-    if (navigator.share && matchMedia("(pointer: coarse) and (hover: none)").matches) {
-      try {
-        await navigator.share({ title, url });
-        return;
-      } catch (error) {
-        if (error.name === "AbortError" || !button.isConnected) return;
-      }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      if (!button.isConnected) return;
-      label.textContent = t("已复制", "Copied");
-      clearTimeout(feedbackTimer);
-      feedbackTimer = setTimeout(() => { label.textContent = shareLabel; }, 2000);
-    } catch {
-      if (!button.isConnected) return;
-      const input = manual.querySelector("input");
-      input.value = url;
-      manual.hidden = false;
-      input.focus();
-      input.select();
-    }
-  });
-}
+
 
 // Move the existing toolbar so controls retain their values and event handlers.
 function connectDemoActions() {
   const heading = main.querySelector(".case-demo-heading");
-  if (!heading) return;
+  if (!heading || main.querySelector('[data-case="react-bits-pro/signature"]')) return;
 
   const controls = main.querySelector(".case-view-actions .demo-actions");
   const fullscreenButton = main.querySelector(".case-fullscreen");
@@ -471,21 +252,33 @@ function connectCaseViews() {
   });
 }
 
-// The route renderer replaces the workspace on each case change. Keep its parent
-// in the top layer so browsing cases does not require another fullscreen request.
+// Keep the same main element and iframe when entering or exiting fullscreen.
 const canUsePopover = typeof main.showPopover === "function";
+let pageFullscreen = false;
 let fullscreenScrollTop;
 let positionDemoActions;
+const fullscreenHintKey = "ui-lab.fullscreen-arrows.v1";
+let fullscreenHintSeen = false;
+try { fullscreenHintSeen = localStorage.getItem(fullscreenHintKey) === "1"; } catch {}
+
 
 function syncCaseFullscreen() {
-  const popoverOpen = canUsePopover && main.matches(":popover-open");
-  const expanded = main.matches(":fullscreen") || popoverOpen;
-  if (!popoverOpen) main.removeAttribute("popover");
-  main.toggleAttribute("data-expanded", expanded);
+  const expanded = pageFullscreen || document.fullscreenElement === main;
+  if (expanded) main.dataset.expanded = pageFullscreen ? "page" : "native";
+  else main.removeAttribute("data-expanded");
+  const status = main.querySelector(".case-nav-status");
+  if (expanded && status && !fullscreenHintSeen) {
+    fullscreenHintSeen = true;
+    try { localStorage.setItem(fullscreenHintKey, "1"); } catch {}
+    status.textContent = t("← 或 ↑ 上一个案例，→ 或 ↓ 下一个案例", "← or ↑ for the previous case, → or ↓ for the next");
+    clearTimeout(caseNavStatusTimer);
+    caseNavStatusTimer = setTimeout(() => { status.textContent = ""; }, 4500);
+  } else if (!expanded && status && fullscreenScrollTop !== undefined) {
+    status.textContent = "";
+  }
   positionDemoActions?.(expanded);
   const button = main.querySelector(".case-fullscreen");
   if (button) {
-    button.hidden = !document.fullscreenEnabled && !canUsePopover;
     button.querySelector("span").textContent = expanded ? t("退出全屏", "Exit fullscreen") : t("全屏", "Fullscreen");
   }
   if (!expanded && fullscreenScrollTop !== undefined) {
@@ -496,155 +289,31 @@ function syncCaseFullscreen() {
 }
 
 main.addEventListener("fullscreenchange", syncCaseFullscreen);
-main.addEventListener("toggle", event => {
-  if (event.target === main) syncCaseFullscreen();
-});
 main.addEventListener("click", async event => {
   const button = event.target.closest(".case-fullscreen");
   if (!button) return;
-  if (main.hasAttribute("popover")) {
-    main.hidePopover();
+  if (pageFullscreen) {
+    pageFullscreen = false;
   } else if (document.fullscreenElement === main) {
     await document.exitFullscreen();
   } else {
     fullscreenScrollTop = window.scrollY;
-    try {
-      await main.requestFullscreen();
-    } catch {
-      if (!button.isConnected || !canUsePopover) return;
-      main.setAttribute("popover", "auto");
-      main.showPopover();
+    if (document.fullscreenEnabled && main.requestFullscreen) {
+      try {
+        await main.requestFullscreen();
+      } catch {
+        if (!button.isConnected) return;
+        pageFullscreen = true;
+      }
+    } else {
+      pageFullscreen = true;
     }
-    button.focus({ preventScroll: true });
+    main.focus({ preventScroll: true });
   }
   syncCaseFullscreen();
 });
 
-function connectPlayer() {
-  const play = document.querySelector("#play");
-  const progress = document.querySelector("#progress");
-  const percent = document.querySelector("#percent");
-  const transition = document.querySelector("#transition-view");
-  const label = document.querySelector("#before-label");
-  const before = document.querySelector("#before-view");
-  const cropPreview = before.querySelector(".route-crop");
-  const animatedSelectors =
-    ".widget, .mock-title, .field, .mock-actions, .metric-meta, .metric-value, .metric-hint, .article-widget h2, .article-widget h3, .article-widget p, .mock-tile, .swatches span, .status-row, .depth-layer, .picture-frame img, .picture-text, .ledger-row, .print-headline, .card-contact, .flyer-event, .flyer-registration, .postcard-caption, .resume-entry, .study-unit, .study-rows li, .hacker-shapes i";
-  const targets = [...transition.querySelectorAll(animatedSelectors)];
-  function measureChanges() {
-    return animatedSelectors
-      .split(", ")
-      .flatMap((selector) => {
-        const first = [...before.querySelectorAll(selector)];
-        const last = [...transition.querySelectorAll(selector)];
-        if (first.length !== last.length) return [];
-        return last
-          .map((element, index) => {
-            if (first[index].textContent !== element.textContent) return null;
-            const from = first[index].getBoundingClientRect();
-            const to = element.getBoundingClientRect();
-            return { element, x: from.left - to.left, y: from.top - to.top };
-          })
-          .filter(Boolean);
-      })
-      .filter(
-        ({ element, x, y }) =>
-          Math.abs(x) + Math.abs(y) > 2 && !element.matches(".widget"),
-      );
-  }
-  let moves = measureChanges();
-  let measuredWidth = transition.clientWidth;
-  let layoutChanged = false;
-  transition.closest(".comparison").addEventListener("input", (event) => {
-    if (event.target.closest(".print-demo, .hacker-demo")) layoutChanged = true;
-  });
-  const duration = 1350;
-  let position = 0;
-  let playing = false;
-  let startTime;
-  function seek(value) {
-    position = value;
-    const rounded = Math.round(value * 100);
-    progress.value = rounded;
-    percent.value = rounded + "%";
-    progress.setAttribute("aria-valuetext", percent.value);
-    // The crop can be scrubbed directly without crossfading two copies of the photo.
-    if (cropPreview) cropPreview.style.setProperty("--crop-progress", value);
-    const blend = cropPreview ? Number(value === 1) : value;
-    transition.style.opacity = blend;
-    if (layoutChanged || measuredWidth !== transition.clientWidth) {
-      for (const element of targets) element.style.translate = "";
-      moves = measureChanges();
-      measuredWidth = transition.clientWidth;
-      layoutChanged = false;
-    }
-    const remaining = reducedMotion.matches ? 0 : (1 - value) ** 2;
-    for (const { element, x, y } of moves) {
-      element.style.translate = remaining
-        ? `${x * remaining}px ${y * remaining}px`
-        : "";
-    }
-    transition.inert = value < 1;
-    before.style.opacity = 1 - blend;
-    before.inert = value > 0;
-    label.lastChild.textContent =
-      value === 0 ? t("调整前", "Before") : value === 1 ? t("已显示调整后", "After") : t("变化预览", "Preview");
-  }
-  function update() {
-    play.textContent = playing
-      ? t("暂停", "Pause")
-      : position === 1
-        ? t("重播", "Replay")
-        : position > 0
-          ? t("继续", "Resume")
-          : t("播放", "Play");
-  }
-  function advance(now) {
-    startTime ??= now - position * duration;
-    seek(Math.min((now - startTime) / duration, 1));
-    if (position < 1) frame = requestAnimationFrame(advance);
-    else {
-      playing = false;
-      update();
-    }
-  }
-  play.addEventListener("click", () => {
-    if (playing) {
-      cancelAnimationFrame(frame);
-      playing = false;
-    } else if (reducedMotion.matches) {
-      seek(position === 1 ? 0 : 1);
-    } else {
-      if (position === 1) seek(0);
-      startTime = undefined;
-      playing = true;
-      frame = requestAnimationFrame(advance);
-    }
-    update();
-  });
-  function pauseForSeek() {
-    if (!playing) return;
-    cancelAnimationFrame(frame);
-    playing = false;
-    update();
-  }
-  progress.addEventListener("pointerdown", event => {
-    if (event.button === 0) pauseForSeek();
-  });
-  progress.addEventListener("input", () => {
-    pauseForSeek();
-    seek(Number(progress.value) / 100);
-    update();
-  });
-}
 
-function breadcrumbs(collection, item, pageTitle) {
-  const separator = `<svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4.5 7.5 7.5L9 19.5"/></svg>`;
-  const parts = [`<a href="${libraryHref()}">${t("案例库", "Library")}</a>`];
-  if (item) parts.push(`<a href="${libraryHref(collection)}">${collection.title}</a>`);
-  parts.push(`<span>${pageTitle ?? item?.category ?? collection.title}</span>`);
-  return `<nav class="breadcrumbs" aria-label="${t("面包屑导航", "Breadcrumbs")}">${parts.join(separator)}</nav>`;
-}
 
 function connectChapterGrid(grid) {
   const cards = [...grid.children];
@@ -729,6 +398,9 @@ function renderOverview(collection) {
   }
 
   main.innerHTML = renderLibraryHome();
+  connectProjectFilters(main);
+  const query = new URLSearchParams(location.search).get("q");
+  if (query !== null) openSearch("", query);
 }
 
 function renderFavorites() {
@@ -778,7 +450,8 @@ function renderSitemap() {
 function renderRoute() {
   positionDemoActions = undefined;
   if (artworkDialog.open) artworkDialog.close();
-  cancelAnimationFrame(frame);
+  stopPlayer?.();
+  stopPlayer = undefined;
   route = resolveRoute(location.pathname);
   updateLocaleLinks();
   const { collection, item, missing, sitemap } = route;
@@ -809,8 +482,9 @@ document.querySelector(".skip-link").addEventListener("click", (event) => {
   main.focus();
 });
 let caseNavStatusTimer;
+let lastCaseArrowTime = -Infinity;
 function handleCaseArrows(event) {
-  if (!route.item || event.defaultPrevented || event.repeat || event.isComposing ||
+  if (!route.item || event.defaultPrevented || event.isComposing ||
       event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const expanded = main.hasAttribute("data-expanded");
   let direction = event.key;
@@ -825,10 +499,20 @@ function handleCaseArrows(event) {
   if (document.fullscreenElement && document.fullscreenElement !== main) return;
   if (document.querySelector("dialog[open]") || (canUsePopover && main.querySelector(":popover-open"))) return;
 
-  const adjacentCase = main.querySelector(`.case-nav a[aria-keyshortcuts="${direction}"]`);
   event.preventDefault();
+  const now = performance.now();
+  if (event.repeat && now - lastCaseArrowTime < 160) return;
+  lastCaseArrowTime = now;
+
+  // The URL can be one keypress ahead of the DOM during a fullscreen capture.
+  const { collection, item } = resolveRoute(location.pathname);
+  if (!item) return;
+  const cases = collectionCases(collection);
+  const index = cases.findIndex(candidate => candidate.id === item.id);
+  const adjacentCase = cases[index + (direction === "ArrowLeft" ? -1 : 1)];
   if (adjacentCase) {
-    adjacentCase.click();
+    history.pushState(null, "", libraryHref(collection, adjacentCase));
+    navigateToRoute({ centerCase: !expanded });
     return;
   }
   const status = main.querySelector(".case-nav-status");
@@ -838,12 +522,90 @@ function handleCaseArrows(event) {
   clearTimeout(caseNavStatusTimer);
   caseNavStatusTimer = setTimeout(() => { status.textContent = ""; }, 2200);
 }
-document.addEventListener("keydown", handleCaseArrows);
+function findPlaybackButton(root) {
+  const labels = /^(播放|暂停|继续|继续播放|重播|重新播放|play|pause|resume|replay)$/i;
+  for (const button of root.querySelectorAll("button:enabled")) {
+    const label = button.getAttribute("aria-label") || button.textContent;
+    const playbackControl = button.matches("button.playback, .playback button, .mini-player .play") ||
+      /^(播放录音|暂停录音|play recording|pause recording)$/i.test(label.trim());
+    if ((playbackControl || labels.test(label.trim())) && button.getClientRects().length) return button;
+  }
+  for (const frame of root.querySelectorAll("iframe")) {
+    if (!frame.contentDocument || !frame.getClientRects().length) continue;
+    const button = findPlaybackButton(frame.contentDocument);
+    if (button) return button;
+  }
+}
+
+function singleComparisonSwitch(doc) {
+  const switches = doc?.querySelectorAll('#demo [role="switch"]');
+  if (switches?.length !== 1) return null;
+  const toggle = switches[0];
+  return toggle.id === "playbook-tip-switch" && !toggle.disabled && toggle.getClientRects().length ? toggle : null;
+}
+
+const switchHintKey = "ui-lab.comparison-space.v1";
+let switchHintSeen = false;
+try { switchHintSeen = localStorage.getItem(switchHintKey) === "1"; } catch {}
+
+function showComparisonShortcut(frame) {
+  if (switchHintSeen) return;
+  const doc = frame.contentDocument;
+  const status = main.querySelector(".case-nav-status");
+  if (!status || !doc) return;
+  function check() {
+    if (!singleComparisonSwitch(doc)) return;
+    observer.disconnect();
+    switchHintSeen = true;
+    try { localStorage.setItem(switchHintKey, "1"); } catch {}
+    status.textContent = t("按空格键切换前后对照", "Press Space to switch between before and after");
+    clearTimeout(caseNavStatusTimer);
+    caseNavStatusTimer = setTimeout(() => { status.textContent = ""; }, 4000);
+  }
+  const observer = new MutationObserver(check);
+  observer.observe(doc.body, { childList: true, subtree: true });
+  check();
+}
+
+function handlePlaybackSpace(event) {
+  if (event.key !== " " || event.defaultPrevented || event.isComposing ||
+      event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const panel = main.querySelector(".case-demo-panel");
+  if (!panel || panel.hidden) return;
+  const target = event.composedPath()[0];
+  if (target.isContentEditable || target.closest?.(
+    'input, textarea, select, button, a[href], summary, video, audio, [role="button"], [role="slider"], [role="tab"], [role="checkbox"], [role="radio"], [role="switch"]'
+  )) return;
+  for (const doc of new Set([document, event.currentTarget])) {
+    if (doc.querySelector("dialog[open]") || (canUsePopover && doc.querySelector(":popover-open"))) return;
+  }
+  const frame = panel.querySelector(".playbook-frame");
+  const button = frame ? singleComparisonSwitch(frame.contentDocument) : findPlaybackButton(panel.closest(".case-workspace"));
+  if (!button) return;
+  event.preventDefault();
+  if (!event.repeat) button.click();
+}
+
+document.addEventListener("keydown", event => {
+  handlePlaybackSpace(event);
+  if (!exitPageFullscreenOnEscape(event)) handleCaseArrows(event);
+});
+
+function exitPageFullscreenOnEscape(event) {
+  if (!pageFullscreen || event.key !== "Escape" || event.defaultPrevented ||
+      event.currentTarget.querySelector("dialog[open]") ||
+      (canUsePopover && event.currentTarget.querySelector(":popover-open"))) return false;
+  event.preventDefault();
+  pageFullscreen = false;
+  syncCaseFullscreen();
+  return true;
+}
 
 // Key events stay inside their browsing context, including nested demo frames.
 function connectDemoFrame(frame) {
   const doc = frame.contentDocument;
   if (!doc) return;
+  if (frame.matches(".playbook-frame")) showComparisonShortcut(frame);
   doc.addEventListener("load", onDemoFrameLoad, true);
   doc.addEventListener("keydown", handleFrameKey);
   doc.querySelectorAll("iframe").forEach(connectDemoFrame);
@@ -852,36 +614,107 @@ function onDemoFrameLoad({ target }) {
   if (target.tagName === "IFRAME") connectDemoFrame(target);
 }
 function handleFrameKey(event) {
+  handlePlaybackSpace(event);
   if (!main.hasAttribute("data-expanded") || event.defaultPrevented ||
       event.currentTarget.querySelector("dialog[open]") ||
       (canUsePopover && event.currentTarget.querySelector(":popover-open"))) return;
-  if (event.key === "Escape" && main.hasAttribute("popover")) {
-    event.preventDefault();
-    main.hidePopover();
-    syncCaseFullscreen();
-  } else {
-    handleCaseArrows(event);
-  }
+  if (!exitPageFullscreenOnEscape(event)) handleCaseArrows(event);
 }
 main.addEventListener("load", onDemoFrameLoad, true);
 
-function navigateToRoute() {
+function centerCaseForReading(previousInset) {
+  const panel = main.querySelector(".case-demo-panel") ?? main.querySelector(".case-header");
+  if (!panel) return;
+  const rect = panel.getBoundingClientRect();
+  // Keep a visible reading position across adjacent cases of different heights.
+  const maxInset = window.innerHeight / 3;
+  const inset = previousInset >= 12 && previousInset <= maxInset
+    ? previousInset
+    : Math.min(maxInset, Math.max(12, (window.innerHeight - rect.height) / 2));
+  const top = Math.max(0, window.scrollY + rect.top - inset);
+  const previousSpace = parseFloat(document.body.style.getPropertyValue("--case-reading-space")) || 0;
+  const pageHeight = document.documentElement.scrollHeight - previousSpace;
+  const space = Math.max(0, Math.ceil(top + window.innerHeight - pageHeight));
+  document.body.style.setProperty("--case-reading-space", space + "px");
+  if (Math.abs(window.scrollY - top) > 1) window.scrollTo({ top, behavior: "instant" });
+}
+
+function renderDestination(centerCase) {
   const wasExpanded = main.hasAttribute("data-expanded");
   const showPrompt = wasExpanded && main.querySelector("#case-prompt-tab")?.ariaSelected === "true";
+  const previousInset = centerCase ? main.querySelector(".case-demo-panel")?.getBoundingClientRect().top : undefined;
   renderRoute();
   if (wasExpanded) {
     const button = main.querySelector(".case-fullscreen");
     if (button) {
       if (showPrompt) main.querySelector("#case-prompt-tab").click();
-      button.focus({ preventScroll: true });
+      main.focus({ preventScroll: true });
       return;
     }
     if (document.fullscreenElement === main) document.exitFullscreen();
-    if (main.hasAttribute("popover")) main.hidePopover();
+    pageFullscreen = false;
     fullscreenScrollTop = undefined;
+    syncCaseFullscreen();
   }
   document.querySelector("#case-title").focus({ preventScroll: true });
-  window.scrollTo(0, 0);
+  if (centerCase) {
+    centerCaseForReading(previousInset);
+    const sidebar = catalog.closest(".shell > .sidebar");
+    const current = catalog.querySelector('[aria-current="page"]');
+    if (sidebar?.clientHeight && current) {
+      const bounds = sidebar.getBoundingClientRect();
+      const row = current.getBoundingClientRect();
+      const offset = row.top - bounds.top + (row.height - sidebar.clientHeight) / 2;
+      sidebar.scrollTo({ top: sidebar.scrollTop + offset, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+    }
+  } else window.scrollTo(0, 0);
+}
+
+// Keep the captured panel visible while the replacement iframe starts. Bound
+// the wait so a slow third-party embed cannot hold the navigation indefinitely.
+function waitForDemoFrames(signal) {
+  const frames = main.querySelectorAll(".case-demo-panel:not([hidden]) iframe");
+  if (!frames.length) return;
+  return new Promise(resolve => {
+    let remaining = frames.length;
+    const listeners = new AbortController();
+    const finish = () => {
+      clearTimeout(timeout);
+      listeners.abort();
+      resolve();
+    };
+    const timeout = setTimeout(finish, 650);
+    signal.addEventListener("abort", finish, { signal: listeners.signal });
+    for (const frame of frames) {
+      frame.addEventListener("load", () => {
+        if (--remaining === 0) finish();
+      }, { once: true, signal: listeners.signal });
+    }
+  });
+}
+
+let caseTransition;
+function navigateToRoute({ centerCase = false } = {}) {
+  if (!centerCase) document.body.style.removeProperty("--case-reading-space");
+  caseTransition?.abort();
+  const destination = resolveRoute(location.pathname);
+  if (!main.hasAttribute("data-expanded") || !document.startViewTransition ||
+      !destination.item || destination.item.kind === "official-reference") {
+    renderDestination(centerCase);
+    return;
+  }
+
+  const controller = new AbortController();
+  caseTransition = controller;
+  const transition = document.startViewTransition(() => {
+    if (controller.signal.aborted) return;
+    renderDestination(centerCase);
+    return waitForDemoFrames(controller.signal);
+  });
+  controller.signal.addEventListener("abort", () => transition.skipTransition(), { once: true });
+  transition.finished.finally(() => {
+    if (caseTransition === controller) caseTransition = undefined;
+  });
 }
 
 document.addEventListener("click", (event) => {
@@ -895,7 +728,7 @@ document.addEventListener("click", (event) => {
   event.preventDefault();
   if (link.href === location.href) return;
   history.pushState(null, "", link.href);
-  navigateToRoute();
+  navigateToRoute({ centerCase: Boolean(link.closest(".case-nav")) && !main.hasAttribute("data-expanded") });
 });
 window.addEventListener("popstate", navigateToRoute);
 document.addEventListener("load", ({ target }) => {

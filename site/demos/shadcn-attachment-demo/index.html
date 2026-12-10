@@ -5,9 +5,14 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>Attachment · shadcn/ui</title>
     <link rel="stylesheet" href="./demo.css" />
+    <style>
+      @media (max-width: 464px) {
+        #attachment-demo { padding: 12px; }
+      }
+    </style>
     <script type="module" src="./demo.js"></script>
   </head>
-  <body class="bg-surface font-sans text-[1.05rem] text-foreground antialiased sm:text-[15px]" style="display: grid; min-height: 100vh; align-content: center">
+  <body class="bg-surface font-sans text-[1.05rem] text-foreground antialiased sm:text-[15px]" style="display: grid; min-height: 100vh; align-content: center; grid-template-columns: minmax(0, 1fr)">
     <main id="attachment-demo" class="p-10"></main>
   </body>
 </html>

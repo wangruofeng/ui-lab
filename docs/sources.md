@@ -34,6 +34,9 @@
 | [GSAP](https://github.com/greensock/GSAP) | 40 | 卡片筛选、相册切换、指针反馈、滚动分屏和文字转场 |
 | [60fps](https://60fps.design/snippets) | 16 | 参照官方公开录像独立实现价格与卡面切换、导航菜单展开、表单验证、评分与操作确认，以及录音波形拖动。 |
 | [Manim](https://docs.manim.community/en/stable/examples.html) | 12 | 参考 SineCurveUnitCircle、MovingAngle、BooleanOperations 和 ArgMinExample，以原生 SVG 独立实现可拖动的单位圆与可调节的夹角、集合运算和抛物线最小值。另收录连线端点、组锚点、等面积矩形、轨迹描绘、公式框选、方块变换、圆点换轴和曲线跟拍八个官方示例的交互改编。首页使用 [Manim Community 官方标志](https://github.com/ManimCommunity/manim/blob/main/logo/cropped.png)。 |
+| [huashu-motion](https://github.com/alchaincyf/huashu-motion) | 16 | 12 个模板、2 个完整作品，以及逐帧批注和悬停预览。首页标记按官网画廊的 CSS 原样渲染。 [许可](../site/licenses/huashu-motion-LICENSE.txt) |
+| [HyperFrames](https://hyperframes.heygen.com/catalog) | 428 | 460 个注册表示例合并为 427 个本地案例，另有双行片墙。轮播、姓名条、代码卡和双向视差保留同组预设。演示优先加载本地官方场景。Play Mode、Swiss Grid、Vignelli、Warm Grain 使用官方渲染测试中的完整工程。依赖 WebGL 或 WebGPU 的场景保留兼容性兜底视频。首页使用官方 symbol-light.svg。 [许可](../site/licenses/hyperframes-LICENSE.txt) · [素材清单](../site/licenses/hyperframes-catalog/SOURCES.txt) |
+| [mg-styles-15](https://vincentwei1021.github.io/mg-styles-15/) | 15 | 14 支动画使用原项目网页源码实时渲染，支持播放、拖动和逐帧定位。3D Render 直接播放官网原片。全部 15 支原片均引用官网视频地址，手作案例另有笔迹对照。 [许可](../site/licenses/mg-styles-15-LICENSE.txt) |
 | [Kubai Icons](https://github.com/kubai087/kubai-icons) | 103 | 文件夹、书签、下载按钮触发范围对照及覆盖 26 个官方分类的 100 个分层动效图标。演示按需加载 [0.19.0 官方实现](https://github.com/kubai087/kubai-icons/tree/40e3339a54ca8649a1251a2e0e4ea35b9222fecf/icons)，目录预览来自同版 SVG。 [MIT](../site/licenses/kubai-icons-LICENSE.txt) |
 | [Phosphor Icons](https://phosphoricons.com/) | 101 | 从 Phosphor 2.1 下载包选取 18 类、100 个图标，每个保留六份原始 SVG。原有幽灵案例使用 core 2b75f3a。 [MIT](../site/licenses/phosphor-icons-LICENSE.txt) |
 | [Remotion](https://www.remotion.dev) | 24 | 按官方预览独立实现 8 个转场、2 个文字动效、3 个动态图案、2 个字幕、2 个叙事、4 个图表与数据案例，以及共用同一录音的 3 个音频可视化案例。 [素材出处](../site/licenses/remotion-assets.txt) |

@@ -1,3 +1,4 @@
+import { wrapSelectControl } from "../../../app/select-control.js";
 import { t } from "../demo-locale.js";
 
 const finishes = { silver: "#c3c6cd", gold: "#c6a15b", holographic: "#c8bde4", graphite: "#3a3d43" };
@@ -42,10 +43,7 @@ export function setupControls(change) {
       const select = document.createElement("select");
       select.name = select.id = name;
       for (const key of type) select.add(new Option(t(names[key], key[0].toUpperCase() + key.slice(1)), key));
-      const wrapper = document.createElement("span");
-      wrapper.className = "select-control";
-      wrapper.append(select);
-      label.append(wrapper);
+      label.append(wrapSelectControl(select));
     } else {
       const input = document.createElement("input");
       input.name = input.id = name;

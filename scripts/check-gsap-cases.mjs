@@ -20,8 +20,7 @@ for (const item of items) {
   const demo = await readFile(path, "utf8");
   assert(demo.includes(`href="${item.reference}"`), `Incorrect Pen in ${path.pathname}`);
   if (demo.includes('src="./codepen.js"')) {
-    const embed = item.reference.replace("/pen/", "/embed/");
-    assert(demo.includes(`src="${embed}?default-tab=result"`), `Incorrect CodePen embed for ${item.id}`);
+    assert.match(demo, /<video[^>]+src="https:\/\/gsap\.com\/community\/uploads\/[^"]+\.mp4"/, `Missing official preview for ${item.id}`);
     const [slug] = demoHub.find(([, pen]) => item.reference.endsWith(`/${pen}`));
     assert(demo.includes(`<a href="https://demos.gsap.com/demo/${slug}/"`), `Missing GSAP Demo Hub link for ${item.id}`);
   }

@@ -21,7 +21,10 @@ function isPagePath(pathname) {
 const contentTypes = {
   ".css": "text/css; charset=utf-8",
   ".html": "text/html; charset=utf-8",
+  ".m4a": "audio/mp4",
   ".mp3": "audio/mpeg",
+  ".mp4": "video/mp4",
+  ".wav": "audio/wav",
   ".mjs": "text/javascript; charset=utf-8",
   ".js": "text/javascript; charset=utf-8",
   ".md": "text/plain; charset=utf-8",
@@ -88,16 +91,35 @@ const server = createServer(async (request, response) => {
       return;
     }
 
-    response.writeHead(200, {
+    const type = contentTypes[extname(file)] ?? "application/octet-stream";
+    const headers = {
       "Cache-Control": "no-cache",
-      "Content-Type": contentTypes[extname(file)] ?? "application/octet-stream",
+      "Content-Type": type,
       "Content-Length": details.size,
-    });
+    };
+    let segment;
+    if (type.startsWith("audio/") || type.startsWith("video/")) {
+      headers["Accept-Ranges"] = "bytes";
+      const range = /^bytes=(\d*)-(\d*)$/.exec(request.headers.range ?? "");
+      if (request.method === "GET" && range && (range[1] || range[2])) {
+        const size = details.size;
+        const start = range[1] ? Number(range[1]) : Math.max(0, size - Number(range[2]));
+        const end = range[1] && range[2] ? Math.min(Number(range[2]), size - 1) : size - 1;
+        if (start > end) {
+          response.writeHead(416, { "Content-Range": `bytes */${size}` }).end();
+          return;
+        }
+        segment = { start, end };
+        headers["Content-Length"] = end - start + 1;
+        headers["Content-Range"] = `bytes ${start}-${end}/${size}`;
+      }
+    }
+    response.writeHead(segment ? 206 : 200, headers);
     if (request.method === "HEAD") {
       response.end();
       return;
     }
-    pipeline(createReadStream(file), response, () => {});
+    pipeline(createReadStream(file, segment), response, () => {});
   } catch (error) {
     const missing = ["ENOENT", "ENOTDIR"].includes(error.code);
     if (!missing) console.error(error);

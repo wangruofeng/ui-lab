@@ -11,19 +11,16 @@
 </head>
 <body data-element="pie-chart">
   <main>
-    <header class="demo-actions"><button type="button" class="demo-trigger playback">暂停</button></header>
     <section class="player" aria-label="顺时针展开饼图">
-      <div class="art checked" role="img" aria-label="顺时针展开饼图">
+      <div class="art" role="img" aria-label="顺时针展开饼图">
         <div class="composition" lang="en">
           <div class="pie-layout"><div class="disc"><div class="slices"></div></div><div class="legend"></div></div>
         </div>
       </div>
       <div class="transport">
-        <input type="range" min="0" max="119" value="0" step="1" aria-label="播放进度">
-        <div class="tools">
-          <output></output>
-          <button type="button" class="demo-trigger background" aria-pressed="true">棋盘格</button>
-          <button type="button" class="demo-trigger fullscreen">全屏</button>
+        <div class="playback-row">
+          <button type="button" class="demo-trigger playback">暂停</button>
+          <playback-timeline label="播放进度" max="119"></playback-timeline>
         </div>
         <span class="player-status" role="status"></span>
       </div>

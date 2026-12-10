@@ -1,3 +1,6 @@
+import { sourceEn as sourceMgStyles15Source } from "../cases/mg-styles-15/cases.js";
+import { sourceEn as sourceHyperframesSource } from "../cases/hyperframes/cases.js";
+import { sourceEn as sourceHuashuMotionSource } from "../cases/huashu-motion/cases.js";
 import { sourceEn as glassSourceEn } from "../cases/liquid-glass/cases.js";
 import { sourceEn as mapcnSourceEn } from "../cases/mapcn/cases.js";
 import { sourceEn as microkitSourceEn } from "../cases/microkit/cases.js";
@@ -34,6 +37,9 @@ const sources = {
   "60fps": sixtyFpsSourceEn,
   "kubai-icons": kubaiSourceEn,
   manim: manimSourceEn,
+  "mg-styles-15": sourceMgStyles15Source,
+  "hyperframes": sourceHyperframesSource,
+  "huashu-motion": sourceHuashuMotionSource,
   "phosphor-icons": phosphorSourceEn,
   "remotion": remotionSourceEn,
   "three-js": threeSourceEn,

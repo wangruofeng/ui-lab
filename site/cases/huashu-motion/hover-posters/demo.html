@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>huashu-motion · Poster frames</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../../../demos/frame-controls/player.css">
+
+<style>
+#cards { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+#cards button { width:100%; padding:0; text-align:start; border:1px solid #e6e3dc; border-radius:12px; overflow:hidden; background:#fffefb; color:#1d1b18; cursor:pointer; }
+#cards video { width:100%; aspect-ratio:16/9; display:block; object-fit:cover; background:#efece6; }
+#cards span { display:block; padding:9px 12px; }
+</style>
+<body><main class="workbench"><div id="cards"></div></main>
+<script type="module" src="./cards.js"></script>
+</body></html>

@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>huashu-motion · Write, connect and reveal the whiteboard</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../../../demos/frame-controls/player.css">
+<body>
+<main class="workbench">
+  <div class="composition">
+    <iframe width="1920" height="1080" title="演示画面"></iframe>
+  </div>
+  <div class="transport">
+    <button id="play" type="button" class="demo-trigger" data-en="Play">播放</button>
+    <label for="frame" data-en="Timeline">时间轴</label>
+    <playback-timeline input-id="frame"></playback-timeline>
+  </div>
+</main>
+<script type="module" src="../../../demos/frame-controls/composition.js"></script>
+</body>
+</html>

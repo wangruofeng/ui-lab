@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mg-styles-15 · Show a soft landing in 3D</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../../../demos/frame-controls/player.css">
+<link rel="stylesheet" href="../live.css">
+<body>
+<main class="workbench">
+  <video class="study-film" muted playsinline controls data-fps="24.0" data-src="./film.mp4"></video>
+  <div class="transport film-steps">
+    <output aria-live="off"></output>
+    <button id="previous" class="demo-trigger" disabled data-en="Previous frame">上一帧</button>
+    <button id="next" class="demo-trigger" disabled data-en="Next frame">下一帧</button>
+  </div>
+</main>
+<script type="module" src="../../../demos/frame-controls/film.js"></script>
+</body>
+</html>

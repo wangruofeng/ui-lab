@@ -32,6 +32,50 @@
         border-color: transparent;
       }
 
+      #demo > div:has(> .top-4.right-4) {
+        display: grid;
+        grid-template-areas: "preview" "controls";
+        height: auto;
+        padding: 8px;
+        gap: 12px;
+      }
+      #demo > div > .relative.h-full {
+        grid-area: preview;
+        height: 17rem;
+        min-width: 0;
+      }
+      #demo[data-case="use-solid-modal-scrims"] > div > .relative.h-full {
+        height: auto;
+      }
+      #demo[data-case="use-solid-modal-scrims"] > div > .relative.h-full > div {
+        height: auto;
+        padding-block: 16px 0;
+      }
+      #demo[data-case="peek-the-next-scroll-item"] > div > .relative { height: 14rem; }
+      #demo > div > .top-4.right-4 {
+        grid-area: controls;
+        position: static;
+        align-items: center;
+        justify-content: center;
+      }
+      #comparison-hint { margin: 0; max-width: 36em; color: #626262; text-align: center; font-size: 13px; }
+      /* Give compact, center-aligned subjects equal space above and below.
+         The lower row sizes to the controls, including wrapped instructions. */
+      #demo > div:has(> .relative.h-full > .inset-0.items-center.justify-center):has(> .top-4.right-4) {
+        grid-template-areas: "." "preview" "controls";
+        grid-template-rows: 1fr auto 1fr;
+        min-height: 17rem;
+        gap: 8px;
+      }
+      #demo > div > .relative.h-full:has(> .inset-0.items-center.justify-center) {
+        height: auto;
+      }
+      #demo > div > .relative.h-full > .inset-0.items-center.justify-center {
+        position: relative;
+      }
+      #demo > div > .relative.h-full > .inset-0.items-center.justify-center:has(> .absolute) {
+        height: 17rem;
+      }
       #demo[data-case="peek-the-next-scroll-item"] .rounded-xl.border-line-default {
         border-color: transparent;
         background: #f5f5f5;
@@ -49,6 +93,7 @@
   </head>
   <body>
     <main id="demo"></main>
+    <script type="module" src="./comparison-guide.js"></script>
     <script>
       const query = new URLSearchParams(location.search);
       if (query.get("lang") === "en") {

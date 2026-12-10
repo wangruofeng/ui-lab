@@ -10,14 +10,13 @@
 </head>
 <body>
   <main class="pro-demo">
-    <div class="pro-controls">
-      <button class="demo-trigger" id="reset" type="button" data-en="Reset settings">恢复默认</button>
-      <button class="demo-trigger" id="next" type="button" data-en="Next word">下一个词</button>
-    </div>
     <div class="pro-stage morph-stage">
       <canvas aria-hidden="true"></canvas>
       <span id="current-word" class="morph-accessible">Imagine</span>
       <button type="button" class="morph-target" aria-label="切换到下一个词" data-label-en="Morph to the next word"></button>
+    </div>
+    <div class="morph-advance">
+      <button class="demo-trigger" id="next" type="button" data-en="Next word">下一个词</button>
     </div>
     <svg class="morph-filter" aria-hidden="true" width="0" height="0">
       <filter id="liquid-glyphs" color-interpolation-filters="sRGB">
@@ -84,9 +83,11 @@
         <label><input type="checkbox" name="intro" checked><span data-en="Intro">入场动画</span></label>
         <label><input type="checkbox" name="pauseOnHover"><span data-en="Pause on hover">悬停暂停</span></label>
         <label><input type="checkbox" name="paused"><span data-en="Pause autoplay">暂停自动播放</span></label>
+        <button class="demo-trigger" id="reset-settings" type="button" data-en="Reset settings">恢复默认</button>
       </div>
     </form>
   </main>
   <script type="module" src="demo.js"></script>
+<script type="module" src="/app/range-inputs.js"></script>
 </body>
 </html>

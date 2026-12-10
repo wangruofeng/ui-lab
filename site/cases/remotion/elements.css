@@ -1,3 +1,4 @@
+@import "./playback-row.css";
 @font-face {
   font-family: "Cormorant Garamond";
   src: url("./cormorant-garamond-bold.woff2") format("woff2");
@@ -9,7 +10,6 @@
   font-weight: 700;
 }
 main { max-width: 780px; margin: auto; padding: clamp(12px, 3vw, 24px); }
-header { margin-bottom: 12px; }
 .art {
   --paper: #f5f6f7;
   --tile: rgb(0 0 0 / 10%);
@@ -57,13 +57,8 @@ header { margin-bottom: 12px; }
 .starburst {
   background: repeating-conic-gradient(from var(--angle, 0deg), #dff4ff 0deg calc(360deg / 28), #7cc6ff 0deg calc(720deg / 28));
 }
-.transport { padding-top: 10px; }
 .transport input { display: block; width: 100%; margin: 0; accent-color: var(--ink); cursor: pointer; }
-.transport > input { width: min(100%, 13rem); height: 44px; margin-inline: auto; }
 .tools { margin-top: 6px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
-.tools output { margin-right: auto; color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; }
-main.expanded { width: 100%; height: 100dvh; max-width: none; max-height: none; border: 0; display: flex; flex-direction: column; justify-content: center; background: white; }
-main.expanded .player { width: min(100%, calc((100dvh - 190px) * 16 / 9)); margin-inline: auto; }
 
 .composition {
   position: absolute;
@@ -79,7 +74,7 @@ main.expanded .player { width: min(100%, calc((100dvh - 190px) * 16 / 9)); margi
 .audio-art svg { width: 46.875%; height: auto; }
 .sound-controls { position: relative; }
 .volume-panel {
-  display: none; position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%);
+  display: none; position: absolute; bottom: 100%; left: 0;
   padding: 8px 10px; width: 96px; background: white; border-radius: 8px;
   box-shadow: 0 2px 10px rgb(0 0 0 / 12%);
 }

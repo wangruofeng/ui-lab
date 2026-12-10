@@ -8,8 +8,8 @@
   <style>
     body {
       display: grid;
-      grid-template-rows: auto 1fr auto;
-      gap: 16px;
+      grid-template-rows: minmax(min-content, 1fr) auto;
+      gap: 12px;
       min-height: 100vh;
       padding: clamp(12px, 3vw, 20px);
       background: var(--bg-1);
@@ -69,90 +69,70 @@
       backface-visibility: hidden;
       transform-origin: center center 0px;
     }
-    #parameters {
-      display: grid;
-      gap: 8px;
-    }
-    fieldset {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2px;
+    #panel {
+      width: min(100%, 52rem);
       min-width: 0;
-    }
-    fieldset > input {
-      min-width: 0;
-      border-radius: .1ch;
-      accent-color: var(--fg-1);
-      color: var(--fg-1);
-      text-align: right;
-      background: transparent;
-    }
-    fieldset > label {
-      height: auto;
-    }
-    fieldset > .value {
-      width: 100%;
-    }
-    fieldset > .range {
-      grid-column: 1 / -1;
-      width: 100%;
-    }
-    #controls {
+      justify-self: center;
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+      font-size: .875rem;
+    }
+    #panel section, .actions {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
       gap: 6px;
     }
-    #controls button {
-      min-height: 32px;
-      height: auto;
-      min-width: 0;
-      padding-inline: 2px;
-      font-size: clamp(10px, 2.3vw, 14px);
-      border-radius: 1ch;
-      white-space: normal;
-      background-color: var(--bg-4);
+    #panel button {
+      width: auto;
+      height: 32px;
+      border-radius: 6px;
+      background: var(--bg-4);
       color: var(--fg-1);
     }
-    #controls button:hover {
-      background-color: var(--bg-5);
-    }
-    #controls button:focus {
-      background-color: var(--fg-1);
-      color: var(--bg-3);
+    #panel button:hover { background: var(--bg-5); }
+    #panel #play { min-width: 5rem; background: var(--fg-1); color: var(--bg-1); }
+    #panel #currentTime { flex-wrap: nowrap; gap: 12px; }
+    #speed-range { width: clamp(5rem, 18vw, 10rem); }
+    #speed-value { min-width: 5ch; font-variant-numeric: tabular-nums; }
+    #panel button[aria-pressed="true"] { box-shadow: inset 0 0 0 1px currentColor; }
+    @media (max-width: 32rem) {
+      #clock { font-size: clamp(10px, 3vw, 16px); }
+      #panel button { padding-inline: .55rem; }
     }
   </style>
   <link rel="stylesheet" href="../../../app/range-control.css">
 </head>
 <body>
-  <div id="parameters">
-    <fieldset id="currentTime">
-      <label for="currentTime-range" data-zh="当前时间">currentTime</label>
-      <input aria-label="currentTime" data-zh-label="当前时间" readonly class="value" type="text" />
-      <input id="currentTime-range" class="range" type="range" min="0" max="86400000" step="1" />
-    </fieldset>
-    <fieldset id="speed">
-      <label for="speed-range" data-zh="速度">speed</label>
-      <input aria-label="speed" data-zh-label="速度" readonly class="value" type="text" value="1" />
-      <input id="speed-range" class="range" type="range" min=".01" max="2" step=".01" value="1" />
-    </fieldset>
-  </div>
-  <div id="clock">
-    <div id="digital"></div>
-  </div>
-  <div id="controls">
-    <button id="play" data-zh="播放">PLAY</button>
-    <button id="pause" data-zh="暂停">PAUSE</button>
-    <button id="reverse" data-zh="反播">REVERSE</button>
-    <button id="alternate" data-zh="换向">ALTERNATE</button>
-    <button id="slowmo" data-zh="慢放">SLOW MO</button>
-    <button id="speedup" data-zh="加速">SPEED UP</button>
-    <button id="normalspeed" data-zh="常速">NORMAL SPEED</button>
-    <button id="reset" data-zh="重置">RESET</button>
-    <button id="resume" data-zh="继续">RESUME</button>
-    <button id="seek" data-zh="回到当前时间">SEEK</button>
-    <button id="complete" data-zh="跳至末尾">COMPLETE</button>
-    <button id="restart" data-zh="重新开始">RESTART</button>
+  <div id="clock"><div id="digital"></div></div>
+  <div id="panel">
+    <section id="speed">
+      <label for="speed-range" data-zh="速度">Speed</label>
+      <input id="speed-range" type="range" min=".01" max="5" step=".01" value="1">
+      <output id="speed-value" for="speed-range">1×</output>
+      <div class="actions">
+        <button data-speed=".1">0.1×</button><button data-speed="1">1×</button><button data-speed="5">5×</button>
+      </div>
+    </section>
+    <section>
+      <div class="actions">
+        <button id="forward" data-zh="正播">Forward</button>
+        <button id="reverse" data-zh="反播">Reverse</button>
+        <button id="alternate" data-zh="换向">Flip direction</button>
+      </div>
+      <div class="actions">
+        <button id="reset" data-zh="重置">Reset</button>
+        <button id="restart" data-zh="重新开始">Restart</button>
+        <button id="seek" data-zh="当前时刻">Now</button>
+        <button id="complete" data-zh="跳至末尾">End</button>
+      </div>
+    </section>
+    <section id="currentTime">
+      <button id="play" data-zh="播放">Play</button>
+      <playback-timeline input-id="currentTime-range" label="Current time" data-zh-label="当前时间" max="86400000"></playback-timeline>
+    </section>
   </div>
   <script type="module" src="./index.js"></script>
+<script type="module" src="/app/range-inputs.js"></script>
 </body>
 </html>

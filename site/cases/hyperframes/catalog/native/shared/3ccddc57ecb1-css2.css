@@ -1,0 +1,14 @@
+@font-face {
+  font-family: 'Gelasio';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url(/cases/hyperframes/catalog/native/shared/2f93ed97f220-cIfiMaFfvUQxTTqS3iKJkLGbI41wQL86lycs.ttf) format('truetype');
+}
+@font-face {
+  font-family: 'Gelasio';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url(/cases/hyperframes/catalog/native/shared/44f7426b01d8-cIfiMaFfvUQxTTqS3iKJkLGbI41wQL_WkCcs.ttf) format('truetype');
+}

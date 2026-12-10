@@ -42,7 +42,7 @@ for (const { id, category, en, samples } of scenarios) {
   });
   cases.push(id);
   writeFileSync(join(cache, id + ".tsx"), `import { createRoot } from 'react-dom/client';
-import { ScenarioPreview } from '../../../examples/scenario-preview';
+import { ScenarioPreview } from '../../../examples/${id === "slider" ? "radio-preview" : "scenario-preview"}';
 import { t } from '../../../locale';
 ${imports.join("\n")}
 createRoot(document.getElementById('root')).render(<ScenarioPreview samples={[${entries.join(", ")}]} />);
@@ -55,7 +55,7 @@ createRoot(document.getElementById('root')).render(<ScenarioPreview samples={[${
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Liquid Glass UI · ${en[0]}</title>
 <style>@layer station, theme, base, components, utilities; @import url("/app/styles.css") layer(station);</style>
-<link rel="stylesheet" href="../assets/stage.css">
+<link rel="stylesheet" href="../assets/stage.css">${id === "slider" ? '\n<link rel="stylesheet" href="/app/segmented-radio.css">' : ""}
 <body${bodyClass}>${controls}<div id="root"></div><script type="module" src="../assets/${id}.js"></script></body>
 </html>
 `;

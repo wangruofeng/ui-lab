@@ -10,11 +10,10 @@
   <svg viewBox="0 0 440 240" aria-hidden="true">
     <rect id="square" x="-48" y="-48" width="96" height="96"/>
   </svg>
-  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
   <div class="controls">
+    <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
     <label for="progress" data-en="Progress">进度</label>
-    <input id="progress" type="range" min="0" max="100" value="0">
-    <output for="progress" aria-live="off"></output>
+    <playback-timeline input-id="progress" max="100"></playback-timeline>
   </div>
 </main>
 <script type="module">

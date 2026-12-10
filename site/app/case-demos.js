@@ -1,0 +1,119 @@
+import { createSelectControl } from "./select-control.js";
+import { connectCompactConfig, connectFrameConfig } from "./demo-config.js";
+import { scenarios as liquidGlassScenarios } from "../cases/liquid-glass/scenarios.js";
+import { english, t } from "./locale.js";
+import {dndStoryDemo} from "../cases/dnd-kit/story-demo.js";
+import { connectLoadingDemo, renderLoadingDemo } from "../cases/loading-dev/loading-demo.js";
+import { connectTransitionsDemo, renderTransitionsDemo } from "../cases/transitions-dev/transitions-demo.js";
+import { connectShadcnDemo, renderShadcnDemo } from "../cases/shadcn-ui/shadcn-demo.js";
+import { connectBreakUiDemo, renderBreakUiDemo } from "../cases/break-ui/break-ui-demo.js";
+import { connectInterfaceDetails, renderInterfaceDetails } from "../cases/interface-details/interface-details-demo.js";
+import { connectStageshowDemo, renderStageshowDemo } from "../cases/stageshow/stageshow-demo.js";
+import { phosphorDemo } from "../cases/phosphor-icons/demo.js";
+import { lucideDemo } from "../cases/lucide/demo.js";
+import { animeDemo } from "../cases/animejs/demo.js";
+import { aceternityDemo } from "../cases/aceternity-ui/official-preview.js";
+import { memberPopoverDemo } from "../cases/ui-skills/member-popover.js";
+import { gsapDemo } from "../cases/gsap/demo.js";
+
+function connectSampleToolbar(frame, body, toolbar) {
+  const controls = body.querySelector("#sample-controls");
+  const scenario = liquidGlassScenarios.find(item => frame.dataset.case === "liquid-glass/" + item.id);
+  if (!controls || !toolbar || !scenario) return;
+
+  function mount() {
+    if (controls.querySelector("select")) {
+      connectCompactConfig(controls, "select", toolbar, { maxOptions: Infinity });
+    } else {
+      const radios = [...controls.querySelectorAll('input[type="radio"]')];
+      if (radios.length !== scenario.samples.length) return false;
+      const { control } = createSelectControl({
+        label: t("示例", "Example"),
+        options: radios.map(radio => new Option(radio.labels[0].textContent.trim(), radio.value, false, radio.checked)),
+        onChange: value => radios.find(radio => radio.value === value).click(),
+      });
+      toolbar.append(control);
+    }
+    controls.hidden = true;
+    controls.style.display = "none";
+    return true;
+  }
+  if (mount()) return;
+  const observer = new MutationObserver(() => { if (mount()) observer.disconnect(); });
+  observer.observe(controls, { childList: true, subtree: true });
+  frame.contentWindow.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+}
+
+export const interactiveDemos = {
+  motion: {
+    render(variant, item) {
+      return `<iframe class="sc-official-frame" height="440" title="Motion · ${item.title}" src="./demos/motion/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+    },
+  },
+  "anchor-popovers-to-triggers": memberPopoverDemo,
+  "aceternity-ui": aceternityDemo,
+  animejs: animeDemo,
+  gsap: gsapDemo,
+  lucide: lucideDemo,
+  "phosphor-icons": phosphorDemo,
+  "kubai-icons": {
+    render(name, item) {
+      return `<iframe class="embedded-case-frame kubai-preview-frame" title="${item.title} · Kubai Icons" src="./cases/kubai-icons/preview.html?icon=${name}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+    },
+  },
+  recharts: {
+    render(variant) {
+      const height = { SynchronizedLineChart: 540, SunburstChartThemeColors: 480, XAxisAutoHeightExample: 600 }[variant] ?? 440;
+      return `<iframe class="sc-official-frame" height="${height}" title="Recharts · ${variant}" src="./demos/recharts/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+    },
+  },
+  "embedded-case": {
+    render(source) {
+      let sandbox = "allow-scripts allow-same-origin";
+      if (["three-js/surface-sculpt", "bencho/audio-trim"].includes(source)) sandbox += " allow-downloads";
+      if (["liquid-glass/input", "liquid-glass/dialog"].includes(source)) sandbox += " allow-forms";
+      if (source.startsWith("3dicons/") || source === "liquid-glass/button") sandbox += " allow-popups allow-popups-to-escape-sandbox";
+      const lang = english ? "en" : "zh-CN";
+      const preview = source.startsWith("hyperframes/catalog/")
+        ? `./cases/hyperframes/catalog/demo.html?case=${encodeURIComponent(source.split("/").at(-1))}&amp;lang=${lang}`
+        : `./cases/${source}/demo.html${english ? "?lang=en" : ""}`;
+      return `<iframe class="embedded-case-frame" aria-busy="true" data-case="${source}" title="${t("交互演示", "Interactive demo")}" data-src="${preview}" sandbox="${sandbox}"${source === "mapcn/store-locator" ? " allowfullscreen" : ""}${["beautiful-ui/code-block", "beam/playground", "orbs/playground", "voice-ring", "waves"].includes(source) ? ' allow="clipboard-write"' : ""}></iframe>`;
+    },
+    connect(section) {
+      const frame = section.querySelector("iframe");
+      frame.addEventListener("load", () => {
+        frame.removeAttribute("aria-busy");
+        const body = frame.contentDocument?.body;
+        if (!body) return;
+        body.classList.add("embedded-case-body");
+        const toolbar = section.closest(".case-workspace")?.querySelector(".demo-actions");
+        connectFrameConfig(frame, toolbar);
+        connectSampleToolbar(frame, body, toolbar);
+        const observer = new ResizeObserver(() => {
+          const height = Math.ceil(body.getBoundingClientRect().height);
+          if (height > 0) frame.height = String(height);
+        });
+        observer.observe(body);
+        frame.contentWindow.addEventListener("pagehide", () => observer.disconnect(), { once: true });
+      }, { once: !frame.dataset.case.startsWith("hyperframes/catalog/") });
+      frame.src = frame.dataset.src;
+    },
+  },
+  "dnd-kit-story": dndStoryDemo,
+  "dnd-kit": {
+    render(variant) {
+      return `<iframe class="sc-official-frame" height="420" title="dnd kit · ${variant}" src="./demos/dnd-kit/?case=${variant}&amp;lang=${english ? "en" : "zh-CN"}" sandbox="allow-scripts allow-same-origin"></iframe>`;
+    },
+  },
+  radix: {
+    render(variant) {
+      return `<iframe class="sc-official-frame" height="420" title="Radix Primitives · ${variant}" src="./demos/radix-primitives/${variant}.html" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>`;
+    },
+  },
+  stageshow: { render: renderStageshowDemo, connect: connectStageshowDemo },
+  "interface-details": { render: renderInterfaceDetails, connect: connectInterfaceDetails },
+  "break-ui": { render: renderBreakUiDemo, connect: connectBreakUiDemo },
+  loading: { render: renderLoadingDemo, connect: connectLoadingDemo },
+  transitions: { render: renderTransitionsDemo, connect: connectTransitionsDemo },
+  shadcn: { render: renderShadcnDemo, connect: connectShadcnDemo },
+};

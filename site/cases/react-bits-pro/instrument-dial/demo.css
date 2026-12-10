@@ -38,3 +38,8 @@
   font-size: .85rem;
   color: #42586b;
 }
+
+.dial-controls {
+  justify-content: center;
+  margin: 1rem 0 0;
+}

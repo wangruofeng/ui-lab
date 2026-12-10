@@ -1,3 +1,4 @@
+import { wrapSelectControl } from "../../../app/select-control.js";
 import { t } from "../demo-locale.js";
 
 const figure = document.querySelector("figure");
@@ -11,9 +12,7 @@ function control(name, zh, type, value, options) {
   input.setAttribute("aria-label", t(zh, name));
   controls[name] = input;
   if (type === "select") {
-    const wrapper = label.appendChild(document.createElement("span"));
-    wrapper.className = "select-control";
-    wrapper.append(input);
+    label.append(wrapSelectControl(input));
     for (const [en, cn] of options) input.add(new Option(t(cn, en), en, en === value));
   } else {
     label.append(input);
@@ -124,7 +123,7 @@ function animate(now) {
     if (Math.abs(velocity) > .001 && controls["Enable Inertia"].checked && now-lastMove < 600) {
       paint(position + velocity*dt);
       velocity *= Math.exp(-dt/85);
-    } else if (controls["Auto Animate"].checked && now > resumeAt && !figure.matches(":focus-visible") && !figure.closest("main").querySelector("details[open]")) {
+    } else if (controls["Auto Animate"].checked && now > resumeAt && !figure.matches(":focus-visible") && !form.matches(":focus-within")) {
       if (Math.abs(target-position)<1) target = position<50 ? 65+Math.random()*25 : 10+Math.random()*25;
       paint(position+(target-position)*(1-Math.exp(-dt/850)));
     }

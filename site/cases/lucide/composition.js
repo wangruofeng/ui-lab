@@ -51,7 +51,7 @@ export const composition = {
   "half-star-rating": {
     render() {
       const star = `<svg aria-hidden="true" width="32" height="32" viewBox="0 0 24 24"><g fill="#d7d9dc">${shapes.star}</g><g class="luc-rating-fill" fill="#ad610c"></g></svg>`;
-      return `<div class="luc-stage"><div class="luc-stars">${star.repeat(5)}</div></div><div class="luc-controls">${range(t("评分", "Rating"), 5, .5, 2.5)}</div>`;
+      return `<div class="luc-stage"><div class="luc-stars">${star.repeat(5)}</div></div><div class="luc-controls luc-rating-controls">${range(t("评分", "Rating"), 5, .5, 2.5)}</div>`;
     },
     connect(root) {
       const stars = root.querySelector(".luc-stars");

@@ -15,7 +15,7 @@ function slider(label, min, max, step, value) {
 }
 
 export function choice(name, label, options) {
-  return `<fieldset class="luc-choice"><legend>${label}</legend><div class="loading-segments">
+  return `<fieldset class="luc-choice"><legend>${label}</legend><div class="loading-segments sliding-segments sliding-tabs luc-options">
     ${options.map(([value, title], index) => `<label><input type="radio" name="${name}" value="${value}" ${index === 0 ? "checked" : ""}><span>${title}</span></label>`).join("")}
   </div></fieldset>`;
 }
@@ -24,9 +24,10 @@ export const geometry = {
   "stroke-placement": {
     render() {
       return views(size => vector(size, '<circle data-ink cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="7" stroke="#eb6043" stroke-width=".25" stroke-dasharray=".7 .4"/>'))
-        + `<div class="luc-controls">${choice("placement", t("相对虚线路径的位置", "Placement along the dashed path"), [
+        + `<output class="luc-measurement"></output>
+          <div class="luc-controls">${choice("placement", t("相对虚线路径的位置", "Placement along the dashed path"), [
           ["center", t("居中", "Center")], ["inside", t("内侧", "Inside")], ["outside", t("外侧", "Outside")],
-        ])}</div><output class="luc-status"></output>`;
+        ])}</div>`;
     },
     draw(root) {
       const placement = root.querySelector(":checked").value;
@@ -54,9 +55,10 @@ export const geometry = {
   "corner-radius": {
     render() {
       return views(size => vector(size, '<rect data-large x="2" y="5" width="11" height="14"/><rect data-small x="17" y="9" width="5" height="6"/>'))
-        + `<div class="luc-controls">${choice("radius", t("圆角半径", "Corner radius"), [
+        + `<output class="luc-measurement"></output>
+          <div class="luc-controls">${choice("radius", t("圆角半径", "Corner radius"), [
           ["round", t("按尺寸", "By size")], ["uniform", t("统一 2px", "All 2px")], ["sharp", t("直角", "Sharp")],
-        ])}</div><output class="luc-status"></output>`;
+        ])}</div>`;
     },
     draw(root) {
       const mode = root.querySelector('[name="radius"]:checked').value;
@@ -64,7 +66,7 @@ export const geometry = {
       const small = mode === "round" ? 1 : large;
       for (const rect of root.querySelectorAll("[data-large]")) rect.setAttribute("rx", large);
       for (const rect of root.querySelectorAll("[data-small]")) rect.setAttribute("rx", small);
-      root.querySelector("output").value = t("大矩形 ", "Large ") + large + "px · " + t("小矩形 ", "Small ") + small + "px";
+      root.querySelector("output").value = t("大矩形圆角 ", "Large radius ") + large + "px · " + t("小矩形圆角 ", "Small radius ") + small + "px";
     },
   },
   "pixel-grid": {
@@ -86,7 +88,7 @@ export const geometry = {
   "stroke-endings": {
     render() {
       return views(size => vector(size, '<path d="m5 17 7-10 7 10"/>'))
-        + `<div class="luc-controls">${choice("cap", t("端点", "Cap"), [["round", t("圆形", "Round")], ["butt", t("平头", "Butt")], ["square", t("方形", "Square")]])}
+        + `<div class="luc-controls luc-stroke-endings">${choice("cap", t("端点", "Cap"), [["round", t("圆形", "Round")], ["butt", t("平头", "Butt")], ["square", t("方形", "Square")]])}
           ${choice("join", t("连接处", "Join"), [["round", t("圆角", "Round")], ["miter", t("尖角", "Miter")], ["bevel", t("斜切", "Bevel")]])}</div>`;
     },
     draw(root) {
@@ -101,17 +103,19 @@ export const geometry = {
   "canvas-safe-zone": {
     render() {
       return views(size => vector(size, '<rect width="24" height="24" fill="#edf1f5" stroke="none"/><circle class="luc-boundary" cx="12" cy="12" r="10"/>'))
-        + slider(t("圆形半径", "Circle radius"), 8, 12, .5, 10)
-        + '<output class="luc-status"></output>';
+        + '<output class="luc-measurement"></output>'
+        + slider(t("圆形半径", "Circle radius"), 8, 12, .5, 10);
     },
     draw(root) {
       const radius = Number(root.querySelector("input").value);
       const margin = 11 - radius;
       for (const circle of root.querySelectorAll(".luc-boundary")) circle.setAttribute("r", radius);
       root.querySelector("input + output").value = radius + "px";
-      root.querySelector(".luc-status").value = margin < 0
-        ? t("笔画超出画布 ", "Stroke clipped by ") + (-margin) + "px"
-        : t("笔画距画布边缘 ", "Clearance to edge ") + margin + "px";
+      root.querySelector(".luc-measurement").value = margin < 0
+        ? t(`笔画在画布四边各被裁掉 ${-margin}px。`, `The stroke is clipped by ${-margin}px on each side.`)
+        : margin === 0
+          ? t("笔画刚好贴住画布四边。", "The stroke just touches all four edges.")
+          : t(`笔画与画布四边各留有 ${margin}px 空隙。`, `The stroke leaves a ${margin}px gap on each side.`);
     },
   },
 };

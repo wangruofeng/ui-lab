@@ -14,3 +14,37 @@
   height: auto;
   pointer-events: none;
 }
+
+.pro-controls {
+  justify-content: center;
+  gap: .5rem 1rem;
+  margin: .875rem 0 0;
+}
+
+.pro-controls label {
+  gap: .375rem;
+  font-size: .85rem;
+}
+
+.pro-controls select {
+  height: 32px;
+  min-height: 32px;
+}
+
+.pro-controls input[type="range"] {
+  width: clamp(5rem, 22vw, 7rem);
+}
+
+@media (max-width: 32rem) {
+  .pro-controls label:first-child {
+    flex-basis: 100%;
+    justify-content: center;
+  }
+}
+
+@media (max-width: 20rem) {
+  .pro-controls label:has(input[type="range"]) {
+    flex-direction: column;
+    gap: 0;
+  }
+}

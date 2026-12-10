@@ -1,3 +1,4 @@
+import { connectCompactConfig } from "../../app/demo-config.js";
 import { t } from "../../app/locale.js";
 import { shapes } from "./shapes.js";
 import { geometry } from "./geometry.js";
@@ -20,22 +21,22 @@ function contentFor(variant, item) {
     const preview = variant === "icon-preview"
       ? `<figure>${svg(`<use href="${item.thumbnail}#glyph"></use>`)}<figcaption>${item.id}</figcaption></figure>`
       : svg(shapes.camera);
-    content = `<div class="luc-stage">${preview}</div>
-      <div class="luc-controls">
-        <label>${t("颜色", "Color")} <input type="color" value="#242424"></label>
-        <label>${t("线宽", "Stroke")} <input name="stroke" type="range" min="0.5" max="4" step=".5" value="2"><output></output></label>
-        <label>${t("尺寸", "Size")} <input name="size" type="range" min="16" max="96" value="24"><output></output></label>
-        <label><input type="checkbox"> ${t("固定线宽", "Fixed stroke")}</label>
-      </div><output class="luc-status"></output>`;
+    const color = `<label>${t("颜色", "Color")} <input type="color" value="#242424"></label>`;
+    const fixed = `<label><input type="checkbox"> ${t("固定线宽", "Fixed stroke")}</label>`;
+    const sliders = `<label>${t("线宽", "Stroke")} <input name="stroke" type="range" min="0.5" max="4" step=".5" value="2"><output></output></label>
+      <label>${t("尺寸", "Size")} <input name="size" type="range" min="16" max="96" value="24"><output></output></label>`;
+    const status = '<output class="luc-status"></output>';
+    content = `<div class="luc-stroke-layout"><div class="luc-stage">${preview}${status}</div>
+          <div class="luc-controls">${sliders}<div class="luc-stroke-options">${color}${fixed}</div></div></div>`;
   } else if (variant === "spacing-probe") {
     const lines = '<g class="luc-lines"><path/><path/></g>';
     content = `<div class="luc-stage luc-pair"><figure>
       <svg class="luc-grid" tabindex="0" role="group" aria-label="${t("测量画布，方向键移动圆点", "Measuring grid, use arrow keys to move the dot")}" viewBox="0 0 24 24">
         <defs><pattern id="luc-grid" width="1" height="1" patternUnits="userSpaceOnUse"><path d="M1 0H0V1" fill="none" stroke="#cbd5e1" stroke-width=".08"/></pattern></defs>
         <rect width="24" height="24" fill="url(#luc-grid)"/>${lines}<circle r="1" fill="#dd451b"/>
-      </svg><figcaption>${t("24 × 24 网格", "24 × 24 grid")}</figcaption></figure>
+      </svg><figcaption>${t("24 × 24 网格", "24 × 24 grid")}<output class="luc-probe-status"></output></figcaption></figure>
       <figure>${svg(lines + '<circle class="luc-probe-preview" r="1" fill="#dd451b" stroke="none"/>')}<figcaption>${t("原尺寸", "Actual size")}</figcaption></figure></div>
-      <div class="luc-controls"><label>${t("笔画间距", "Gap")} <input type="range" min="1" max="5" value="2"><output></output></label></div><output class="luc-status"></output>`;
+      <div class="luc-controls"><label>${t("笔画间距", "Gap")} <input type="range" min="1" max="5" value="2"><output></output></label></div>`;
   } else {
     const icons = [["circle", t("圆形", "Circle")], ["square", t("方形", "Square")], ["calculator", t("计算器", "Calculator")]];
     content = `<div class="luc-stage luc-pair">${icons.map(([name,label]) => `<figure>${svg(shapes[name])}<figcaption>${label}</figcaption></figure>`).join("")}</div>
@@ -64,7 +65,7 @@ function connectProbe(root) {
     const dy = Math.max(5 - y, y - 19, 0);
     const distance = Math.hypot(Math.abs(Math.abs(x - 12) - offset), dy);
     const fits = dy === 0 && Math.abs(x - 12) + 1 <= halfGap;
-    root.querySelector(".luc-status").value = distance < 2 - 1e-6 ? t("圆点与笔画重叠", "Dot overlaps a stroke") : fits ? t("圆点可放入间隙", "Dot fits in the gap") : t("将圆点移入两条笔画之间", "Move the dot between the strokes");
+    root.querySelector(".luc-probe-status").value = distance < 2 - 1e-6 ? t("圆点与笔画重叠", "Dot overlaps a stroke") : fits ? t("圆点可放入间隙", "Dot fits in the gap") : t("将圆点移入两条笔画之间", "Move the dot between the strokes");
   }
   function move(nx, ny) {
     x = Math.max(1, Math.min(23, Math.round(nx * 4) / 4));
@@ -97,6 +98,7 @@ export const lucideDemo = {
   },
   connect(root, variant) {
     const form = root.querySelector("form");
+    connectCompactConfig(form, ".luc-controls :is(input, select)", root.closest(".case-workspace")?.querySelector(".demo-actions"));
     let resetProbe;
     root.querySelector("[data-demo-toolbar]").onclick = () => {
       form.reset();

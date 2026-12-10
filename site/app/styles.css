@@ -1,4 +1,5 @@
 @import url("./range-control.css");
+@import url("./segmented-radio.css");
 
 @font-face {
   font-family: "Inter Variable";
@@ -230,6 +231,10 @@ input {
   overflow: auto;
   padding: 0 20px 28px var(--page-gutter);
 }
+#catalog .catalog-auto-open::details-content,
+#catalog .catalog-auto-open > ul {
+  transition: none;
+}
 #catalog details + details {
   margin-top: 4px;
 }
@@ -420,6 +425,24 @@ h1 {
   cursor: pointer;
 }
 
+.case-header-actions .case-header-action {
+  width: var(--control-height);
+  padding: 0;
+}
+
+#case-share-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+#share-case:not(.copied) .share-confirmation,
+#share-case.copied svg:first-child {
+  display: none;
+}
+
 .case-header-action:is(:hover, :focus-visible) {
   background: var(--brand-soft);
   color: var(--ink);
@@ -532,6 +555,11 @@ main[data-expanded] > .case-workspace .expand-icon {
   color: var(--ink);
 }
 
+#case[data-expanded="page"] {
+  height: 100dvh;
+  z-index: 31;
+}
+
 #case[data-expanded] > :not(.case-workspace, .case-nav-status),
 main:not([data-expanded]) .case-demo-heading,
 main:not([data-expanded]) .case-fullscreen-intro,
@@ -627,12 +655,34 @@ main[data-expanded] .case-prompt-panel > .case-fullscreen-intro {
   margin-bottom: 8px;
 }
 
+/* Capture only the panel. The fullscreen toolbar stays live and stationary. */
+:root:has(#case[data-expanded]) {
+  view-transition-name: none;
+}
+
+main[data-expanded] > .case-workspace > [role="tabpanel"]:not([hidden]) {
+  view-transition-name: fullscreen-panel;
+}
+
+::view-transition-group(fullscreen-panel) {
+  animation-duration: 120ms;
+  animation-timing-function: ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(fullscreen-panel),
+  ::view-transition-old(fullscreen-panel),
+  ::view-transition-new(fullscreen-panel) {
+    animation-duration: 0s;
+  }
+}
+
 /* Keep background links out of keyboard navigation in the in-page fullscreen view. */
-body:has(#case[popover][data-expanded]) :is(.skip-link, .site-header, .sidebar, .site-footer) {
+body:has(#case[data-expanded="page"]) :is(.skip-link, .site-header, .sidebar, .site-footer) {
   visibility: hidden;
 }
 
-html:has(#case[popover][data-expanded]) {
+html:has(#case[data-expanded="page"]) {
   overflow: hidden;
 }
 
@@ -705,12 +755,19 @@ html:has(#case[popover][data-expanded]) {
 .case-demo-panel:focus-visible {
   outline-offset: -3px;
 }
+#case[data-expanded]:focus-visible,
+#case[data-expanded] .case-workspace > [role="tabpanel"]:focus-visible,
+#case[data-expanded] .case-demo-panel iframe:focus-visible {
+  outline: none;
+}
 
 .case-demo-panel :is(.sc-official-frame, .sc-attachment-frame) {
   border-block-start: 0;
 }
 
 /* The official preview fixes its navigation and chat launcher to its own viewport. */
+.aceternity-fit { position: relative; overflow: clip; }
+.aceternity-fit > .aceternity-stage { position: absolute; left: 50%; transform-origin: top center; }
 .aceternity-stage {
   height: var(--aceternity-height, 600px);
   container-type: inline-size;
@@ -728,14 +785,56 @@ html:has(#case[popover][data-expanded]) {
   height: calc(100% + var(--footer-space));
   border: 0;
 }
-/* On narrow screens these official team grids end close to the page edge.
-   Scroll the whole grid in the host so the last row stays above the chat area. */
+/* Crop equal gutters from centered official previews so the hidden footer
+   does not shift their visual center below the center of the host canvas. */
+.aceternity-viewport[data-layout="component"] { position: relative; }
+.aceternity-viewport[data-layout="component"] > iframe {
+  position: absolute;
+  top: calc(-1 * var(--footer-space));
+  height: calc(100% + 2 * var(--footer-space));
+}
+
+/* These two official scenes start at the top of their cross-origin document. */
+.aceternity-viewport:is([data-preview="speed-counter"], [data-preview="direction-aware-selection"]) {
+  background: white;
+}
+.aceternity-stage:has(> [data-preview="speed-counter"]) { height: clamp(14rem, 32vh, 18rem); }
+.aceternity-viewport[data-preview="speed-counter"] > iframe { top: calc(50% - 42px); }
+.aceternity-viewport[data-preview="direction-aware-selection"] > iframe {
+  /* The upstream paragraph has 80px top padding and a min(42rem, 90vw) wrapper. */
+  top: calc(50% - 131px);
+  left: max(calc(50% - 21rem), 5%);
+}
 @container (width < 768px) {
-  [data-preview="team-section-with-scales"] { min-height: calc(700px + 600cqw); }
-  [data-preview="team-section-with-light-background"] { min-height: calc(1940px + 760cqw); }
-  [data-preview="team-section-with-small-avatars"] { min-height: max(860px, calc(1470px - 135cqw)); }
-  [data-preview="team-section-with-timeline-cards"] { min-height: max(1510px, calc(2750px - 240cqw)); }
-  [data-preview="about-us-section-with-cards"] { min-height: 1040px; }
+  .aceternity-viewport[data-preview="speed-counter"] > iframe { top: calc(50% - 40px); }
+  .aceternity-viewport[data-preview="direction-aware-selection"] > iframe { top: calc(50% - 141px); }
+}
+@container (width < 400px) {
+  .aceternity-viewport[data-preview="direction-aware-selection"] { --specimen-height: 17rem; }
+  .aceternity-viewport[data-preview="direction-aware-selection"] > iframe { top: calc(50% - 182px); }
+}
+/* Size compact component canvases to the visible specimen, including its controls.
+   Use the embed width so full-screen and sidebar layouts use the same breakpoints. */
+.aceternity-stage:has(> [data-layout="component"]:not([data-preview="speed-counter"])) {
+  height: auto;
+}
+.aceternity-viewport[data-layout="component"]:not([data-preview="speed-counter"]) {
+  height: var(--specimen-height, 600px);
+}
+[data-preview="direction-aware-selection"] { --specimen-height: 14rem; }
+[data-preview="direction-aware-hover-demo"] { --specimen-height: 28rem; }
+[data-preview="compare-slider"] { --specimen-height: clamp(13rem, calc(45.15cqw + 4rem), 27rem); }
+[data-preview="liquid-carousel"] { --specimen-height: min(calc(62cqw + 8rem), 34rem); }
+.aceternity-viewport[data-preview="direction-aware-hover-demo"] > iframe {
+  min-height: 40rem;
+  top: 50%;
+  transform: translateY(-50%);
+}
+@container (width < 768px) {
+  [data-preview="direction-aware-hover-demo"] { --specimen-height: 19rem; }
+  :is([data-preview="compare-demo"], [data-preview="compare-autoplay-demo"], [data-preview="compare-drag-demo"]) {
+    --specimen-height: 22rem;
+  }
 }
 
 .gsap-play-hint {
@@ -778,72 +877,6 @@ html:has(#case[popover][data-expanded]) {
   gap: 8px 16px;
   margin-top: 12px;
   padding: 4px;
-}
-
-.loading-option-group {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-
-.loading-option-label {
-  color: var(--muted);
-}
-
-.loading-segments {
-  display: inline-flex;
-  gap: 2px;
-  padding: 3px;
-  border-radius: 999px;
-  background: #f1f1f1;
-}
-
-.loading-segments label {
-  position: relative;
-}
-
-.loading-segments input {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: pointer;
-}
-
-.loading-segments label span {
-  display: grid;
-  place-items: center;
-  min-width: 32px;
-  height: 30px;
-  padding-inline: 8px;
-  border-radius: 999px;
-  color: var(--muted);
-  font-weight: 500;
-}
-
-.loading-segments label:hover span,
-.loading-segments input:checked + span {
-  color: var(--ink);
-}
-
-.loading-segments input:checked + span {
-  background: var(--surface);
-}
-
-.loading-segments input:focus-visible + span {
-  outline: 2px solid var(--ink);
-  outline-offset: -2px;
-}
-
-@media (forced-colors: active) {
-  .loading-segments input:checked + span {
-    outline: 1px solid Highlight;
-    outline-offset: -1px;
-  }
 }
 
 :is(.demo-trigger, .demo-actions > button, .comparison-actions > button, .mp-heading > button, .case-prompt-copy) {
@@ -982,21 +1015,28 @@ html:has(#case[popover][data-expanded]) {
   font-size: 12px;
 }
 .timeline input {
-  width: 100%;
   min-width: 0;
   height: 44px;
-  margin: 0;
 }
+
 .timeline output {
   text-align: right;
   font-variant-numeric: tabular-nums;
 }
 
-@media (width > 540px) {
-  .timeline + .panel {
-    grid-area: 1 / 2;
-  }
+.comparison-playback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  margin-top: 12px;
 }
+.comparison-playback .playback-timeline { max-width: 18rem; }
+.comparison-playback .playback-timeline > output {
+  flex: 0 0 3em;
+  text-align: end;
+}
+.comparison-playback > .demo-trigger { min-inline-size: 5em; }
 
 @media (max-width: 540px) {
   .pair {
@@ -2073,6 +2113,65 @@ html:has(#case[popover][data-expanded]) {
   margin: 0;
 }
 
+.project-filters {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 18px 0;
+}
+
+.project-topics {
+  display: flex;
+  min-width: 0;
+  gap: 6px;
+  overflow-x: auto;
+  scrollbar-width: thin;
+  padding: 6px;
+  margin: -6px;
+}
+
+.project-topics button {
+  flex: none;
+  white-space: nowrap;
+  min-height: var(--control-height);
+  padding: 5px 12px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 0.875rem;
+  cursor: pointer;
+}
+
+.project-topics button:hover {
+  background: var(--brand-soft);
+}
+
+.project-topics button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--surface);
+  border-color: var(--ink);
+}
+
+.project-topics button span {
+  margin-inline-start: 3px;
+  font-variant-numeric: tabular-nums;
+}
+
+.project-results {
+  color: var(--muted);
+  font-size: 0.875rem;
+  margin: 0 0 12px;
+}
+
+.project-results:empty {
+  margin: 0;
+}
+
+.library-card[hidden] {
+  display: none;
+}
+
 .library-grid {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
@@ -2278,6 +2377,10 @@ html:has(#case[popover][data-expanded]) {
 .library-artwork--logo img {
   width: 54px;
   height: auto;
+}
+
+.library-artwork--logo img[src$="/mg-styles-15.svg"] {
+  width: 96px;
 }
 
 .library-card h2 {
@@ -3785,10 +3888,6 @@ html:has(#case[popover][data-expanded]) {
   color: var(--ink);
 }
 
-.site-navigation .github-link {
-  margin-inline-end: -9px;
-}
-
 .site-navigation .nav-control:active,
 .source-menu > summary:active {
   background: var(--control-pressed);
@@ -4129,19 +4228,18 @@ html:has(#case[popover][data-expanded]) {
   font-size: 16px;
 }
 
-#global-search:focus {
+#search-dialog input[type="search"]:focus {
   outline: none;
+  box-shadow: none;
 }
 
-#search-status {
-  margin: 12px 0 5px;
-  color: var(--muted);
-  font-size: 12px;
+#search-dialog input[type="search"]::placeholder {
+  font-size: 14px;
 }
 
-#search-status:empty {
-  margin: 0;
-}
+#result-tabs { justify-self: start; margin: 8px 0; }
+#result-tabs[hidden] { display: none; }
+.search-start, #search-results { grid-row: 4; }
 
 .search-start:not([hidden]) {
   display: flex;
@@ -4243,6 +4341,14 @@ html:has(#case[popover][data-expanded]) {
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+#search-results p { margin: 8px 9px; color: var(--muted); font-size: 13px; }
+
+#search-results ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
 }
 
 #search-results a {
@@ -4398,6 +4504,7 @@ html:has(#case[popover][data-expanded]) {
   padding: .75rem 0;
   align-items: center;
 }
+.luc-centered-controls { grid-template-columns: max-content; justify-content: center; }
 .luc-controls label {
   display: flex;
   gap: .65rem;
@@ -4408,18 +4515,74 @@ html:has(#case[popover][data-expanded]) {
 .luc-controls input[type="range"] { flex: 1; min-width: 3rem; width: 0; height: 32px; cursor: pointer; }
 .luc-controls input[type="checkbox"] { width: 1.15rem; height: 1.15rem; }
 .luc-controls input[type="color"] { width: 44px; height: 32px; }
+.luc-stroke-layout { container-type: inline-size; }
+.luc-stroke-layout .luc-stage { position: relative; }
+.luc-stroke-layout .luc-status {
+  position: absolute;
+  inset: auto 0 .75rem;
+  text-align: center;
+  border: 0;
+}
+.luc-controls:has(> label > input[type="range"]) {
+  width: 100%;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  gap: 0 1.5rem;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+.luc-controls:has(> label:only-child > input[type="range"]) { max-width: 24rem; }
+.luc-controls > label:has(> input[type="range"]) {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) var(--luc-readout-width, 5ch);
+}
+.luc-controls > label > input[type="range"] { width: 100%; min-width: 0; }
+.luc-rating-controls { --luc-readout-width: 7ch; }
+.luc-rating-controls output { white-space: nowrap; }
+.luc-stroke-options {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  accent-color: var(--ink);
+}
+@container (max-width: 28rem) {
+  .luc-stroke-layout .luc-controls:has(input[type="range"]) { grid-template-columns: 1fr; }
+}
 .luc-choice { min-width: 0; margin: 0; padding: 0; border: 0; }
 .luc-choice legend { margin-bottom: .45rem; padding: 0; font-size: .875rem; font-weight: 600; }
 .luc-choice .loading-segments { display: grid; grid-template-columns: repeat(3, 1fr); }
-.luc-choice label { display: block; }
-.luc-choice label span { height: 44px; }
-.luc-choice input:checked + span { font-weight: 650; box-shadow: 0 1px 3px #0002; }
+.luc-choice label { display: block; min-height: 0; }
+.luc-folder-controls {
+  grid-template-columns: minmax(0, 16rem);
+  justify-content: center;
+  justify-items: center;
+  row-gap: .25rem;
+}
+.luc-folder-controls .luc-choice, .luc-folder-controls .luc-options { width: 100%; box-sizing: border-box; }
+.luc-folder-controls legend { margin-inline: auto; }
+.luc-stroke-endings {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+  max-width: 32rem;
+  margin-inline: auto;
+  gap: 1rem 1.5rem;
+}
+.luc-stroke-endings .luc-choice {
+  width: 100%;
+  max-width: 16rem;
+  justify-self: center;
+}
+.luc-stroke-endings legend { margin-inline: auto; }
+.luc-stroke-endings .luc-options { width: 100%; box-sizing: border-box; }
+
+
 .luc-demo output { font-variant-numeric: tabular-nums; }
 .luc-controls output { min-width: 4ch; text-align: end; }
-.luc-status { display: block; border-top: 1px solid var(--line); padding-top: .65rem; }
+.luc-measurement { display: block; margin-top: .5rem; text-align: center; color: var(--muted); font-size: .85rem; }
 .luc-pair { flex-wrap: wrap; gap: clamp(.75rem, 4vw, 3rem); }
 .luc-demo figure { display: grid; justify-items: center; gap: .75rem; margin: 0; }
 .luc-demo figcaption, .luc-status { color: var(--muted); font-size: .85rem; }
+.luc-demo figcaption:has(.luc-probe-status) { text-align: center; }
+.luc-probe-status { display: block; margin-top: .25rem; color: var(--ink); }
 .luc-grid { width: min(11rem, 40vw); aspect-ratio: 1; touch-action: none; cursor: crosshair; }
 .luc-scan { touch-action: none; cursor: grab; }
 .luc-scan:active { cursor: grabbing; }
@@ -4431,10 +4594,28 @@ html:has(#case[popover][data-expanded]) {
 .luc-favorite { display: flex; align-items: center; gap: .65rem; }
 .luc-favorite { min-height: 44px; min-width: 44px; justify-content: center; }
 .luc-color-sample { display: inline-flex; align-items: center; gap: .5rem; }
-.luc-results { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: .75rem; }
+.luc-search {
+  container-type: inline-size;
+  max-width: 36rem;
+  margin-inline: auto;
+}
+.luc-search .luc-controls {
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: .5rem 1rem;
+  padding: 0;
+}
+.luc-search .luc-controls input { flex: 1; }
+.luc-search .luc-controls output { color: var(--muted); font-size: .85rem; }
+.luc-results { display: flex; flex-wrap: wrap; gap: .5rem; margin: .5rem 0 1rem; }
+.luc-search .luc-stage { min-height: 9rem; border: 0; }
+@container (max-width: 24rem) {
+  .luc-search .luc-controls { grid-template-columns: 1fr; gap: 0; }
+  .luc-search .luc-controls output { text-align: start; }
+}
 .luc-results button { display: inline-flex; align-items: center; gap: .4rem; }
 .luc-results button[hidden], .luc-demo .luc-stage[hidden] { display: none; }
-.luc-demo input:is([type=search], [type=text]) { min-width: 0; min-height: 44px; max-width: 100%; padding-inline: .65rem; border: 1px solid var(--brand-border); border-radius: .5rem; font: inherit; }
+.luc-demo input:is([type=search], [type=text]) { box-sizing: border-box; min-width: 0; height: 32px; max-width: 100%; padding-inline: .65rem; border: 1px solid var(--brand-border); border-radius: .5rem; font: inherit; }
+
 
 #favorite-case[aria-pressed="true"] svg {
   fill: currentColor;
@@ -4515,9 +4696,6 @@ html:has(#case[popover][data-expanded]) {
   line-height: 1.5;
 }
 
-.case-tags dt { color: var(--muted); }
-.case-tags dd { margin: 0; }
-
 .case-tags button {
   display: inline-block;
   min-height: 24px;
@@ -4538,13 +4716,122 @@ html:has(#case[popover][data-expanded]) {
 
 .search-controls { display: flex; align-items: stretch; gap: 8px; }
 .search-controls input { min-width: 0; }
-.search-controls .select-control { flex: none; }
+
+#search-tag,
+#tag-options button {
+  font-size: 0.8125rem;
+  line-height: 1.4;
+}
+
 #search-tag {
   max-width: 38vw;
   height: 100%;
-  padding-inline-start: 8px;
+  flex: none;
+  padding-inline: 12px;
+  cursor: pointer;
   border: 1px solid var(--line);
   border-radius: 7px;
   background-color: var(--page);
   color: var(--ink);
+}
+
+#search-tag[aria-expanded="true"] { background: var(--brand-soft); }
+#tag-picker:not([hidden]) {
+  grid-row: 3 / 5;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  gap: 12px;
+  min-height: 0;
+  padding-top: 12px;
+}
+#tag-picker:not([hidden]) ~ :is(#result-tabs, .search-start, #search-results) { display: none; }
+#tag-query {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+}
+#tag-options { overflow-y: auto; padding: 6px; }
+#tag-options h3 { margin: 14px 0 6px; font-size: 0.875rem; }
+#tag-options section div { display: flex; flex-wrap: wrap; gap: 6px; }
+#tag-options button {
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  min-height: 30px;
+  padding: 4px 9px;
+  background: var(--surface);
+  color: var(--ink);
+  cursor: pointer;
+}
+#tag-options button:hover { background: var(--brand-soft); }
+#tag-options button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+
+/* The embedded player can still expose its controls in its own fullscreen mode. */
+:where(body:not(.embedded-case-body), :root:not(:has(:fullscreen)) body) .external-demo-config { display: none !important; }
+
+.demo-config-switch {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: var(--control-height);
+  font-size: 13px;
+  cursor: pointer;
+}
+.demo-config-switch input {
+  appearance: none;
+  width: 28px;
+  height: 16px;
+  margin: 0;
+  border: 1px solid var(--muted);
+  border-radius: 999px;
+  background: var(--surface);
+  cursor: pointer;
+}
+.demo-config-switch input::before {
+  content: "";
+  display: block;
+  width: 10px;
+  height: 10px;
+  margin: 2px;
+  border-radius: 50%;
+  background: var(--muted);
+}
+.demo-config-switch input:checked { background: var(--ink); border-color: var(--ink); }
+.demo-config-switch input:checked::before { transform: translateX(12px); background: var(--surface); }
+@media (prefers-reduced-motion: no-preference) {
+  .demo-config-switch input {
+    transition: background-color 180ms ease-out, border-color 180ms ease-out;
+  }
+  .demo-config-switch input::before {
+    transition: transform 240ms cubic-bezier(.22, .85, .32, 1.12), background-color 150ms ease-out;
+  }
+}
+@media (forced-colors: active) {
+  .demo-config-switch input { appearance: auto; }
+  .demo-config-switch input::before { display: none; }
+}
+
+/* Allow short keyboard destinations to reach the center at the end of the page. */
+body[style*="--case-reading-space"]::after {
+  content: "";
+  display: block;
+  height: var(--case-reading-space);
+}
+
+.sliding-tabs.luc-options {
+  display: inline-grid;
+  gap: 2px;
+}
+.luc-options label span {
+  padding-inline: 12px;
+  font-size: 13px;
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.luc-options::before {
+  background: #fff;
+  transition-timing-function: var(--tabs-ease);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .luc-options::before { transition-duration: var(--tabs-duration); }
 }

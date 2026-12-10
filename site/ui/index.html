@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>演示组件</title>
+<link rel="stylesheet" href="/app/styles.css">
+<style>
+  body { margin: 0; background: #f5f5f4; }
+  .specimens { width: min(72rem, calc(100% - 32px)); margin: 32px auto; }
+  .specimens h1 { margin: 0 0 18px; font-size: clamp(24px, 3vw, 34px); }
+  .samples {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-areas:
+      "compare compare compare compare time time"
+      "compare compare compare compare trigger select"
+      "compare compare compare compare param param"
+      "compare compare compare compare quick quick"
+      "views views views actions actions actions"
+      "trail trail usage usage tags tags"
+      "notes notes adjacent adjacent adjacent adjacent";
+    gap: 1px;
+    --grid-line: #d7d7d5;
+    border: 1px solid var(--grid-line);
+    border-radius: 10px;
+    overflow: clip;
+    background: var(--grid-line);
+  }
+  .sample {
+    min-width: 0;
+    padding: clamp(14px, 1.7vw, 24px);
+    background: white;
+  }
+  .sample > h2 { margin: 0 0 12px; color: #626262; font-size: 13px; font-weight: 500; }
+  #comparison { grid-area: compare; }
+  #comparison > h2 { margin-bottom: 18px; font-size: 20px; font-weight: 650; color: #222; }
+  #timed-playback { grid-area: time; background: #f3f3f2; }
+  #trigger { grid-area: trigger; }
+  #example-selector { grid-area: select; }
+  #parameter-tile { grid-area: param; }
+  #quick-switch { grid-area: quick; background: #fafafa; }
+  #views { grid-area: views; }
+  #actions { grid-area: actions; }
+  #trail { grid-area: trail; }
+  #usage { grid-area: usage; background: #fafafa; }
+  #tags { grid-area: tags; }
+  #notes { grid-area: notes; }
+  #adjacent { grid-area: adjacent; }
+  @media (max-width: 900px) {
+    .samples {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-areas: "compare compare" "time time" "trigger select" "param quick"
+        "views views" "actions trail" "usage tags" "notes notes" "adjacent adjacent";
+    }
+  }
+  @media (max-width: 540px) {
+    .specimens { width: calc(100% - 24px); margin-block: 18px; }
+    .samples {
+      grid-template-areas: "compare compare" "time time" "trigger select" "param param" "quick quick"
+        "views views" "actions actions" "trail trail" "usage usage" "tags tags" "notes notes" "adjacent adjacent";
+    }
+  }
+  #comparison, #actions, #tags { filter: grayscale(1); }
+  #views .case-view-bar { position: static; }
+  #views:fullscreen { padding: 20px; background: white; }
+  .timeline-sample-row { display: flex; gap: 12px; align-items: center; }
+  #sample-stage { flex: 1; min-width: 0; }
+  #sample-stage output { color: var(--muted); font-size: 13px; }
+  #sample-stage[data-readout="percent"] output { min-width: 4ch; text-align: right; font-size: 12px; }
+  .sample .timeline { justify-self: start; }
+</style>
+<body hidden>
+<main class="specimens">
+  <h1>演示组件</h1>
+  <div class="samples">
+  <section class="sample" id="comparison"><h2>前后对照</h2></section>
+  <section class="sample" id="timed-playback"><h2>播放时间轴</h2>
+    <div class="timeline-sample-row">
+      <div class="demo-actions" id="readout-control"></div>
+      <div id="sample-stage"></div>
+    </div>
+  </section>
+  <section class="sample" id="trigger"><h2>触发按钮</h2><button class="demo-trigger" id="sample-play">播放</button></section>
+  <section class="sample" id="example-selector"><h2>下拉选择</h2><div class="demo-actions" id="speed-sample"></div></section>
+  <section class="sample" id="parameter-tile"><h2>参数滑杆</h2><div id="parameter-sample"></div></section>
+  <section class="sample" id="quick-switch"><h2>动效速度开关</h2></section>
+  <section class="sample" id="views"><h2>视图切换与全屏</h2></section>
+  <section class="sample" id="actions"><h2>页头操作区</h2></section>
+  <section class="sample" id="trail"><h2>面包屑</h2></section>
+  <section class="sample" id="usage"><h2>案例数量与定价标签</h2></section>
+  <section class="sample" id="tags"><h2>案例标签</h2></section>
+  <section class="sample" id="notes"></section>
+  <section class="sample" id="adjacent"><h2>相邻案例导航</h2></section>
+  </div>
+</main>
+<script type="module">
+import { collections, collectionCases, libraryUrl } from "/app/library.js";
+import { renderCaseUsage } from "/app/project-pricing.js";
+import { breadcrumbs, caseViewBar, comparisonTimeline, caseHeaderActions, connectCaseShare, shareFallback, caseTags, caseNavigation, caseNotes, comparisonDemo, promptPanel } from "/app/case-components.js";
+import { connectRangeControl, renderRangeControl } from "/app/range-control.js";
+import { connectPlaybackTimeline, playbackTime } from "/app/playback-timeline.js";
+import { createSelectControl } from "/app/select-control.js";
+import { createConfigSwitch } from "/app/config-switch.js";
+import { connectPlayer } from "/app/comparison-player.js";
+import { renderPromptSource } from "/app/prompts.js";
+import { connectSlidingTabs } from "/app/sliding-tabs.js";
+
+if (["localhost", "127.0.0.1", "[::1]"].includes(location.hostname)) {
+  document.body.hidden = false;
+  const navigation = import("./navigation.js");
+  const find = selector => document.querySelector(selector);
+  const { control: speedControl, select: speed } = createSelectControl({
+    label: "播放速度",
+    options: [1, 0.5, 2].map(rate => new Option(rate + "×", String(rate))),
+    onChange: () => { if (timer !== undefined) startPlayback(); },
+  });
+  find("#speed-sample").append(speedControl);
+  find("#quick-switch").append(createConfigSwitch("快速").control);
+  const collection = collections.find(group => group.id === "refactoring-ui");
+  const cases = collectionCases(collection);
+  const example = cases.find(item => item.outline.length);
+  find("#trail").innerHTML += breadcrumbs(collection, example);
+  find("#usage").insertAdjacentHTML("beforeend", renderCaseUsage(collection, cases.length));
+  find("#sample-stage").innerHTML = comparisonTimeline("sample-");
+  find("#parameter-sample").innerHTML = renderRangeControl({
+    id: "parameter", label: "参数值", outputId: "parameter-value", value: 50,
+  });
+  const parameter = find("#parameter");
+  const syncParameter = connectRangeControl(parameter);
+  parameter.oninput = () => {
+    syncParameter();
+    find("#parameter-value").value = parameter.value;
+    parameter.setAttribute("aria-valuetext", parameter.value);
+  };
+  const slider = find("#sample-progress");
+  const play = find("#sample-play");
+  const sync = connectPlaybackTimeline(slider);
+  const { control: formatControl, select: readout } = createSelectControl({
+    label: "读数格式",
+    options: [new Option("百分比", "percent"), new Option("时间", "time")],
+    onChange: update,
+  });
+  find("#readout-control").append(formatControl);
+  let timer;
+  function update() {
+    const value = slider.valueAsNumber;
+    find("#sample-stage").dataset.readout = readout.value;
+    sync(value, readout.value === "time" ? playbackTime(value / 20, 5) : undefined);
+  }
+
+  update();
+  function pause() {
+    clearInterval(timer);
+    timer = undefined;
+    play.textContent = slider.valueAsNumber === 100 ? "重播" : "播放";
+  }
+  play.onclick = () => {
+    if (timer !== undefined) return pause();
+    if (slider.valueAsNumber === 100) slider.value = 0;
+    startPlayback();
+  };
+  function startPlayback() {
+    clearInterval(timer);
+    update();
+    play.textContent = "暂停";
+    timer = setInterval(() => {
+      slider.stepUp();
+      update();
+      if (slider.valueAsNumber === 100) pause();
+    }, 50 / Number(speed.value));
+  }
+  slider.oninput = () => { pause(); update(); };
+  const actions = find("#actions");
+  actions.insertAdjacentHTML("beforeend", caseHeaderActions(collection, example) + shareFallback());
+  connectCaseShare(actions, libraryUrl(collection, example), example.title);
+  const favorite = actions.querySelector("#favorite-case");
+  favorite.setAttribute("aria-pressed", "false");
+  favorite.onclick = () => favorite.setAttribute("aria-pressed", String(favorite.getAttribute("aria-pressed") !== "true"));
+  find("#tags").insertAdjacentHTML("beforeend", caseTags(example));
+  find("#tags").onclick = async event => {
+    const button = event.target.closest("[data-case-tag]");
+    if (button) (await navigation).openSearch(button.dataset.caseTag);
+  };
+  find("#notes").innerHTML = caseNotes(example);
+  find("#adjacent").insertAdjacentHTML("beforeend", caseNavigation(collection, cases[0], cases[2]));
+  const comparison = find("#comparison");
+  comparison.insertAdjacentHTML("beforeend", comparisonDemo(example, false, ""));
+  connectPlayer(comparison);
+  const views = find("#views");
+  views.insertAdjacentHTML("beforeend", caseViewBar() + '<div id="case-demo-panel" role="tabpanel" aria-labelledby="case-demo-tab"></div>' + promptPanel(""));
+  const tabs = views.querySelector(".sliding-tabs");
+  renderPromptSource(find("#case-prompt"), example.tip);
+  find("#copy-prompt").onclick = async () => {
+    await navigator.clipboard.writeText(example.tip);
+    find("#copy-status").textContent = "已复制";
+  };
+  const fullscreen = views.querySelector(".case-fullscreen");
+  fullscreen.hidden = !document.fullscreenEnabled;
+  fullscreen.onclick = () => document.fullscreenElement ? document.exitFullscreen() : views.requestFullscreen();
+  document.addEventListener("fullscreenchange", () => {
+    fullscreen.querySelector("span").textContent = document.fullscreenElement ? "退出全屏" : "全屏";
+  });
+  connectSlidingTabs(tabs, tab => {
+    for (const panel of views.querySelectorAll('[role="tabpanel"]')) panel.hidden = panel.id !== tab.getAttribute("aria-controls");
+  });
+}
+</script>
+</html>

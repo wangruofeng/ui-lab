@@ -29,7 +29,7 @@ body {
   min-height: 340px;
   padding: 24px;
 }
-body:has(.tempo-bar) { padding-top: 44px; position: relative; }
+body:has(.tempo-bar:not(.external-demo-config)) { padding-top: 44px; position: relative; }
 .tempo-bar {
   position: absolute;
   top: 0;
@@ -42,7 +42,7 @@ body:has(.tempo-bar) { padding-top: 44px; position: relative; }
   padding-inline: 12px;
   background: #fbfbfc;
 }
-body:has(.tempo-bar) #root { position: static; }
+body:has(.tempo-bar:not(.external-demo-config)) #root { position: static; }
 :focus-visible { outline: 2px solid #2788f5; outline-offset: 2px; }
 @media (forced-colors: none) {
   .search-input-demo :focus-visible {
@@ -86,8 +86,8 @@ body:has(.tempo-bar) #root { position: static; }
   background-color: #fff;
   color: inherit;
 }
-body:has(#sample-controls):has(.tempo-bar) { padding-top: 0; }
-body:has(#sample-controls) .tempo-bar { left: 0; right: auto; }
+body:has(#sample-controls:not([hidden])):has(.tempo-bar) { padding-top: 0; }
+body:has(#sample-controls:not([hidden])) .tempo-bar { left: 0; right: auto; }
 @media (forced-colors: none) {
   .search-input-demo [class*="has-[:focus-visible]:outline"]:has(:focus-visible) {
     outline: none;

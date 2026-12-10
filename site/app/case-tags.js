@@ -65,6 +65,118 @@ export const tagLabels = {
 };
 
 const chapterTags = {
+  "mg-styles-15": { "空间与材质": ["depth", "texture"], "线条与形态": ["shape", "motion"], "屏幕图形": ["media", "design"], "逐帧手绘": ["motion", "texture"] },
+  "hyperframes": {
+    "界面反馈": [
+      "feedback",
+      "motion"
+    ],
+    "运动与转场": [
+      "motion",
+      "transition"
+    ],
+    "字幕与文字": [
+      "text",
+      "motion"
+    ],
+    "视差转场": [
+      "transition",
+      "depth"
+    ],
+    "立体镜头": [
+      "depth",
+      "motion"
+    ],
+    "立体物件": [
+      "depth",
+      "shape"
+    ],
+    "图形与材质": [
+      "texture",
+      "color"
+    ],
+    "画面转场": [
+      "transition",
+      "motion"
+    ],
+    "运镜": [
+      "depth",
+      "motion"
+    ],
+    "动态字幕": [
+      "text",
+      "timing"
+    ],
+    "轮播轨迹": [
+      "nav",
+      "path"
+    ],
+    "代码动效": [
+      "text",
+      "edit"
+    ],
+    "代码展示": [
+      "text",
+      "layout"
+    ],
+    "光标与手势": [
+      "pointer",
+      "feedback"
+    ],
+    "图表与地图": [
+      "data",
+      "motion"
+    ],
+    "界面与画面效果": [
+      "motion",
+      "feedback"
+    ],
+    "界面材质与特效": [
+      "texture",
+      "depth"
+    ],
+    "姓名条与新闻字幕": [
+      "text",
+      "layout"
+    ],
+    "基础交互动效": [
+      "motion",
+      "timing"
+    ],
+    "动效片段": [
+      "motion",
+      "story"
+    ],
+    "产品操作演示": [
+      "component",
+      "feedback"
+    ],
+    "着色器转场": [
+      "transition",
+      "texture"
+    ],
+    "完整场景": [
+      "story",
+      "media"
+    ],
+    "社交界面叠层": [
+      "component",
+      "media"
+    ],
+    "纹理与噪声": [
+      "texture",
+      "design"
+    ],
+    "文字与标题": [
+      "type",
+      "motion"
+    ],
+    "完整工程样例": [
+      "media",
+      "story"
+    ]
+  },
+  "huashu-motion": { "解释与论证": ["story", "data"], "产品与镜头": ["depth", "motion"], "节奏与剪辑": ["timing", "media"], "逐帧批注": ["edit", "media"] },
   "refactoring-ui": {
     "从零开始": ["design", "content"],
     "视觉层级至关重要": ["hierarchy", "design"],
@@ -381,6 +493,7 @@ const chapterTags = {
 
 // Add a more specific topic when the case title names an interaction or medium.
 const titleTopics = [
+  ["motion", /动画|动效/], ["icon", /图标/],
   ["keyboard", /键盘|快捷键/], ["a11y", /无障碍|焦点|对比度|减少动态/],
   ["spring", /弹簧|回弹/], ["drag", /拖动|拖拽|拖放/], ["scroll", /滚动/],
   ["search", /搜索|检索/], ["input", /输入框|表单|复选|单选/], ["button", /按钮/],
@@ -400,8 +513,12 @@ export function tagCollection(collection) {
       return {
         ...category,
         items: category.items.map(item => {
-          const extra = titleTopics.find(([key, pattern]) => !topics.includes(key) && pattern.test(item.title));
-          return { ...item, tags: extra ? [...topics, extra[0]] : topics };
+          const tags = new Set(topics);
+          for (const [key, pattern] of titleTopics) {
+            if (pattern.test(item.title)) tags.add(key);
+          }
+          if (tags.has("transition") || tags.has("spring")) tags.add("motion");
+          return { ...item, tags: [...tags] };
         }),
       };
     }),

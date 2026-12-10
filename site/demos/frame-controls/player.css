@@ -1,0 +1,18 @@
+body { margin: 0; background: white; color: #202624; }
+.workbench { box-sizing: border-box; width: min(100%, 760px); margin: auto; padding: clamp(10px, 3vw, 22px); }
+.transport { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.transport > input[type="range"] { flex: 1 1 80px; min-width: 56px; }
+.transport output { font: 13px ui-monospace, monospace; }
+.workbench button:focus-visible, .workbench textarea:focus-visible { outline: 2px solid #3478b0; outline-offset: 3px; }
+
+.composition { position: relative; width: 100%; aspect-ratio: 16/9; overflow: hidden; background: #eee; border-radius: 8px; }
+.composition iframe { display: block; border: 0; transform-origin: top left; max-width: none; }
+.study-film { display: block; margin-inline: auto; width: 100%; max-height: min(65vh, 510px); background: #161616; border-radius: 8px; }
+.film-steps { justify-content: flex-end; }
+.film-steps output { margin-inline-end: auto; }
+#preset-control:not([hidden]) { display: flex; align-items: center; gap: 10px; margin-block-end: 12px; }
+#preset-control .select-control { min-width: 0; max-width: 100%; }
+#preset-control select { width: 100%; min-height: 32px; }
+#sound[aria-pressed="true"] { background: var(--text-primary, #202624); color: white; }
+#original-film { margin-block-start: 16px; }
+#original-film summary { cursor: pointer; margin-block-end: 8px; }

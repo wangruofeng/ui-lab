@@ -1,10 +1,15 @@
-export function bindControl(render, stops) {
+import { connectRangeControl } from "../../app/range-control.js";
+import { connectPlaybackTimeline } from "../../app/playback-timeline.js";
+
+export function bindControl(render, stops, { timeline = false } = {}) {
   const english = new URLSearchParams(location.search).get("lang") === "en";
   if (english) {
     document.documentElement.lang = "en";
     for (const label of document.querySelectorAll("[data-en]")) label.textContent = label.dataset.en;
   }
   const slider = document.querySelector("input[type=range]");
+  const updateTimeline = timeline ? connectPlaybackTimeline(slider) : null;
+  const syncProgress = timeline ? null : connectRangeControl(slider);
   const output = document.querySelector("output");
   const button = document.querySelector(".playback button");
   const motion = matchMedia("(prefers-reduced-motion: reduce)");
@@ -15,7 +20,10 @@ export function bindControl(render, stops) {
   let position = slider.valueAsNumber;
 
   function update() {
-    output.value = render(slider.valueAsNumber);
+    const text = render(slider.valueAsNumber);
+    if (updateTimeline) return updateTimeline(slider.valueAsNumber, text);
+    syncProgress();
+    output.value = text;
     slider.setAttribute("aria-valuetext", output.value);
   }
 

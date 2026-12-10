@@ -1,0 +1,8 @@
+.playback-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-top: 10px;
+}
+.playback-row > .playback-timeline { flex-basis: 0; }
+.playback-row output { color: var(--muted); font-size: 13px; }

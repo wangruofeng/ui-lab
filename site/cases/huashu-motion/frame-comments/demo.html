@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>huashu-motion · Frame comments</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../../../demos/frame-controls/player.css">
+<style>
+
+  .preview { position: relative; isolation: isolate; overflow: hidden; aspect-ratio: 2.45; border-radius: 10px; background: #17273a; }
+  .subject { position: absolute; border: 0; padding: 0; background: transparent; color: #fff3d6; cursor: pointer; }
+  .subject[data-selected] { outline: 2px dashed #ffd470; outline-offset: 3px; }
+  #title { left: 8%; top: 35%; font: 600 clamp(22px, 7vw, 54px)/1.2 Georgia, serif; z-index: 1; }
+  #disc { right: 14%; top: 22%; width: 24%; aspect-ratio: 1; border-radius: 50%; background: radial-gradient(circle at 26% 23%,#fff1bd,#e59655 52%,#7e513c 82%); }
+  .editor { display: grid; gap: 8px; }
+  .editor[hidden], p[hidden] { display: none; }
+  textarea { box-sizing: border-box; width: 100%; padding: 8px; font: inherit; border: 1px solid #a7a9ac; border-radius: 6px; }
+  .editor button { justify-self: start; }
+  #notes { display: grid; gap: 5px; margin-top: 8px; }
+  .note { text-align: start; overflow-wrap: anywhere; padding: 8px; border: 1px solid #dedede; background: #fafafa; border-radius: 6px; cursor: pointer; }
+
+</style>
+<body>
+<main class="workbench">
+  <div class="preview">
+    <button class="subject" id="title" type="button" data-en="Moonrise">月出</button>
+    <button class="subject" id="disc" type="button" aria-label="圆盘"></button>
+  </div>
+  <div class="transport">
+    <button type="button" id="play" class="demo-trigger">播放</button>
+    <label for="frame" data-en="Frame">帧</label>
+    <playback-timeline input-id="frame" max="119"></playback-timeline>
+  </div>
+  <button id="comment" type="button" class="demo-trigger" aria-pressed="false" data-en="Comment (C)">批注 (C)</button>
+  <p id="hint" hidden data-en="Select the title or the disc.">请选择标题或圆盘。</p>
+  <div class="editor" hidden>
+    <label for="text" id="anchor"></label>
+    <textarea id="text" rows="2" maxlength="400"></textarea>
+    <button type="button" id="save" class="demo-trigger" data-en="Save comment">保存批注</button>
+  </div>
+  <div id="notes"></div>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

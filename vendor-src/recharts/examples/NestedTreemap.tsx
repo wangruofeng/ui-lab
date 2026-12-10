@@ -1,5 +1,5 @@
 import { label } from '../language';
-import { Treemap, Tooltip } from 'recharts';
+import { ResponsiveContainer, Treemap, Tooltip } from 'recharts';
 import { RechartsDevtools } from '@recharts/devtools';
 
 // #region Sample data
@@ -84,20 +84,21 @@ const data = [
  */
 const NestedTreemap = () => {
   return (
-    <Treemap
-      style={{ width: '100%', maxWidth: '500px', maxHeight: '80vh', aspectRatio: 4 / 3 }}
-      data={data}
-      dataKey="size"
-      nameKey="name"
-      aspectRatio={4 / 3}
-      type="nest"
-      nestIndexContent={node => (
-        <button className="level" type="button">{node.name || label('全部', 'All')}</button>
-      )}
-    >
-      <Tooltip />
-      <RechartsDevtools />
-    </Treemap>
+    <ResponsiveContainer width="100%" maxHeight={360} aspect={4 / 3} style={{ maxWidth: 500 }}>
+      <Treemap
+        data={data}
+        dataKey="size"
+        nameKey="name"
+        aspectRatio={4 / 3}
+        type="nest"
+        nestIndexContent={node => (
+          <button className="level" type="button">{node.name || label('全部', 'All')}</button>
+        )}
+      >
+        <Tooltip />
+        <RechartsDevtools />
+      </Treemap>
+    </ResponsiveContainer>
   );
 };
 

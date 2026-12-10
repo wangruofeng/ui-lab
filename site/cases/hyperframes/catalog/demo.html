@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HyperFrames</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../../../demos/frame-controls/player.css">
+<style>
+  .film-tile .workbench { width: 100%; padding: 0; }
+  .film-tile .transport, .film-tile #preset-control { display: none; }
+  .film-tile .composition { border-radius: 0; }
+</style>
+<body>
+<main class="workbench">
+  <label id="preset-control" hidden><span data-en="Preset">预设</span>
+    <span class="select-control"><select id="preset"></select></span>
+  </label>
+  <div id="stage"></div>
+  <template id="scene">
+    <div class="composition"><iframe title="HyperFrames"></iframe></div>
+    <div class="transport">
+      <button id="play" class="demo-trigger" data-en="Play">播放</button>
+      <label for="frame" data-en="Timeline">时间轴</label>
+      <playback-timeline input-id="frame"></playback-timeline>
+    </div>
+  </template>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

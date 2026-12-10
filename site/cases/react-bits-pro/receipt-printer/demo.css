@@ -16,3 +16,8 @@ dd { margin: 0; text-align: right; }
 .printer { position: relative; height: 65px; border-radius: 8px 8px 16px 16px; background: linear-gradient(#515158,#242429 28%,#26262b 85%,#151518); box-shadow: 0 9px 12px #21212128; }
 .printer::before { position: absolute; content: ''; height: 5px; background: #101012; border-radius: 10px; inset: 0 4% auto; }
 .printer i { position: absolute; width: 6px; height: 6px; border-radius: 50%; background: #97dcab; right: 18px; top: 27px; }
+
+.machine > .demo-trigger {
+  display: block;
+  margin: 1rem auto 0;
+}

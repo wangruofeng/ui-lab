@@ -1,3 +1,4 @@
+import { renderSelectControl } from "../../app/select-control.js";
 import { t } from "../../app/locale.js";
 
 // Keep the order of the examples on each official component or block page.
@@ -50,37 +51,76 @@ function previewUrl(slug) {
   return url.href;
 }
 
-function standaloneUrl(slug) {
-  const url = new URL("./preview.html", import.meta.url);
-  url.searchParams.set("demo", slug);
-  return url.href;
-}
-
-export function previewFrame(slug, title) {
+function previewFrame(slug, title) {
   const layout = blockSlugs.has(slug) ? "block" : "component";
-  return `<div class="aceternity-stage"><div class="aceternity-viewport" data-layout="${layout}" data-preview="${slug}">
+  return `<div class="aceternity-fit"><div class="aceternity-stage"><div class="aceternity-viewport" data-layout="${layout}" data-preview="${slug}">
     <iframe class="sc-official-frame" title="${title}" src="${previewUrl(slug)}"
       sandbox="allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox"></iframe>
-  </div></div>`;
+  </div></div></div>`;
+}
+
+// Cross-origin block previews cannot report their content height. Keep a known
+// document width and reserve the measured content extent before fitting it.
+const blockHeights = {
+  "logo-cloud-multiple-rows": 812,
+  "spotlight-logo-cloud": 828,
+  "cta-with-right-gradient-and-animation": 1021,
+  "cta-centered-masonry-gallery": 1008,
+  "cta-with-masonry-images": 792,
+  "cta-with-centered-text": 760,
+  "cta-with-dashed-grid-lines": 840,
+  "cta-with-background-noise": 840,
+  "about-us-section-with-cards": 994,
+  "team-section-with-timeline-cards": 972,
+  "team-section-with-small-avatars": 784,
+  "team-section-with-light-background": 2844,
+  "team-section-with-scales": 1863,
+};
+
+function fitPreview(section, id) {
+  const fit = section.querySelector(".aceternity-fit");
+  const stage = fit.firstElementChild;
+  const viewport = stage.firstElementChild;
+  const toolbar = section.closest(".case-workspace").querySelector(".case-view-bar");
+  const imageDemo = ["compare", "compare-slider", "lens", "liquid-carousel", "direction-aware-hover"].includes(id);
+  function resize() {
+    if (!fit.isConnected) { observer.disconnect(); window.removeEventListener("resize", resize); return; }
+    if (!fit.clientWidth) return;
+    const block = viewport.dataset.layout === "block";
+    stage.style.width = block ? "938px" : "100%";
+    if (block) stage.style.setProperty("--aceternity-height", (blockHeights[viewport.dataset.preview] ?? 680) + "px");
+    // On entry, include the space already occupied by the page heading.
+    const expanded = section.closest("[data-expanded]");
+    const headingSpace = expanded ? toolbar.offsetHeight + (section.previousElementSibling?.offsetHeight ?? 0) : fit.getBoundingClientRect().top + window.scrollY;
+    const desktopImage = imageDemo && !expanded && fit.clientWidth >= 600;
+    const navigation = desktopImage ? section.closest("main").querySelector(".case-nav") : null;
+    const footerSpace = navigation ? navigation.offsetHeight + parseFloat(getComputedStyle(navigation).marginTop) : 0;
+    const available = Math.max(180, window.innerHeight - headingSpace - footerSpace - 20);
+    const scale = Math.min(desktopImage ? 0.88 : 1, fit.clientWidth / stage.offsetWidth, available / stage.offsetHeight);
+    stage.style.transform = `translateX(-50%) scale(${scale})`;
+    fit.style.height = Math.ceil(stage.offsetHeight * scale) + "px";
+  }
+  const observer = new ResizeObserver(resize);
+  for (const element of [document.documentElement, fit, stage, toolbar]) observer.observe(element);
+  window.addEventListener("resize", resize);
+  resize();
+  return resize;
 }
 
 export const aceternityDemo = {
   render(id, item) {
     const choices = variants[id];
     const initial = choices?.[0][0] ?? (id === "direction-aware-hover" ? "direction-aware-hover-demo" : id);
-    const selector = choices ? `<span class="select-control" data-demo-toolbar>
-      <select aria-label="${t("官方示例变体", "Official example variant")}">
+    const selector = choices ? renderSelectControl(`<select aria-label="${t("官方示例变体", "Official example variant")}">
         ${choices.map(([slug, zh, en]) => `<option value="${slug}">${t(zh, en)}</option>`).join("")}
-      </select>
-    </span>` : "";
+      </select>`, { toolbar: true }) : "";
     return `${selector}
-      <a class="source-reference" data-demo-toolbar href="${standaloneUrl(initial)}" target="_blank" rel="noopener">${t("单独打开预览", "Open preview in new tab")}</a>
       ${previewFrame(initial, `Aceternity UI · ${item.title}`)}`;
   },
-  connect(section) {
+  connect(section, id) {
+    const resize = fitPreview(section, id);
     let frame = section.querySelector("iframe");
     const title = frame.title;
-    const link = section.querySelector("a");
     const select = section.querySelector("select");
     select?.addEventListener("change", () => {
       const url = previewUrl(select.value);
@@ -92,7 +132,7 @@ export const aceternityDemo = {
       frame.closest(".aceternity-stage").scrollTop = 0;
       frame.replaceWith(next);
       frame = next;
-      link.href = standaloneUrl(select.value);
+      resize();
     });
   },
 };

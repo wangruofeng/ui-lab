@@ -19,3 +19,13 @@
 .key.accent { --face: #5227ff; --side: #36179b; color: white; }
 .key:active span, .key.down span { transform: translateY(5px); }
 @media (prefers-reduced-motion: reduce) { .key span { transition: none; } }
+
+.pro-stage {
+  align-content: center;
+  row-gap: 1.25rem;
+}
+
+.keycap-controls {
+  justify-content: center;
+  margin: 0;
+}

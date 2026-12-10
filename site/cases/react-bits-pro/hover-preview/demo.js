@@ -1,3 +1,4 @@
+import { wrapSelectControl } from "../../../app/select-control.js";
 import { t } from "../demo-locale.js";
 
 const stage = document.querySelector(".stage");
@@ -12,10 +13,7 @@ function addControl(name, zh, en, input) {
   label.textContent = t(zh, en);
   input.name = name;
   if (input.tagName === "SELECT") {
-    const wrapper = document.createElement("span");
-    wrapper.className = "select-control";
-    wrapper.append(input);
-    label.append(wrapper);
+    label.append(wrapSelectControl(input));
   } else {
     if (input.type === "range") {
       label.className = "slider";

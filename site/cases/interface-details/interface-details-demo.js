@@ -1,3 +1,4 @@
+import { renderSelectControl } from "../../app/select-control.js";
 import { t } from "../../app/locale.js";
 
 function compare(first, second, before, after = before) {
@@ -27,9 +28,9 @@ function renderOptical() {
 
 function renderStagger() {
   return `<label class="detail-select" data-demo-toolbar>${t("入场方式", "Entrance style")}
-    <span class="select-control"><select>
+    ${renderSelectControl(`<select>
       <option value="block">${t("整体", "Single block")}</option><option value="groups">${t("分组", "By group")}</option><option value="words">${t("逐词", "Word by word")}</option>
-    </select></span>
+    </select>`)}
   </label>
   <button type="button" data-demo-toolbar data-replay>${t("重播", "Replay")}</button>
   <div class="stage detail-stage detail-entrance-stage"><article class="detail-entrance">
@@ -41,9 +42,9 @@ function renderStagger() {
 
 function renderShadows() {
   return `<label class="detail-select" data-demo-toolbar>${t("背景", "Background")}
-    <span class="select-control"><select>
+    ${renderSelectControl(`<select>
       <option value="light">${t("浅色", "Light")}</option><option value="dark">${t("深色", "Dark")}</option><option value="photo">${t("照片", "Photo")}</option>
-    </select></span>
+    </select>`)}
   </label>
   ${compare(t("固定色描边", "Solid border"), t("半透明阴影", "Translucent shadow"), `<span class="detail-surface detail-surface-border">${t("消息设置", "Message settings")}</span>`, `<span class="detail-surface detail-surface-shadow">${t("消息设置", "Message settings")}</span>`)}`;
 }

@@ -1,3 +1,4 @@
+import { wrapSelectControl } from "../../app/select-control.js";
 import { t } from "./stage.js";
 
 export function translatedOptions(labels) {
@@ -6,9 +7,6 @@ export function translatedOptions(labels) {
 
 export function styleGuiSelects(gui) {
   for (const select of gui.domElement.querySelectorAll(".controller.option select")) {
-    const wrapper = document.createElement("span");
-    wrapper.className = "select-control";
-    select.before(wrapper);
-    wrapper.append(select);
+    wrapSelectControl(select);
   }
 }

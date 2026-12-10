@@ -1,0 +1,23 @@
+.workbench {
+  --mg-media-ratio: 16 / 9;
+  --mg-media-max-width: 100%;
+}
+.workbench.mg-portrait {
+  --mg-media-ratio: 9 / 16;
+  --mg-media-max-width: 286.875px;
+}
+.mg-live .composition,
+.workbench .study-film {
+  width: min(100%, var(--mg-media-max-width));
+  aspect-ratio: var(--mg-media-ratio);
+  margin-inline: auto;
+}
+.workbench .study-film {
+  height: auto;
+  max-height: none;
+  object-fit: contain;
+}
+.mg-live [role="status"] { position: absolute; inset: 0; display: grid; place-items: center; margin: 0; padding: 12px; text-align: center; }
+.mg-live [hidden] { display: none; }
+#stroke-study { margin-block-start: 16px; }
+#stroke-study > summary { cursor: pointer; margin-block-end: 8px; }

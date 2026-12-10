@@ -95,6 +95,6 @@ function replayAll() {
 }
 
 for (const select of [variant, motion]) select.addEventListener("change", replayAll);
-document.querySelector("#replay").addEventListener("click", replayAll);
+document.querySelector("#replay-dials").addEventListener("click", replayAll);
 reducedMotion.addEventListener("change", replayAll);
 replayAll();

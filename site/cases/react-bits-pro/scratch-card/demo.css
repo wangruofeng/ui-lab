@@ -1,11 +1,12 @@
-.pro-demo header { display: flex; justify-content: flex-end; margin-bottom: .65rem; }
 .scratch-stage {
   display: grid;
   place-items: center;
+  align-content: center;
+  row-gap: 1rem;
   position: relative;
   overflow: hidden;
   min-height: clamp(350px, 65vw, 522px);
-  padding: 56px 24px;
+  padding: 24px;
   border: 1px solid #232323;
   border-radius: 16px;
   background: #0a0a0a;
@@ -31,8 +32,6 @@
 .debris { position: absolute; inset: -48px -64px auto; width: calc(100% + 128px); height: calc(100% + 160px); pointer-events: none; }
 .card button:focus-visible { outline: 2px solid #ac9dff; outline-offset: 3px; }
 .announcement { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-details { margin-top: 14px; }
-summary { width: fit-content; cursor: pointer; font-weight: 600; }
 form { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr)); gap: 12px 22px; align-items: center; padding-top: 16px; }
 form label { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-size: 14px; }
 form input { min-width: 0; accent-color: #7754d9; }

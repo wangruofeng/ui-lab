@@ -28,12 +28,9 @@ function panel(anchored) {
 
 export const memberPopoverDemo = {
   render() {
-    return `<section class="comparison" aria-labelledby="member-demo-title">
-      <div class="comparison-bar"><div class="comparison-intro">
-        <h2 id="member-demo-title">${t("查看成员名片", "View a member profile")}</h2>
-        <p>${t("点击任一头像，两侧同步展开。圆点标出缩放原点。", "Click either avatar to open both cards. The dot marks the scaling origin.")}</p>
-      </div></div>
+    return `<section class="comparison" aria-label="${t("成员名片展开方式对照", "Compare profile card animations")}" aria-describedby="member-guide">
       <div class="pair">${panel(false)}${panel(true)}</div>
+      <p class="member-guide" id="member-guide">${t("点一个头像，两张名片会同时展开。看圆点的位置：一张从卡片中央展开，另一张从头像下方展开。", "Select an avatar to open both cards. Watch the dots: one card grows from its center, the other from just below the avatar.")}</p>
     </section>`;
   },
   connect(section) {

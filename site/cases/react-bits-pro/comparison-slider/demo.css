@@ -22,8 +22,6 @@ figure:focus-visible { outline: 3px solid royalblue; outline-offset: 3px; }
 .reverse .color span { left: auto; right: 16px; }
 .reverse .mono span { right: auto; left: 16px; }
 output { left: 50%; transform: translateX(-50%); }
-details { margin-top: 16px; }
-summary { cursor: pointer; }
 form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(210px,100%),1fr)); gap: 12px 24px; padding: 16px 0; }
 label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
 input[type=range] { width: 90px; }

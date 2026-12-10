@@ -1,3 +1,4 @@
+import { wrapSelectControl } from "../../../app/select-control.js";
 import { t } from "../demo-locale.js";
 
 const presets = {
@@ -39,10 +40,7 @@ export function createSettings(form, update) {
     label.htmlFor = key;
     label.append(caption);
     if (element.tagName === "SELECT") {
-      const wrapper = document.createElement("span");
-      wrapper.className = "select-control";
-      wrapper.append(element);
-      label.append(wrapper);
+      label.append(wrapSelectControl(element));
     } else label.append(element);
     form.insertBefore(label, form.lastElementChild);
     return label;

@@ -1,3 +1,5 @@
+import { connectPlaybackTimeline, playbackTime } from "../../app/playback-timeline.js";
+
 const effect = document.body.dataset.effect;
 const english = new URLSearchParams(location.search).get("lang") === "en";
 const stage = document.querySelector(".wipe-preview");
@@ -7,6 +9,10 @@ const first = stage.querySelector(".first");
 const second = stage.querySelector(".second");
 const select = document.querySelector("select");
 const frameCount = effect === "iris" ? 90 : 60;
+const timeline = document.querySelector(".playback-row playback-timeline input");
+timeline.max = frameCount - 1;
+if (english) timeline.setAttribute("aria-label", "Playback position");
+const syncProgress = connectPlaybackTimeline(timeline);
 let elapsed = 0;
 let running = false;
 let request;
@@ -84,6 +90,7 @@ function pushCut(frame) {
 
 function draw() {
   const frame = Math.floor(elapsed * 30 / 1000) % frameCount;
+  syncProgress(frame, playbackTime(frame / 30, frameCount / 30));
   // The official spring previews stretch a critically damped spring to 60 frames.
   const time = frame * 9.333333 / 60;
   const progress = 1 - (1 + time) * Math.exp(-time);
@@ -128,6 +135,11 @@ function setRunning(value) {
   if (running && !document.hidden) request = requestAnimationFrame(tick);
 }
 
+timeline.addEventListener("input", () => {
+  setRunning(false);
+  elapsed = Math.ceil(Number(timeline.value) * 1000 / 30);
+  draw();
+});
 button.addEventListener("click", () => setRunning(!running));
 document.addEventListener("visibilitychange", () => setRunning(running));
 reducedMotion.addEventListener("change", () => setRunning(!reducedMotion.matches));

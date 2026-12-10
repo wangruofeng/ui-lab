@@ -14,23 +14,21 @@
       <div class="model"><div class="book"></div></div>
       <output id="page-number" class="sr-only" role="status"></output>
     </section>
-    <details>
-      <summary data-en="Customize">自定义</summary>
-      <form>
-        <label><span data-en="Ease">缓动曲线</span><span class="select-control"><select name="ease">
-          <option value="easeInOut" data-en="Ease In Out">缓入缓出</option><option value="easeOut" data-en="Ease Out">缓出</option>
-          <option value="circOut" data-en="Circ Out">圆形缓出</option><option value="backOut" data-en="Back Out">回弹缓出</option>
-        </select></span></label>
-        <label><span data-en="Trigger">触发方式</span><span class="select-control"><select name="trigger">
-          <option value="click" data-en="Click">点击</option><option value="hover" data-en="Hover">悬停</option>
-        </select></span></label>
-        <label><span data-en="Page color">纸张颜色</span><input name="paper" type="color" value="#f4f4f4"></label>
-        <label><span data-en="Close on leave">移出时合拢</span><input name="closeOnLeave" type="checkbox" checked></label>
-        <label><span data-en="Interactive">启用交互</span><input name="interactive" type="checkbox" checked></label>
-        <button class="demo-trigger" type="reset" data-en="Reset">重置</button>
-      </form>
-    </details>
+    <form>
+      <label><span data-en="Ease">缓动曲线</span><span class="select-control"><select name="ease">
+        <option value="easeInOut" data-en="Ease In Out">缓入缓出</option><option value="easeOut" data-en="Ease Out">缓出</option>
+        <option value="circOut" data-en="Circ Out">圆形缓出</option><option value="backOut" data-en="Back Out">回弹缓出</option>
+      </select></span></label>
+      <label><span data-en="Trigger">触发方式</span><span class="select-control"><select name="trigger">
+        <option value="click" data-en="Click">点击</option><option value="hover" data-en="Hover">悬停</option>
+      </select></span></label>
+      <label><span data-en="Page color">纸张颜色</span><input name="paper" type="color" value="#f4f4f4"></label>
+      <label><span data-en="Close on leave">移出时合拢</span><input name="closeOnLeave" type="checkbox" checked></label>
+      <label><span data-en="Interactive">启用交互</span><input name="interactive" type="checkbox" checked></label>
+      <button class="demo-trigger" type="reset" data-en="Reset">重置</button>
+    </form>
   </main>
   <script src="demo.js" type="module"></script>
+<script type="module" src="/app/range-inputs.js"></script>
 </body>
 </html>

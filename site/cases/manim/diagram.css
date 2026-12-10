@@ -3,7 +3,7 @@ body { margin: 0; background: white; color: #202020; }
 .diagram svg { display: block; width: 100%; height: auto; }
 .diagram svg text { fill: #363f4a; font: 16px system-ui, sans-serif; }
 .controls { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; margin: 14px 0; }
-.controls input { flex: 1 1 80px; min-width: 60px; }
+.controls > input { flex: 1 1 80px; min-width: 60px; }
 .controls output { min-width: 4ch; text-align: end; font-variant-numeric: tabular-nums; }
 
-.playback { display: flex; justify-content: flex-end; margin-top: 8px; }
+.playback { display: flex; }

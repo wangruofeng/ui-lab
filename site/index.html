@@ -57,8 +57,8 @@
             aria-haspopup="dialog"
             aria-controls="search-dialog"
             aria-keyshortcuts="Control+K Meta+K"
-            aria-label="搜索案例"
-            title="搜索案例"
+            aria-label="搜索项目和案例"
+            title="搜索项目和案例"
           >
             <span class="search-icon" aria-hidden="true"></span>
           </button>
@@ -87,7 +87,7 @@
             aria-label="GitHub 仓库"
             title="GitHub 仓库"
           >
-            <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+            <svg width="20" height="20" viewBox="-1 -1 18 18" fill="currentColor" aria-hidden="true">
               <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.65 7.65 0 0 1 2-.27c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z" />
             </svg>
           </a>
@@ -104,9 +104,15 @@
           <!-- library-loading:start -->
           <header class="library-overview">
             <h1 id="case-title" tabindex="-1">设计案例库</h1>
-            <p class="intro">通过前后对照和交互演示，探索来自 <strong>42</strong> 个来源的 <strong>1174</strong> 个设计案例。</p>
+            <p class="intro">比一比，试一试。<strong>45</strong> 个来源，<strong>1633</strong> 个设计案例。</p>
           </header>
-          <div class="library-grid library-skeleton" role="status" aria-label="正在加载案例来源">
+          <div class="project-filters" inert aria-hidden="true">
+            <div class="project-topics" role="group" aria-label="项目分类">
+              <button type="button" data-topic="" aria-pressed="true" aria-controls="project-grid">全部 <span>45</span></button><button type="button" data-topic="design" aria-pressed="false" aria-controls="project-grid">视觉与排版 <span>12</span></button><button type="button" data-topic="components" aria-pressed="false" aria-controls="project-grid">界面组件 <span>14</span></button><button type="button" data-topic="interaction" aria-pressed="false" aria-controls="project-grid">交互与反馈 <span>19</span></button><button type="button" data-topic="motion" aria-pressed="false" aria-controls="project-grid">动效与转场 <span>19</span></button><button type="button" data-topic="icons" aria-pressed="false" aria-controls="project-grid">图标 <span>5</span></button><button type="button" data-topic="graphics" aria-pressed="false" aria-controls="project-grid">图形与三维 <span>8</span></button><button type="button" data-topic="data" aria-pressed="false" aria-controls="project-grid">数据与地图 <span>6</span></button><button type="button" data-topic="media" aria-pressed="false" aria-controls="project-grid">影音与叙事 <span>4</span></button>
+            </div>
+          </div>
+          <p class="project-results" role="status"></p>
+          <div id="project-grid" class="library-grid library-skeleton" role="status" aria-label="正在加载案例来源">
             <article class="library-card" aria-hidden="true">
               <div class="library-artwork"></div>
               <div class="library-card-copy">
@@ -342,6 +348,30 @@
             <article class="library-card" aria-hidden="true">
               <div class="library-artwork"></div>
               <div class="library-card-copy">
+                <h2><span>mg-styles-15</span></h2>
+                <p class="library-card-description">逐帧比较手绘笔迹，并回看官方 15 支风格短片中的构图、材质与运动。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">15 个案例</span></span><span>Vincentwei1021</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>HyperFrames</span></h2>
+                <p class="library-card-description">逐帧查看动效组件、转场、图表和完整场景，在同一案例内切换相关预设。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">428 个案例</span></span><span>HeyGen</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
+                <h2><span>huashu-motion</span></h2>
+                <p class="library-card-description">逐帧回看编辑批注、图解、产品镜头与剪辑节拍。</p>
+                <p class="card-meta"><span>参考项目 · <span class="card-usage">16 个案例</span></span><span>alchaincyf</span></p>
+              </div>
+            </article>
+            <article class="library-card" aria-hidden="true">
+              <div class="library-artwork"></div>
+              <div class="library-card-copy">
                 <h2><span>Phosphor Icons</span></h2>
                 <p class="library-card-description">浏览 18 类精选 SVG，在同一尺寸下比较细线、粗线、实心和双色图标。</p>
                 <p class="card-meta"><span>参考项目 · <span class="card-usage">101 个案例 · 完全免费</span></span><span>Helena Zhang、Tobias Fried</span></p>
@@ -497,7 +527,7 @@
     >
       <div class="nav-dialog-inner">
         <header class="nav-dialog-header">
-          <h2 id="search-dialog-title">搜索案例</h2>
+          <h2 id="search-dialog-title">搜索项目和案例</h2>
           <form method="dialog">
             <button class="dialog-close" aria-label="关闭搜索">
               <svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-linecap="round" aria-hidden="true"><path d="m4 4 10 10m0-10L4 14" /></svg>
@@ -508,14 +538,22 @@
         <input
           id="global-search"
           type="search"
-          aria-label="搜索案例"
-          placeholder="案例名、来源、标签或关键词"
+          aria-label="搜索项目和案例"
+          placeholder="项目名、案例名、标签或关键词"
           autocomplete="off"
           autofocus
         />
-          <span class="select-control"><select id="search-tag" aria-label="按标签筛选"></select></span>
+          <button type="button" id="search-tag" aria-controls="tag-picker" aria-expanded="false">全部标签</button>
         </div>
-        <p id="search-status" role="status"></p>
+        <section id="tag-picker" hidden>
+          <input id="tag-query" type="search" autocomplete="off" aria-label="查找标签" placeholder="查找标签">
+          <div id="tag-options"></div>
+        </section>
+        <div id="result-tabs" class="sliding-tabs" role="tablist" aria-label="结果类型" hidden>
+          <button type="button" role="tab" id="projects-tab" aria-controls="projects-panel" aria-selected="true">项目</button>
+          <button type="button" role="tab" id="cases-tab" aria-controls="cases-panel" aria-selected="false">案例</button>
+          <span class="sliding-tabs-indicator" aria-hidden="true"></span>
+        </div>
         <div class="search-start">
           <div class="search-start-content">
             <div class="search-books" aria-hidden="true">
@@ -530,7 +568,7 @@
             <div class="search-suggestions" role="group" aria-label="试搜关键词"></div>
           </div>
         </div>
-        <ul id="search-results" aria-label="搜索结果"></ul>
+        <div id="search-results" role="region" aria-label="搜索结果"></div>
       </div>
     </dialog>
     <dialog

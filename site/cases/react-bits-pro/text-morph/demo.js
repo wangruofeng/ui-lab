@@ -280,7 +280,7 @@ controls.addEventListener("input", (event) => {
   update();
 });
 
-document.querySelector("#reset").addEventListener("click", () => {
+document.querySelector("#reset-settings").addEventListener("click", () => {
   controls.reset();
   update(true);
 });

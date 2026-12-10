@@ -1,0 +1,16 @@
+@font-face {
+  font-family: Fredoka;
+  src: url("./Fredoka.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Press Start 2P";
+  src: url("./PressStart2P-Regular.ttf") format("truetype");
+  font-display: swap;
+}
+@font-face {
+  font-family: "LXGW Marker Gothic";
+  src: url("./LXGWMarkerGothic-Regular.ttf") format("truetype");
+  font-display: swap;
+}

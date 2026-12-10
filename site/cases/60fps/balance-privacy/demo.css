@@ -1,4 +1,4 @@
-.wallet-demo { color: #111; background: white; }
+.wallet-demo { min-height: 300px; color: #111; background: #e6e9ed; }
 .balance {
   display: grid;
   justify-items: center;
@@ -16,7 +16,7 @@
 .amount { letter-spacing: -.035em; }
 .amount small { font-size: .64em; vertical-align: .26em; margin-right: 2px; }
 .mask {
-  color: #c7c7c7;
+  color: #616974;
   letter-spacing: .025em;
   font-weight: 800;
   opacity: 0;
@@ -24,7 +24,7 @@
 .balance[aria-pressed="true"] .mask {
   opacity: 1;
   color: transparent;
-  background: linear-gradient(110deg,#c3c3c3 38%,#e6e6e6 49%,#c3c3c3 60%);
+  background: linear-gradient(110deg,#616974 38%,#79828e 49%,#616974 60%);
   background-size: 300% 100%;
   -webkit-background-clip: text;
   background-clip: text;
@@ -34,7 +34,7 @@
 .movement {
   display: flex;
   align-items: center;
-  color: #727272;
+  color: #535b65;
   font-size: 16px;
   line-height: 1.4;
   font-weight: 500;
@@ -46,5 +46,5 @@
 @keyframes sweep { from { background-position: 100% 0; } to { background-position: 0% 0; } }
 @media (prefers-reduced-motion: reduce) {
   .mask, .amount, .dollars { transition: none; }
-  .balance[aria-pressed="true"] .mask { animation: none; color: #c3c3c3; }
+  .balance[aria-pressed="true"] .mask { animation: none; color: #616974; }
 }

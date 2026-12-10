@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>mg-styles-15 · Sequence geometric compositions to beats</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../../../demos/frame-controls/player.css">
+<link rel="stylesheet" href="../live.css">
+<body>
+<main class="workbench">
+  <section class="mg-live">
+    <audio preload="auto" src="./soundtrack.m4a"></audio>
+    <div class="composition">
+      <p role="status" data-en="Loading animation…">正在加载动画…</p>
+      <iframe hidden title="MG Styles 15" data-src="../source/demos/09-bauhaus/index.html"></iframe>
+    </div>
+    <div class="transport" hidden>
+      <button id="play" class="demo-trigger" data-en="Play">播放</button>
+      <playback-timeline label="播放进度" max="0"></playback-timeline>
+      <button type="button" id="sound" class="demo-trigger" aria-pressed="true" data-en="Sound">声音</button>
+      <button type="button" class="demo-trigger" data-step="-1" data-en="Previous frame">上一帧</button>
+      <button type="button" class="demo-trigger" data-step="1" data-en="Next frame">下一帧</button>
+    </div>
+  </section>
+  <details id="original-film">
+    <summary data-en="Original film">原片</summary>
+    <video class="study-film" controls playsinline preload="none" src="https://vincentwei1021.github.io/mg-styles-15/videos/09-bauhaus.mp4"></video>
+  </details>
+</main>
+<script type="module" src="../live.js"></script>
+</body>
+</html>

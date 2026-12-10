@@ -20,9 +20,9 @@ export const discovery = {
       const buttons = Object.keys(tags).map(name =>
         `<button type="button" class="demo-trigger" data-icon="${name}">${icon(name, 20)} ${name}</button>`
       ).join("");
-      return `<div class="luc-controls"><label>${t("搜索图标", "Find icons")} <input type="search" placeholder="${t("名称或用途，例如：镜头", "Name or use, e.g. lens")}"></label></div>
-        <div class="luc-results">${buttons}</div><output class="luc-status"></output>
-        <div class="luc-stage"><figure><div data-preview></div><figcaption></figcaption></figure></div>`;
+      return `<div class="luc-search"><div class="luc-controls"><label>${t("搜索图标", "Find icons")} <input type="search" placeholder="${t("名称或用途，例如：镜头", "Name or use, e.g. lens")}"></label><output></output></div>
+        <div class="luc-results">${buttons}</div>
+        <div class="luc-stage"><figure><div data-preview></div><figcaption></figcaption></figure></div></div>`;
     },
     connect(root) {
       const input = root.querySelector("input");
@@ -67,7 +67,7 @@ export const discovery = {
   "file-type-label": {
     render() {
       return `<div class="luc-stage luc-pair">${[48, 24].map(size => `<figure><svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round">${shapes.file}<text x="12" y="19" text-anchor="middle" fill="currentColor" stroke="none" font-family="Verdana,sans-serif" font-weight="bold"></text></svg><figcaption>${size}px</figcaption></figure>`).join("")}</div>
-        <div class="luc-controls"><label>${t("文件类型", "File type")} <input type="text" maxlength="4" value="JS" size="5" autocomplete="off"></label></div>`;
+        <div class="luc-controls luc-centered-controls"><label>${t("文件类型", "File type")} <input type="text" maxlength="4" value="JS" size="5" autocomplete="off"></label></div>`;
     },
     connect(root) {
       root.querySelector("form").onsubmit = event => event.preventDefault();

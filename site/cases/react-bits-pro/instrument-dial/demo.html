@@ -10,7 +10,8 @@
 </head>
 <body>
   <main class="pro-demo">
-    <div class="pro-controls">
+    <section class="pro-stage dial-stage" aria-label="仪表组" data-label-en="Instrument dials"></section>
+    <div class="pro-controls dial-controls">
       <label><span data-en="Scale">刻度形状</span><span class="select-control"><select id="variant">
         <option value="gauge" data-en="270° gauge">270° 仪表</option>
         <option value="chrono" data-en="Full circle">整圆</option>
@@ -20,9 +21,8 @@
         <option value="sweep" data-en="Smooth sweep">平滑扫针</option>
         <option value="tick" data-en="Stepped ticks">逐格跳动</option>
       </select></span></label>
-      <button type="button" class="demo-trigger" id="replay" data-en="Replay all">全部重播</button>
+      <button type="button" class="demo-trigger" id="replay-dials" data-en="Replay all">全部重播</button>
     </div>
-    <section class="pro-stage dial-stage" aria-label="仪表组" data-label-en="Instrument dials"></section>
   </main>
   <script type="module" src="demo.js"></script>
 </body>

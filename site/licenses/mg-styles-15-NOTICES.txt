@@ -1,0 +1,15 @@
+MG Styles 15 · Vincentwei1021
+https://github.com/Vincentwei1021/mg-styles-15/tree/16afcb761f071b735852cdbb7de1231239123766
+上游源码及原片使用 MIT，见 mg-styles-15-LICENSE.txt。
+纹理、照片、地图以及 Morph 字形轮廓的许可见上游说明：
+https://github.com/Vincentwei1021/mg-styles-15/blob/16afcb761f071b735852cdbb7de1231239123766/README.md#license
+
+UI Lab 调整了动画页面内的资源路径，浏览器依赖及字体随站点分发。
+3D Render 使用官网 04-3d-render.mp4 的 720p 逐帧预览，保留原有音频和 24 fps 帧率。其他原片引用官网视频地址。实时播放器使用从对应原片提取的独立 M4A 音轨。
+three 0.186.1、d3 7.9.0、topojson-client 3.1.0、
+opentype.js 2.0.0、simplex-noise 4.0.3 的许可证见同级 mg-styles-15/。
+
+Fredoka、Fraunces、LXGW Marker Gothic、Mr Dafoe、Outfit、
+Press Start 2P、Unbounded 来自 https://github.com/google/fonts，
+相关 SIL Open Font License 文本见同级 mg-styles-15/。
+Fraunces、Outfit、Unbounded 按原项目描述生成静态字重。

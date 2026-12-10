@@ -1,5 +1,7 @@
+import { connectPlaybackTimeline } from "../../../app/playback-timeline.js";
+import { connectRangeControl } from "../../../app/range-control.js";
 import '../example-locale.js';
-import { animate, createTimeline, utils, cubicBezier } from '../anime.esm.min.js';
+import { createTimeline, utils, cubicBezier } from '../anime.esm.min.js';
 
 const [ $digitalClock ] = utils.$('#digital');
 
@@ -50,65 +52,57 @@ masterTL.iterationDuration = oneday;
 
 const getNow = () => new Date().getTime() % oneday;
 
-const [ $currentTimeRange ] = /** @type {Array<HTMLInputElement>} */(utils.$('#currentTime .range'));
-const [ $currentTimeValue ] = /** @type {Array<HTMLInputElement>} */(utils.$('#currentTime .value'));
+const timeRange = document.querySelector('#currentTime-range');
+const speedRange = document.querySelector('#speed-range');
+const play = document.querySelector('#play');
+const english = document.documentElement.lang === 'en';
+const syncProgress = connectPlaybackTimeline(timeRange);
+const syncSpeed = connectRangeControl(speedRange);
 
-const [ $speedRange ] = /** @type {Array<HTMLInputElement>} */(utils.$('#speed .range'));
-const [ $speedValue ] = /** @type {Array<HTMLInputElement>} */(utils.$('#speed .value'));
-
-masterTL.currentTime = getNow();
-// masterTL.currentTime = oneday - 3000;
-
-masterTL.onUpdate = ({currentTime, speed}) => {
-  $currentTimeRange.value = `${currentTime}`;
-  $currentTimeValue.value = `${currentTime}`;
-  $speedRange.value = `${speed}`;
-  $speedValue.value = `${utils.round(speed, 0)}`;
+function updateClock() {
+  const time = Math.round(masterTL.currentTime);
+  const parts = [Math.floor(time / h), Math.floor(time / m) % 60, Math.floor(time / s) % 60];
+  syncProgress(time, parts.map(part => String(part).padStart(2, '0')).join(':'));
 }
 
-utils.$('#controls button').forEach($button => {
-  const id = $button.id;
-  $button.onclick = () => {
-    if (id === 'seek') {
-      animate(masterTL, {
-        currentTime: getNow(),
-        ease: 'inOut(3)',
-        duration: 1500
-      })
-    } else if (id === 'slowmo') {
-      animate(masterTL, {
-        speed: .1,
-        ease: 'out(3)',
-        duration: 1500
-      })
-    } else if (id === 'speedup') {
-      animate(masterTL, {
-        speed: 5,
-        ease: 'out(3)',
-        duration: 1500
-      })
-    } else if (id === 'normalspeed') {
-      animate(masterTL, {
-        speed: 1,
-        ease: 'out(3)',
-        duration: 1500
-      })
-    } else {
-      masterTL[id]();
-    }
-  }
-});
+function updatePlayback() {
+  play.textContent = masterTL.paused ? (english ? 'Play' : '播放') : (english ? 'Pause' : '暂停');
+}
 
-utils.$('fieldset').forEach($el => {
-  const $range = /** @type {HTMLInputElement} */($el.querySelector('.range'));
-  const $value = /** @type {HTMLInputElement} */($el.querySelector('.value'));
-  const prop = $el.id;
-  const value = masterTL[prop];
-  $range.value = value;
-  $value.value = masterTL[prop];
-  $range.oninput = () => {
-    const newValue = prop === 'currentTime' ? +$range.value % oneday : +$range.value;
-    utils.sync(() => masterTL[prop] = newValue);
-    $value.value = `${utils.round(newValue, 0)}`;
+function setSpeed(value) {
+  masterTL.speed = value;
+  speedRange.value = value;
+  syncSpeed();
+  document.querySelector('#speed-value').value = value + '×';
+  for (const button of document.querySelectorAll('[data-speed]')) {
+    button.setAttribute('aria-pressed', String(Number(button.dataset.speed) === value));
+  }
+}
+
+masterTL.onUpdate = updateClock;
+masterTL.onComplete = updatePlayback;
+masterTL.seek(getNow());
+updateClock();
+setSpeed(1);
+play.onclick = () => {
+  if (masterTL.paused) masterTL.resume();
+  else masterTL.pause();
+  updatePlayback();
+};
+
+for (const button of document.querySelectorAll('.actions button')) {
+  button.onclick = () => {
+    if (button.dataset.speed) setSpeed(Number(button.dataset.speed));
+    else if (button.id === 'seek') masterTL.seek(getNow());
+    else if (button.id === 'forward') masterTL.play();
+    else masterTL[button.id]();
+    updateClock();
+    updatePlayback();
   };
-});
+}
+speedRange.oninput = () => setSpeed(speedRange.valueAsNumber);
+timeRange.oninput = () => {
+  masterTL.seek(timeRange.valueAsNumber);
+  updateClock();
+  updatePlayback();
+};
