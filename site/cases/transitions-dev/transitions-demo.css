@@ -1891,6 +1891,17 @@
   z-index: 1;
 }
 
+.tn-gooey[data-open="false"] .tn-gooey-surface {
+  opacity: 0;
+  transition: opacity 120ms ease-out 80ms;
+}
+
+.td-stage .tn-gooey[data-open="false"] .tn-gooey-trigger {
+  background: var(--surface);
+  box-shadow: 0 1px 3px rgb(var(--shadow-rgb) / .24);
+  transition: background-color 120ms ease-out 80ms, box-shadow 100ms ease-out 200ms;
+}
+
 .tn-gooey button svg {
   display: block;
   width: 16px;
@@ -2305,6 +2316,8 @@
   .tn-menu-trigger svg,
   .tn-menu-actions,
   .tn-gooey .tn-gooey-satellite,
+  .tn-gooey .tn-gooey-surface,
+  .tn-gooey .tn-gooey-trigger,
   .tn-gooey button svg,
   .tn-tooltip .demo-trigger,
   .tn-tooltip [role="tooltip"],

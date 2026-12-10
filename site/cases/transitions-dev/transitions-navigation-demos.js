@@ -80,8 +80,11 @@ const gooeyMenu = {
       trigger.setAttribute("aria-label", open ? t("关闭菜单", "Close menu") : t("打开菜单", "Open menu"));
       if (open || restoreFocus) trigger.focus();
       actions.inert = !open;
-      if (open) shell.getAnimations().forEach(effect => effect.cancel());
-      else animate(shell, [
+      if (open) {
+        shell.getAnimations().forEach(effect => effect.cancel());
+        return;
+      }
+      animate(shell, [
         { translate: "0 0" },
         { translate: "0 5px", offset: .3 },
         { translate: "0 0" },
