@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · PointWithTrace</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <path id="trail" d="M146 122 A64 64 0 0 0 274 122 V58 H210" fill="none" stroke="#235c9a" stroke-width="3"/>
+    <circle id="point" r="6" fill="#173957"/>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="progress" data-en="Progress">进度</label>
+    <input id="progress" type="range" min="0" max="100" value="0">
+    <output for="progress" aria-live="off"></output>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline, phase } from "../timeline.js";
+  const trail = document.querySelector("#trail");
+  const point = document.querySelector("#point");
+  const length = trail.getTotalLength();
+  trail.style.strokeDasharray = String(length);
+  playTimeline(time => {
+    const halfway = Math.PI * 64;
+    const distance = halfway * phase(time, 0, 0.5) + 128 * phase(time, 0.5, 1);
+    const position = trail.getPointAtLength(distance);
+    trail.style.strokeDashoffset = String(Math.max(0, length - distance));
+    point.setAttribute("cx", position.x);
+    point.setAttribute("cy", position.y);
+  });
+</script>
+</body>
+</html>

@@ -258,6 +258,7 @@ const chapterTags = {
     "输入与验证": ["input", "component"],
     "录音播放": ["audio", "media"]
   },
+  manim: { "运动与镜头": ["motion", "media"], "图形联动": ["drag", "chart"], "集合与函数": ["chart", "input"] },
   "kubai-icons": {
     "图标反馈": ["icon", "feedback"],
     "文件与文档": ["icon", "file"],

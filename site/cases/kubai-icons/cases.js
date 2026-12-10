@@ -24,6 +24,18 @@ export const collection = {
         variant: "kubai-icons/open-folder",
       },
       {
+        id: "download-trigger-area",
+        thumbnail: "./cases/kubai-icons/thumbnails/download.svg",
+        title: "让整个下载按钮触发图标动效",
+        tip: "在两侧分别悬停下载图标和文字，再按 Tab 聚焦按钮，比较箭头何时播放。",
+        criterion: "悬停或轻点图标时两侧均播放。指向或轻点文字时，仅右侧播放。按 Tab 时，两侧按钮都显示焦点环，仅右侧播放图标动效。",
+        outline: [],
+        reference: "https://icons.kubai.design/docs/guides/button-hover/",
+        kind: "interactive",
+        demo: "embedded-case",
+        variant: "kubai-icons/download-trigger-area",
+      },
+      {
         id: "save-bookmark",
         thumbnail: "./cases/kubai-icons/thumbnails/bookmark.svg",
         title: "用书签动效区分悬停和收藏",
@@ -73,6 +85,11 @@ export const copyEn = {
     title: "Open a folder on hover",
     tip: "Move the pointer over the Open label and watch the front flap uncover the white file.",
     criterion: "Hovering or tabbing to the button opens the folder. Moving away and clearing focus restores its resting pose.",
+  },
+  "download-trigger-area": {
+    title: "Play icon motion from the whole download button",
+    tip: "Hover over the icon and the Download label on both sides, then press Tab to compare when the arrow moves.",
+    criterion: "Hovering or tapping the icon plays the motion on both sides. Hovering or tapping the label plays it on the right. Both buttons show a focus ring when tabbed to, and only the right icon animates.",
   },
   "save-bookmark": {
     title: "Distinguish hovering from saving a bookmark",

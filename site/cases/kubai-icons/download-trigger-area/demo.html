@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kubai Icons · Download button trigger area</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../demo.css">
+<style>
+  .trigger-comparison {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    width: 100%;
+    max-width: 680px;
+  }
+  .trigger-example { display: grid; justify-items: center; align-content: center; gap: 16px; padding: 24px 8px; min-height: 180px; }
+  .trigger-example + .trigger-example { border-inline-start: 1px solid #dadada; }
+  .trigger-example h2 { margin: 0; color: #515965; font-size: 14px; font-weight: 500; text-align: center; }
+</style>
+<body>
+<div class="trigger-comparison">
+  <section class="trigger-example">
+    <h2>调整前 · 图标触发</h2>
+    <button type="button" class="icon-trigger"><span>下载</span></button>
+  </section>
+  <section class="trigger-example">
+    <h2>调整后 · 整个按钮触发</h2>
+    <button type="button" class="icon-trigger" data-kubai-trigger><span>下载</span></button>
+  </section>
+</div>
+<script type="module">
+  import { createIcon } from "../upstream/runtime.js";
+  import download from "../upstream/icons/download.js";
+
+  const english = new URLSearchParams(location.search).get("lang") === "en";
+  const englishHeadings = ["Before · Icon only", "After · Whole button"];
+  if (english) document.documentElement.lang = "en";
+
+  document.querySelectorAll(".trigger-example").forEach((example, index) => {
+    const button = example.querySelector("button");
+    if (english) {
+      example.querySelector("h2").textContent = englishHeadings[index];
+      button.querySelector("span").textContent = "Download";
+    }
+    const trigger = button.hasAttribute("data-kubai-trigger") ? "parent" : "hover";
+    const icon = createIcon(download, { size: 18, trigger });
+    icon.setAttribute("tabindex", "-1");
+    button.prepend(icon);
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · MovingDots</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <line id="link" stroke="#bf4854" stroke-width="3"/>
+    <circle id="blue" cy="185" r="7" fill="#297ab1"/>
+    <circle id="green" cx="145" r="7" fill="#398766"/>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="progress" data-en="Progress">进度</label>
+    <input id="progress" type="range" min="0" max="100" value="0">
+    <output for="progress" aria-live="off"></output>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline, phase } from "../timeline.js";
+  const blue = document.querySelector("#blue");
+  const green = document.querySelector("#green");
+  const link = document.querySelector("#link");
+  playTimeline(time => {
+    const x = 105 + 175 * phase(time, 0, 0.5);
+    const y = 185 - 140 * phase(time, 0.5, 1);
+    blue.setAttribute("cx", x);
+    green.setAttribute("cy", y);
+    link.setAttribute("x1", x);
+    link.setAttribute("y1", 185);
+    link.setAttribute("x2", 145);
+    link.setAttribute("y2", y);
+  });
+</script>
+</body>
+</html>

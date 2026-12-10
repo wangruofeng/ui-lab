@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · PolygonOnAxes</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <path d="M132 20V205H320" fill="none" stroke="#7c8895"/>
+    <rect id="area" x="132" fill="#adcde4" stroke="#527e99"/>
+    <path id="curve" fill="none" stroke="#a4771f" stroke-width="2"/>
+    <circle id="corner" r="4" fill="#654817"/>
+    <text x="132" y="228">0</text><text x="305" y="228">10</text>
+    <text x="124" y="30" text-anchor="end">10</text>
+    <text x="224" y="40">y = 25/x</text>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="progress" data-en="Progress">进度</label>
+    <input id="progress" type="range" min="0" max="100" value="0">
+    <output for="progress" aria-live="off"></output>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline, phase } from "../timeline.js";
+  const curve = document.querySelector("#curve");
+  const area = document.querySelector("#area");
+  const corner = document.querySelector("#corner");
+  const path = [];
+  for (let i = 0; i <= 150; i++) {
+    const x = 2.5 + i / 20;
+    path.push(`${i === 0 ? "M" : "L"}${132 + 18 * x} ${205 - 18 * 25 / x}`);
+  }
+  curve.setAttribute("d", path.join(" "));
+  playTimeline(time => {
+    const width = 5 + 5 * phase(time, 0, 1/3) - 7.5 * phase(time, 1/3, 2/3) + 2.5 * phase(time, 2/3, 1);
+    const height = 25 / width;
+    area.setAttribute("width", 18 * width);
+    area.setAttribute("height", 18 * height);
+    area.setAttribute("y", 205 - 18 * height);
+    corner.setAttribute("cx", 132 + 18 * width);
+    corner.setAttribute("cy", 205 - 18 * height);
+  });
+</script>
+</body>
+</html>

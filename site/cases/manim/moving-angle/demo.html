@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manim · MovingAngle</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 244" aria-hidden="true">
+    <g transform="translate(215 120)">
+      <path d="M0 0H110" stroke="#677483" stroke-width="3"/>
+      <path id="ray" d="M0 0H110" stroke="#1759c2" stroke-width="3"/>
+      <path id="arc" fill="none" stroke="#1759c2" stroke-width="2"/>
+      <text id="theta" text-anchor="middle" dominant-baseline="middle">θ</text>
+      <circle r="4" fill="#263441"/>
+    </g>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="parameter" data-en="Angle">角度</label>
+    <input id="parameter" type="range" min="1" max="350" value="110">
+    <output aria-live="off" for="parameter"></output>
+  </div>
+</main>
+<script type="module">
+  import { bindControl } from "../controls.js";
+  const ray = document.querySelector("#ray");
+  const arc = document.querySelector("#arc");
+  const theta = document.querySelector("#theta");
+  bindControl(degrees => {
+    const radians = degrees * Math.PI / 180;
+    ray.setAttribute("transform", `rotate(${-degrees})`);
+    arc.setAttribute("d", `M36 0 A36 36 0 ${degrees > 180 ? 1 : 0} 0 ${36 * Math.cos(radians)} ${-36 * Math.sin(radians)}`);
+    theta.setAttribute("x", 55 * Math.cos(radians / 2));
+    theta.setAttribute("y", -55 * Math.sin(radians / 2));
+    return `${degrees}°`;
+  }, [40, 180, 350]);
+</script>
+</body>
+</html>

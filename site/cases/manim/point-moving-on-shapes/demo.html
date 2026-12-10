@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · PointMovingOnShapes</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <circle id="orbit" cx="115" cy="115" fill="none" stroke="#317eae" stroke-width="2"/>
+    <path d="M250 115h90" stroke="#536272" stroke-width="2"/>
+    <circle id="point" r="6" fill="#293847"/>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="progress" data-en="Progress">进度</label>
+    <input id="progress" type="range" min="0" max="100" value="0">
+    <output for="progress" aria-live="off"></output>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline, phase } from "../timeline.js";
+  const orbit = document.querySelector("#orbit");
+  const point = document.querySelector("#point");
+  playTimeline(time => {
+    orbit.setAttribute("r", 45 * phase(time, 0, 0.15));
+    const angle = 2 * Math.PI * phase(time, 0.3, 0.68);
+    const radius = 45 * phase(time, 0.15, 0.3);
+    let x = 115 + radius * Math.cos(angle);
+    let y = 115 - radius * Math.sin(angle);
+    if (time > 0.68) {
+      const turn = Math.PI * phase(time, 0.68, 1);
+      x = 205 - 45 * Math.cos(turn);
+      y = 115 + 45 * Math.sin(turn);
+    }
+    point.setAttribute("cx", x);
+    point.setAttribute("cy", y);
+  });
+</script>
+</body>
+</html>

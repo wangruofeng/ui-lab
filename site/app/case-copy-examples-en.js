@@ -8,6 +8,7 @@ import { copyEn as animateiconsCopyEn } from "../cases/animateicons/cases.js";
 import { copyEn as benchoCopyEn } from "../cases/bencho/cases.js";
 import { copyEn as sixtyFpsCopyEn } from "../cases/60fps/cases.js";
 import { iconCopyEn } from "../cases/lucide/icon-catalog.js";
+import { copyEn as manimCopyEn } from "../cases/manim/cases.js";
 import { copyEn as kubaiCopyEn } from "../cases/kubai-icons/cases.js";
 import { copyEn as phosphorCopyEn } from "../cases/phosphor-icons/cases.js";
 import { copyEn as remotionCopyEn } from "../cases/remotion/cases.js";
@@ -38,6 +39,7 @@ export const caseCopyExamplesEn = {
   "liquid-glass": glassCopyEn,
   "60fps": sixtyFpsCopyEn,
   "kubai-icons": kubaiCopyEn,
+  manim: manimCopyEn,
   "phosphor-icons": phosphorCopyEn,
   "remotion": remotionCopyEn,
   "three-js": threeCopyEn,

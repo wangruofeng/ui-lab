@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manim · BooleanOperations</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 280" aria-hidden="true">
+    <defs>
+      <ellipse id="a" rx="32" ry="40" cy="0"/>
+      <ellipse id="b" rx="32" ry="40" cy="0"/>
+      <clipPath id="inside-b"><use href="#b"/></clipPath>
+      <mask id="outside-b" x="-90" y="-50" width="180" height="100" maskUnits="userSpaceOnUse">
+        <rect x="-90" y="-50" width="180" height="100" fill="white"/><use href="#b" fill="black"/>
+      </mask>
+      <mask id="outside-a" x="-90" y="-50" width="180" height="100" maskUnits="userSpaceOnUse">
+        <rect x="-90" y="-50" width="180" height="100" fill="white"/><use href="#a" fill="black"/>
+      </mask>
+      <g id="outlines" fill="none" stroke="#9aa5af" stroke-dasharray="3 3"><use href="#a"/><use href="#b"/></g>
+    </defs>
+    <g transform="translate(220 55)"><use href="#a" fill="#367fc0" opacity=".65"/><use href="#b" fill="#c85362" opacity=".65"/></g>
+    <g transform="translate(114 145) scale(.8)"><use href="#a" clip-path="url(#inside-b)" fill="#338660"/><use href="#outlines"/></g>
+    <g transform="translate(326 145) scale(.8)" fill="#d78123"><use href="#a"/><use href="#b"/><use href="#outlines"/></g>
+    <g transform="translate(114 237) scale(.8)" fill="#bb931c"><use href="#a" mask="url(#outside-b)"/><use href="#b" mask="url(#outside-a)"/><use href="#outlines"/></g>
+    <g transform="translate(326 237) scale(.8)"><use href="#a" mask="url(#outside-b)" fill="#bb527c"/><use href="#outlines"/></g>
+    <g text-anchor="middle">
+      <text x="114" y="104" data-en="Intersection">交集</text><text x="326" y="104" data-en="Union">并集</text>
+      <text x="114" y="195" data-en="Exclusion">对称差</text><text x="326" y="195" data-en="Difference · A − B">差集 · A − B</text>
+    </g>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="parameter" data-en="Center distance">中心间距</label>
+    <input id="parameter" type="range" min="0" max="80" value="32">
+    <output aria-live="off" for="parameter"></output>
+  </div>
+</main>
+<script type="module">
+  import { bindControl } from "../controls.js";
+  const left = document.querySelector("#a");
+  const right = document.querySelector("#b");
+  bindControl(distance => {
+    left.setAttribute("cx", -distance / 2);
+    right.setAttribute("cx", distance / 2);
+    return String(distance);
+  }, [0, 80]);
+</script>
+</body>
+</html>

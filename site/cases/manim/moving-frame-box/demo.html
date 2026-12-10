@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · MovingFrameBox</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <defs><clipPath id="reveal"><rect id="window" x="0" y="68" height="96"/></clipPath></defs>
+    <g text-anchor="middle" clip-path="url(#reveal)" style="font-family:serif">
+      <text x="86" y="125">(f(x)g(x))′ =</text><text x="194" y="125">f(x) g′(x)</text>
+      <text x="263" y="125">+</text><text x="334" y="125">g(x) f′(x)</text>
+    </g>
+    <rect id="box" y="97" width="94" height="43" fill="none" stroke="#af7a19" stroke-width="2"/>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="progress" data-en="Progress">进度</label>
+    <input id="progress" type="range" min="0" max="100" value="0">
+    <output for="progress" aria-live="off"></output>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline, phase } from "../timeline.js";
+  const reveal = document.querySelector("#window");
+  const box = document.querySelector("#box");
+  playTimeline(time => {
+    reveal.setAttribute("width", 440 * phase(time, 0, 0.35));
+    box.setAttribute("opacity", phase(time, 0.35, 0.45));
+    box.setAttribute("x", 147 + 140 * phase(time, 0.58, 0.9));
+  });
+</script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · Sine Curve and Unit Circle</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<style>
+  body { margin: 0; background: white; color: #202020; }
+  main { max-width: 720px; margin-inline: auto; padding: 20px clamp(12px, 4vw, 32px); }
+  svg { display: block; width: 100%; height: auto; }
+  .axis { stroke: #929aa6; }
+  .guide { stroke: #c4cad3; stroke-dasharray: 4 4; }
+  .radius, .trace, .projection { stroke: #1759c2; stroke-width: 2; fill: none; }
+  .projection { stroke-dasharray: 4 4; }
+  .point { fill: #1759c2; }
+  .drag-area { touch-action: none; cursor: grab; }
+  .drag-area:active { cursor: grabbing; }
+  svg text { fill: #515965; font: 15px system-ui, sans-serif; }
+  .controls { display: grid; grid-template-columns: auto minmax(0, 1fr) 4ch; align-items: center; gap: 12px; }
+  output { text-align: end; font-variant-numeric: tabular-nums; }
+</style>
+<body>
+<main>
+  <svg viewBox="0 0 520 204" aria-hidden="true">
+    <path class="guide" d="M94 30H500 M94 162H500"/>
+    <path class="axis" d="M15 96H172 M94 18V174 M207 18V174 M207 96H500 M279 92v8 M351 92v8 M423 92v8 M495 92v8"/>
+    <circle class="axis" cx="94" cy="96" r="66" fill="none"/>
+    <text x="80" y="34" text-anchor="end">1</text>
+    <text x="80" y="166" text-anchor="end">−1</text>
+    <text x="207" y="192" text-anchor="middle">0°</text>
+    <text x="279" y="192" text-anchor="middle">90°</text>
+    <text x="351" y="192" text-anchor="middle">180°</text>
+    <text x="423" y="192" text-anchor="middle">270°</text>
+    <text x="495" y="192" text-anchor="middle">360°</text>
+    <line class="radius" x1="94" y1="96"/>
+    <line class="projection"/>
+    <path class="trace"/>
+    <circle class="point" id="end" r="4"/>
+    <circle class="point" id="handle" r="7"/>
+    <circle class="drag-area" cx="94" cy="96" r="66" stroke="transparent" stroke-width="52" fill="none"/>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="angle" data-en="Angle">角度</label>
+    <input id="angle" type="range" min="0" max="360" value="0">
+    <output aria-live="off" for="angle">0°</output>
+  </div>
+</main>
+<script type="module" src="./demo.js"></script>
+</body>
+</html>

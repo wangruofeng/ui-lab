@@ -8,6 +8,7 @@ import { collection as kineticsCollection } from "../cases/kinetics/cases.js";
 import { collection as animateiconsCollection } from "../cases/animateicons/cases.js";
 import { collection as benchoCollection } from "../cases/bencho/cases.js";
 import { sixtyFpsCollection } from "../cases/60fps/cases.js";
+import { collection as manimCollection } from "../cases/manim/cases.js";
 import { collection as kubaiCollection } from "../cases/kubai-icons/cases.js";
 import { collection as phosphorCollection } from "../cases/phosphor-icons/cases.js";
 import { collection as remotionCollection } from "../cases/remotion/cases.js";
@@ -209,6 +210,7 @@ export const originalCollections = [
   motionCollection,
   sixtyFpsCollection,
   kubaiCollection,
+  manimCollection,
   phosphorCollection,
   remotionCollection,
   threeCollection,

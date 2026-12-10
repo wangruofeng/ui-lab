@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manim · ArgMinExample</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <path d="M42 25V191H409" fill="none" stroke="#74818d"/>
+    <path d="M42 46 Q222 334 402 46" fill="none" stroke="#8f3559" stroke-width="3"/>
+    <text x="221" y="35" text-anchor="middle">f(x) = 2(x − 5)²</text>
+    <g text-anchor="middle"><text x="42" y="216">0</text><text x="222" y="216">5</text><text x="402" y="216">10</text></g>
+    <text x="35" y="51" text-anchor="end">50</text>
+    <path id="guide" fill="none" stroke="#85919d" stroke-dasharray="4 3"/>
+    <circle id="point" r="6" fill="#8f3559"/>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="parameter" data-en="Position x">横坐标 x</label>
+    <input id="parameter" type="range" min="0" max="10" step="0.1" value="0">
+    <output aria-live="off" for="parameter"></output>
+  </div>
+</main>
+<script type="module">
+  import { bindControl } from "../controls.js";
+  const point = document.querySelector("#point");
+  const guide = document.querySelector("#guide");
+  bindControl(x => {
+    const value = 2 * (x - 5) ** 2;
+    const cx = 42 + 36 * x;
+    const cy = 190 - 2.88 * value;
+    point.setAttribute("cx", cx);
+    point.setAttribute("cy", cy);
+    guide.setAttribute("d", `M42 ${cy}H${cx}V190`);
+    return `x = ${x.toFixed(1)}, f(x) = ${Number(value.toFixed(2))}`;
+  }, [5]);
+</script>
+</body>
+</html>

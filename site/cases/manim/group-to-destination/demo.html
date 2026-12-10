@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · MovingGroupToDestination</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <circle cx="321" cy="57" r="10" fill="#dfb646"/>
+    <g id="group" fill="#47596c">
+      <circle cx="74" cy="174" r="6"/><circle cx="112" cy="174" r="6"/>
+      <circle cx="150" cy="174" r="6" fill="#bc444b"/><circle cx="188" cy="174" r="6"/>
+    </g>
+  </svg>
+  <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+  <div class="controls">
+    <label for="progress" data-en="Progress">进度</label>
+    <input id="progress" type="range" min="0" max="100" value="0">
+    <output for="progress" aria-live="off"></output>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline } from "../timeline.js";
+  const group = document.querySelector("#group");
+  playTimeline(time => {
+    group.setAttribute("transform", `translate(${171 * time} ${-117 * time})`);
+  });
+</script>
+</body>
+</html>

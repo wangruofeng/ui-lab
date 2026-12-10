@@ -8,6 +8,7 @@ import { sourceEn as animateiconsSourceEn } from "../cases/animateicons/cases.js
 import { sourceEn as benchoSourceEn } from "../cases/bencho/cases.js";
 import { sourceEn as sixtyFpsSourceEn } from "../cases/60fps/cases.js";
 import { iconGroups as lucideIconGroups } from "../cases/lucide/icon-catalog.js";
+import { sourceEn as manimSourceEn } from "../cases/manim/cases.js";
 import { sourceEn as kubaiSourceEn } from "../cases/kubai-icons/cases.js";
 import { sourceEn as phosphorSourceEn } from "../cases/phosphor-icons/cases.js";
 import { sourceEn as remotionSourceEn } from "../cases/remotion/cases.js";
@@ -32,6 +33,7 @@ const sources = {
   "liquid-glass": glassSourceEn,
   "60fps": sixtyFpsSourceEn,
   "kubai-icons": kubaiSourceEn,
+  manim: manimSourceEn,
   "phosphor-icons": phosphorSourceEn,
   "remotion": remotionSourceEn,
   "three-js": threeSourceEn,
