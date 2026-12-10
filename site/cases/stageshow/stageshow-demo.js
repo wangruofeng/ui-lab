@@ -19,12 +19,25 @@ export function connectStageshowDemo(section, variant) {
   const placeholder = preview.querySelector(".stageshow-placeholder");
   const status = preview.querySelector(".stageshow-status");
   const retry = preview.querySelector("button");
+  const casePage = section.closest("#case");
   let viewer;
   let timeout;
+
+  function syncViewerFullscreen() {
+    if (!frame.isConnected) {
+      fullscreenObserver.disconnect();
+      return;
+    }
+    frame.contentDocument?.documentElement.toggleAttribute("data-case-fullscreen", casePage.hasAttribute("data-expanded"));
+  }
+
+  const fullscreenObserver = new MutationObserver(syncViewerFullscreen);
+  fullscreenObserver.observe(casePage, { attributeFilter: ["data-expanded"], childList: true });
 
   function sizeFrame() {
     if (!frame.isConnected) {
       observer.disconnect();
+      fullscreenObserver.disconnect();
       return;
     }
     const width = preview.clientWidth;
@@ -38,6 +51,7 @@ export function connectStageshowDemo(section, variant) {
   const observer = new ResizeObserver(sizeFrame);
   observer.observe(preview);
   frame.addEventListener("load", () => {
+    syncViewerFullscreen();
     if (viewer) observer.unobserve(viewer);
     viewer = frame.contentDocument?.body;
     if (viewer) observer.observe(viewer);

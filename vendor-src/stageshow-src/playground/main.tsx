@@ -92,7 +92,8 @@ async function boot() {
     if (!example) throw new Error('The example did not mount')
     // Round up: a scaled stage is fractional (485.33px) and offsetHeight
     // rounds it to the nearest pixel, leaving the iframe a sliver short.
-    new ResizeObserver(() => send({ height: Math.ceil(example.getBoundingClientRect().height) })).observe(example)
+    const measureHeight = () => Math.ceil(example.getBoundingClientRect().height)
+    new ResizeObserver(() => send({ height: measureHeight() })).observe(example)
     syncScene = () => {
       const stages = [...example.querySelectorAll('.ss-stage')]
       // Still/reduced scenes need their initial measurement frames before
@@ -114,7 +115,8 @@ async function boot() {
     })
     ready = true
     syncScene()
-    if (!failed) send({ ready: true })
+    // A hidden iframe may not deliver a ResizeObserver notification before reveal.
+    if (!failed) send({ ready: true, height: measureHeight() })
   } catch (error) {
     fail(error)
     showFailure(error)
