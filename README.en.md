@@ -1,7 +1,7 @@
 <div align="center">
   <h1><sup><img src="./site/assets/brand-mark.svg" alt="" width="32" height="32" align="middle"></sup>&nbsp; UI&nbsp;Lab</h1>
   <p><strong>A hands-on library of UI design cases.</strong></p>
-  <p>1,656 cases · 45 sources · v1.2.0</p>
+  <p>1,633 cases · 45 sources · v1.2.0</p>
   <p>
     <a href="./README.md" lang="zh-CN">简体中文</a> · English
   </p>
@@ -26,7 +26,7 @@ Switch between the table, sphere, helix, and grid to see how the 118 element car
 
 ## Features
 
-- **Browse and search.** Browse a book or reference project by chapter, or press `⌘K` or `Ctrl+K` to search the library with English or Chinese keywords such as “checkbox” or “对齐” (alignment).
+- **Browse and search.** Filter sources by topics such as UI components or Icons on the homepage, then browse a book or reference project by chapter, or press `⌘K` or `Ctrl+K` to search the library with English or Chinese keywords such as “checkbox” or “对齐” (alignment).
 - **Try the demo.** Open the [periodic table](https://ui-lab.wangruofeng007.com/en/three-js/periodic-table), switch from table to sphere, then drag to see the elements on the far side.
 - **Copy a case prompt.** Each case with an on-site demo has a Prompt tab. Copy the Markdown into your agent to give it design guidance for your interface and criteria for checking the result.
 - **Let your agent find and apply a case.** With `ui-lab-polish` installed, ask your agent: “When an upload fails, users struggle to find the retry button. Find a similar case in UI Lab, use it to improve our upload list, and link to the case.” [Skill setup](#install-the-skill-for-an-agent)
@@ -53,7 +53,7 @@ Install `ui-lab-polish` globally to find UI Lab cases and improve interfaces fro
 npx skills add wangruofeng/ui-lab --skill ui-lab-polish -g
 ```
 
-`ui-lab-add` ships with the UI Lab repository for curating cases within this project. It requires no separate installation.
+`ui-lab-add` ships with the UI Lab repository for curating cases within this project. Use the companion `ui-lab-case-health` skill to check rendering, interactions, and fullscreen behavior from a case’s detail page.
 
 > Find a UI Lab case that could improve upload failure feedback.
 
