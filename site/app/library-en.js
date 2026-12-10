@@ -1,3 +1,4 @@
+import { sourceEn as glassSourceEn } from "../cases/liquid-glass/cases.js";
 import { sourceEn as mapcnSourceEn } from "../cases/mapcn/cases.js";
 import { sourceEn as microkitSourceEn } from "../cases/microkit/cases.js";
 import { sourceEn as threeDIconsSourceEn } from "../cases/3dicons/cases.js";
@@ -28,6 +29,7 @@ const sources = {
   "kinetics": kineticsSourceEn,
   "animateicons": animateiconsSourceEn,
   "bencho": benchoSourceEn,
+  "liquid-glass": glassSourceEn,
   "60fps": sixtyFpsSourceEn,
   "kubai-icons": kubaiSourceEn,
   "phosphor-icons": phosphorSourceEn,

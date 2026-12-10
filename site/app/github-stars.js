@@ -8,6 +8,7 @@ const repositories = {
   "beautiful-ui": { repo: "slev12397/beautiful-ui", stars: 394 },
   kinetics: { repo: "ckissi/kinetics", stars: 649 },
   animateicons: { repo: "Avijit07x/animateicons", stars: 1570 },
+  "liquid-glass": { repo: "bilalgursen/liquid-glass", stars: 3611 },
   bencho: { repo: "cabralorenzo/bencho", stars: 177 },
   remotion: { repo: "remotion-dev/remotion", stars: 76881 },
   "three-js": { repo: "mrdoob/three.js", stars: 119923 },

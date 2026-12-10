@@ -45,7 +45,10 @@
 | [Beautiful UI](https://www.beautifului.dev/) | 10 | 查看助手执行过程、审阅表格变更、查找和调整数据。 |
 | [Kinetics](https://kinetics.colorion.co/) | 10 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
 | [AnimateIcons](https://animateicons.in/) | 10 | 逐个观察通知、状态及操作图标的关键动作。 |
+| [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | 首页转场、玻璃折射、通知堆叠、表单、菜单与面板 · [MIT](../site/licenses/liquid-glass-LICENSE.txt) |
 | [Bencho](https://bencho.dev/) | 10 | 用公开示例体验手势、输入、数据读数与音频编辑。 |
+
+Liquid Glass UI 共 39 个本地案例，涵盖首页滑块和 21 个组件的全部 54 个示例。组件页可见 35 个不同示例，另外 19 个取自同版本的官方示例源码。按钮材质、滚动徽标、彩色控件等变体在案例内切换。菜单页复用的消息工具栏只计一次。安装说明和参数调试页未单列。首页滑块保留原版折射与转场，终点呈现介绍页摘要，并可再次体验。重建时将上游检出到指定版本，依次运行 `npm ci --prefix vendor-src/liquid-glass` 和 `node vendor-src/liquid-glass/build.mjs /path/to/liquid-glass`。[476bd84](https://github.com/bilalgursen/liquid-glass/tree/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
 
 React 演示包含 [mapcn 原组件](https://github.com/AnmolSaini16/mapcn/tree/fd8ce8f7581a80376d7a9426364edeed17c99f35)、[MicroKit 控件](https://github.com/henriquegpb/microkit/tree/0afe639b2d9bb2c16220964e8a9f865f1a81111b)、[Beautiful UI 审批卡注册表](https://www.beautifului.dev/r/approval-card.json)和 [AnimateIcons 图标](https://github.com/Avijit07x/animateicons/tree/5ae3ff16c57ca3d20f84c5a5bddb9eea7168fdef)。安装 shadcn 构建依赖后，运行 `node scripts/build-component-examples.mjs` 重新打包。地图使用 MapLibre GL JS 6.3.0、官方[地震数据](https://maplibre.org/maplibre-gl-js/docs/assets/earthquakes.geojson)、本地 [Natural Earth 底图](https://www.naturalearthdata.com/about/terms-of-use/)和 [Open Sans 字形](https://github.com/openmaptiles/fonts)。街道细节与官方 CARTO 底图有差异。 荷兰路线图另含 Natural Earth 1:10m 道路、河流、城市与海岸。路线使用 OSRM 返回的固定快照。
 

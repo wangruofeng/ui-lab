@@ -1,0 +1,55 @@
+@font-face {
+  font-family: "Cal Sans";
+  src: url("../assets/cal-sans-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+:root, body { background: #fbfbfc; --glass-surface: #fbfbfc; }
+#root { display: block; padding: 0; }
+.landing-column {
+  width: calc(100% - 2rem);
+  max-width: 1320px;
+  min-height: max(560px, 100svh);
+  margin: 0 auto;
+  padding: 112px 16px 80px;
+  border-inline: 1px solid rgba(10, 20, 40, .075);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.landing-hero h1, .landing-intro h2 {
+  margin: 0;
+  font: 400 46px/1 "Cal Sans", Geist, sans-serif;
+  letter-spacing: -.015em;
+  text-wrap: balance;
+}
+.landing-hero h1 span { display: block; padding: 24px; margin: -24px; }
+.landing-column p {
+  max-width: 40ch;
+  margin: 24px auto 0;
+  font-size: 17px;
+  line-height: 1.625;
+  text-wrap: balance;
+  color: #66666e;
+}
+.landing-slider { display: flex; justify-content: center; width: 100%; margin-top: 48px; }
+.landing-intro .demo-trigger { margin-top: 32px; }
+@media (min-width: 640px) {
+  .landing-column { width: calc(100% - 3rem); padding: 128px 20px 96px; }
+  .landing-hero h1 { font-size: clamp(46px, 7.2vw, 104px); white-space: nowrap; }
+  .landing-column p { font-size: 19px; }
+}
+@keyframes landing-rise {
+  from { opacity: 0; filter: blur(10px); transform: translateY(var(--rise, 20%)); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  html:not([data-entered]) .landing-hero :is(h1 span, p, .landing-slider) {
+    animation: landing-rise 1s cubic-bezier(.25,.1,.25,1) both;
+    animation-delay: var(--delay);
+  }
+  .landing-hero h1 span { --delay: .4s; }
+  .landing-hero p { --delay: .6s; --rise: 12px; }
+  .landing-slider { --delay: .75s; --rise: 12px; }
+}

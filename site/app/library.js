@@ -1,3 +1,4 @@
+import { collection as glassCollection } from "../cases/liquid-glass/cases.js";
 import { tagCollection } from "./case-tags.js";
 import { collection as mapcnCollection } from "../cases/mapcn/cases.js";
 import { collection as microkitCollection } from "../cases/microkit/cases.js";
@@ -220,6 +221,7 @@ export const originalCollections = [
   kineticsCollection,
   animateiconsCollection,
   benchoCollection,
+  glassCollection,
 ].map(tagCollection);
 
 export const englishCollections = originalCollections.map(localizeCollection);

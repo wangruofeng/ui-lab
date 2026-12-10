@@ -364,6 +364,13 @@ const chapterTags = {
     "控件中的图标": ["icon", "component"],
     "动态图标": ["icon", "motion"]
   },
+  "liquid-glass": {
+    "材质与视图": ["component", "motion"],
+    "面板与菜单": ["overlay", "nav"],
+    "页面转场": ["drag", "motion"],
+    "操作反馈": ["button", "feedback"],
+    "搜索与输入": ["input", "motion"]
+  },
   "bencho": {
     "音频编辑": ["audio", "edit"],
     "输入与确认": ["input", "feedback"],

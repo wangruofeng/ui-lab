@@ -1,3 +1,4 @@
+import { copyEn as glassCopyEn } from "../cases/liquid-glass/cases.js";
 import { copyEn as mapcnCopyEn } from "../cases/mapcn/cases.js";
 import { copyEn as microkitCopyEn } from "../cases/microkit/cases.js";
 import { copyEn as threeDIconsCopyEn } from "../cases/3dicons/cases.js";
@@ -34,6 +35,7 @@ export const caseCopyExamplesEn = {
   "kinetics": kineticsCopyEn,
   "animateicons": animateiconsCopyEn,
   "bencho": benchoCopyEn,
+  "liquid-glass": glassCopyEn,
   "60fps": sixtyFpsCopyEn,
   "kubai-icons": kubaiCopyEn,
   "phosphor-icons": phosphorCopyEn,

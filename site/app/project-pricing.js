@@ -31,6 +31,11 @@ const pricing = {
     notices: "/licenses/animateicons-shapes.txt",
     scope: t("图标动画代码采用 MIT。分发图标时，还须保留 Lucide、Feather 或 Hugeicons 图形所附的版权与许可声明。", "The icon animation code uses MIT. When distributing icons, also keep the applicable Lucide, Feather or Hugeicons notices for the shapes."),
   },
+  "liquid-glass": {
+    license: "https://github.com/bilalgursen/liquid-glass/blob/476bd84cf60d344ce76c76625bfde2ece43bfe4b/LICENSE",
+    notices: "/licenses/liquid-glass-LICENSE.txt",
+    scope: t("Liquid Glass UI 采用 MIT 许可。示例随附 UI SDK 等运行依赖的许可声明。", "Liquid Glass UI uses the MIT license. The demo notices include UI SDK and the other runtime dependencies."),
+  },
   bencho: {
     paid: true,
     license: "https://bencho.dev/licence",

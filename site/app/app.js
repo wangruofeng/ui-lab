@@ -60,7 +60,8 @@ const interactiveDemos = {
     render(source) {
       let sandbox = "allow-scripts allow-same-origin";
       if (["three-js/surface-sculpt", "bencho/audio-trim"].includes(source)) sandbox += " allow-downloads";
-      if (source.startsWith("3dicons/")) sandbox += " allow-popups allow-popups-to-escape-sandbox";
+      if (["liquid-glass/input", "liquid-glass/dialog"].includes(source)) sandbox += " allow-forms";
+      if (source.startsWith("3dicons/") || source === "liquid-glass/button") sandbox += " allow-popups allow-popups-to-escape-sandbox";
       return `<iframe class="embedded-case-frame" aria-busy="true" data-case="${source}" title="${t("交互演示", "Interactive demo")}" data-src="./cases/${source}/demo.html${english ? "?lang=en" : ""}" sandbox="${sandbox}"${source === "mapcn/store-locator" ? " allowfullscreen" : ""}${source === "beautiful-ui/code-block" ? ' allow="clipboard-write"' : ""}></iframe>`;
     },
     connect(section) {

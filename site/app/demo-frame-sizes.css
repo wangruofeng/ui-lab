@@ -10,6 +10,24 @@
 }
 .embedded-case-frame[aria-busy="true"] { background: var(--stage-fill); }
 
+[data-case="liquid-glass/slide-to-explore"] { --preview-height: 560px; }
+[data-case="liquid-glass/action-button"], [data-case="liquid-glass/tabs"] { --preview-height: 340px; }
+[data-case="liquid-glass/card"] { --preview-height: 384px; }
+[data-case="liquid-glass/search"], [data-case="liquid-glass/popover"] { --preview-height: 620px; }
+[data-case="liquid-glass/date-reel"] { --preview-height: 512px; }
+[data-case="liquid-glass/menu"] { --preview-height: 556px; }
+[data-case="liquid-glass/input"] { --preview-height: 480px; }
+[data-case="liquid-glass/dialog"], [data-case="liquid-glass/toast"] { --preview-height: 448px; }
+[data-case="liquid-glass/accordion"] { --preview-height: 684px; }
+@container (max-width: 639px) {
+  [data-case="liquid-glass/card"] { --preview-height: 340px; }
+  [data-case="liquid-glass/search"], [data-case="liquid-glass/popover"] { --preview-height: 572px; }
+  [data-case="liquid-glass/date-reel"] { --preview-height: 464px; }
+  [data-case="liquid-glass/menu"] { --preview-height: 508px; }
+  [data-case="liquid-glass/input"] { --preview-height: 432px; }
+  [data-case="liquid-glass/dialog"], [data-case="liquid-glass/toast"] { --preview-height: 400px; }
+  [data-case="liquid-glass/accordion"] { --preview-height: 636px; }
+}
 [data-case^="mapcn/"] { --preview-height: 420px; }
 [data-case="mapcn/rich-popups"], [data-case="mapcn/route-planning"] { --preview-height: 500px; }
 [data-case="mapcn/heatmap"], [data-case="mapcn/choropleth"],
