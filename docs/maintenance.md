@@ -10,6 +10,16 @@
 
 启动预览和构建时会生成 [XML 站点地图](http://127.0.0.1:4322/sitemap.xml)，其中包含案例的来源、章节、标题、摘要和正式链接。预览运行期间修改案例目录后，可运行 `node scripts/build-sitemap.mjs` 刷新 XML 索引。
 
+## 更新 README 和截图
+
+在仓库根目录运行以下命令，按当前目录数据更新两份 README 的来源数和案例数。版本号见 `package.json`。
+
+```sh
+node --input-type=module -e 'import { originalCollections as sources, collectionCases } from "./site/app/library.js"; console.log({ sources: sources.length, cases: sources.flatMap(collectionCases).length })'
+```
+
+启动本地预览，分别截取中英文首页（`/`、`/en`）和元素周期表详情页（`/three-js/periodic-table`、`/en/three-js/periodic-table`）。等待 118 张卡片加载，点击「球体」，在动画结束后截图。按两份 README 的图片路径替换 `docs/images/` 中的四张 WebP。
+
 ## 项目目录
 
 - [设计规范](../design.md)的 YAML 记录全站共享 token，英文说明引用同一份数值。核对格式可运行 `npx @google/design.md lint design.md`。当前工具的 DTCG 导出包含颜色、排版、圆角和尺寸；组件属性及响应式规则以 Markdown 原文件为准。

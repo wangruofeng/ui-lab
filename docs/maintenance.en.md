@@ -10,6 +10,16 @@ Use EN / ZH in the header to switch languages on the current page. The local ser
 
 Local preview startup and builds generate an [XML sitemap](http://127.0.0.1:4322/sitemap.xml) with case sources, chapters, titles, summaries, and canonical URLs. If you edit the catalog while the preview is running, run `node scripts/build-sitemap.mjs` to refresh the XML index.
 
+## Updating the READMEs and screenshots
+
+Run this command from the repository root to get the source and case counts for both READMEs. Use the version in `package.json`.
+
+```sh
+node --input-type=module -e 'import { originalCollections as sources, collectionCases } from "./site/app/library.js"; console.log({ sources: sources.length, cases: sources.flatMap(collectionCases).length })'
+```
+
+Start the local preview and capture both homepages (`/` and `/en`) and both periodic table detail pages (`/three-js/periodic-table` and `/en/three-js/periodic-table`). Wait for all 118 cards to load, select Sphere, and capture the page after the animation settles. Replace the four WebP files referenced by the READMEs in `docs/images/`.
+
 ## Project layout
 
 - The [design guidelines](../design.en.md) use the shared YAML tokens in [design.md](../design.md). Run `npx @google/design.md lint design.md` to check the format. The current DTCG exporter includes colors, typography, radii and dimensions. Read component properties and responsive rules in the source document.
