@@ -258,6 +258,7 @@ let pageFullscreen = false;
 let fullscreenScrollTop;
 let positionDemoActions;
 const fullscreenHintKey = "ui-lab.fullscreen-arrows.v1";
+const desktopShortcutHints = window.matchMedia("(hover: hover) and (pointer: fine)");
 let fullscreenHintSeen = false;
 try { fullscreenHintSeen = localStorage.getItem(fullscreenHintKey) === "1"; } catch {}
 
@@ -267,7 +268,7 @@ function syncCaseFullscreen() {
   if (expanded) main.dataset.expanded = pageFullscreen ? "page" : "native";
   else main.removeAttribute("data-expanded");
   const status = main.querySelector(".case-nav-status");
-  if (expanded && status && !fullscreenHintSeen) {
+  if (expanded && status && desktopShortcutHints.matches && !fullscreenHintSeen) {
     fullscreenHintSeen = true;
     try { localStorage.setItem(fullscreenHintKey, "1"); } catch {}
     status.textContent = t("← 或 ↑ 上一个案例，→ 或 ↓ 下一个案例", "← or ↑ for the previous case, → or ↓ for the next");
@@ -549,13 +550,14 @@ let switchHintSeen = false;
 try { switchHintSeen = localStorage.getItem(switchHintKey) === "1"; } catch {}
 
 function showComparisonShortcut(frame) {
-  if (switchHintSeen) return;
+  if (switchHintSeen || !desktopShortcutHints.matches) return;
   const doc = frame.contentDocument;
   const status = main.querySelector(".case-nav-status");
   if (!status || !doc) return;
   function check() {
     if (!singleComparisonSwitch(doc)) return;
     observer.disconnect();
+    if (!desktopShortcutHints.matches) return;
     switchHintSeen = true;
     try { localStorage.setItem(switchHintKey, "1"); } catch {}
     status.textContent = t("按空格键切换前后对照", "Press Space to switch between before and after");
@@ -648,6 +650,7 @@ function renderDestination(centerCase) {
     const button = main.querySelector(".case-fullscreen");
     if (button) {
       if (showPrompt) main.querySelector("#case-prompt-tab").click();
+      main.scrollTop = 0;
       main.focus({ preventScroll: true });
       return;
     }

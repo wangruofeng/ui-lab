@@ -20,13 +20,17 @@
     padding: 0;
     border: 0;
     background: transparent;
+    box-shadow: none;
+    -webkit-tap-highlight-color: transparent;
     overflow: hidden;
     cursor: pointer;
     accent-color: var(--range-fill);
 
     &::-webkit-slider-runnable-track {
+      appearance: none;
       height: var(--range-track-size);
       border-radius: 999px;
+      box-shadow: none;
       background: linear-gradient(var(--range-direction, to right),
         var(--range-fill) var(--range-position, 0%), var(--range-rail) var(--range-position, 0%));
     }
@@ -43,6 +47,7 @@
       border: 0;
       border-radius: 50%;
       background: var(--range-fill);
+      box-shadow: none;
     }
 
     &::-moz-range-track,

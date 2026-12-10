@@ -2125,7 +2125,7 @@ html:has(#case[data-expanded="page"]) {
   min-width: 0;
   gap: 6px;
   overflow-x: auto;
-  scrollbar-width: thin;
+  scrollbar-width: none;
   padding: 6px;
   margin: -6px;
 }
@@ -4413,6 +4413,107 @@ html:has(#case[data-expanded="page"]) {
     --control-height: 44px;
   }
 
+  .project-topics button {
+    min-height: 36px;
+    padding: 4px 10px;
+    font-size: 0.8125rem;
+  }
+
+  .library-shell > main:has(.library-overview) {
+    padding-top: 18px;
+  }
+
+  body:has(#case > .case-header) > .site-footer {
+    display: none;
+  }
+
+  #case[data-expanded] {
+    display: flex;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  #case[data-expanded] > .case-workspace {
+    flex: none;
+  }
+
+  #case[data-expanded] .case-demo-heading {
+    padding-block: 4px 24px;
+  }
+
+  #case[data-expanded] .comparison-bar:has(> .case-fullscreen-intro) {
+    padding-bottom: 24px;
+  }
+
+  #case[data-expanded] .case-fullscreen-intro p {
+    margin-top: 6px;
+  }
+
+  /* Viewport-sized canvases keep their measured panel. Other demos scroll with the page. */
+  #case[data-expanded] > .case-workspace:not(:has(.case-demo-panel:not([hidden]) .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"], [data-case="react-bits-pro/pin-screen"]))) {
+    display: block;
+    flex: 1 0 auto;
+    height: auto;
+    overflow: visible;
+
+    > .case-view-bar {
+      position: sticky;
+      top: 0;
+      z-index: 2;
+      background: var(--page);
+    }
+
+    > [role="tabpanel"] {
+      overflow: visible;
+    }
+
+    > .case-demo-panel {
+      container-type: inline-size;
+      padding-bottom: 20px;
+    }
+  }
+
+  #case[data-expanded] > .case-nav:not(:empty) {
+    display: grid;
+    flex: none;
+    margin: 0;
+    padding: 0 max(var(--page-gutter), env(safe-area-inset-right))
+      env(safe-area-inset-bottom) max(var(--page-gutter), env(safe-area-inset-left));
+  }
+
+  #case[data-expanded] > .case-nav a {
+    min-height: var(--control-height);
+  }
+
+  .case-header .page-context {
+    flex-wrap: nowrap;
+    column-gap: 8px;
+  }
+
+  .case-header .breadcrumbs {
+    min-width: 0;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+
+  .case-header .breadcrumbs > :is(span, svg:has(+ span)) {
+    display: none;
+  }
+
+  .case-header .breadcrumbs > :is(a:first-child, svg) {
+    flex: none;
+  }
+
+  .case-header .breadcrumbs > a:nth-of-type(2) {
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .case-header-actions {
+    flex: none;
+    gap: 0;
+  }
+
   .header-content {
     gap: 8px;
   }
@@ -4423,6 +4524,10 @@ html:has(#case[data-expanded="page"]) {
 
   .shell:not(.library-shell) > main {
     padding-inline-start: var(--page-gutter);
+  }
+
+  .shell > main:not([data-expanded]):has(> :is(.collection-header, .case-header)) {
+    padding-top: 20px;
   }
 
   .site-navigation {

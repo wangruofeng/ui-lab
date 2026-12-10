@@ -28,6 +28,12 @@
   [data-case="liquid-glass/dialog"], [data-case="liquid-glass/toast"] { --preview-height: 400px; }
   [data-case="liquid-glass/accordion"] { --preview-height: 636px; }
 }
+/* Mapcn draws its own rounded map and card borders inside the iframe. */
+.case-demo-panel:has(.embedded-case-frame[data-case^="mapcn/"]),
+main[data-expanded] > .case-workspace .case-demo-panel > .interactive-demo:has(> .embedded-case-frame[data-case^="mapcn/"]) {
+  border-radius: 0;
+}
+
 [data-case^="mapcn/"] { --preview-height: 420px; }
 [data-case="mapcn/rich-popups"], [data-case="mapcn/route-planning"] { --preview-height: 500px; }
 [data-case="mapcn/heatmap"], [data-case="mapcn/choropleth"],

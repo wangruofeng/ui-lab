@@ -183,13 +183,14 @@ export function connectCaseShare(main, url, title) {
   const label = button.querySelector("#case-share-label");
   const shareLabel = label.textContent;
   const manual = main.querySelector(".case-share-manual");
+  const mobileShare = matchMedia("(max-width: 760px), (pointer: coarse)");
   let feedbackTimer;
   button.addEventListener("click", async () => {
     clearTimeout(feedbackTimer);
     button.classList.remove("copied");
     label.textContent = shareLabel;
     manual.hidden = true;
-    if (navigator.share && matchMedia("(pointer: coarse) and (hover: none)").matches) {
+    if (mobileShare.matches && typeof navigator.share === "function") {
       try {
         await navigator.share({ title, url });
         return;
