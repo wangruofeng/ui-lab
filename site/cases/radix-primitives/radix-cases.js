@@ -14,6 +14,28 @@ export const radixCategories = [
         "variant": "toolbar"
       },
       {
+        "id": "context-menu",
+        "title": "Context Menu · 从指针位置打开菜单",
+        "tip": "在虚线区域不同位置右键打开菜单，勾选 Show Full URLs，再重新打开。",
+        "criterion": "菜单跟随触发位置并避开边界，复选项保留状态。按 Esc 收起。",
+        "reference": "https://www.radix-ui.com/primitives/docs/components/context-menu",
+        "outline": [],
+        "kind": "interactive",
+        "demo": "radix",
+        "variant": "context-menu"
+      },
+      {
+        "id": "dropdown-menu",
+        "title": "Dropdown Menu · 在菜单里切换用户",
+        "tip": "打开菜单，在 People 下选择 Colm Tuite，再打开并切换到 Pedro Duarte。",
+        "criterion": "同一时刻只有一人带圆点。用键盘打开 More Tools 后可按左键返回上级。",
+        "reference": "https://www.radix-ui.com/primitives/docs/components/dropdown-menu",
+        "outline": [],
+        "kind": "interactive",
+        "demo": "radix",
+        "variant": "dropdown-menu"
+      },
+      {
         "id": "menubar",
         "title": "Menubar · 跨菜单导航",
         "tip": "打开 File，用方向键切换到 Edit，或在 File 的 Share 项进入子菜单。",
@@ -105,6 +127,17 @@ export const radixCategories = [
         "kind": "interactive",
         "demo": "radix",
         "variant": "dialog"
+      },
+      {
+        "id": "hover-card",
+        "title": "Hover Card · 移入资料卡保持展开",
+        "tip": "把指针停在头像上，等资料卡出现后移到卡片内，再移出两者。",
+        "criterion": "短暂经过不会立刻弹出。移到卡片内可继续阅读，离开后自动收起。",
+        "reference": "https://www.radix-ui.com/primitives/docs/components/hover-card",
+        "outline": [],
+        "kind": "interactive",
+        "demo": "radix",
+        "variant": "hover-card"
       },
       {
         "id": "tooltip",

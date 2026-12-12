@@ -5,7 +5,7 @@ import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const outdir = fileURLToPath(new URL("../../site/demos/radix-primitives/", import.meta.url));
-const examples = ["toolbar", "toast", "popover", "menubar", "checkbox", "form", "tabs", "alert-dialog", "scroll-area", "radio-group", "accordion", "collapsible", "select", "password-toggle-field", "navigation-menu", "dialog", "tooltip", "switch", "toggle-group", "progress", "one-time-password-field"];
+const examples = ["context-menu", "dropdown-menu", "hover-card", "toolbar", "toast", "popover", "menubar", "checkbox", "form", "tabs", "alert-dialog", "scroll-area", "radio-group", "accordion", "collapsible", "select", "password-toggle-field", "navigation-menu", "dialog", "tooltip", "switch", "toggle-group", "progress", "one-time-password-field"];
 const entryPoints = Object.fromEntries(examples.map(name => [name, "example:" + name]));
 const exampleEntry = {
   name: "example-entry",

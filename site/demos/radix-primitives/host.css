@@ -14,3 +14,22 @@ body { margin: 0; font: 15px system-ui, sans-serif; background: #7257b5; }
 
 .navigation-menu #root { align-items: start; padding: 30px 0; }
 .dialog { --shadow-6: 0 12px 48px var(--black-a9); }
+
+/* Leave room for the portal inside the individual preview frame. */
+.hover-card #root, .dropdown-menu #root { align-items: start; padding-top: 54px; }
+.hover-card .Image { background: white; padding: 6px; }
+.hover-card .HoverCardContent { max-width: calc(100vw - 16px); }
+.context-menu .ContextMenuTrigger { max-width: 100%; }
+
+/* Overlap the parent menu only by the amount that would leave the frame. */
+:is(.DropdownMenuSubContent, .ContextMenuSubContent, .ContextMenuContent) {
+  --side-space: var(--radix-popper-available-width, 100vw);
+  --overlap: max(0px, 100% + 6px - var(--side-space));
+}
+:is(.DropdownMenuSubContent, .ContextMenuSubContent, .ContextMenuContent)[data-side="right"] {
+  translate: calc(-1 * var(--overlap)) 0;
+}
+:is(.DropdownMenuSubContent, .ContextMenuSubContent, .ContextMenuContent)[data-side="left"] {
+  translate: var(--overlap) 0;
+}
+html:has(.context-menu, .dropdown-menu) { overflow-x: clip; }

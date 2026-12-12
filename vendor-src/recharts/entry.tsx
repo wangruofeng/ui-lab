@@ -18,9 +18,25 @@ import CustomContentOfTooltip from './examples/CustomContentOfTooltip';
 import ComposedResponsiveContainer from './examples/ComposedResponsiveContainer';
 import XAxisAutoHeightExample from './examples/XAxisAutoHeightExample';
 
+import SynchronizedDifferentData from './examples/SynchronizedDifferentData';
+import BarChartWithCustomizedEvent from './examples/BarChartWithCustomizedEvent';
+import TimelineExample from './examples/TimelineExample';
+import WindRoseChart from './examples/WindRoseChart';
+import Waterfall from './examples/WaterfallExample';
+import BoxPlot from './examples/BoxPlotExample';
+import AreaChartFillByValue from './examples/AreaChartFillByValue';
+import DynamicZIndexLineChart from './examples/DynamicZIndexLineChart';
 const examples = {
   SpecifiedDomainRadarChart, RadialBarChartClickToFocusLegendExample, SunburstChartThemeColors,
   CustomContentOfTooltip, ComposedResponsiveContainer, XAxisAutoHeightExample,
+  SynchronizedDifferentData,
+  BarChartWithCustomizedEvent,
+  TimelineExample,
+  WindRoseChart,
+  Waterfall,
+  BoxPlot,
+  AreaChartFillByValue,
+  DynamicZIndexLineChart,
   BrushBarChart, HighlightAndZoomLineChart, SynchronizedLineChart,
   LegendEffectOpacity, LineBarAreaComposedChart, ThreeDimScatterChart,
   PercentAreaChart, CustomActiveShapePieChart, NestedTreemap,

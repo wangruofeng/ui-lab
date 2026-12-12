@@ -19,7 +19,7 @@
 | Break UI | 11 | 成员资料、列表、日期、进度、长文件名、标签折叠和请求重试 |
 | Details that make interfaces feel better | 8 | 文字换行、按钮留白、嵌套圆角、图标切换、入场、动画中断、抽屉离场和背景对比 |
 | Stageshow | 35 | 产品叙事、数据联动、多人协作、状态反馈与手势 |
-| [Radix Primitives](https://github.com/radix-ui/primitives) | 21 | Toolbar, Menubar, Toast, Popover, Checkbox, Form, Tabs, Alert Dialog, Scroll Area, Radio Group, Accordion, Collapsible, Select, Password Toggle Field, Navigation Menu, Dialog, Tooltip, Switch, Toggle Group, One-Time Password Field, Progress |
+| [Radix Primitives](https://github.com/radix-ui/primitives) | 24 | Toolbar, Menubar, Toast, Popover, Checkbox, Form, Tabs, Alert Dialog, Scroll Area, Radio Group, Accordion, Collapsible, Select, Password Toggle Field, Navigation Menu, Dialog, Tooltip, Switch, Toggle Group, One-Time Password Field, Progress, Context Menu, Dropdown Menu, Hover Card |
 | [Utopia](https://utopia.fyi/type/calculator/) | 1 | 让标题和正文随屏宽连续缩放 |
 | [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | 在相同时长下比较缓动曲线 |
 | [Magic UI](https://magicui.design/docs/components) | 14 | 官方按钮、文字动效和网格背景示例 · [MIT](../site/licenses/magic-ui-LICENSE.md) |
@@ -29,7 +29,7 @@
 | [React Bits Pro](https://pro.reactbits.dev/) | 16 | Blur Highlight、3D Letter Swap、Cipher Reveal、Keycaps、Receipt Printer、Comparison Slider、Hover Preview、Text Morph、Glass Coins、Arc List、Instrument Dial、Pin Screen、Signature、Waveform Player、Scratch Card 和 Page Flip，均为本地独立交互演示 |
 | [dnd kit](https://github.com/clauderic/dnd-kit) | 29 | 移动约束、放置目标、排序、反馈、滚动、树形目录、表格与跨文档拖放 |
 | [Lucide](https://lucide.dev/icons/) | 117 | 100 枚图标按 10 个界面场景分组，可调颜色、线宽与尺寸。另有 17 个图标设计练习，涵盖像素对齐、笔画、图标组合与无障碍。 |
-| [Recharts](https://recharts.github.io/en-US/examples/) | 15 | 区间选择与联动、多指标比较、占比与树图下钻 |
+| [Recharts](https://recharts.github.io/en-US/examples/) | 23 | 区间选择与联动、多指标比较、占比与树图下钻、时间线、风玫瑰图、瀑布图与箱线图 |
 | [Anime.js](https://github.com/juliangarnier/anime/tree/01b81be1df6843ccfe0a71c0699a746bf740dd77/examples) | 37 | Bouncy 编辑器、29 个仓库演示（来自 28 个官方示例页），以及铃鹿赛道、点击烟花和滚动翻屏，涵盖布局切换、两种轮播、滚动翻牌、时钟、打字、图表与点阵动画。示例使用本地 Anime.js 4.5.0，适配双语控件、字体和窄屏布局。吸附轮播为分散的滚轮输入补上吸附。两种轮播和指针方阵均可用方向键操作，打字、字标和粒子拖尾支持重播。另收录行星卡片的五种布局、六种文字悬停反馈、按压萤火粒子、几何形变和椋鸟群。文字卡片保留官方英日文样例，随站提供 [Noto Sans JP 字体子集与许可](../site/licenses/animejs-noto-sans-jp-OFL.txt)。 拖动实验场拆出列表排序与立体转盘。转盘保留 30° 吸附，显式按旋转、深度位移的顺序分布卡片。滚动代码重排取自 onScroll 版本，乱码字幕保留三屏时间轴，使用站内重播控件。 下文另列四个作者 CodePen 示例。 [MIT](../site/licenses/animejs-LICENSE.txt) · [官方 SVG 字标](https://animejs.com/assets/images/anime-js-logo-v4.svg) |
 | [GSAP](https://github.com/greensock/GSAP) | 40 | 卡片筛选、相册切换、指针反馈、滚动分屏和文字转场 |
 | [60fps](https://60fps.design/snippets) | 16 | 参照官方公开录像独立实现价格与卡面切换、导航菜单展开、表单验证、评分与操作确认，以及录音波形拖动。 |

@@ -1,6 +1,6 @@
 # 已有来源盘点 · 2026-12-12
 
-本轮读取 42 个项目的公开入口，三轮合计另查 10 个 GitHub 文件树。3 本书共 136 项只核对本地目录。首轮从 1,633 项增至 1,641 项，第二轮增至 1,657 项，第三轮增至 1,668 项。下表是目录筛查记录，候选仅表示值得继续看，尚未逐一实测所有上游预设。
+本轮读取 42 个项目的公开入口，四轮合计另查 12 个 GitHub 文件树。3 本书共 136 项只核对本地目录。首轮从 1,633 项增至 1,641 项，第二轮增至 1,657 项，第三轮增至 1,668 项，第四轮增至 1,679 项。下表是目录筛查记录，候选仅表示值得继续看，尚未逐一实测所有上游预设。
 
 ## 选例规律
 
@@ -27,14 +27,14 @@
 | [Stageshow](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow) | 35 | 71 个 index.tsx 中已收 35 项。新增 [Dynamic Island](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow/examples/dynamic-island)。其余 36 项包括组件合集和整套应用仿例，需逐项判断。 |
 | [Utopia](https://utopia.fyi/type/calculator/) | 1 | 保留字号计算器，预填参数链接合并。空间计算器待独立评估。 |
 | [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | 单工具，曲线参数共用现有入口。 |
-| [Radix Primitives](https://www.radix-ui.com/primitives/docs/components/accordion) | 21 | 候选 Hover Card，验证延迟进入、指针跨越浮层和关闭。Context Menu 与 shadcn/ui 重叠。 |
+| [Radix Primitives](https://www.radix-ui.com/primitives/docs/components/accordion) | 24 | 补入右键菜单、下拉菜单和悬停卡片。右键菜单可在重新打开后核对勾选和单选状态。 |
 | [Aceternity UI](https://ui.aceternity.com/components) | 10 | 候选 [Grid Zoom Image](https://ui.aceternity.com/components/grid-zoom-image)，需对照缩放时相邻图块的处理。 |
 | [Libraries.dev](https://libraries.dev/) | 19 | 候选 magnetic.html，先与 Kinetics 磁吸按钮对比吸附和释放。 |
 | [React Bits Pro](https://pro.reactbits.dev/) | 16 | 首页主要是类别和模板。付费组件未逐一查看，未迁移受限源码。 |
 | [Embla Carousel](https://www.embla-carousel.com/docs/examples/predefined) | 26 | 26 个预设锚点均命中。插件文档不重复计数。 |
 | [Magic UI](https://magicui.design/docs/components) | 14 | 第三轮补入 4 个文字动效、2 个动态网格，14 个组件页均已匹配。 |
 | [dnd kit](https://github.com/clauderic/dnd-kit) | 29 | 本站包含 29 种交互，固定提交与上游 HEAD 一致。一个故事文件可有多个预设，未逐个复测。 |
-| [Recharts](https://recharts.github.io/en-US/examples/) | 15 | 候选 [AreaChartWithCustomEvents](https://recharts.github.io/en-US/examples/AreaChartWithCustomEvents/)，需确认事件是否带来可见选择反馈。 |
+| [Recharts](https://recharts.github.io/en-US/examples/) | 23 | 补入 8 项。AreaChartWithCustomEvents 主要输出控制台日志，缺少直观反馈，跳过。 |
 | [GSAP](https://gsap.com/demos/) | 40 | Cursor Trail 等已有，跳过以 overwrite 模式对比为主的磁吸按钮。画廊分页待核。 |
 | [Anime.js](https://animejs.com/) | 37 | 首页含滚动阈值和回调 API 文档，未当作独立动效。待核具体交互预览。 |
 | [Motion](https://motion.dev/examples) | 8 | 候选 [iOS Pointer](https://motion.dev/examples/react-ios-pointer)，比较指针形状变化与普通跟随。跨框架版本合并。 |
@@ -87,3 +87,10 @@
 | MicroKit | Squish Toggle Switch、Expanding Icon Tabs、Hover Glide Cards | 空格按住和释放，方向键移动焦点后确认及取消，跨卡片移动高亮 |
 
 Chrome 屏蔽外站请求，从详情页验证 11 项普通模式、全屏和退出后 375px 窄屏的核心行为，共 33 组。另查来源目录、英文搜索和预约工作台的对照播放。悬停案例用鼠标测试，未验证触屏等价操作。未逐帧比对官网。其他候选中，普通打字动画和同类按钮换色暂缓，主题切换需要单独核对嵌入页面的主题作用范围。
+
+## 第四轮 · 图表联动与浮层操作
+
+- Recharts（3b9f1d96）补入按最近日期联动、柱形多选、折线置顶和正负面积分色。另选时间线、风玫瑰图、瀑布图和箱线图，分别查看起止区间、方向分布、累计变化与离群点。
+- Radix 官网（402e749）补入右键菜单、下拉菜单和悬停卡片。检查子菜单进退、重开后的选项状态和指针从头像移到卡片时的延迟关闭。头像使用站内 Radix 图标。
+
+Chrome 屏蔽外站请求，在普通、全屏、375px 窄屏三种布局验证 11 个详情页的核心操作。另查中文目录、英文搜索和站点地图。在窄屏下额外监听二级菜单项的点击事件，确认两种菜单均能点中目标，并可用左右方向键进入和返回。窄屏使用鼠标和键盘，未覆盖真机触控。
