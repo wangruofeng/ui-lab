@@ -21,6 +21,7 @@ const stages = {
   "opposite-corners": [400, 400, 400, 358],
   "panel-annotation": [640, 440, 600, 600],
   "payout-flow": [640, 400, 600, 610],
+  "dynamic-island": [640, 400, 560, 340],
   "phone-touch": [400, 520, 400],
   presence: [660, 420, 660],
   reorder: [520, 360, 520, 380],

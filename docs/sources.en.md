@@ -11,14 +11,14 @@
 | Design for Hackers | 43 | Design principles and examples |
 | UI Skills Playbook | 47 | Interactive motion examples grouped by topic |
 | Kill AI Slop | 35 | Before-and-after interface improvements |
-| loading.dev | 36 | Loading indicators with adjustable size and speed, plus pause and replay controls |
+| loading.dev | 40 | Loading indicators with adjustable size and speed, plus pause and replay controls |
 | Transitions.dev | 47 | Motion for form feedback, content states, changing numbers, navigation, pointers, and loading |
 | shadcn/ui | 17 | Component examples including date ranges, searchable multi-select, tables, charts, and attachments |
 | [Motion](https://github.com/motiondivision/motion) | 8 | Drag and pointer feedback, layout transitions, and scroll progress |
 | Motion Primitives | 33 | Interactive motion examples |
 | Break UI | 11 | Member profiles, lists, dates, progress, long filenames, collapsed tags, and request retries |
 | Details that make interfaces feel better | 8 | Text wrapping, button padding, nested corners, icon swaps, entrances, interrupted animations, drawer exits, and background contrast |
-| Stageshow | 34 | Product storytelling, linked data, collaboration, state feedback, and gestures |
+| Stageshow | 35 | Product storytelling, linked data, collaboration, state feedback, and gestures |
 | [Radix Primitives](https://github.com/radix-ui/primitives) | 21 | Toolbar, Menubar, Toast, Popover, Checkbox, Form, Tabs, Alert Dialog, Scroll Area, Radio Group, Accordion, Collapsible, Select, Password Toggle Field, Navigation Menu, Dialog, Tooltip, Switch, Toggle Group, One-Time Password Field, Progress |
 | [Utopia](https://utopia.fyi/type/calculator/) | 1 | Explore a fluid type scale |
 | [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | Compare two easing curves |
@@ -40,22 +40,24 @@
 | [Phosphor Icons](https://phosphoricons.com/) | 101 | 100 icons in 18 categories from the Phosphor 2.1 download, with six original styles per icon. The Ghost example uses core 2b75f3a. [MIT](../site/licenses/phosphor-icons-LICENSE.txt) |
 | [Remotion](https://www.remotion.dev) | 24 | Independent recreations of eight transitions, two text animations, three animated patterns, two caption styles, two storytelling sequences, four data visualizations and three audio visualizations of the same recording. [Assets](../site/licenses/remotion-assets.txt) |
 | [three.js](https://threejs.org/examples/) | 29 | r187 scenes include surface sculpting, robot gestures and masked transitions alongside spatial editing and navigation. The collection also includes solid cross-sections, per-sphere bloom and a camera ride along a spline. Readers can combine solids, scatter a flock, push balls, drive and brake, leave trails on point clouds, or pose an arm by dragging a target. Editable 3D type uses all five original fonts. Surface decals use Lee Perry-Smith’s CC BY 3.0 head scan, and the bouncing balls use michorvath’s CC0 recording. The shoe is CC BY 4.0, the quarry environment and RobotExpressive are CC0, and Ammo.js uses zlib. [Code and asset notices](../site/licenses/three-js-LICENSE.txt) |
-| [p5.js](https://p5js.org/examples/) | 8 | Independent Canvas 2D implementations of drawing, pointer tracking, simulations and games. The original examples use CC BY-NC-SA 4.0. [References and logo license](../site/licenses/p5-js-examples-LICENSE.txt) |
+| [p5.js](https://p5js.org/examples/) | 11 | Independent Canvas 2D implementations of drawing, pointer tracking, simulations and games. The original examples use CC BY-NC-SA 4.0. [References and logo license](../site/licenses/p5-js-examples-LICENSE.txt) |
 | [three.quarks](https://demo.quarks.art/) | 10 | Ten local scenes cover trails, noise, following an emitter, lettering, tumbling leaves, layered bursts, sub-emitters, a wave grid, eight emitter shapes and three billboard orientations. They use three.quarks 0.18.0 and three.js r187, with independently drawn burst sprites. [MIT and font license](../site/licenses/three-quarks-LICENSE.txt) |
 | [mapcn](https://www.mapcn.dev/) | 20 | Find stores and community members, compare driving routes, and explore geographic data with heatmaps and dashboards. |
-| [MicroKit UI](https://microkit.co/) | 10 | Explore action feedback, task states, inputs and navigating menus. |
+| [MicroKit UI](https://microkit.co/) | 16 | Explore action feedback, task states, inputs and navigating menus. |
 | [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | Compare the silhouettes of ten 3D icons across three views and four finishes. |
-| [Beautiful UI](https://www.beautifului.dev/) | 10 | Inspect assistant activity, review proposed edits and interact with data. |
-| [Kinetics](https://kinetics.colorion.co/) | 10 | Explore springs, pressure, focus and flips in response to input. |
+| [Beautiful UI](https://www.beautifului.dev/) | 16 | Inspect assistant activity, review proposed edits and interact with data. |
+| [Kinetics](https://kinetics.colorion.co/) | 14 | Explore springs, pressure, focus and flips in response to input. |
 | [AnimateIcons](https://animateicons.in/) | 10 | Inspect the motion of individual notification, status and action icons. |
 | [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | Landing transition, glass refraction, notifications, forms, menus and panels · [MIT](../site/licenses/liquid-glass-LICENSE.txt) |
 | [Bencho](https://bencho.dev/) | 10 | Explore gestures, inputs, data displays and audio editing. |
 
 The 39 local cases cover the landing slide and all 54 examples for the 21 documented components. The public pages display 35 unique examples and the same upstream revision supplies 19 additional variants. Button materials, badge placements and control colors share preset selectors. The message toolbar repeated on the Menu page counts once. Installation and diagnostic pages have no separate entries. The slide reveals a local introduction excerpt with a replay button. To rebuild, check out the linked upstream revision, then run `npm ci --prefix vendor-src/liquid-glass` followed by `node vendor-src/liquid-glass/build.mjs /path/to/liquid-glass`. [476bd84](https://github.com/bilalgursen/liquid-glass/tree/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
 
+The six new MicroKit examples use [revision 47987d2](https://github.com/henriquegpb/microkit/tree/47987d24f7bba4e6c664b9046ab950164a3a6216/components/interactions). The six new Beautiful UI examples use the [official registry](https://www.beautifului.dev/r/selection-actions.json). File uploads, saves and chat responses are simulated locally.
+
 The React examples bundle the upstream [mapcn components](https://github.com/AnmolSaini16/mapcn/tree/fd8ce8f7581a80376d7a9426364edeed17c99f35), [MicroKit controls](https://github.com/henriquegpb/microkit/tree/0afe639b2d9bb2c16220964e8a9f865f1a81111b), [Beautiful UI registry](https://www.beautifului.dev/r/approval-card.json) and [AnimateIcons SVGs](https://github.com/Avijit07x/animateicons/tree/5ae3ff16c57ca3d20f84c5a5bddb9eea7168fdef). After installing the locked shadcn build dependencies, run `node scripts/build-component-examples.mjs`. The map uses MapLibre GL JS 6.3.0, its [earthquake dataset](https://maplibre.org/maplibre-gl-js/docs/assets/earthquakes.geojson), a local [Natural Earth](https://www.naturalearthdata.com/about/terms-of-use/) basemap and [Open Sans glyphs](https://github.com/openmaptiles/fonts). Street detail differs from the official CARTO basemap. The Netherlands route map also includes Natural Earth 1:10m roads, rivers, cities and coastline. Both routing examples use fixed OSRM snapshots.
 
-The ten CC0 icons from 3dicons V1 each have twelve 400 × 400 pixel previews covering three views and four finishes. The ten Kinetics interactions are independently implemented from public previews. Nine Bencho components come from the [official MIT release](https://github.com/cabralorenzo/bencho/tree/2702ce8f983519794a9268bb61abd8c282b66fa7). The independently implemented audio trimmer follows the public Pro preview and uses a locally generated voice sample. City maps include roads and water from [U.S. Census 2024 TIGER/Line](https://www2.census.gov/geo/tiger/TIGER2024/).
+The ten CC0 icons from 3dicons V1 each have twelve 400 × 400 pixel previews covering three views and four finishes. The 14 Kinetics interactions are independently implemented from public previews. Nine Bencho components come from the [official MIT release](https://github.com/cabralorenzo/bencho/tree/2702ce8f983519794a9268bb61abd8c282b66fa7). The independently implemented audio trimmer follows the public Pro preview and uses a locally generated voice sample. City maps include roads and water from [U.S. Census 2024 TIGER/Line](https://www2.census.gov/geo/tiger/TIGER2024/).
 
 After editing the Kubai Icons selection, run `npm ci --prefix vendor-src/kubai-icons` and `npm run build --prefix vendor-src/kubai-icons` from the repository root. The build checks each icon against its upstream category and generates its motion module and thumbnail.
 
@@ -96,7 +98,7 @@ The five current Storybooks contain 111 runnable entries: React 63, Vanilla 10, 
 
 Official Radix website examples at commit 402e749 (MIT). Rebuild in `vendor-src/radix-primitives` with `npm ci && npm run build`.
 
-The loading.dev demos use static markup and styles generated by loading-dev 0.3.8. The shadcn/ui cases use official components and example source code, with the preview scripts, styles, and fonts shipped with the site. The Break UI cases were implemented independently using the official demo and upstream edge-case data as references. The Details that make interfaces feel better cases were implemented independently using Jakub Krehel's article as a reference. Each case page links to its original reference.
+The loading.dev demos use static markup and styles generated by loading-dev 0.3.8 (0.3.9 for Braid, Halves, Hexad and Jam). The shadcn/ui cases use official components and example source code, with the preview scripts, styles, and fonts shipped with the site. The Break UI cases were implemented independently using the official demo and upstream edge-case data as references. The Details that make interfaces feel better cases were implemented independently using Jakub Krehel's article as a reference. Each case page links to its original reference.
 
 The Utopia and cubic-bezier.com demos are independent implementations based on the original tools.
 

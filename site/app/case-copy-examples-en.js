@@ -1000,6 +1000,10 @@ export const caseCopyExamplesEn = {
       tip: "Watch the meeting move to the target slot, check each attendee, then undo the move.",
       criterion: "Mark the drop location during drag and align the meeting with the target time. Check attendee status after the drop and verify undo restores the original time and state.",
     },
+    "dynamic-island": {
+      tip: "Watch the pickup in the expanded view, then see the delivery estimate make room for a second timer.",
+      criterion: "Text remains undistorted through expansion. Minutes and progress update together and the two activities stay distinct when collapsed.",
+    },
     "phone-touch": {
       tip: "Watch the event card expand into details, show the running timer, and collapse to its original position.",
       criterion: "Expand the detail view from the original card and keep position and shape traceable in both directions. Check that the timer is readable after expansion.",

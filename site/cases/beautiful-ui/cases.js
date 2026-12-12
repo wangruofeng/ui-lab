@@ -47,6 +47,61 @@ export const collection = {
           outline: []
         },
         {
+          id: "selection-actions",
+          title: "对选中段落发起改写",
+          tip: "点击高亮段落下方的 Improve，等改写结束后重试或放弃。",
+          criterion: "浮栏随改写位置移动，依次显示处理中、逐字输出和确认操作。示例使用预设文本。",
+          reference: "https://www.beautifului.dev/#selection-actions",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/selection-actions",
+          outline: []
+        },
+        {
+          id: "thinking-state",
+          title: "切换四种助手执行记录",
+          tip: "切换步骤、推理、搜索和编码，点击标题收起或展开记录。",
+          criterion: "同一位置按任务类型显示不同明细，切换模式会重新播放，折叠后仍保留摘要。",
+          reference: "https://www.beautifului.dev/#thinking-state",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/thinking-state",
+          outline: []
+        },
+        {
+          id: "streaming-text",
+          title: "流式回答中的行内出处",
+          tip: "观察引用标记何时出现，等回答完成后展开来源列表。",
+          criterion: "正文逐段出现，引用紧跟对应内容。回答完成后可以查看来源并再次收起。",
+          reference: "https://www.beautifului.dev/#streaming-text",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/streaming-text",
+          outline: []
+        },
+        {
+          id: "chat-composer",
+          title: "发送问题与分阶段回复",
+          tip: "输入一个问题并点击发送，观察上一条回复如何让位给新问题。",
+          criterion: "发送后输入框清空，新问题留在对话里，预设回答分阶段出现。不会联系外部服务。",
+          reference: "https://www.beautifului.dev/#chat-composer",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/chat-composer",
+          outline: []
+        },
+        {
+          id: "recommendation-card",
+          title: "比较备选建议并确认",
+          tip: "打开 Alternatives，选择另一条补货建议，再点击确认。",
+          criterion: "切换选择后正文、置信度与操作同步更新。确认只改变演示状态，不会下单。",
+          reference: "https://www.beautifului.dev/#recommendation-card",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/recommendation-card",
+          outline: []
+        },
+        {
           id: "context-cards",
           title: "分批呈现检索片段与出处",
           tip: "观察两张检索卡进入，再点击 Replay 重看。",
@@ -96,6 +151,17 @@ export const collection = {
           outline: []
         },
         {
+          id: "flowchart",
+          title: "拖动流程节点与编辑条件",
+          tip: "拖动订单触发卡片，观察连接线，再点开条件中的口味选项。",
+          criterion: "连线端点跟随卡片，修改条件后新值保留，节点位置不重置。",
+          reference: "https://www.beautifului.dev/#flowchart",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/flowchart",
+          outline: []
+        },
+        {
           id: "fine-tune-card",
           title: "微调卡片的尺寸与布局",
           tip: "修改宽高、圆角或透明度，再切换布局和类型。",
@@ -136,6 +202,36 @@ export const collection = {
 export const sourceEn = ["Beautiful UI", "Inspect assistant activity, review proposed edits and interact with data.", ["AI interfaces", "Tables and editing"]];
 
 export const copyEn = {
+  "flowchart": {
+    title: "Move workflow nodes and edit a condition",
+    tip: "Drag the order trigger, then open the flavor options in the condition.",
+    criterion: "The connector follows the card. Choosing another value preserves the node positions."
+  },
+  "recommendation-card": {
+    title: "Compare and accept a recommendation",
+    tip: "Open Alternatives, choose another restock suggestion and confirm.",
+    criterion: "The recommendation, confidence and action update together. Accepting changes only local state."
+  },
+  "chat-composer": {
+    title: "Send a prompt and watch a staged reply",
+    tip: "Enter a question and send it. Watch the previous response give way to your prompt.",
+    criterion: "Sending clears the field and keeps the question visible while a scripted local reply appears in stages."
+  },
+  "streaming-text": {
+    title: "Inspect sources in a streamed answer",
+    tip: "Watch for inline references and expand the sources after the answer finishes.",
+    criterion: "Text appears progressively with inline references. Sources can be expanded and collapsed after completion."
+  },
+  "thinking-state": {
+    title: "Compare four activity traces",
+    tip: "Switch between Steps, Reasoning, Search and Coding. Toggle the summary.",
+    criterion: "Each mode replays a different trace. Collapsing the details keeps the summary visible."
+  },
+  "selection-actions": {
+    title: "Rewrite a highlighted passage",
+    tip: "Choose Improve below the highlighted text, then retry or discard the rewrite.",
+    criterion: "The toolbar follows the passage through processing, a streamed rewrite and confirmation. The response is scripted."
+  },
   "approval-card": {
     title: "Review an assistant’s plan one question at a time",
     tip: "Choose a flavor count, mix-ins and a sales channel for an ice cream launch. Go back to revise an answer or skip a question.",

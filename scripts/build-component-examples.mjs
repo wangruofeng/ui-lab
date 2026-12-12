@@ -14,6 +14,18 @@ const { Scanner } = require("@tailwindcss/oxide");
 const output = join(root, "site/demos/component-examples");
 const upstream = join(root, "vendor-src");
 const entries = {
+  "flowchart": ["beautiful-ui/Flowchart.tsx", "default"],
+  "recommendation-card": ["beautiful-ui/RecommendationCard.tsx", "default"],
+  "streaming-text": ["beautiful-ui/StreamingText.tsx", "default"],
+  "thinking-state": ["beautiful-ui/ThinkingState.tsx", "default"],
+  "chat-composer": ["beautiful-ui/ChatComposer.tsx", "default"],
+  "selection-actions": ["beautiful-ui/SelectionActions.tsx", "default"],
+  "stacking-toasts": ["microkit/stacking-toasts/component.tsx", "StackingToasts"],
+  "drag-reorder-list": ["microkit/drag-reorder-list/component.tsx", "DragReorderList"],
+  "password-strength-field": ["microkit/password-strength-field/component.tsx", "PasswordStrengthField"],
+  "shake-error-field": ["microkit/shake-error-field/component.tsx", "ShakeErrorField"],
+  "upload-dropzone": ["microkit/upload-dropzone/component.tsx", "UploadDropzone"],
+  "autosave-status": ["microkit/autosave-status/component.tsx", "AutosaveStatus"],
   "signature": ["bencho/signature/Signature.tsx", "Signature"],
   "liq-create": ["bencho/liq-create/Create.tsx", "Create"],
   "time-scrubber": ["bencho/time-scrubber/Scrub.tsx", "Scrub"],
@@ -88,6 +100,7 @@ const bundle = await build({
     plugin.onLoad({ filter: /.*/, namespace: "entry" }, ({ path }) => {
       const [file, name] = entries[path];
       const variants = {
+        "thinking-state": ["Steps", "Reasoning", "Search", "Coding"],
         "task-rows": ["Capsules", "List"],
         "code-block": ["Code", "Diff"],
         "context-cards": ["Replay"],
@@ -147,7 +160,11 @@ await utilities("clusters", '@import "tailwindcss"; @theme { --color-background:
 const newBeautiful = Object.entries(entries).filter(([key, [file]]) => file.startsWith("beautiful-ui/") && key !== "approval-card");
 for (const [key, [file]] of newBeautiful) {
   const extra = key === "records-table" ? await readFile(join(upstream, "beautiful-ui/records-table.css"), "utf8") : "";
-  await utilities(key, foundation.replace('@import "shadow-plugin/unprefixed";', shadows) + "\n" + extra, [file, "beautiful-ui/Button.tsx", "beautiful-ui/GlideMenu.tsx"]);
+  const atoms = {
+    "selection-actions": ["Shimmer", "StreamText"],
+    "recommendation-card": ["EntityChip", "ValuePill"],
+  }[key] ?? [];
+  await utilities(key, foundation.replace('@import "shadow-plugin/unprefixed";', shadows) + "\n" + extra, [file, ...atoms.map(name => `beautiful-ui/${name}.tsx`), "beautiful-ui/Button.tsx", "beautiful-ui/GlideMenu.tsx"]);
 }
 const mapFiles = Object.values(entries).map(([file]) => file).filter(file => file.startsWith("mapcn/") && !file.startsWith("mapcn/blocks/"));
 await utilities("map-examples", '@import "tailwindcss"; @theme { --color-background:white; --color-popover:white; --color-popover-foreground:#171717; --color-foreground:#171717; --color-primary:#171717; --color-primary-foreground:white; --color-secondary:#f3f3f3; --color-muted:#ededed; --color-muted-foreground:#737373; --color-input:#dedede; --color-border:#e5e5e5; --color-accent:#f5f5f5; --color-ring:#737373; }', [...mapFiles, "mapcn/map.tsx", "mapcn/button.tsx", "mapcn/slider.tsx"]);

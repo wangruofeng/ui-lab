@@ -63,6 +63,39 @@ export const collection = {
           "variant": "p5-js/aim"
         },
         {
+          "id": "constrain",
+          "title": "Constrain · 边界约束",
+          "tip": "把指针移出粉色区域，再沿外侧斜向移动。",
+          "criterion": "球沿边滑动，在角落停住，整个圆始终留在矩形内。",
+          "reference": "https://p5js.org/examples/Calculating-Values-Constrain/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/constrain"
+        },
+        {
+          "id": "bezier",
+          "title": "Bezier · 曲线束变形",
+          "tip": "左右移动指针，观察十条彩色曲线怎样展开、交叉再收拢。",
+          "criterion": "上端跟随横向移动，下端固定。只上下移动时，曲线保持原样。",
+          "reference": "https://p5js.org/examples/Repetition-Bezier/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/bezier"
+        },
+        {
+          "id": "map",
+          "title": "Map · 双轴调色与缩放",
+          "tip": "先横向扫过画布，再垂直向下移动。",
+          "criterion": "横向只改变色相，纵向只改变直径。圆心固定，左右两端都回到红色。",
+          "reference": "https://p5js.org/examples/Calculating-Values-Map/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/map"
+        },
+        {
           "id": "recursive-tree",
           "title": "Recursive Tree · 树枝开合",
           "tip": "从画布左边缓慢移向右边，让一条竖线展开成层层分叉的彩色树冠。",
@@ -146,6 +179,21 @@ export const copyEn = {
     "title": "Aim",
     "tip": "Move between the eyes, then off to one side, and follow the direction of each pupil.",
     "criterion": "Between the eyes, the pupils turn toward each other. Outside the pair, both look to the same side while the whites stay fixed."
+  },
+  "constrain": {
+    "title": "Constrain",
+    "tip": "Move beyond the pink area and travel diagonally along its outside edge.",
+    "criterion": "The disc slides along the boundary and stops at the corner without crossing either edge."
+  },
+  "bezier": {
+    "title": "Bezier",
+    "tip": "Sweep sideways to fan out and cross ten colored curves.",
+    "criterion": "The upper ends follow horizontal motion. Lower ends stay anchored and vertical motion alone has no effect."
+  },
+  "map": {
+    "title": "Map",
+    "tip": "Sweep horizontally, then move straight down.",
+    "criterion": "Horizontal motion cycles through hues from red to red. Vertical motion changes only the diameter. The center stays fixed."
   },
   "recursive-tree": {
     "title": "Recursive Tree",

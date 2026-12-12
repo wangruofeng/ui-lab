@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetics · Drag to Dismiss</title>
+<style>@import url("../../../app/styles.css") layer(site);</style>
+<link rel="stylesheet" href="../stage.css">
+<style>
+  main { overflow: clip; }
+  button {
+    width: min(200px, 90%); padding: 16px 18px; border-radius: 10px;
+    border: 1px solid var(--line); background: var(--inset); font-weight: 600;
+    touch-action: none; user-select: none; cursor: grab;
+    transition: transform .5s var(--spring), opacity .4s;
+  }
+  span { display:block; font-size:11px; font-weight:400; margin-top:5px; color:#a8a6a0; }
+  .tracking { cursor: grabbing; transition: none; }
+  .leaving { transition: transform .45s ease-in, opacity .45s ease-in; }
+  @media (prefers-reduced-motion: reduce) { button, .leaving { transition: none; } }
+</style>
+<body>
+<main>
+  <button aria-keyshortcuts="ArrowLeft ArrowRight">Drag me away<span>release past 100px</span></button>
+</main>
+<script type="module" src="demo.js"></script>
+</body>
+</html>

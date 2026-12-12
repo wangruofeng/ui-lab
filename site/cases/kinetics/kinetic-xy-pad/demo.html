@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetics · kinetic-xy-pad</title>
+<style>@import url("../../../app/styles.css") layer(site);</style>
+<link rel="stylesheet" href="../stage.css">
+<style>
+section { position:relative; width:214px; height:124px; touch-action:none; cursor:crosshair; border:1px solid var(--line); border-radius:18px;
+  background:linear-gradient(#ffffff42,#ffffff42) center/1px 100% no-repeat,
+  linear-gradient(#ffffff42,#ffffff42) center/100% 1px no-repeat,
+  radial-gradient(#ffffff40 1px,transparent 1.5px) center/18px 18px,radial-gradient(#ff8a0014,transparent 50%),var(--inset) }
+button { position:absolute; inset:0; margin:auto; width:26px; height:26px; border-radius:50%; border:1px solid #ffb35c; background:radial-gradient(circle at 35% 30%,#ffd399,var(--amber) 42%,#9b5100); box-shadow:0 0 0 7px #ff8a0014,0 0 30px #ff8a0040; transition:translate .52s var(--spring),scale .25s }
+.active button { transition-duration:70ms; scale:1.12 }
+output { position:absolute; right:9px; bottom:7px; font:10px monospace; pointer-events:none }
+</style>
+<body><main><section><button aria-label="Drag position"></button><output>0 · 0</output></section></main>
+<script type="module">
+import { track } from "../pointer-session.js";
+const pad = document.querySelector("section");
+const puck = pad.querySelector("button");
+let x = 0, y = 0;
+function update(a, b, signed = false) {
+  x = Math.round(Math.max(-82, Math.min(82, a)));
+  y = Math.round(Math.max(-38, Math.min(38, b)));
+  puck.style.translate = x + "px " + y + "px";
+  pad.querySelector("output").value = [x,y].map(n => signed && n >= 0 ? "+" + n : n).join(" · ");
+}
+track(pad, () => true, e => {
+  const r = pad.getBoundingClientRect();
+  update(e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2, true);
+}, () => update(0, 0));
+puck.onkeydown = e => {
+  const step = e.shiftKey ? 12 : 6;
+  const delta = {ArrowLeft:[-step,0], ArrowRight:[step,0], ArrowUp:[0,-step], ArrowDown:[0,step], Home:[-x,-y]}[e.key];
+  if (!delta) return;
+  e.preventDefault();
+  update(x + delta[0], y + delta[1]);
+};
+</script></body></html>

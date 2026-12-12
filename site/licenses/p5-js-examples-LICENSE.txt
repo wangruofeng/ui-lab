@@ -9,6 +9,12 @@ Kaleidoscope, revised by Kasey Lichtlyter:
 https://p5js.org/examples/Repetition-Kaleidoscope/
 Aim, revised by Darren Kessner and Malay Vasa:
 https://p5js.org/examples/Angles-And-Motion-Aim/
+Constrain, revised by Caleb Foss:
+https://p5js.org/examples/Calculating-Values-Constrain/
+Bezier, revised by Kasey Lichtlyter:
+https://p5js.org/examples/Repetition-Bezier/
+Map:
+https://p5js.org/examples/Calculating-Values-Map/
 Recursive Tree, based on Daniel Shiffman's example, revised by Darren Kessner:
 https://p5js.org/examples/Repetition-Recursive-Tree/
 Soft Body, created by Ira Greenberg, revised by Darren Kessner:

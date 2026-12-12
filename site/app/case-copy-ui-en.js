@@ -110,6 +110,8 @@ const loadingGroups = [
     "classic-v2": "Radial spokes",
     comet: "Comet trail",
     dual: "Dual rotating rings",
+    halves: "Separating halves",
+    jam: "Traffic jam",
     orbit: "Orbiting dot",
     ring: "Ring indicator",
     trace: "Outline trace",
@@ -117,6 +119,8 @@ const loadingGroups = [
   ["Dots and Staggering", {
     "bouncing-dots": "Bouncing dots",
     "circular-dots": "Circular dots",
+    braid: "Braided dots",
+    hexad: "Folding dots",
     gather: "Gathering blocks",
     leap: "Leaping dot",
     "linear-dots": "Linear dots",

@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetics · drag-stack-collect</title>
+<style>@import url("../../../app/styles.css") layer(site);</style>
+<link rel="stylesheet" href="../stage.css">
+<style>
+section { position:relative; display:flex; align-items:center; justify-content:center; gap:8px; width:226px; height:132px; touch-action:none; font:10px monospace }
+button { background:var(--inset); border:1px solid var(--line); padding:9px 11px; border-radius:9px; cursor:grab; transition:.55s var(--spring); white-space:nowrap }
+button:nth-child(2) { transition-delay:30ms }
+button:nth-child(3) { transition-delay:60ms }
+.pile button { translate:calc(var(--x) + var(--shift)) var(--y); rotate:var(--angle); transition:all .13s var(--spring); border-color:#ff8a0066; box-shadow:0 12px 26px #0008; cursor:grabbing }
+b { position:absolute; left:calc(50% + 16px); top:calc(50% - 32px); translate:var(--x) var(--y); background:var(--amber); color:#151515; border-radius:50%; width:20px; line-height:20px; text-align:center; scale:0; transition:scale .4s var(--spring); pointer-events:none }
+.pile b { scale:1 }
+span { position:absolute; bottom:4px; color:#a8a6a0 }
+.pile span { opacity:0 }
+</style>
+<body><main><section><button>Brief.pdf</button><button>Frame.png</button><button>Notes.md</button><b>3</b><span>press &amp; drag</span></section></main>
+<script type="module">
+import { track } from "../pointer-session.js";
+const stack = document.querySelector("section");
+let timer;
+function gather(x, y) {
+  stack.style.setProperty("--x", x + "px");
+  stack.style.setProperty("--y", y + "px");
+  stack.querySelectorAll("button").forEach((file, i) => {
+    file.style.setProperty("--shift", (stack.clientWidth - file.offsetWidth) / 2 - file.offsetLeft + "px");
+    file.style.setProperty("--angle", (i - 1) * 6 + "deg");
+  });
+  stack.classList.add("pile");
+}
+const reset = () => stack.classList.remove("pile");
+track(stack, e => {
+  if (!e.target.matches("button")) return false;
+  clearTimeout(timer);
+  return true;
+}, e => {
+  const r = stack.getBoundingClientRect();
+  gather(Math.max(-52, Math.min(46, e.clientX - r.left - r.width / 2)),
+    Math.max(-36, Math.min(30, e.clientY - r.top - r.height / 2)));
+}, reset);
+stack.onclick = e => {
+  if (e.detail || !e.target.matches("button")) return;
+  clearTimeout(timer);
+  gather(0, 0);
+  timer = setTimeout(reset, 900);
+};
+</script></body></html>

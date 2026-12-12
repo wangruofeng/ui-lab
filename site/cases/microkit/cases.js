@@ -69,11 +69,44 @@ export const collection = {
           outline: []
         },
         {
+          id: "autosave-status",
+          title: "输入停顿后的自动保存",
+          tip: "编辑标题，停顿一秒，在保存途中再次输入。",
+          criterion: "停笔 700 毫秒后显示保存中，再过 900 毫秒显示成功。再次输入会打断计时。仅模拟保存。",
+          reference: "https://microkit.co/components/autosave-status",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/autosave-status",
+          outline: []
+        },
+        {
+          id: "shake-error-field",
+          title: "就地纠正邮箱格式",
+          tip: "提交 abc，再改为 a@example.com 并重新提交。",
+          criterion: "错误时输入框摇动，继续编辑会清除提示。有效格式触发短暂的成功状态，随后可重试。仅作本地演示。",
+          reference: "https://microkit.co/components/shake-error-field",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/shake-error-field",
+          outline: []
+        },
+        {
+          id: "password-strength-field",
+          title: "逐项点亮输入条件",
+          tip: "用示例文字 Test1234 试填，再添加感叹号，切换可见性。请勿输入真实密码。",
+          criterion: "长度、数字、大写字母和符号四项分别反馈。显隐切换保留输入和已满足的条件。",
+          reference: "https://microkit.co/components/password-strength-field",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/password-strength-field",
+          outline: []
+        },
+        {
           id: "focus-input",
           title: "项目名输入框的焦点反馈",
           tip: "点击 Project name 并输入文字，然后移出焦点。",
           criterion: "外框在聚焦时强调，失焦后文字保留，再按 Tab 可返回。",
-          reference: "https://microkit.co/components/focus-input",
+          reference: "https://github.com/henriquegpb/microkit/blob/0afe639b2d9bb2c16220964e8a9f865f1a81111b/components/interactions/focus-input/component.tsx",
           kind: "interactive",
           demo: "embedded-case",
           variant: "microkit/focus-input",
@@ -84,6 +117,39 @@ export const collection = {
     {
       title: "任务与导航",
       items: [
+        {
+          id: "upload-dropzone",
+          title: "拖放文件与模拟上传",
+          tip: "拖入或点选一个测试文件，在进度结束前移除，再选一次。",
+          criterion: "拖入时提示改变，选中后显示文件名和进度。移除可重选，完成时显示对勾。文件留在浏览器中。",
+          reference: "https://microkit.co/components/upload-dropzone",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/upload-dropzone",
+          outline: []
+        },
+        {
+          id: "stacking-toasts",
+          title: "堆叠通知与单条移除",
+          tip: "连续触发三次，移入通知堆，再单独关闭其中一条。",
+          criterion: "通知展开后可以逐条查看，移除一条时其余通知补位。移开后恢复计时。",
+          reference: "https://microkit.co/components/stacking-toasts",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/stacking-toasts",
+          outline: []
+        },
+        {
+          id: "drag-reorder-list",
+          title: "键盘排序与取消落位",
+          tip: "聚焦任务手柄，按空格提起，用方向键移动。先按 Esc 取消，再试一次并用空格确认。",
+          criterion: "取消恢复原顺序，确认后焦点跟随移动的任务，也可拖动手柄排序。",
+          reference: "https://microkit.co/components/drag-reorder-list",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/drag-reorder-list",
+          outline: []
+        },
         {
           id: "bounce-checkbox",
           title: "复选框与文字划线联动",
@@ -136,6 +202,36 @@ export const collection = {
 export const sourceEn = ["MicroKit UI", "Explore action feedback, task states, inputs and navigating menus.", ["Actions and numeric inputs", "Tasks and navigation"]];
 
 export const copyEn = {
+  "drag-reorder-list": {
+    title: "Reorder tasks or cancel a move",
+    tip: "Focus a handle, press Space and move with the arrow keys. Cancel with Escape, then repeat and drop with Space.",
+    criterion: "Cancel restores the order. Focus follows the task after a drop. Handles also support dragging."
+  },
+  "stacking-toasts": {
+    title: "Expand and dismiss stacked notifications",
+    tip: "Trigger three notifications, hover over the stack and dismiss one.",
+    criterion: "The stack expands and remaining notices close the gap. Leaving resumes the timer."
+  },
+  "upload-dropzone": {
+    title: "Drop a file and preview upload progress",
+    tip: "Drop or choose a sample file, remove it mid-progress and choose it again.",
+    criterion: "The drop hint changes, the file name appears and progress ends in a check. Files stay in the browser."
+  },
+  "password-strength-field": {
+    title: "Check input requirements as you type",
+    tip: "Use sample text Test1234, append an exclamation mark and toggle visibility. Avoid real passwords.",
+    criterion: "Length, digits, uppercase letters and symbols update independently. Visibility preserves the input and its indicators."
+  },
+  "shake-error-field": {
+    title: "Recover from an invalid email",
+    tip: "Submit abc, then try a@example.com.",
+    criterion: "An invalid address shakes the field. Editing clears the warning. A valid address shows a temporary local confirmation."
+  },
+  "autosave-status": {
+    title: "Debounce an autosave indicator",
+    tip: "Edit the title, pause for a second and type again while saving.",
+    criterion: "Saving starts after 700 ms of inactivity and finishes 900 ms later. Typing interrupts this simulated save."
+  },
   "fuse-undo-button": {
     title: "Undo an archive before the fuse runs out",
     tip: "Click Archive and watch the remaining time along the edge. Hover to pause the fuse and move away to resume.",

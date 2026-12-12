@@ -1,0 +1,75 @@
+# 已有来源盘点 · 2026-12-12
+
+本轮读取 42 个项目的公开入口，两轮合计另查 10 个 GitHub 文件树。3 本书共 136 项只核对本地目录。首轮从 1,633 项增至 1,641 项，深挖后增至 1,657 项。下表是目录筛查记录，候选仅表示值得继续看，尚未逐一实测所有上游预设。
+
+## 选例规律
+
+更新前有 1,382 个交互类案例，约占 85%。其余 251 项主要用同一任务的前后差异解释设计。小而明确的集合倾向完整收录，大型图库、特效库按不同用途精选。
+
+- 先找操作后的可见结果。同样是拖动，贴边滑动、越界回弹、松手关闭分别回答不同问题。
+- 为读者留下可复验的条件。能放慢、暂停、反向尝试或重置，就能观察中间状态和边界。
+- 同一行为的颜色、尺寸、速度尽量放进控件。静态图形保留新的语义、层级或材质差异。
+- 对照案例尽量只改变一个变量。单个交互优先本地可操作、可复位、有原始出处。仅展示 API 或整套模板的条目优先级较低。
+
+## 逐项目结果
+
+| 上游入口 | 本站案例 | 本轮处理及待核范围 |
+| --- | ---: | --- |
+| [UI Skills Playbook](https://www.ui-skills.com/playbook) | 47 | 47 条 Playbook 出处均命中。其余站点工具另计。 |
+| [Kill AI Slop](https://killaislop.com/#catalogue) | 35 | 35 个目录锚点均命中。跳过导航和安装链接。 |
+| [loading.dev](https://loading.dev/) | 40 | 补齐 Braid、Halves、Hexad、Jam。官网 40 个独立指示器与 0.3.9 导出清单、本站 40 项对应。 |
+| [Transitions.dev](https://transitions.dev/library.html) | 47 | 入口的 studio.html?lib 参数均有本站 ID。详情页的附加预设待核。 |
+| [shadcn/ui](https://ui.shadcn.com/docs/components) | 17 | 候选 Scroll Area。先核对横向滚动和拖动滚动条与现有聊天滚动案例的差异。 |
+| [Motion Primitives](https://motion-primitives.com/docs/accordion) | 33 | 33 个组件链接均命中。未逐个展开文档内变体。 |
+| [Lucide](https://lucide.dev/icons/) | 117 | 文件树含 2,184 个常规 SVG。保留语义精选，未逐图比较。 |
+| [Break UI](https://aiforui.dev/skills/break-ui) | 11 | 多个案例共用技能页，需比对边界数据集，首页链接无法区分。 |
+| [Details that make interfaces feel better](https://jakub.kr/writing/details-that-make-interfaces-feel-better) | 8 | 8 个原文章节均命中。其他文章不混入本篇。 |
+| [Stageshow](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow) | 35 | 71 个 index.tsx 中已收 35 项。新增 [Dynamic Island](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow/examples/dynamic-island)。其余 36 项包括组件合集和整套应用仿例，需逐项判断。 |
+| [Utopia](https://utopia.fyi/type/calculator/) | 1 | 保留字号计算器，预填参数链接合并。空间计算器待独立评估。 |
+| [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | 单工具，曲线参数共用现有入口。 |
+| [Radix Primitives](https://www.radix-ui.com/primitives/docs/components/accordion) | 21 | 候选 Hover Card，验证延迟进入、指针跨越浮层和关闭。Context Menu 与 shadcn/ui 重叠。 |
+| [Aceternity UI](https://ui.aceternity.com/components) | 10 | 候选 [Grid Zoom Image](https://ui.aceternity.com/components/grid-zoom-image)，需对照缩放时相邻图块的处理。 |
+| [Libraries.dev](https://libraries.dev/) | 19 | 候选 magnetic.html，先与 Kinetics 磁吸按钮对比吸附和释放。 |
+| [React Bits Pro](https://pro.reactbits.dev/) | 16 | 首页主要是类别和模板。付费组件未逐一查看，未迁移受限源码。 |
+| [Embla Carousel](https://www.embla-carousel.com/docs/examples/predefined) | 26 | 26 个预设锚点均命中。插件文档不重复计数。 |
+| [Magic UI](https://magicui.design/docs/components) | 8 | 候选 [Interactive Grid Pattern](https://magicui.design/docs/components/interactive-grid-pattern)，检查指针经过时局部高亮与消退，和已有静态网格区分。 |
+| [dnd kit](https://github.com/clauderic/dnd-kit) | 29 | 本站包含 29 种交互，固定提交与上游 HEAD 一致。一个故事文件可有多个预设，未逐个复测。 |
+| [Recharts](https://recharts.github.io/en-US/examples/) | 15 | 候选 [AreaChartWithCustomEvents](https://recharts.github.io/en-US/examples/AreaChartWithCustomEvents/)，需确认事件是否带来可见选择反馈。 |
+| [GSAP](https://gsap.com/demos/) | 40 | Cursor Trail 等已有，跳过以 overwrite 模式对比为主的磁吸按钮。画廊分页待核。 |
+| [Anime.js](https://animejs.com/) | 37 | 首页含滚动阈值和回调 API 文档，未当作独立动效。待核具体交互预览。 |
+| [Motion](https://motion.dev/examples) | 8 | 候选 [iOS Pointer](https://motion.dev/examples/react-ios-pointer)，比较指针形状变化与普通跟随。跨框架版本合并。 |
+| [60fps](https://60fps.design/snippets) | 16 | 候选 [双时间卡标尺拖动](https://60fps.design/snippets/paired-time-cards-ruler-drag-interaction)，待确认双值联动和素材使用条件。 |
+| [Kubai Icons](https://icons.kubai.design/icons/) | 103 | 主目录有 989 个非下划线开头的 JS 文件。线性与双色变体先按同名合并，未逐图比较。 |
+| [Manim](https://docs.manim.community/en/stable/examples.html) | 12 | 候选 [MovingZoomedSceneAround](https://docs.manim.community/en/stable/examples.html#movingzoomedscenearound)，可比较局部放大与全图跟拍。 |
+| [mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | 15 | 上游 demos 有 15 个子目录，本站 15 项。未做逐帧版本比对。 |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | 428 | 247 个 demo.html 中 245 个目录名直接匹配，另两个视差缩放示例需按预设核对。其他注册表类型未穷举。 |
+| [huashu-motion](https://github.com/alchaincyf/huashu-motion) | 16 | examples 和 templates 共 16 个一级条目，需按模板及工作流分别对照，不能按总数推断齐全。 |
+| [Phosphor Icons](https://phosphoricons.com/) | 101 | 常规字重含 1,512 个 SVG。其他字重归同一图标，未逐图比较。 |
+| [Remotion](https://www.remotion.dev/showcase) | 24 | Showcase 为作品集，未直接收录整片。转场演示需按 presentations 源码另核。 |
+| [three.js](https://threejs.org/examples/files.json) | 29 | 文件清单 621 项，现有 29 项全部命中。候选 [点云拾取](https://threejs.org/examples/webgl_interactive_points.html)，比较密集点选与现有框选。 |
+| [p5.js](https://p5js.org/examples/) | 11 | 新增 Constrain、Bezier、Map。Linear Interpolation 与现有跟随效果接近，Color Wheel 是静态色相示意，本轮跳过。 |
+| [three.quarks](https://demo.quarks.art/) | 10 | 首页仅区分运行环境，未按渲染后端拆分。场景选择器内的预设待核。 |
+| [mapcn](https://www.mapcn.dev/docs/clusters) | 20 | 同一文档含多个示例，需按锚点复核 GeoJSON 和地图控件，未按页数计算遗漏。 |
+| [MicroKit UI](https://microkit.co/) | 16 | 新增自动保存、拖放上传、邮箱纠错、输入条件、通知堆叠与键盘排序。上游 68 个组件入口中 15 个与本站 ID 对应，53 个待筛。另保留已下架的 focus-input，原链接返回 404，改用原固定版本源码。 |
+| [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | 角度参数合并。新增图形先检查是否有新的材质或空间表达。 |
+| [Beautiful UI](https://www.beautifului.dev/) | 16 | 新增选区改写、四种执行记录、流式引用、对话输入、建议卡和流程图。Selection Actions 是对预选段落的改写操作。尚未接入 Sidebar Nav 与 Prompt Bar。 |
+| [Kinetics](https://kinetics.colorion.co/) | 14 | 首轮补入滑动关闭，本轮增加矩形框选、拖动聚拢和双轴弹性归中。长按确认与 MicroKit 长按删除相近，未重复收录。 |
+| [AnimateIcons](https://animateicons.in/) | 10 | 首页含多框架入口，需进入具体图标核对触发动作，框架版本合并。 |
+| [Bencho](https://bencho.dev/) | 10 | 候选 [Swipe Deck](https://bencho.dev/blocks/swipe-deck)，核对下层卡片如何在取消与确认时接替。 |
+| [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | 22 个不同出处命中，多预设共用页面，需按组件样例文件复核。 |
+
+## 首轮验收
+
+在 Chrome 屏蔽站外请求，从构建后的详情页检查 8 个新增案例。桌面、全屏、退出后缩到 375px 共 24 组。加载动画检查变换、暂停和重播，另测减少动态效果及尺寸、速度控件。画布检查指针和方向键引起的图像变化。卡片向右拖 100px 回弹，向左拖 110px 飞出后复位。检查中文来源页、英文搜索和旧预约工作台对照播放。
+
+新增加载动画取自 loading-dev 0.3.9，保留原 36 项标记。画布与卡片按上游公开示例独立实现，补充键盘操作。未做官网与本站的逐帧像素对比，窄屏使用浏览器模拟。下次按 [更新技能](../.agents/skills/ui-lab-sync/SKILL.md) 复查。
+
+## 第二轮深挖与验收
+
+本轮在原目录快照上补查源码、注册表和预设。新增 16 个本地交互案例，四种助手执行记录归到同一条目。来源清单和许可见[来源说明](./sources.md)。
+
+- Stageshow 使用固定版本的 TSX 与 CSS。回放配送活动，核对取餐状态、暂停、逐帧和继续播放。
+- MicroKit 使用 47987d2 的组件。检查编辑打断保存、错误提交后重试、输入条件和显隐切换、模拟上传中途移除及重新选择、三条通知逐一关闭、键盘取消排序与重新落位。表单只在本地处理。上传提示为官方演示文案，未接入后端或文件类型校验。
+- Beautiful UI 取自官方注册表。检查改写后放弃、四种记录切换、来源展开、发送后分段回复、切换建议再接受、拖动节点后更改口味。修正嵌入后菜单被上一张卡片挡住的问题。AI 文本与操作结果为预设示例。
+- Kinetics 按公开演示独立实现。检查反向拖动框选、文件堆叠后的相对位置、双轴读数到达边界并归零。
+- 在 Chrome 屏蔽站外请求，逐项验证普通、全屏和退出全屏后缩至 375px 的交互，另查直接打开窄屏的渲染。16 项均核对中文目录、英文搜索与 XML 链接。旧预约工作台对照播放正常。未做真机触控或上游与本地的逐帧像素对比。

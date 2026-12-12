@@ -11,14 +11,14 @@
 | 《写给程序员的设计书》 | 43 | 设计原则与示例 |
 | UI Skills Playbook | 47 | 按主题浏览交互动效 |
 | Kill AI Slop | 35 | 界面优化前后对照 |
-| loading.dev | 36 | 可调尺寸和速度的加载指示器，支持暂停和重播 |
+| loading.dev | 40 | 可调尺寸和速度的加载指示器，支持暂停和重播 |
 | Transitions.dev | 47 | 表单反馈、内容状态、数字变化、导航、指针和加载动效 |
 | shadcn/ui | 17 | 日期范围选择、搜索多选、表格、图表和附件等组件示例 |
 | [Motion](https://github.com/motiondivision/motion) | 8 | 拖动与指针反馈、布局与进出场、滚动进度 |
 | Motion Primitives | 33 | 可直接操作的动效案例 |
 | Break UI | 11 | 成员资料、列表、日期、进度、长文件名、标签折叠和请求重试 |
 | Details that make interfaces feel better | 8 | 文字换行、按钮留白、嵌套圆角、图标切换、入场、动画中断、抽屉离场和背景对比 |
-| Stageshow | 34 | 产品叙事、数据联动、多人协作、状态反馈与手势 |
+| Stageshow | 35 | 产品叙事、数据联动、多人协作、状态反馈与手势 |
 | [Radix Primitives](https://github.com/radix-ui/primitives) | 21 | Toolbar, Menubar, Toast, Popover, Checkbox, Form, Tabs, Alert Dialog, Scroll Area, Radio Group, Accordion, Collapsible, Select, Password Toggle Field, Navigation Menu, Dialog, Tooltip, Switch, Toggle Group, One-Time Password Field, Progress |
 | [Utopia](https://utopia.fyi/type/calculator/) | 1 | 让标题和正文随屏宽连续缩放 |
 | [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | 在相同时长下比较缓动曲线 |
@@ -41,22 +41,24 @@
 | [Phosphor Icons](https://phosphoricons.com/) | 101 | 从 Phosphor 2.1 下载包选取 18 类、100 个图标，每个保留六份原始 SVG。原有幽灵案例使用 core 2b75f3a。 [MIT](../site/licenses/phosphor-icons-LICENSE.txt) |
 | [Remotion](https://www.remotion.dev) | 24 | 按官方预览独立实现 8 个转场、2 个文字动效、3 个动态图案、2 个字幕、2 个叙事、4 个图表与数据案例，以及共用同一录音的 3 个音频可视化案例。 [素材出处](../site/licenses/remotion-assets.txt) |
 | [three.js](https://threejs.org/examples/) | 29 | r187 官方场景涵盖空间编辑与导航、笔刷雕刻、机器人动作衔接和遮罩转场。另收录三轴剖切、逐球辉光和沿曲线乘行。可组合立体、驱散鸟群、推球、驾驶、在点云上留迹，以及拖动目标控制角色手臂。立体字使用原版五套字体，曲面贴花使用 Lee Perry-Smith 的 CC BY 3.0 头部扫描，落地声使用 michorvath 的 CC0 录音。鞋款模型采用 CC BY 4.0，采石场环境和机器人采用 CC0，Ammo.js 采用 zlib。[代码与素材许可](../site/licenses/three-js-LICENSE.txt) |
-| [p5.js](https://p5js.org/examples/) | 8 | 参照官方示例，用 Canvas 独立实现画布笔迹、指针响应、模拟与游戏。原示例采用 CC BY-NC-SA 4.0，网站标识的许可另列。 [出处与许可](../site/licenses/p5-js-examples-LICENSE.txt) |
+| [p5.js](https://p5js.org/examples/) | 11 | 参照官方示例，用 Canvas 独立实现画布笔迹、指针响应、模拟与游戏。原示例采用 CC BY-NC-SA 4.0，网站标识的许可另列。 [出处与许可](../site/licenses/p5-js-examples-LICENSE.txt) |
 | [three.quarks](https://demo.quarks.art/) | 10 | 回弹轨迹、扰动粒子流、跟拍、拼字、翻转叶片、闪光烟团、子发射器、点阵波面、八种发射形状与三种粒子朝向。采用 three.quarks 0.18.0 和 three.js r187；爆发画笔按官网预览重绘。 [MIT 与字体许可](../site/licenses/three-quarks-LICENSE.txt) |
 | [mapcn](https://www.mapcn.dev/) | 20 | 查找门店和社区成员，比较驾车路线，用热力图和运营看板观察地理数据。 |
-| [MicroKit UI](https://microkit.co/) | 10 | 观察操作确认、任务状态、数值输入与菜单切换的细节。 |
+| [MicroKit UI](https://microkit.co/) | 16 | 观察操作确认、任务状态、数值输入与菜单切换的细节。 |
 | [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | 切换视角与材质，比较十件立体图标的轮廓。 |
-| [Beautiful UI](https://www.beautifului.dev/) | 10 | 查看助手执行过程、审阅表格变更、查找和调整数据。 |
-| [Kinetics](https://kinetics.colorion.co/) | 10 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
+| [Beautiful UI](https://www.beautifului.dev/) | 16 | 查看助手执行过程、审阅表格变更、查找和调整数据。 |
+| [Kinetics](https://kinetics.colorion.co/) | 14 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
 | [AnimateIcons](https://animateicons.in/) | 10 | 逐个观察通知、状态及操作图标的关键动作。 |
 | [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | 首页转场、玻璃折射、通知堆叠、表单、菜单与面板 · [MIT](../site/licenses/liquid-glass-LICENSE.txt) |
 | [Bencho](https://bencho.dev/) | 10 | 用公开示例体验手势、输入、数据读数与音频编辑。 |
 
 Liquid Glass UI 共 39 个本地案例，涵盖首页滑块和 21 个组件的全部 54 个示例。组件页可见 35 个不同示例，另外 19 个取自同版本的官方示例源码。按钮材质、滚动徽标、彩色控件等变体在案例内切换。菜单页复用的消息工具栏只计一次。安装说明和参数调试页未单列。首页滑块保留原版折射与转场，终点呈现介绍页摘要，并可再次体验。重建时将上游检出到指定版本，依次运行 `npm ci --prefix vendor-src/liquid-glass` 和 `node vendor-src/liquid-glass/build.mjs /path/to/liquid-glass`。[476bd84](https://github.com/bilalgursen/liquid-glass/tree/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
 
+新增的 6 个 MicroKit 案例使用[固定版本 47987d2](https://github.com/henriquegpb/microkit/tree/47987d24f7bba4e6c664b9046ab950164a3a6216/components/interactions)。新增的 6 个 Beautiful UI 案例取自[官方注册表](https://www.beautifului.dev/r/selection-actions.json)。文件上传、保存和对话回复均在本地模拟。
+
 React 演示包含 [mapcn 原组件](https://github.com/AnmolSaini16/mapcn/tree/fd8ce8f7581a80376d7a9426364edeed17c99f35)、[MicroKit 控件](https://github.com/henriquegpb/microkit/tree/0afe639b2d9bb2c16220964e8a9f865f1a81111b)、[Beautiful UI 审批卡注册表](https://www.beautifului.dev/r/approval-card.json)和 [AnimateIcons 图标](https://github.com/Avijit07x/animateicons/tree/5ae3ff16c57ca3d20f84c5a5bddb9eea7168fdef)。安装 shadcn 构建依赖后，运行 `node scripts/build-component-examples.mjs` 重新打包。地图使用 MapLibre GL JS 6.3.0、官方[地震数据](https://maplibre.org/maplibre-gl-js/docs/assets/earthquakes.geojson)、本地 [Natural Earth 底图](https://www.naturalearthdata.com/about/terms-of-use/)和 [Open Sans 字形](https://github.com/openmaptiles/fonts)。街道细节与官方 CARTO 底图有差异。 荷兰路线图另含 Natural Earth 1:10m 道路、河流、城市与海岸。路线使用 OSRM 返回的固定快照。
 
-3dicons V1 收录十个 CC0 图标，每个图标提供三个视角和四种材质，十二张预览图均为 400 × 400 像素。Kinetics 的十个交互依据公开预览独立实现。Bencho 的九个组件取自[官方 MIT 发布版](https://github.com/cabralorenzo/bencho/tree/2702ce8f983519794a9268bb61abd8c282b66fa7)。音频裁剪依据 Pro 公开预览独立实现，使用站内生成的示例语音。城市地图补入[美国人口普查局 2024 TIGER/Line 道路与水域](https://www2.census.gov/geo/tiger/TIGER2024/)。
+3dicons V1 收录十个 CC0 图标，每个图标提供三个视角和四种材质，十二张预览图均为 400 × 400 像素。Kinetics 的 14 个交互依据公开预览独立实现。Bencho 的九个组件取自[官方 MIT 发布版](https://github.com/cabralorenzo/bencho/tree/2702ce8f983519794a9268bb61abd8c282b66fa7)。音频裁剪依据 Pro 公开预览独立实现，使用站内生成的示例语音。城市地图补入[美国人口普查局 2024 TIGER/Line 道路与水域](https://www2.census.gov/geo/tiger/TIGER2024/)。
 
 更新 Kubai Icons 选集后，从项目根目录运行 `npm ci --prefix vendor-src/kubai-icons` 和 `npm run build --prefix vendor-src/kubai-icons`。脚本按官方分类核对图标 ID，生成每个图标的动效模块及静态缩略图。
 
@@ -97,7 +99,7 @@ dnd kit 收录版本为 `ccaf3d5`，采用官方 `@dnd-kit/dom` 和 `@dnd-kit/re
 
 Radix 演示取自官网源码 402e749（MIT）。重新打包时，在 `vendor-src/radix-primitives` 运行 `npm ci && npm run build`。
 
-loading.dev 的演示由 loading-dev 0.3.8 组件生成静态标记和样式。shadcn/ui 案例使用官方组件与示例源码，预览所需的脚本、样式和字体随站点分发。Break UI 案例参照官网演示与上游边界数据清单独立实现。Details that make interfaces feel better 的案例参照 Jakub Krehel 的文章独立实现，使用文字标注作者与项目。各案例页提供原始参考链接。
+loading.dev 的演示由 loading-dev 0.3.8（Braid、Halves、Hexad 和 Jam 使用 0.3.9） 组件生成静态标记和样式。shadcn/ui 案例使用官方组件与示例源码，预览所需的脚本、样式和字体随站点分发。Break UI 案例参照官网演示与上游边界数据清单独立实现。Details that make interfaces feel better 的案例参照 Jakub Krehel 的文章独立实现，使用文字标注作者与项目。各案例页提供原始参考链接。
 
 Utopia 和 cubic-bezier.com 的演示根据原工具的计算与交互行为独立实现。
 

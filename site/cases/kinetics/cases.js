@@ -25,6 +25,50 @@ export const collection = {
           outline: []
         },
         {
+          id: "drag-to-dismiss",
+          title: "滑动关闭卡片",
+          tip: "左右拖动卡片，比较短拖和拖过 100px 后松手的结果。也可按左右方向键关闭。",
+          criterion: "卡片随拖动倾斜、变淡。水平位移不超过 100px 时回弹，超过时向同侧飞出，随后自动返回。",
+          reference: "https://kinetics.colorion.co/effects/drag-to-dismiss/",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "kinetics/drag-to-dismiss",
+          outline: []
+        },
+        {
+          id: "elastic-lasso",
+          title: "反向框选与保留选区",
+          tip: "从任意方向拖出矩形，松手后在空白处重新框选。",
+          criterion: "圆心进入选区时圆点放大并变橙。松手隐藏选框，下一次框选替换上次结果。",
+          reference: "https://kinetics.colorion.co/effects/elastic-lasso/",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "kinetics/elastic-lasso",
+          outline: []
+        },
+        {
+          id: "drag-stack-collect",
+          title: "拖动时聚拢多个文件",
+          tip: "按住任意文件向另一侧拖动，松开后观察三个文件的归位顺序。",
+          criterion: "拖动时三个文件合成一叠并显示数量，松开后错峰回位。键盘按空格也能预览。",
+          reference: "https://kinetics.colorion.co/effects/drag-stack-collect/",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "kinetics/drag-stack-collect",
+          outline: []
+        },
+        {
+          id: "kinetic-xy-pad",
+          title: "双轴拖动与弹性归中",
+          tip: "把圆钮拖向角落再松开。也可按方向键微调，按 Home 归中。",
+          criterion: "两个坐标独立限制在横向 ±82 和纵向 ±38，松手后读数归零，圆钮弹回中心。",
+          reference: "https://kinetics.colorion.co/effects/kinetic-xy-pad/",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "kinetics/kinetic-xy-pad",
+          outline: []
+        },
+        {
           id: "magnetic-button",
           title: "靠近指针的磁吸按钮",
           tip: "从不同方向把指针移近按钮，再移出感应区。",
@@ -141,10 +185,30 @@ export const collection = {
 export const sourceEn = ["Kinetics", "Explore springs, pressure, focus and flips in response to input.", ["Drag and release", "Press and toggle", "Expansion and input"]];
 
 export const copyEn = {
+  "kinetic-xy-pad": {
+    title: "Return a two-axis control to center",
+    tip: "Drag toward a corner and release. Arrow keys adjust the position and Home resets it.",
+    criterion: "Coordinates clamp independently at ±82 and ±38. Releasing resets the readout and springs the puck home."
+  },
+  "drag-stack-collect": {
+    title: "Gather files into a drag stack",
+    tip: "Hold any file and drag across the row. Watch the order of return on release.",
+    criterion: "Three files gather under a count badge and spring back in sequence. Space previews the stack."
+  },
+  "elastic-lasso": {
+    title: "Select points in either direction",
+    tip: "Drag a rectangle, release and draw another one over empty space.",
+    criterion: "Enclosed centers highlight their dots. Release hides the rectangle and the next selection replaces the previous one."
+  },
   "rubber-band-slider": {
     title: "Stretch a slider past its endpoints",
     tip: "Drag the thumb beyond either endpoint. The thumb keeps moving while the fill and value stop at the boundary.",
     criterion: "The thumb travels 32% of the extra pointer distance beyond an endpoint. Release to return to the boundary, with the value still between 0.00 and 1.00."
+  },
+  "drag-to-dismiss": {
+    title: "Drag a card to dismiss it",
+    tip: "Release after a short drag, then try dragging past 100px. The left and right arrow keys also dismiss the card.",
+    criterion: "The card tilts and fades while dragging. It springs back up to 100px and flies off beyond that distance before returning."
   },
   "magnetic-button": {
     title: "Pull a magnetic button off center",

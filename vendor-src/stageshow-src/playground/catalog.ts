@@ -16,6 +16,7 @@ export const examples = [
   { id: 'choreography', name: 'Changing markets', kind: 'Scene', note: 'Retained tracks, soft masks, dependent timing.' },
   { id: 'device-pair', name: 'Window and phone', kind: 'Scene', note: 'A dashboard and a lock screen telling one event; the phone straddles over margin, never over the figure.' },
   { id: 'calendar', name: 'Calendar drag', kind: 'Scene', note: 'A populated week, one focal event, a measured pickup.' },
+  { id: 'dynamic-island', name: 'Dynamic Island', kind: 'Scene', note: 'A delivery expands, shares the island with a timer and returns to the lock screen.' },
   { id: 'phone-touch', name: 'Card expansion', kind: 'Scene', note: 'A card opens into its screen as one object, and the loop folds back.' },
   { id: 'share', name: 'Share', kind: 'Scene', note: 'A share popover over a document: an email becomes a chip, a role menu, a person added to the list.' },
   { id: 'close-up', name: 'Close-up', kind: 'Scene', note: 'One control at 1.4x with its window\'s chrome, the row whole, a large cursor to match.' },

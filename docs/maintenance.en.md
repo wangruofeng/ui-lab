@@ -78,7 +78,7 @@ Local preview and site builds use the bundled demos. Toast, Slider, Dropdown Men
 
 ## Update the Stageshow demos
 
-The collection includes 34 official cases. The viewer shows playback controls when a stage has a playback script, including in reduced-motion mode. Static cases offer only the preview width selector. When changing a case between static and animated, check its [loading placeholder height](../site/cases/stageshow/preview-size.js). Rebuilding requires Node.js 20.19 or later. [Stageshow 299140f](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
+The collection includes 35 official cases. The viewer shows playback controls when a stage has a playback script, including in reduced-motion mode. Static cases offer only the preview width selector. When changing a case between static and animated, check its [loading placeholder height](../site/cases/stageshow/preview-size.js). Rebuilding requires Node.js 20.19 or later. [Stageshow 299140f](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
 
 ```sh
 npm ci --prefix vendor-src/stageshow-src

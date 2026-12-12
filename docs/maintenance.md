@@ -78,7 +78,7 @@ node vendor-src/shadcn-official-src/build.mjs
 
 ## 更新 Stageshow 演示
 
-收录 34 个官方案例，播放器根据舞台是否有播放脚本显示控制条。静态案例只保留设备宽度切换；有脚本的案例在减少动态效果模式下仍保留播放控件。修改案例的静态属性时，同时核对[加载占位高度](../site/cases/stageshow/preview-size.js)。重新打包需要 Node.js 20.19 或更高版本。[Stageshow 299140f](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
+收录 35 个官方案例，播放器根据舞台是否有播放脚本显示控制条。静态案例只保留设备宽度切换；有脚本的案例在减少动态效果模式下仍保留播放控件。修改案例的静态属性时，同时核对[加载占位高度](../site/cases/stageshow/preview-size.js)。重新打包需要 Node.js 20.19 或更高版本。[Stageshow 299140f](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow)
 
 ```sh
 npm ci --prefix vendor-src/stageshow-src

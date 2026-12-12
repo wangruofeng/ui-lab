@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Kinetics · elastic-lasso</title>
+<style>@import url("../../../app/styles.css") layer(site);</style>
+<link rel="stylesheet" href="../stage.css">
+<style>
+section { position:relative; width:210px; height:112px; border:1px solid var(--line); border-radius:14px; cursor:crosshair; touch-action:none; overflow:hidden }
+button { position:absolute; width:12px; height:12px; padding:0; background:#a8a6a0; border-radius:50%; transition:.3s var(--spring) }
+button[aria-pressed=true] { background:var(--amber); scale:1.45 }
+i { position:absolute; pointer-events:none; border:1px solid var(--amber); background:#ff8a001a; border-radius:5px }
+section:not(.active) i { display:none }
+</style>
+<body><main><section aria-label="Select points">
+<button style="left:22px;top:24px"></button>
+<button style="left:78px;top:65px"></button>
+<button style="left:132px;top:29px"></button>
+<button style="left:174px;top:73px"></button>
+<button style="left:45px;top:83px"></button>
+<i></i></section></main>
+<script type="module">
+import { track } from "../pointer-session.js";
+const zone = document.querySelector("section");
+const box = zone.querySelector("i");
+const points = [...zone.querySelectorAll("button")];
+points.forEach((point, i) => {
+  point.ariaLabel = "Point " + (i + 1);
+  point.ariaPressed = "false";
+  point.onclick = e => {
+    if (!e.detail) point.ariaPressed = String(point.ariaPressed !== "true");
+  };
+});
+function local(event) {
+  const rect = zone.getBoundingClientRect();
+  return [event.clientX - rect.left - 1, event.clientY - rect.top - 1];
+}
+let anchor;
+track(zone, event => anchor = local(event), event => {
+  const [x, y] = local(event);
+  const left = Math.min(x, anchor[0]), top = Math.min(y, anchor[1]);
+  const width = Math.abs(x - anchor[0]), height = Math.abs(y - anchor[1]);
+  Object.assign(box.style, { left:left+"px", top:top+"px", width:width+"px", height:height+"px" });
+  for (const point of points) {
+    const dx = point.offsetLeft + 6 - left, dy = point.offsetTop + 6 - top;
+    point.ariaPressed = String(dx >= 0 && dx <= width && dy >= 0 && dy <= height);
+  }
+}, () => anchor = null);
+</script></body></html>
