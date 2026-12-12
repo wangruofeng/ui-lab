@@ -22,7 +22,7 @@
 | [Radix Primitives](https://github.com/radix-ui/primitives) | 21 | Toolbar, Menubar, Toast, Popover, Checkbox, Form, Tabs, Alert Dialog, Scroll Area, Radio Group, Accordion, Collapsible, Select, Password Toggle Field, Navigation Menu, Dialog, Tooltip, Switch, Toggle Group, One-Time Password Field, Progress |
 | [Utopia](https://utopia.fyi/type/calculator/) | 1 | 让标题和正文随屏宽连续缩放 |
 | [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | 在相同时长下比较缓动曲线 |
-| [Magic UI](https://magicui.design/docs/components) | 8 | 官方按钮、渐变文字和网格背景示例 · [MIT](../site/licenses/magic-ui-LICENSE.md) |
+| [Magic UI](https://magicui.design/docs/components) | 14 | 官方按钮、文字动效和网格背景示例 · [MIT](../site/licenses/magic-ui-LICENSE.md) |
 | [Embla Carousel v9.0.0-rc04](https://www.embla-carousel.com/docs/examples/predefined) | 26 | 基础、插件、补间动画和其他示例 |
 | [Aceternity UI](https://ui.aceternity.com/components) | 10 | 图像对照、局部放大、液态轮播、方向感知悬停、行内链接选框、金额逐位横滚、弹性网页分屏、品牌标识墙、行动号召区、团队介绍 |
 | [Libraries.dev](https://libraries.dev/) | 19 | Border Beam 边框动效、Thinking Orbs 九种状态及各自的试验台、Distortion Waves 波纹转场、Voice Ring 语音光环、[Metal 液态金属（本地交互）](https://libraries.dev/metal) · [Gooey 液态交互（本地演示）](https://libraries.dev/gooey) · [Image](https://libraries.dev/image) |
@@ -44,7 +44,7 @@
 | [p5.js](https://p5js.org/examples/) | 11 | 参照官方示例，用 Canvas 独立实现画布笔迹、指针响应、模拟与游戏。原示例采用 CC BY-NC-SA 4.0，网站标识的许可另列。 [出处与许可](../site/licenses/p5-js-examples-LICENSE.txt) |
 | [three.quarks](https://demo.quarks.art/) | 10 | 回弹轨迹、扰动粒子流、跟拍、拼字、翻转叶片、闪光烟团、子发射器、点阵波面、八种发射形状与三种粒子朝向。采用 three.quarks 0.18.0 和 three.js r187；爆发画笔按官网预览重绘。 [MIT 与字体许可](../site/licenses/three-quarks-LICENSE.txt) |
 | [mapcn](https://www.mapcn.dev/) | 20 | 查找门店和社区成员，比较驾车路线，用热力图和运营看板观察地理数据。 |
-| [MicroKit UI](https://microkit.co/) | 16 | 观察操作确认、任务状态、数值输入与菜单切换的细节。 |
+| [MicroKit UI](https://microkit.co/) | 21 | 观察操作确认、任务状态、数值输入与菜单切换的细节。 |
 | [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | 切换视角与材质，比较十件立体图标的轮廓。 |
 | [Beautiful UI](https://www.beautifului.dev/) | 16 | 查看助手执行过程、审阅表格变更、查找和调整数据。 |
 | [Kinetics](https://kinetics.colorion.co/) | 14 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
@@ -54,7 +54,7 @@
 
 Liquid Glass UI 共 39 个本地案例，涵盖首页滑块和 21 个组件的全部 54 个示例。组件页可见 35 个不同示例，另外 19 个取自同版本的官方示例源码。按钮材质、滚动徽标、彩色控件等变体在案例内切换。菜单页复用的消息工具栏只计一次。安装说明和参数调试页未单列。首页滑块保留原版折射与转场，终点呈现介绍页摘要，并可再次体验。重建时将上游检出到指定版本，依次运行 `npm ci --prefix vendor-src/liquid-glass` 和 `node vendor-src/liquid-glass/build.mjs /path/to/liquid-glass`。[476bd84](https://github.com/bilalgursen/liquid-glass/tree/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
 
-新增的 6 个 MicroKit 案例使用[固定版本 47987d2](https://github.com/henriquegpb/microkit/tree/47987d24f7bba4e6c664b9046ab950164a3a6216/components/interactions)。新增的 6 个 Beautiful UI 案例取自[官方注册表](https://www.beautifului.dev/r/selection-actions.json)。文件上传、保存和对话回复均在本地模拟。
+新增的 11 个 MicroKit 案例使用[固定版本 47987d2](https://github.com/henriquegpb/microkit/tree/47987d24f7bba4e6c664b9046ab950164a3a6216/components/interactions)。新增的 6 个 Beautiful UI 案例取自[官方注册表](https://www.beautifului.dev/r/selection-actions.json)。文件上传、保存和对话回复均在本地模拟。
 
 React 演示包含 [mapcn 原组件](https://github.com/AnmolSaini16/mapcn/tree/fd8ce8f7581a80376d7a9426364edeed17c99f35)、[MicroKit 控件](https://github.com/henriquegpb/microkit/tree/0afe639b2d9bb2c16220964e8a9f865f1a81111b)、[Beautiful UI 审批卡注册表](https://www.beautifului.dev/r/approval-card.json)和 [AnimateIcons 图标](https://github.com/Avijit07x/animateicons/tree/5ae3ff16c57ca3d20f84c5a5bddb9eea7168fdef)。安装 shadcn 构建依赖后，运行 `node scripts/build-component-examples.mjs` 重新打包。地图使用 MapLibre GL JS 6.3.0、官方[地震数据](https://maplibre.org/maplibre-gl-js/docs/assets/earthquakes.geojson)、本地 [Natural Earth 底图](https://www.naturalearthdata.com/about/terms-of-use/)和 [Open Sans 字形](https://github.com/openmaptiles/fonts)。街道细节与官方 CARTO 底图有差异。 荷兰路线图另含 Natural Earth 1:10m 道路、河流、城市与海岸。路线使用 OSRM 返回的固定快照。
 

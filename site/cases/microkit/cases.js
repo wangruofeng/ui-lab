@@ -151,6 +151,61 @@ export const collection = {
           outline: []
         },
         {
+          id: "skeleton-reveal",
+          title: "卡片骨架过渡到真实内容",
+          tip: "点击 Reload，观察头像、姓名和三组数据怎样从占位块中出现。",
+          criterion: "加载约 1.4 秒后显示资料，卡片外框保持原位，再次点击可以重播。",
+          reference: "https://microkit.co/components/skeleton-reveal",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/skeleton-reveal",
+          outline: []
+        },
+        {
+          id: "notification-badge-bell",
+          title: "未读角标递增与清零",
+          tip: "等待下一条通知，点击铃铛清空，再观察下一次提醒。",
+          criterion: "每隔三秒模拟一条通知。清空时角标收起，下一条从 1 重新出现。",
+          reference: "https://microkit.co/components/notification-badge-bell",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/notification-badge-bell",
+          outline: []
+        },
+        {
+          id: "squish-toggle-switch",
+          title: "按住开关预览切换",
+          tip: "按住滑钮暂不松开，再释放。聚焦后也可长按空格。",
+          criterion: "按住时滑钮变宽但状态不变，释放时切换状态并恢复宽度。",
+          reference: "https://microkit.co/components/squish-toggle-switch",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/squish-toggle-switch",
+          outline: []
+        },
+        {
+          id: "expanding-icon-tabs",
+          title: "选中图标展开文字",
+          tip: "点击不同图标，用左右键移动焦点，按回车选择，再按 Esc 收起。",
+          criterion: "只有选中的图标展开文字，焦点移动不会自动改变选择。再次点击同一项也能收起。",
+          reference: "https://microkit.co/components/expanding-icon-tabs",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/expanding-icon-tabs",
+          outline: []
+        },
+        {
+          id: "hover-glide-cards",
+          title: "卡片之间滑动的高亮",
+          tip: "把指针从日历移到邮件，再斜向移到文件卡片。",
+          criterion: "高亮在卡片间移动，经过间隙时被卡片轮廓裁切。移出后高亮消失。",
+          reference: "https://microkit.co/components/hover-glide-cards",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/hover-glide-cards",
+          outline: []
+        },
+        {
           id: "bounce-checkbox",
           title: "复选框与文字划线联动",
           tip: "点击发布清单中的复选框，再取消勾选。",
@@ -261,6 +316,31 @@ export const copyEn = {
     title: "Focus a project name field",
     tip: "Click Project name, type a value, then move focus away.",
     criterion: "The focus treatment clears on blur while preserving the typed name."
+  },
+  "skeleton-reveal": {
+    title: "Reveal a profile from a skeleton",
+    tip: "Click Reload and follow the avatar, name and statistics.",
+    criterion: "The profile replaces its placeholders after about 1.4 seconds without shifting the card. Reload repeats the transition."
+  },
+  "notification-badge-bell": {
+    title: "Clear and restore a notification badge",
+    tip: "Wait for an alert, click the bell and wait again.",
+    criterion: "Simulated alerts arrive every three seconds. Clearing hides the badge and the next alert brings it back at one."
+  },
+  "squish-toggle-switch": {
+    title: "Compress a switch before toggling",
+    tip: "Hold the switch before releasing it. Try holding Space with focus on the switch.",
+    criterion: "The thumb widens during the press. The state changes only on release as the thumb returns to its normal width."
+  },
+  "expanding-icon-tabs": {
+    title: "Expand the selected icon label",
+    tip: "Select an icon, move focus with arrow keys, press Enter and then Escape.",
+    criterion: "Only the selected label expands. Moving focus preserves the selection. Clicking the same item collapses it."
+  },
+  "hover-glide-cards": {
+    title: "Slide a highlight between cards",
+    tip: "Move from Calendar to Mail and then diagonally to Files.",
+    criterion: "The highlight travels through a mask shaped like the cards, skipping their gaps. Leaving the group hides it."
   },
   "bounce-checkbox": {
     title: "Coordinate a checkbox with its strike-through",

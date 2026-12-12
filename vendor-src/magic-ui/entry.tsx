@@ -6,6 +6,12 @@ import PulsatingButton from "./pulsating-button-demo";
 import InteractiveHoverButton from "./interactive-hover-button-demo";
 import AuroraText from "./aurora-text-demo";
 import RetroGrid from "./retro-grid-demo";
+import HyperText from "./hyper-text-demo";
+import Text3DFlip from "./text-3d-flip-demo";
+import WordRotate from "./word-rotate-demo";
+import SpinningText from "./spinning-text-demo";
+import InteractiveGridPattern from "./interactive-grid-pattern-demo";
+import AnimatedGridPattern from "./animated-grid-pattern-demo";
 import GridPattern from "./grid-pattern-demo";
 
 const demos = {
@@ -16,6 +22,12 @@ const demos = {
   "interactive-hover-button": InteractiveHoverButton,
   "aurora-text": AuroraText,
   "retro-grid": RetroGrid,
+  "hyper-text": HyperText,
+  "text-3d-flip": Text3DFlip,
+  "word-rotate": WordRotate,
+  "spinning-text": SpinningText,
+  "interactive-grid-pattern": InteractiveGridPattern,
+  "animated-grid-pattern": AnimatedGridPattern,
   "grid-pattern": GridPattern,
 };
 // The official examples respond to the documentation viewport, even when

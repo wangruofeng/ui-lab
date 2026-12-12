@@ -454,6 +454,12 @@ export const caseCopyExamplesEn = {
     "interactive-hover-button": { tip: "Hover and leave to compare the expanding dot, shifting label and arrow.", criterion: "Hover and leave to compare the expanding dot, shifting label and arrow." },
     "aurora-text": { tip: "Compare Ship with beautiful as the gradient moves inside the second word.", criterion: "Compare Ship with beautiful as the gradient moves inside the second word." },
     "retro-grid": { tip: "Track a horizontal line and compare grid spacing near and far.", criterion: "Track a horizontal line and compare grid spacing near and far." },
+    "hyper-text": { tip: "Hover over HOVER ME! once it settles. Random characters resolve into the original from left to right.", criterion: "Hover over HOVER ME! once it settles. Random characters resolve into the original from left to right." },
+    "text-3d-flip": { tip: "Hover over the sentence. Characters flip upward in sequence from the first letter and settle in place.", criterion: "Hover over the sentence. Characters flip upward in sequence from the first letter and settle in place." },
+    "word-rotate": { tip: "Watch Word move down and out before Rotate drops into the same position from above.", criterion: "Watch Word move down and out before Rotate drops into the same position from above." },
+    "spinning-text": { tip: "Follow a bullet around the circle. The letters keep their spacing as the ring rotates.", criterion: "Follow a bullet around the circle. The letters keep their spacing as the ring rotates." },
+    "interactive-grid-pattern": { tip: "Sweep across the slanted grid, pause on a cell and leave. Earlier cells fade while the current one stays highlighted.", criterion: "Sweep across the slanted grid, pause on a cell and leave. Earlier cells fade while the current one stays highlighted." },
+    "animated-grid-pattern": { tip: "Watch a square fade in and out. Other squares light up at staggered times in new positions.", criterion: "Watch a square fade in and out. Other squares light up at staggered times in new positions." },
     "grid-pattern": { tip: "Compare filled squares with the grid lines and inspect the fading edges.", criterion: "Compare filled squares with the grid lines and inspect the fading edges." },
   },
   "embla-carousel": {

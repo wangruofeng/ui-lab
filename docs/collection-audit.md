@@ -1,6 +1,6 @@
 # 已有来源盘点 · 2026-12-12
 
-本轮读取 42 个项目的公开入口，两轮合计另查 10 个 GitHub 文件树。3 本书共 136 项只核对本地目录。首轮从 1,633 项增至 1,641 项，深挖后增至 1,657 项。下表是目录筛查记录，候选仅表示值得继续看，尚未逐一实测所有上游预设。
+本轮读取 42 个项目的公开入口，三轮合计另查 10 个 GitHub 文件树。3 本书共 136 项只核对本地目录。首轮从 1,633 项增至 1,641 项，第二轮增至 1,657 项，第三轮增至 1,668 项。下表是目录筛查记录，候选仅表示值得继续看，尚未逐一实测所有上游预设。
 
 ## 选例规律
 
@@ -32,7 +32,7 @@
 | [Libraries.dev](https://libraries.dev/) | 19 | 候选 magnetic.html，先与 Kinetics 磁吸按钮对比吸附和释放。 |
 | [React Bits Pro](https://pro.reactbits.dev/) | 16 | 首页主要是类别和模板。付费组件未逐一查看，未迁移受限源码。 |
 | [Embla Carousel](https://www.embla-carousel.com/docs/examples/predefined) | 26 | 26 个预设锚点均命中。插件文档不重复计数。 |
-| [Magic UI](https://magicui.design/docs/components) | 8 | 候选 [Interactive Grid Pattern](https://magicui.design/docs/components/interactive-grid-pattern)，检查指针经过时局部高亮与消退，和已有静态网格区分。 |
+| [Magic UI](https://magicui.design/docs/components) | 14 | 第三轮补入 4 个文字动效、2 个动态网格，14 个组件页均已匹配。 |
 | [dnd kit](https://github.com/clauderic/dnd-kit) | 29 | 本站包含 29 种交互，固定提交与上游 HEAD 一致。一个故事文件可有多个预设，未逐个复测。 |
 | [Recharts](https://recharts.github.io/en-US/examples/) | 15 | 候选 [AreaChartWithCustomEvents](https://recharts.github.io/en-US/examples/AreaChartWithCustomEvents/)，需确认事件是否带来可见选择反馈。 |
 | [GSAP](https://gsap.com/demos/) | 40 | Cursor Trail 等已有，跳过以 overwrite 模式对比为主的磁吸按钮。画廊分页待核。 |
@@ -50,7 +50,7 @@
 | [p5.js](https://p5js.org/examples/) | 11 | 新增 Constrain、Bezier、Map。Linear Interpolation 与现有跟随效果接近，Color Wheel 是静态色相示意，本轮跳过。 |
 | [three.quarks](https://demo.quarks.art/) | 10 | 首页仅区分运行环境，未按渲染后端拆分。场景选择器内的预设待核。 |
 | [mapcn](https://www.mapcn.dev/docs/clusters) | 20 | 同一文档含多个示例，需按锚点复核 GeoJSON 和地图控件，未按页数计算遗漏。 |
-| [MicroKit UI](https://microkit.co/) | 16 | 新增自动保存、拖放上传、邮箱纠错、输入条件、通知堆叠与键盘排序。上游 68 个组件入口中 15 个与本站 ID 对应，53 个待筛。另保留已下架的 focus-input，原链接返回 404，改用原固定版本源码。 |
+| [MicroKit UI](https://microkit.co/) | 21 | 第二轮新增自动保存、拖放上传、邮箱纠错、输入条件、通知堆叠与键盘排序。第三轮补入 5 个。上游 68 个组件入口中 20 个与本站 ID 对应，48 个待筛。另保留已下架的 focus-input，原链接返回 404，改用原固定版本源码。 |
 | [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | 角度参数合并。新增图形先检查是否有新的材质或空间表达。 |
 | [Beautiful UI](https://www.beautifului.dev/) | 16 | 新增选区改写、四种执行记录、流式引用、对话输入、建议卡和流程图。Selection Actions 是对预选段落的改写操作。尚未接入 Sidebar Nav 与 Prompt Bar。 |
 | [Kinetics](https://kinetics.colorion.co/) | 14 | 首轮补入滑动关闭，本轮增加矩形框选、拖动聚拢和双轴弹性归中。长按确认与 MicroKit 长按删除相近，未重复收录。 |
@@ -73,3 +73,17 @@
 - Beautiful UI 取自官方注册表。检查改写后放弃、四种记录切换、来源展开、发送后分段回复、切换建议再接受、拖动节点后更改口味。修正嵌入后菜单被上一张卡片挡住的问题。AI 文本与操作结果为预设示例。
 - Kinetics 按公开演示独立实现。检查反向拖动框选、文件堆叠后的相对位置、双轴读数到达边界并归零。
 - 在 Chrome 屏蔽站外请求，逐项验证普通、全屏和退出全屏后缩至 375px 的交互，另查直接打开窄屏的渲染。16 项均核对中文目录、英文搜索与 XML 链接。旧预约工作台对照播放正常。未做真机触控或上游与本地的逐帧像素对比。
+
+## 第三轮 · 文字动效、动态网格和控件反馈
+
+重新扫描 45 个来源。按官方组件名查询 [Magic UI 注册表](https://magicui.design/r/interactive-grid-pattern-demo.json) 的组件和默认演示，保留官方参数，仅转换本地依赖路径。MicroKit 继续使用 [47987d2](https://github.com/henriquegpb/microkit/tree/47987d24f7bba4e6c664b9046ab950164a3a6216/components/interactions)。
+
+| 来源 | 新增案例 | 验收操作 |
+| --- | --- | --- |
+| Magic UI | HyperText、Text3DFlip | 移入文字，检查乱序字符恢复和逐字立体翻转 |
+| Magic UI | WordRotate、SpinningText | 观察词语交替进出和环形文字角度变化 |
+| Magic UI | InteractiveGridPattern、AnimatedGridPattern | 对照指针移入移出和自动错峰明暗变化 |
+| MicroKit | Skeleton Reveal、Notification Badge Bell | 点击重载后等待资料出现，清空角标后等待下一条通知 |
+| MicroKit | Squish Toggle Switch、Expanding Icon Tabs、Hover Glide Cards | 空格按住和释放，方向键移动焦点后确认及取消，跨卡片移动高亮 |
+
+Chrome 屏蔽外站请求，从详情页验证 11 项普通模式、全屏和退出后 375px 窄屏的核心行为，共 33 组。另查来源目录、英文搜索和预约工作台的对照播放。悬停案例用鼠标测试，未验证触屏等价操作。未逐帧比对官网。其他候选中，普通打字动画和同类按钮换色暂缓，主题切换需要单独核对嵌入页面的主题作用范围。

@@ -96,6 +96,7 @@ main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three
   height: 100cqh;
   min-height: 0;
 }
+[data-case="magic-ui/interactive-grid-pattern"], [data-case="magic-ui/animated-grid-pattern"],
 [data-case="magic-ui/grid-pattern"], [data-case="magic-ui/retro-grid"] { --preview-height: 580px; }
 [data-case^="beam/"] { --preview-height: 308px; }
 [data-case^="orbs/"] { --preview-height: 292px; }
