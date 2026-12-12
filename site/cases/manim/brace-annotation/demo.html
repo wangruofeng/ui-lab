@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · BraceAnnotation</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <defs>
+      <path id="brace" d="M0 0C0 18 100 0 100 18C100 0 200 18 200 0" fill="none" stroke="#415167" stroke-width="2"/>
+    </defs>
+    <path id="guide" stroke="#a5b3c2" stroke-dasharray="4 4"/>
+    <path id="segment" stroke="#dd7721" stroke-width="4"/>
+    <circle cx="120" cy="170" r="4"/>
+    <circle id="end" cx="320" r="4"/>
+    <use href="#brace" transform="translate(120 179)"/>
+    <text x="220" y="219" text-anchor="middle" data-en="Horizontal distance">水平距离</text>
+    <g id="measure">
+      <use href="#brace" transform="translate(0 -9) scale(1 -1)"/>
+      <text x="100" y="-37" text-anchor="middle">x − x₁</text>
+    </g>
+  </svg>
+  <div class="controls">
+    <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+    <label for="progress" data-en="Progress">进度</label>
+    <playback-timeline input-id="progress" max="100"></playback-timeline>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline, phase } from "../timeline.js";
+  const segment = document.querySelector("#segment");
+  const measure = document.querySelector("#measure");
+  playTimeline(time => {
+    const rise = 100 * Math.abs(1 - 2 * time);
+    segment.setAttribute("d", `M120 170l200 -${rise}`);
+    document.querySelector("#end").setAttribute("cy", 170 - rise);
+    document.querySelector("#guide").setAttribute("d", `M320 170v-${rise}`);
+    const angle = -Math.atan(rise / 200) * 180 / Math.PI;
+    const scale = Math.hypot(200, rise) / 200;
+    measure.setAttribute("transform", `translate(120 170) rotate(${angle})`);
+    measure.querySelector("use").setAttribute("transform", `translate(0 -9) scale(${scale} -1)`);
+    measure.querySelector("text").setAttribute("x", 100 * scale);
+  });
+</script>
+</body>
+</html>

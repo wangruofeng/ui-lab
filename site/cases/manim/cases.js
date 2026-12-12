@@ -33,6 +33,10 @@ export const collection = {
       outline: [],
     }, scene("moving-angle", "MovingAngle", "转动射线，跟踪夹角",
       "调节角度，观察蓝色射线、角弧和 θ 的位置。", "角度超过 180° 时，角弧沿逆时针方向继续延伸，θ 始终位于角平分线上。"),
+      scene("vector-arrow", "VectorArrow", "让坐标标签跟随向量端点",
+        "拖动进度，让箭头依次穿过四个象限，对照端点坐标的正负号。", "起点固定在原点，端点从 (2, 2) 出发，每四分之一圈换一个象限，最后回到 (2, 2)。"),
+      scene("brace-annotation", "BraceAnnotation", "对照斜线长度与水平距离",
+        "拖动进度升降右端点，比较上下两条花括号的跨度。", "水平距离不变。两端等高时两条括号等长，右端点升高时上方括号沿斜线转动并拉长。"),
       scene("moving-dots", "MovingDots", "让连线跟随两个端点",
         "先看蓝点横移，再看绿点上移，留意红线两端。", "两点先相遇再分开；绿点上移时，连线从水平转为倾斜。"),
       scene("group-to-destination", "MovingGroupToDestination", "把一组点按指定锚点对齐",
@@ -59,6 +63,10 @@ export const collection = {
         "把进度停在四分之一、二分之一和四分之三处，比较方块的属性。", "方块依次向左平移、由蓝变橙、缩小到原边长的三成，最后绕自身中心旋转。"),
       scene("point-moving-on-shapes", "PointMovingOnShapes", "切换圆点的旋转中心",
         "观察圆点走完一圈后，如何换一个中心转到线段端点。", "蓝色圆先出现，点从圆心移到圆周并绕行一圈，随后绕圆外的中心转过半圈，落在线段左端。"),
+      scene("rotation-updater", "RotationUpdater", "让指针沿原弧线折返",
+        "在进度接近一半时暂停，比较换向前后的指针位置。", "金色指针从左侧逆时针转过 2 弧度，随后等速反向转回，最后与灰线重合并停住。"),
+      scene("zoomed-camera", "MovingZoomedSceneAround", "让局部放大窗跟随取景框",
+        "观察紫框内的白点，再拖到后半段，比较取景框下移时红窗里的画面。", "红窗展开后先变窄，再放大。紫框向下移出白点时，红窗里的白点也随之消失；原图保持不动。"),
       scene("following-graph-camera", "FollowingGraphCamera", "让镜头追踪曲线上的点",
         "先看整条曲线，再观察镜头推近后橙点在画面中的位置。", "镜头推近起点，跟随橙点走到曲线末端；最后拉回全景，两个端点重新同时可见。"),
     ],
@@ -68,6 +76,26 @@ export const collection = {
 export const sourceEn = ["Manim", "Explore geometry and functions, then scrub through motion paths, anchored groups and a tracking camera.", ["Linked diagrams", "Sets and functions", "Motion and camera"]];
 
 export const copyEn = {
+  "zoomed-camera": {
+    title: "Follow a moving magnifier",
+    tip: "Watch the white dot inside the purple frame. Scrub forward until the frame moves down.",
+    criterion: "The inset narrows and grows. Its dot leaves view as the frame moves down, while the original image remains fixed.",
+  },
+  "brace-annotation": {
+    title: "Compare a segment with its horizontal span",
+    tip: "Raise and lower the right endpoint. Compare the two braces.",
+    criterion: "The lower brace stays fixed. The upper brace matches it when level and lengthens as the line tilts.",
+  },
+  "vector-arrow": {
+    title: "Track coordinates at an arrow tip",
+    tip: "Scrub a full turn and compare the signs of both coordinates in each quadrant.",
+    criterion: "The arrow pivots at the origin. Its tip starts at (2, 2), passes through all four quadrants and returns to (2, 2).",
+  },
+  "rotation-updater": {
+    title: "Reverse a rotating hand",
+    tip: "Pause near the middle and compare the hand on either side of the turn.",
+    criterion: "The hand travels two radians counterclockwise, retraces the arc at the same speed and rests on the reference line.",
+  },
   "point-with-trace": {
     title: "Trace a moving point",
     tip: "Scrub through a half-turn followed by an upward and a leftward move.",

@@ -17,6 +17,7 @@ export function bindControl(render, stops, { timeline = false } = {}) {
   let target = 0;
   let frame = null;
   let previousTime;
+  const initialValue = slider.value;
   let position = slider.valueAsNumber;
 
   function update() {
@@ -51,7 +52,7 @@ export function bindControl(render, stops, { timeline = false } = {}) {
 
   function play() {
     if (target === stops.length) {
-      slider.value = slider.defaultValue;
+      slider.value = initialValue;
       target = 0;
       update();
     }

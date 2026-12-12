@@ -1,6 +1,6 @@
 # 已有来源盘点 · 2026-12-12
 
-本轮读取 42 个项目的公开入口，四轮合计另查 12 个 GitHub 文件树。3 本书共 136 项只核对本地目录。首轮从 1,633 项增至 1,641 项，第二轮增至 1,657 项，第三轮增至 1,668 项，第四轮增至 1,679 项。下表是目录筛查记录，候选仅表示值得继续看，尚未逐一实测所有上游预设。
+本轮读取 42 个项目的公开入口，前四轮合计另查 12 个 GitHub 文件树。3 本书共 136 项只核对本地目录。首轮从 1,633 项增至 1,641 项，第二轮增至 1,657 项，第三轮增至 1,668 项，第四轮增至 1,679 项，第五轮增至 1,683 项。下表是目录筛查记录，候选仅表示值得继续看，尚未逐一实测所有上游预设。
 
 ## 选例规律
 
@@ -40,13 +40,13 @@
 | [Motion](https://motion.dev/examples) | 8 | 候选 [iOS Pointer](https://motion.dev/examples/react-ios-pointer)，比较指针形状变化与普通跟随。跨框架版本合并。 |
 | [60fps](https://60fps.design/snippets) | 16 | 候选 [双时间卡标尺拖动](https://60fps.design/snippets/paired-time-cards-ruler-drag-interaction)，待确认双值联动和素材使用条件。 |
 | [Kubai Icons](https://icons.kubai.design/icons/) | 103 | 主目录有 989 个非下划线开头的 JS 文件。线性与双色变体先按同名合并，未逐图比较。 |
-| [Manim](https://docs.manim.community/en/stable/examples.html) | 12 | 候选 [MovingZoomedSceneAround](https://docs.manim.community/en/stable/examples.html#movingzoomedscenearound)，可比较局部放大与全图跟拍。 |
+| [Manim](https://docs.manim.community/en/stable/examples.html) | 16 | 第五轮逐项比对画廊 27 个示例锚点，收录 16 个。其余 11 个中，静态标志、渐变图和整段开场暂缓，函数图与三维镜头等仍待核。 |
 | [mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | 15 | 上游 demos 有 15 个子目录，本站 15 项。未做逐帧版本比对。 |
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | 428 | 247 个 demo.html 中 245 个目录名直接匹配，另两个视差缩放示例需按预设核对。其他注册表类型未穷举。 |
 | [huashu-motion](https://github.com/alchaincyf/huashu-motion) | 16 | examples 和 templates 共 16 个一级条目，需按模板及工作流分别对照，不能按总数推断齐全。 |
 | [Phosphor Icons](https://phosphoricons.com/) | 101 | 常规字重含 1,512 个 SVG。其他字重归同一图标，未逐图比较。 |
 | [Remotion](https://www.remotion.dev/showcase) | 24 | Showcase 为作品集，未直接收录整片。转场演示需按 presentations 源码另核。 |
-| [three.js](https://threejs.org/examples/files.json) | 29 | 文件清单 621 项，现有 29 项全部命中。候选 [点云拾取](https://threejs.org/examples/webgl_interactive_points.html)，比较密集点选与现有框选。 |
+| [three.js](https://threejs.org/examples/files.json) | 29 | 文件清单 621 项，现有 29 项全部命中。候选 [点云拾取](https://threejs.org/examples/webgl_interactive_points.html)，只放大当前命中的点，移出后恢复。已有 point-trail 对应另一条 raycasting_points 示例，会留下逐渐缩小的轨迹。 |
 | [p5.js](https://p5js.org/examples/) | 11 | 新增 Constrain、Bezier、Map。Linear Interpolation 与现有跟随效果接近，Color Wheel 是静态色相示意，本轮跳过。 |
 | [three.quarks](https://demo.quarks.art/) | 10 | 首页仅区分运行环境，未按渲染后端拆分。场景选择器内的预设待核。 |
 | [mapcn](https://www.mapcn.dev/docs/clusters) | 20 | 同一文档含多个示例，需按锚点复核 GeoJSON 和地图控件，未按页数计算遗漏。 |
@@ -94,3 +94,13 @@ Chrome 屏蔽外站请求，从详情页验证 11 项普通模式、全屏和退
 - Radix 官网（402e749）补入右键菜单、下拉菜单和悬停卡片。检查子菜单进退、重开后的选项状态和指针从头像移到卡片时的延迟关闭。头像使用站内 Radix 图标。
 
 Chrome 屏蔽外站请求，在普通、全屏、375px 窄屏三种布局验证 11 个详情页的核心操作。另查中文目录、英文搜索和站点地图。在窄屏下额外监听二级菜单项的点击事件，确认两种菜单均能点中目标，并可用左右方向键进入和返回。窄屏使用鼠标和键盘，未覆盖真机触控。
+
+## 第五轮 · Manim 的标注与镜头
+
+刷新 42 个项目的公开入口，深入核对 [Manim 画廊](https://docs.manim.community/en/stable/examples.html) 的示例代码。以下四项使用原生 SVG 独立实现，复用站内时间轴，统一为六秒。颜色、构图和节奏适配站内画布。
+
+- [BraceAnnotation](https://docs.manim.community/en/stable/examples.html#braceannotation) 和 [VectorArrow](https://docs.manim.community/en/stable/examples.html#vectorarrow) 的原图是静态示意。本站分别增加端点升降和向量绕原点旋转，便于比较标注位置。
+- [RotationUpdater](https://docs.manim.community/en/stable/examples.html#rotationupdater) 保留两个方向各转 2 弧度和结尾停顿。
+- [MovingZoomedSceneAround](https://docs.manim.community/en/stable/examples.html#movingzoomedscenearound) 由 TheoremofBeethoven 贡献。局部视窗与原图共享图形，按取景范围裁切，保留展开、变形、放大、下移和收回。
+
+Chrome 在减少动态效果设置下，逐项验证新增 4 项的普通、全屏和退出全屏后 375px 窄屏布局。检查进度键盘操作、暂停、播完和重播，并核对目录、英文搜索、站点地图和预约工作台播放。发现时间轴重播读取空默认值会回到中点，改为记录初始化时的实际值。另回归 8 个已有时间轴案例的普通和全屏播放。未做真机触控或官方视频逐帧对照。

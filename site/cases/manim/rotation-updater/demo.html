@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · RotationUpdater</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <g transform="translate(220 120)">
+      <circle r="94" fill="none" stroke="#d7dee6" stroke-dasharray="3 6"/>
+      <path d="M0 0H-100" stroke="#657183" stroke-width="4"/>
+      <path id="hand" d="M0 0H-100" stroke="#db9100" stroke-width="5" stroke-linecap="round"/>
+      <circle r="6" fill="#273950"/>
+    </g>
+  </svg>
+  <div class="controls">
+    <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+    <label for="progress" data-en="Progress">进度</label>
+    <playback-timeline input-id="progress" max="100"></playback-timeline>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline, phase } from "../timeline.js";
+  const hand = document.querySelector("#hand");
+  playTimeline(time => {
+    const radians = Math.max(0, 2 - Math.abs(4.5 * time - 2));
+    hand.setAttribute("transform", `rotate(${-radians * 180 / Math.PI})`);
+  });
+</script>
+</body>
+</html>

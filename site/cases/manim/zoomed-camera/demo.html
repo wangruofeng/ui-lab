@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · MovingZoomedSceneAround</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <defs>
+      <g id="image">
+        <path d="M0 0H110V120H0Z"/>
+        <path d="M110 0H220V120H110Z" fill="#646464"/>
+        <path d="M220 0H330V120H220Z" fill="#1e1e1e"/>
+        <path d="M330 0H440V120H330Z" fill="#c8c8c8"/>
+        <path d="M110 120H220V240H110Z"/>
+        <path d="M220 120H330V240H220Z" fill="#050505"/>
+        <path d="M330 120H440V240H330Z" fill="#212121"/>
+        <circle cx="157" cy="57" r="3" fill="white"/>
+      </g>
+    </defs>
+    <use href="#image"/>
+    <rect id="frame" stroke="#d193ff" fill="none" stroke-width="2"/>
+    <svg id="detail" preserveAspectRatio="none" overflow="hidden">
+      <use href="#image"/>
+    </svg>
+    <rect id="border" stroke="#ff544e" fill="none" stroke-width="3"/>
+    <g id="labels" text-anchor="middle">
+      <text x="157" y="88" style="fill:#e1b6ff" data-en="Frame">取景框</text>
+      <text id="caption" x="325" y="120" style="fill:#ff746b" data-en="Zoomed camera">放大窗</text>
+    </g>
+  </svg>
+  <div class="controls">
+    <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+    <label for="progress" data-en="Progress">进度</label>
+    <playback-timeline input-id="progress" max="100"></playback-timeline>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline, phase } from "../timeline.js";
+  const frame = document.querySelector("#frame");
+  const detail = document.querySelector("#detail");
+  const border = document.querySelector("#border");
+  function rect(node, values) {
+    ["x", "y", "width", "height"].forEach((key, i) => node.setAttribute(key, values[i]));
+  }
+  playTimeline(time => {
+    const reshape = phase(time, 0.25, 0.36);
+    const size = 1 + phase(time, 0.4, 0.52);
+    const y = 57 + 79 * phase(time, 0.57, 0.72);
+    const w = 60 - 30 * reshape;
+    const h = 10 + 5 * reshape;
+    const crop = [157 - w / 2, y - h / 2, w, h];
+    rect(frame, crop);
+    detail.setAttribute("viewBox", crop.join(" "));
+    const open = phase(time, 0.06, 0.2) - phase(time, 0.8, 0.94);
+    const target = [325 - w * size / 0.6, 78 - h * size / 0.6, w * size / 0.3, h * size / 0.3];
+    const inset = crop.map((v, i) => v + (target[i] - v) * open);
+    rect(detail, inset);
+    detail.style.width = inset[2] + "px";
+    detail.style.height = inset[3] + "px";
+    rect(border, inset);
+    detail.style.opacity = border.style.opacity = Math.min(1, open * 8);
+    frame.style.opacity = 1 - phase(time, 0.94, 1);
+    document.querySelector("#labels").style.opacity = 1 - reshape;
+    document.querySelector("#caption").style.opacity = phase(time, 0.2, 0.25);
+  });
+</script>
+</body>
+</html>

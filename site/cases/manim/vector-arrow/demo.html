@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Manim · VectorArrow</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<link rel="stylesheet" href="../diagram.css">
+<body>
+<main class="diagram">
+  <svg viewBox="0 0 440 240" aria-hidden="true">
+    <defs>
+      <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse" x="220" y="120">
+        <path d="M32 0H0V32" fill="none" stroke="#bed4ef" stroke-width="1.5"/>
+      </pattern>
+    </defs>
+    <rect width="440" height="240" fill="url(#grid)"/>
+    <path d="M0 120H440 M220 0V240" stroke="#7894ba"/>
+    <text id="origin-label" x="220" y="145" text-anchor="middle" stroke="white" stroke-width="5" paint-order="stroke">(0, 0)</text>
+    <g id="arrow">
+      <path d="M0 0H82" stroke="#165cbd" stroke-width="3"/>
+      <path d="M90.51 0L77 -6V6Z" fill="#165cbd"/>
+    </g>
+    <circle cx="220" cy="120" r="4"/>
+    <text id="coords" stroke="white" stroke-width="5" paint-order="stroke"></text>
+  </svg>
+  <div class="controls">
+    <div class="playback"><button type="button" class="demo-trigger">播放</button></div>
+    <label for="progress" data-en="Progress">进度</label>
+    <playback-timeline input-id="progress" max="100"></playback-timeline>
+  </div>
+</main>
+<script type="module">
+  import { playTimeline, phase } from "../timeline.js";
+  const arrow = document.querySelector("#arrow");
+  const coords = document.querySelector("#coords");
+  playTimeline(time => {
+    const angle = 45 + time * 360;
+    const x = Math.sqrt(8) * Math.cos(angle * Math.PI / 180);
+    const y = Math.sqrt(8) * Math.sin(angle * Math.PI / 180);
+    arrow.setAttribute("transform", `translate(220 120) rotate(${-angle})`);
+    document.querySelector("#origin-label").setAttribute("y", y < 0 ? 102 : 145);
+    coords.setAttribute("x", 220 + 32 * x + (x < 0 ? -10 : 10));
+    coords.setAttribute("y", 126 - 32 * y);
+    coords.setAttribute("text-anchor", x < 0 ? "end" : "start");
+    coords.textContent = `(${+x.toFixed(2)}, ${+y.toFixed(2)})`;
+  });
+</script>
+</body>
+</html>
