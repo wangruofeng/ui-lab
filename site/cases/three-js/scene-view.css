@@ -1,0 +1,21 @@
+body { display: flex; flex-direction: column; }
+#container { flex: 1; min-height: 0; }
+.scene-tools {
+  display: grid;
+  gap: 6px;
+  padding: 10px 16px;
+  background: white;
+  color: #252525;
+  font: 14px system-ui, sans-serif;
+}
+.scene-tools .timeline {
+  display: grid;
+  grid-template-columns: 5em minmax(0, 1fr) 4ch;
+  align-items: center;
+  gap: 12px;
+  width: min(100%, 520px);
+  margin: auto;
+}
+.scene-tools input[type="range"] { width: 100%; }
+.scene-tools output { text-align: right; font-variant-numeric: tabular-nums; }
+.scene-tools.inline { display: flex; align-items: center; justify-content: center; gap: 20px; }

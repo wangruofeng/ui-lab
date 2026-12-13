@@ -1,6 +1,10 @@
-Interactive picking examples adapted from three.js (MIT)
+Interactive examples adapted from three.js (MIT)
 https://threejs.org/examples/webgl_interactive_points.html
 https://threejs.org/examples/webgl_interactive_buffergeometry.html
+https://threejs.org/examples/webgl_instancing_raycast.html
+https://threejs.org/examples/webgl_morphtargets.html
+https://threejs.org/examples/webgl_math_orientation_transform.html
+https://threejs.org/examples/webgl_points_waves.html
 Retrieved 2026-12-13. Local runtime: r187.
 
 Periodic Table

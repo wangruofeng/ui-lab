@@ -127,6 +127,28 @@ export const collection = {
           "kind": "interactive",
           "demo": "embedded-case",
           "variant": "three-js/surface-decals"
+        },
+        {
+          "id": "instance-paint",
+          "title": "扫过球阵逐颗着色",
+          "tip": "在白球上滑动，再拖动旋转球阵。把数量降到零，然后恢复到 1000。",
+          "criterion": "每颗球首次命中时获得随机颜色。重复划过不会改色，旋转或恢复数量后颜色仍跟着原来的球。",
+          "reference": "https://threejs.org/examples/webgl_instancing_raycast.html",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "three-js/instance-paint"
+        },
+        {
+          "id": "blend-shapes",
+          "title": "叠加球化和扭转",
+          "tip": "先把球化拉到 100，再逐步增加扭转，拖动模型观察侧边。",
+          "criterion": "球化让方块的棱角变圆。扭转会沿横轴拉长并旋拧模型。两项归零后恢复方块。",
+          "reference": "https://threejs.org/examples/webgl_morphtargets.html",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "three-js/blend-shapes"
         }
       ]
     },
@@ -209,6 +231,17 @@ export const collection = {
           "kind": "interactive",
           "demo": "embedded-case",
           "variant": "three-js/selective-bloom"
+        },
+        {
+          "id": "point-waves",
+          "title": "从不同高度观察点阵波浪",
+          "tip": "把指针从画面中心移向上沿，再移向下沿，对比波峰和波谷。",
+          "criterion": "视角随指针逐渐升降，圆点越高越大。减少动态效果时波浪停止起伏，视角仍可移动。",
+          "reference": "https://threejs.org/examples/webgl_points_waves.html",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "three-js/point-waves"
         }
       ]
     },
@@ -373,6 +406,17 @@ export const collection = {
           "kind": "interactive",
           "demo": "embedded-case",
           "variant": "three-js/reach-target"
+        },
+        {
+          "id": "target-turn",
+          "title": "比较渐进转向与瞬间转向",
+          "tip": "点击换目标，看锥体如何追随红点。勾选瞬间转向再换一次目标。",
+          "criterion": "默认每两秒更换目标，锥体每秒最多转过 90°。勾选后直接指向新目标。减少动态效果时仅手动换目标。",
+          "reference": "https://threejs.org/examples/webgl_math_orientation_transform.html",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "three-js/target-turn"
         }
       ]
     }
@@ -392,6 +436,26 @@ export const sourceEn = [
 ];
 
 export const copyEn = {
+  "point-waves": {
+    "title": "Change perspective over a wave of dots",
+    "tip": "Move from the center to the top and bottom of the scene.",
+    "criterion": "The viewpoint eases up and down. Dots grow as they rise. Reduced motion freezes the wave but still allows a change of viewpoint."
+  },
+  "target-turn": {
+    "title": "Compare gradual and instant turns",
+    "tip": "Choose a new target, then enable Instant turn and choose another.",
+    "criterion": "The cone turns up to 90 degrees per second or snaps to the red dot. Targets change every two seconds unless reduced motion is enabled."
+  },
+  "blend-shapes": {
+    "title": "Blend a sphere and a twist",
+    "tip": "Raise Spherify to 100, add Twist and orbit the object.",
+    "criterion": "The cube rounds into a sphere. Twist stretches and turns the surface along the horizontal axis. Both controls at zero restore the cube."
+  },
+  "instance-paint": {
+    "title": "Paint a grid of spheres",
+    "tip": "Sweep over white spheres and drag to orbit. Lower the count to zero and restore it to 1000.",
+    "criterion": "Each sphere picks up one random color on first contact. Its color survives another pass, a rotation and a change in count."
+  },
   "periodic-table": {
     "title": "Periodic Table · Spatial Layouts",
     "tip": "Switch to the sphere or helix, follow a card into its new position, then drag to see the far side.",

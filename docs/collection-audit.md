@@ -46,7 +46,7 @@
 | [huashu-motion](https://github.com/alchaincyf/huashu-motion) | 16 | examples 和 templates 共 16 个一级条目，需按模板及工作流分别对照，不能按总数推断齐全。 |
 | [Phosphor Icons](https://phosphoricons.com/) | 101 | 常规字重含 1,512 个 SVG。其他字重归同一图标，未逐图比较。 |
 | [Remotion](https://www.remotion.dev/showcase) | 24 | Showcase 为作品集，未直接收录整片。转场演示需按 presentations 源码另核。 |
-| [three.js](https://threejs.org/examples/files.json) | 31 | 12 月 13 日复核 621 个入口，31 项匹配。补入逐点放大与三角面描边，已有 point-trail 保留轨迹。 |
+| [three.js](https://threejs.org/examples/files.json) | 35 | 12 月 13 日复核 621 个入口，35 项匹配。两轮补入单点放大、三角面描边、球阵着色、形变混合、目标转向和点阵波浪。 |
 | [p5.js](https://p5js.org/examples/) | 11 | 新增 Constrain、Bezier、Map。Linear Interpolation 与现有跟随效果接近，Color Wheel 是静态色相示意，本轮跳过。 |
 | [three.quarks](https://demo.quarks.art/) | 10 | 首页仅区分运行环境，未按渲染后端拆分。场景选择器内的预设待核。 |
 | [mapcn](https://www.mapcn.dev/docs/clusters) | 20 | 同一文档含多个示例，需按锚点复核 GeoJSON 和地图控件，未按页数计算遗漏。 |
@@ -112,3 +112,22 @@ Chrome 在减少动态效果设置下，逐项验证新增 4 项的普通、全�
 - [单点放大](https://threejs.org/examples/webgl_interactive_points.html) 使用着色器绘制圆点，移开后还原到初始尺寸。官方示例将移开后的点设为 20，本站恢复为初始值 10，以区别于已有的留迹示例。
 - [三角面描边](https://threejs.org/examples/webgl_interactive_buffergeometry.html) 在 5,000 个三角面中选取距离视点最近的命中面。线段拾取暂缓，需先验证随机线段布局下普通窗口和窄屏能否稳定命中。
 - 两项复用 r187 和站内 WebGL 画布。Chrome 普通、全屏和 375px 下，减少动态效果时对比命中前、命中时、移出后的画布，六组均发生变化且移出后恢复。另检查恢复旋转、中文目录、英文搜索、预约工作台播放及站点地图。未做真机触控和官网逐帧对照。
+
+## 2026-12-13 · three.js 第二轮
+
+将上轮未匹配的 590 个文件名与[官方清单](https://threejs.org/examples/files.json)重新比对，均仍存在。按前缀分组为 WebGL 278、WebGPU 243、WebXR 27、misc 20、物理 10、CSS3D 5、音频 3、SVG 2、CSS2D 1、游戏 1。文件名初筛覆盖全部入口，源码复核集中在下列候选，未对全部示例逐一运行。
+
+| 官方示例 | 取舍和本地验收方法 |
+| --- | --- |
+| [instancing_raycast](https://threejs.org/examples/webgl_instancing_raycast.html) | 已收。首次扫过白球时着色，数量从 1000 降为零再恢复后，颜色仍与球一一对应。 |
+| [morphtargets](https://threejs.org/examples/webgl_morphtargets.html) | 已收。两个滑杆分别控制球化和扭转，0 到 100 对应官方权重 0 到 1。拖动观察侧面，归零恢复方块。 |
+| [math_orientation_transform](https://threejs.org/examples/webgl_math_orientation_transform.html) | 已收。比较平滑转向和直接指向目标，增加手动切换目标，减少动态效果时停用定时换位。 |
+| [points_waves](https://threejs.org/examples/webgl_points_waves.html) | 已收。移动指针改变视点高度，观察 50 × 50 个圆点随波高改变大小。减少动态效果时冻结波相。 |
+| [raycaster_texture](https://threejs.org/examples/webgl_raycaster_texture.html) | 候选。命中物体后把坐标映射回共享纹理，需核对网格贴图许可和重复、镜像两种映射。 |
+| [controls_transform](https://threejs.org/examples/misc_controls_transform.html) | 候选。坐标系切换、按住 Shift 分步吸附及取消拖动有价值，先补齐窄屏操作方案。 |
+| [css3d_sprites](https://threejs.org/examples/css3d_sprites.html) | 暂缓。球形与网格重排和已有元素周期表相近，波面视角已有独立示例。 |
+| [interactive_lines](https://threejs.org/examples/webgl_interactive_lines.html) | 暂缓。随机线段与近距离移动相机下的命中稳定性仍待验证。 |
+
+本轮增加 4 项，全站 1,689 项。three.js 共 35 项，余下 586 个未匹配入口包含跨渲染后端的变体和技术测试。
+
+Chrome 从详情页验证普通、全屏和 375px 窄屏。检查球阵着色保持、形变叠加与复位、转向模式、波面视角，并复核拖动旋转、减少动态效果、目录、英文搜索与预约工作台播放。点阵在较矮的嵌入画布中按绘图缓冲区高度缩小点径，减少相邻点重叠。未做真机触控与官网逐帧比对。
