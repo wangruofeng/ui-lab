@@ -1,7 +1,7 @@
 <div align="center">
   <h1><sup><img src="./site/assets/brand-mark.svg" alt="" width="32" height="32" align="middle"></sup>&nbsp; UI&nbsp;Lab</h1>
   <p><strong>一个可以动手体验的 UI 设计案例库。</strong></p>
-  <p>1,689 个案例 · 45 个来源（41 个参考项目、1 个参考网站、3 本书） · v1.2.0</p>
+  <p>1,704 个案例 · 47 个来源（43 个参考项目、1 个参考网站、3 本书） · v1.2.0</p>
   <p>
     简体中文 · <a href="./README.en.md" lang="en">English</a>
   </p>

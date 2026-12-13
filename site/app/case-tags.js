@@ -421,6 +421,8 @@ const chapterTags = {
     "天气": ["icon", "nature"],
     "品牌标志": ["icon", "brand"]
   },
+  "motion-canvas": {"讲解动画": ["media", "motion"]},
+  "effectcraft": {"视频转场": ["media", "transition"]},
   "remotion": {
     "遮罩转场": ["mask", "transition"],
     "画面切换": ["media", "transition"],

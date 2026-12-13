@@ -61,3 +61,10 @@ https://remotion.media/
 https://www.remotion.dev/elements/audio/oscilloscope (samohovets)
 https://www.remotion.dev/elements/audio/waveform-progress (Voice Note, samohovets)
 https://www.remotion.dev/elements/audio/mirrored-spectrum (Jonny Burger)
+
+2026-12-13 · Additional independent Canvas studies
+https://www.remotion.dev/elements/
+Cylinder Text, Liquid Contours, Moving Zigzags, Picture in Picture Transition,
+Slide to Split Screen and Name Lower Third use local rendering. The layout,
+lower third and EffectCraft previews reuse the blue and pink photos above.
+No Remotion runtime or official preview videos are bundled.

@@ -45,7 +45,9 @@
 | [HyperFrames](https://github.com/heygen-com/hyperframes) | 428 | 247 个 demo.html 中 245 个目录名直接匹配，另两个视差缩放示例需按预设核对。其他注册表类型未穷举。 |
 | [huashu-motion](https://github.com/alchaincyf/huashu-motion) | 16 | examples 和 templates 共 16 个一级条目，需按模板及工作流分别对照，不能按总数推断齐全。 |
 | [Phosphor Icons](https://phosphoricons.com/) | 101 | 常规字重含 1,512 个 SVG。其他字重归同一图标，未逐图比较。 |
-| [Remotion](https://www.remotion.dev/showcase) | 24 | Showcase 为作品集，未直接收录整片。转场演示需按 presentations 源码另核。 |
+| [Remotion](https://www.remotion.dev/elements) | 30 | 用 Elements 目录对比可独立演示的效果，另有 8 个文档转场。 |
+| [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | 3 | 23 个场景源文件中选取 random、positioning 和 tweening-save-restore。 |
+| [EffectCraft](https://github.com/storytold/effectcraft) | 6 | 23 个转场预设中选 6 个，基础淡入淡出、定向擦除与已有 Remotion 示例重叠。 |
 | [three.js](https://threejs.org/examples/files.json) | 35 | 12 月 13 日复核 621 个入口，35 项匹配。两轮补入单点放大、三角面描边、球阵着色、形变混合、目标转向和点阵波浪。 |
 | [p5.js](https://p5js.org/examples/) | 11 | 新增 Constrain、Bezier、Map。Linear Interpolation 与现有跟随效果接近，Color Wheel 是静态色相示意，本轮跳过。 |
 | [three.quarks](https://demo.quarks.art/) | 10 | 首页仅区分运行环境，未按渲染后端拆分。场景选择器内的预设待核。 |
@@ -131,3 +133,23 @@ Chrome 在减少动态效果设置下，逐项验证新增 4 项的普通、全�
 本轮增加 4 项，全站 1,689 项。three.js 共 35 项，余下 586 个未匹配入口包含跨渲染后端的变体和技术测试。
 
 Chrome 从详情页验证普通、全屏和 375px 窄屏。检查球阵着色保持、形变叠加与复位、转向模式、波面视角，并复核拖动旋转、减少动态效果、目录、英文搜索与预约工作台播放。点阵在较矮的嵌入画布中按绘图缓冲区高度缩小点径，减少相邻点重叠。未做真机触控与官网逐帧比对。
+
+## 2026-12-13 · 视频制作和视觉动效
+
+新增 2 个参考项目、15 个案例，合计 47 个来源、1,704 个案例。优先检查能改变镜头构图、视觉节奏和文字层次的案例。普通 AI 组件暂缓。HyperFrames 文件树仍为 ce3f9652。
+
+### X 线索
+
+检索 2026-11-13 至 12-13 的视频制作与动画库帖子。以下数值是检索时的原帖快照，按点赞超过 1,000 且观看超过 100,000 筛选，书签另列。热度属于帖子，不能分摊给其中的每个仓库。
+
+| 原帖 | 点赞 | 书签 | 观看 | 收录依据 |
+| --- | ---: | ---: | ---: | --- |
+| [Florence · 11 月 22 日](https://x.com/flxrnc/status/2124231511499026436) | 5,222 | 13,276 | 625,355 | EffectCraft 有明确的转场时长与遮罩参数。 |
+| [Mimo · 11 月 27 日](https://x.com/aura_uniiiii/status/2126107363191234774) | 7,396 | 9,732 | 688,125 | Motion Canvas 适合讲解视频，Remotion 适合镜头编排。 |
+| [Dumble · 11 月 29 日](https://x.com/Y0urDumble/status/2126764498581131625) | 3,646 | 7,570 | 297,287 | 再次提到 Motion Canvas、Remotion 和 HyperFrames。 |
+
+### 本地演示与验收
+
+- Motion Canvas 使用固定序列重现随机节奏，缩放图形以适配站内播放器。EffectCraft 保留预设入场时长，增加前后停留，遮罩羽化和镜头缩放为近似表现。
+- Remotion 新增全屏转画中画、六四分屏、姓名条、圆柱字幕、流体等高线和上行锯齿。复用已有图片，以 Canvas 绘制，字体、纹理、着色与缓动可能与官方预览不同。
+- Chrome 屏蔽外站请求，在普通、全屏与退出全屏后 375px 三种布局分别播放一轮，验证暂停、键盘定位、回到首帧及画布变化。检查双语入口、目录、英文搜索、预约工作台播放和站点地图。未逐帧对比原生引擎，也未实测真机触控。

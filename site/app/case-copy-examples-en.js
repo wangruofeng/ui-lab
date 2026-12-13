@@ -14,6 +14,8 @@ import { iconCopyEn } from "../cases/lucide/icon-catalog.js";
 import { copyEn as manimCopyEn } from "../cases/manim/cases.js";
 import { copyEn as kubaiCopyEn } from "../cases/kubai-icons/cases.js";
 import { copyEn as phosphorCopyEn } from "../cases/phosphor-icons/cases.js";
+import { copyEn as motionCanvasCopyEn } from "../cases/motion-canvas/cases.js";
+import { copyEn as effectCraftCopyEn } from "../cases/effectcraft/cases.js";
 import { copyEn as remotionCopyEn } from "../cases/remotion/cases.js";
 import { copyEn as threeCopyEn } from "../cases/three-js/cases.js";
 import { copyEn as p5CopyEn } from "../cases/p5-js/cases.js";
@@ -47,6 +49,8 @@ export const caseCopyExamplesEn = {
   "hyperframes": sourceHyperframesCopy,
   "huashu-motion": sourceHuashuMotionCopy,
   "phosphor-icons": phosphorCopyEn,
+  "motion-canvas": motionCanvasCopyEn,
+  "effectcraft": effectCraftCopyEn,
   "remotion": remotionCopyEn,
   "three-js": threeCopyEn,
   "p5-js": p5CopyEn,

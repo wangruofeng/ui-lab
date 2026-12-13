@@ -37,6 +37,14 @@ export const collection = {
     {
       title: "画面切换",
       items: [
+        example("slide-to-split-screen", "Slide to Split Screen · 全屏滑入六四分屏",
+          "看右侧画面推入时左侧主体的位置，再观察收回过程。",
+          "白色分隔条跟着右侧画面滑动。左图重新居中并保持原比例，分屏停留后回到全屏。",
+          "https://www.remotion.dev/elements/layouts/slide-to-split-screen"),
+        example("picture-in-picture-transition", "Picture in Picture Transition · 全屏缩入画中画",
+          "拖到第 15 至 50 帧，观察主画面边缘和右上角。",
+          "蓝色主画面缩小并裁成圆角竖窗，粉色背景逐步显露，最终小窗停在右上方。",
+          "https://www.remotion.dev/elements/layouts/picture-in-picture-transition"),
         example("fade", "Fade · 叠化淡入",
           "在 B 刚浮现时暂停，看看 A 和 B 的笔画在哪里重叠。",
           "两张图始终对齐。蓝色透过半透明的粉色逐渐消失，最后只看得到 B。"),
@@ -62,6 +70,10 @@ export const collection = {
     {
       title: "文字动效",
       items: [
+        example("cylinder-text", "Cylinder Text · 圆柱环绕字幕",
+          "盯住一个字母，看它转到圆柱背面，再回到前景。",
+          "文字沿倾斜圆柱连续旋转，边缘字距随透视压缩，六秒转一周。",
+          "https://www.remotion.dev/elements/text/cylinder-text"),
         example("text-marker", "Text Marker · 荧光笔划词",
           "拖动进度条观察 remarkable。先看黄色笔迹扫过文字，再看第二笔怎样加深底色。",
           "前两笔在同一个词下往返叠加，字母和换行位置保持固定。约一秒后标记完成，保留到本轮结束。",
@@ -75,6 +87,14 @@ export const collection = {
     {
       title: "动态图案",
       items: [
+        example("moving-zigzags", "Moving Zigzags · 无缝上行的锯齿纹",
+          "跟着一个折角向上移动，再观察循环接缝。",
+          "两种颜色的折线以同一速度上移，条带间距和折角不变。",
+          "https://www.remotion.dev/elements/backgrounds/moving-zigzags"),
+        example("liquid-contours", "Liquid Contours · 流体等高线",
+          "跟随一块浅蓝色区域，观察它怎样分裂和合并。",
+          "两色边界连续弯曲，回到起始相位时图案无缝衔接。",
+          "https://www.remotion.dev/elements/backgrounds/liquid-contours"),
         example("rotating-starburst", "Rotating Starburst · 旋转放射纹",
           "盯住上边缘的一条蓝色扇形，拖动进度条，看它与中心的距离和角度如何变化。",
           "两种蓝色交替排成 28 个等角扇形，共用一个固定的中心。整幅图案在八秒内顺时针旋转约 43 度。",
@@ -105,6 +125,10 @@ export const collection = {
     {
       title: "叙事",
       items: [
+        example("name-lower-third", "Name Lower Third · 错峰展开人物姓名条",
+          "比较蓝色姓名条和黑色职务条的进出顺序。",
+          "姓名先展开，职务晚四帧跟进。退场时职务先收起，文字始终不被横向压扁。",
+          "https://www.remotion.dev/elements/overlays/name-lower-third"),
         example("on-screen-messages", "On-Screen Messages · 对话气泡接力",
           "从头播放，留意第二条回复出现前的停顿，再看最后一个问题出现在对话的哪一侧。",
           "三条气泡依次从下方浮入。来信靠左、回复靠右，上一条始终保留，最后三条可同时阅读。",
@@ -163,6 +187,36 @@ export const sourceEn = [
 ];
 
 export const copyEn = {
+  "cylinder-text": {
+    "title": "Cylinder Text",
+    "tip": "Follow one letter around the tilted cylinder.",
+    "criterion": "Side letters compress in perspective and return to the foreground after a six-second turn."
+  },
+  "liquid-contours": {
+    "title": "Liquid Contours",
+    "tip": "Follow one light blue region as it splits and merges.",
+    "criterion": "The two colors form flowing bands that loop back to the initial phase."
+  },
+  "moving-zigzags": {
+    "title": "Moving Zigzags",
+    "tip": "Track one corner as it travels upward.",
+    "criterion": "Both colors scroll together without changing spacing or angle at the loop."
+  },
+  "picture-in-picture-transition": {
+    "title": "Picture in Picture Transition",
+    "tip": "Scrub between frames 15 and 50.",
+    "criterion": "The blue shot shrinks and crops to a rounded portrait inset above the pink background."
+  },
+  "slide-to-split-screen": {
+    "title": "Slide to Split Screen",
+    "tip": "Watch how the first shot reframes while the second slides in.",
+    "criterion": "A white divider follows the incoming shot. The first keeps its aspect ratio and returns to full screen after the hold."
+  },
+  "name-lower-third": {
+    "title": "Name Lower Third",
+    "tip": "Compare the entry and exit order of the two strips.",
+    "criterion": "The role follows the name by four frames and leaves first. The text is revealed without stretching."
+  },
   "clock-wipe": {
     title: "Clock Wipe",
     tip: "Watch the pink scene sweep in from twelve o’clock. Pause as its edge crosses the letter.",

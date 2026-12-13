@@ -10,6 +10,8 @@ const repositories = {
   animateicons: { repo: "Avijit07x/animateicons", stars: 1570 },
   "liquid-glass": { repo: "bilalgursen/liquid-glass", stars: 3611 },
   bencho: { repo: "cabralorenzo/bencho", stars: 177 },
+  "motion-canvas": { repo: "motion-canvas/motion-canvas", stars: 20920 },
+  "effectcraft": { repo: "storytold/effectcraft", stars: 9808 },
   remotion: { repo: "remotion-dev/remotion", stars: 76881 },
   "three-js": { repo: "mrdoob/three.js", stars: 119923 },
   "p5-js": { repo: "processing/p5.js", stars: 24462 },

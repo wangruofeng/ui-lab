@@ -31,6 +31,8 @@ const primaryTags = {
   "60fps": ["feedback"], "kubai-icons": ["icon", "motion"], manim: ["motion", "education"],
   "mg-styles-15": ["motion", "media"], hyperframes: ["motion", "media"],
   "huashu-motion": ["motion", "media"], "phosphor-icons": ["icon"], remotion: ["motion", "media"],
+  "motion-canvas": ["media", "motion"],
+  "effectcraft": ["media", "motion"],
   "three-js": ["three"], "p5-js": ["canvas"], "three-quarks": ["particle", "three"],
   mapcn: ["map"], microkit: ["component"], "3dicons": ["three", "icon"],
   "beautiful-ui": ["component"], kinetics: ["motion", "gesture"], animateicons: ["motion", "icon"],

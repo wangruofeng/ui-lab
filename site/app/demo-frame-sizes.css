@@ -66,8 +66,8 @@ main[data-expanded] > .case-workspace .case-demo-panel > .interactive-demo:has(>
 [data-case="60fps/swipe-tabs"] { --preview-height: 215px; }
 [data-case="60fps/star-rating"] { --preview-height: 460px; }
 [data-case="phosphor-icons/ghost-weights"] { --preview-height: 250px; }
-[data-case^="remotion/"] { --preview-height: clamp(180px, 55cqw, 430px); }
-.embedded-case-frame[data-case^="remotion/"]:popover-open {
+:is([data-case^="remotion/"], [data-case^="motion-canvas/"], [data-case^="effectcraft/"]) { --preview-height: clamp(180px, 55cqw, 430px); }
+.embedded-case-frame:is([data-case^="remotion/"], [data-case^="motion-canvas/"], [data-case^="effectcraft/"]):popover-open {
   position: fixed;
   inset: 0;
   width: 100vw;

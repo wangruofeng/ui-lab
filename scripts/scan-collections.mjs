@@ -13,10 +13,12 @@ const catalogs = {
   "motion-primitives": "https://motion-primitives.com/docs/accordion",
   mapcn: "https://www.mapcn.dev/docs/clusters",
   lucide: "https://lucide.dev/icons/",
-  remotion: "https://www.remotion.dev/showcase",
+  remotion: "https://www.remotion.dev/elements",
+  effectcraft: "https://raw.githubusercontent.com/storytold/effectcraft/HEAD/crates/engine/presets/transitions.json",
   animejs: "https://animejs.com/",
 };
 const repositories = {
+  "motion-canvas": ["motion-canvas/motion-canvas", /^packages\/examples\/src\/scenes\/[^/]+\.tsx$/],
   microkit: ["henriquegpb/microkit", /^components\/interactions\/[^/]+\/component\.tsx$/],
   stageshow: ["benjitaylor/skills", /^stageshow\/examples\/[^/]+\/index\.tsx$/],
   "dnd-kit": ["clauderic/dnd-kit", /^apps\/stories-vanilla\/stories\/.*stories\.ts$/],
@@ -39,7 +41,12 @@ function extractLinks(id, url, html) {
   for (const match of html.matchAll(/<a\s[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)) {
     try {
       const target = new URL((match[1] ?? match[2] ?? match[3]).replaceAll("&amp;", "&"), url);
-      if (target.origin === origin) links.add(target.href);
+      if (target.origin !== origin) continue;
+      if (id === "remotion") {
+        if (/^\/elements\/[\w-]+\/[\w-]+\/?$/.test(target.pathname)) {
+          links.add(origin + target.pathname.replace(/\/$/, ""));
+        }
+      } else links.add(target.href);
     } catch { /* Ignore malformed anchors. */ }
   }
   return [...links];
@@ -67,9 +74,17 @@ async function scan() {
         const html = await snapshot(url, c.id + ".raw");
         if (/^.{0,500}<title>(Just a moment|Access Denied)/is.test(html)) throw Error("目录受限");
         const known = new Set(items.map(i => i.reference));
-        const links = extractLinks(c.id, url, html);
-        record.matched = links.filter(link => known.has(link));
-        record.unmatched = links.filter(link => !known.has(link));
+        // Match named presets rather than line numbers that move between releases.
+        if (c.id === "effectcraft") {
+          const presetIds = JSON.parse(html).presets.map(preset => preset.id);
+          const local = new Set(collectionCases(c).map(item => item.presetId));
+          record.matched = presetIds.filter(id => local.has(id));
+          record.unmatched = presetIds.filter(id => !local.has(id));
+        } else if (c.id !== "motion-canvas") {
+          const links = extractLinks(c.id, url, html);
+          record.matched = links.filter(link => known.has(link));
+          record.unmatched = links.filter(link => !known.has(link));
+        }
       } catch (error) {
         record.error = error.message;
         process.exitCode = 1;
@@ -84,6 +99,13 @@ async function scan() {
           repo, sha: tree.sha, truncated: tree.truncated,
           paths: tree.tree.map(entry => entry.path).filter(path => pattern.test(path)),
         };
+        if (c.id === "motion-canvas") {
+          const local = new Set(items.map(item => item.id));
+          const ids = record.repository.paths.map(path => path.split("/").pop().slice(0, -4));
+          record.matched = ids.filter(id => local.has(id));
+          record.unmatched = ids.filter(id => !local.has(id));
+          record.repository.unmatchedIds = record.unmatched;
+        }
         // Both projects use one directory per example. Keep path matches separate
         // from URL matches because the site links to pinned commits or live demos.
         if (["microkit", "stageshow"].includes(c.id)) {

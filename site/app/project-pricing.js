@@ -56,6 +56,14 @@ const pricing = {
     license: "https://github.com/phosphor-icons/core/blob/main/LICENSE",
     scope: t("六种字重的图标均采用 MIT 许可。", "All six icon weights are available under the MIT license."),
   },
+  "motion-canvas": {
+    license: "/licenses/motion-canvas-LICENSE.txt",
+    scope: t("所选示例按 MIT 许可改编，本站使用独立播放器。", "Selected examples adapted under MIT and played with local controls."),
+  },
+  "effectcraft": {
+    license: "/licenses/effectcraft-LICENSE.txt",
+    scope: t("所选示例按 MIT 许可改编，本站使用独立播放器。", "Selected examples adapted under MIT and played with local controls."),
+  },
   remotion: {
     paid: true,
     terms: "https://www.remotion.dev/pricing",

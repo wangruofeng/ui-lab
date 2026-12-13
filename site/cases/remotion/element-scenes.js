@@ -1,3 +1,4 @@
+import { filmScenes } from "./film-scenes.js";
 import { chartScenes } from "./chart-scenes.js";
 import { storyScenes } from "./story-scenes.js";
 
@@ -94,6 +95,7 @@ function speedLines(stage, frames) {
 }
 
 export const scenes = {
+  ...filmScenes,
   ...storyScenes,
   ...chartScenes,
   "text-marker": marker,

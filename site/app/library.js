@@ -14,6 +14,8 @@ import { sixtyFpsCollection } from "../cases/60fps/cases.js";
 import { collection as manimCollection } from "../cases/manim/cases.js";
 import { collection as kubaiCollection } from "../cases/kubai-icons/cases.js";
 import { collection as phosphorCollection } from "../cases/phosphor-icons/cases.js";
+import { collection as motionCanvasCollection } from "../cases/motion-canvas/cases.js";
+import { collection as effectCraftCollection } from "../cases/effectcraft/cases.js";
 import { collection as remotionCollection } from "../cases/remotion/cases.js";
 import { collection as threeCollection } from "../cases/three-js/cases.js";
 import { collection as p5Collection } from "../cases/p5-js/cases.js";
@@ -218,6 +220,8 @@ export const originalCollections = [
   sourceHyperframesCollection,
   sourceHuashuMotionCollection,
   phosphorCollection,
+  motionCanvasCollection,
+  effectCraftCollection,
   remotionCollection,
   threeCollection,
   p5Collection,
