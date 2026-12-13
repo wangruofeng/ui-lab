@@ -104,14 +104,46 @@
           <!-- library-loading:start -->
           <header class="library-overview">
             <h1 id="case-title" tabindex="-1">设计案例库</h1>
-            <p class="intro">比一比，试一试。<strong>50</strong> 个来源，<strong>1727</strong> 个设计案例。</p>
-          </header>
-          <div class="project-filters" inert aria-hidden="true">
-            <div class="project-topics" role="group" aria-label="项目分类">
-              <button type="button" data-topic="" aria-pressed="true" aria-controls="project-grid">全部 <span>50</span></button><button type="button" data-topic="design" aria-pressed="false" aria-controls="project-grid">视觉与排版 <span>12</span></button><button type="button" data-topic="components" aria-pressed="false" aria-controls="project-grid">界面组件 <span>14</span></button><button type="button" data-topic="interaction" aria-pressed="false" aria-controls="project-grid">交互与反馈 <span>19</span></button><button type="button" data-topic="motion" aria-pressed="false" aria-controls="project-grid">动效与转场 <span>25</span></button><button type="button" data-topic="icons" aria-pressed="false" aria-controls="project-grid">图标 <span>5</span></button><button type="button" data-topic="graphics" aria-pressed="false" aria-controls="project-grid">图形与三维 <span>9</span></button><button type="button" data-topic="data" aria-pressed="false" aria-controls="project-grid">数据与地图 <span>6</span></button><button type="button" data-topic="media" aria-pressed="false" aria-controls="project-grid">影音与叙事 <span>9</span></button>
+            <p class="intro">比一比，试一试。<span class="project-results" role="status"><strong>50</strong> 个来源，<strong>1727</strong> 个设计案例。</span></p>
+            <div class="project-topics" role="radiogroup" aria-label="项目分类" inert aria-hidden="true">
+              <label>
+                <input type="radio" name="project-topic" value="" aria-label="全部" title="全部 · 50 个来源" aria-controls="project-grid" checked>
+                <span aria-hidden="true">全部</span><span class="topic-short" aria-hidden="true">全部</span>
+              </label>
+              <label>
+                <input type="radio" name="project-topic" value="design" aria-label="视觉与排版" title="视觉与排版 · 12 个来源" aria-controls="project-grid">
+                <span aria-hidden="true">视觉与排版</span><span class="topic-short" aria-hidden="true">视觉</span>
+              </label>
+              <label>
+                <input type="radio" name="project-topic" value="components" aria-label="界面组件" title="界面组件 · 14 个来源" aria-controls="project-grid">
+                <span aria-hidden="true">界面组件</span><span class="topic-short" aria-hidden="true">组件</span>
+              </label>
+              <label>
+                <input type="radio" name="project-topic" value="interaction" aria-label="交互与反馈" title="交互与反馈 · 19 个来源" aria-controls="project-grid">
+                <span aria-hidden="true">交互与反馈</span><span class="topic-short" aria-hidden="true">交互</span>
+              </label>
+              <label>
+                <input type="radio" name="project-topic" value="motion" aria-label="动效与转场" title="动效与转场 · 25 个来源" aria-controls="project-grid">
+                <span aria-hidden="true">动效与转场</span><span class="topic-short" aria-hidden="true">动效</span>
+              </label>
+              <label>
+                <input type="radio" name="project-topic" value="icons" aria-label="图标" title="图标 · 5 个来源" aria-controls="project-grid">
+                <span aria-hidden="true">图标</span><span class="topic-short" aria-hidden="true">图标</span>
+              </label>
+              <label>
+                <input type="radio" name="project-topic" value="graphics" aria-label="图形与三维" title="图形与三维 · 9 个来源" aria-controls="project-grid">
+                <span aria-hidden="true">图形与三维</span><span class="topic-short" aria-hidden="true">图形</span>
+              </label>
+              <label>
+                <input type="radio" name="project-topic" value="data" aria-label="数据与地图" title="数据与地图 · 6 个来源" aria-controls="project-grid">
+                <span aria-hidden="true">数据与地图</span><span class="topic-short" aria-hidden="true">数据</span>
+              </label>
+              <label>
+                <input type="radio" name="project-topic" value="media" aria-label="影音与叙事" title="影音与叙事 · 9 个来源" aria-controls="project-grid">
+                <span aria-hidden="true">影音与叙事</span><span class="topic-short" aria-hidden="true">影音</span>
+              </label>
             </div>
-          </div>
-          <p class="project-results" role="status"></p>
+          </header>
           <div id="project-grid" class="library-grid library-skeleton" role="status" aria-label="正在加载案例来源">
             <article class="library-card" aria-hidden="true">
               <div class="library-artwork"></div>

@@ -10,7 +10,7 @@
     <a href="https://ui-lab.wangruofeng007.com/sitemap.xml">XML 索引</a>
   </p>
   <a href="https://ui-lab.wangruofeng007.com/">
-    <img src="./docs/images/ui-lab-home.webp" alt="UI Lab 首页，展示书籍和参考项目的案例目录" width="1000">
+    <img src="./docs/images/ui-lab-home.webp" alt="UI Lab 首页，分类栏选中「全部」，下方按来源展示书籍、项目和网站" width="1000">
   </a>
 </div>
 
@@ -26,12 +26,13 @@
 
 ## 功能
 
-- **浏览与搜索**　在首页按「界面组件」「图标」等主题筛选来源，进入书籍或参考项目后逐章浏览，也可以按 `⌘K` 或 `Ctrl+K`，用「对齐」「checkbox」这样的中英文关键词搜索整个案例库。
+- **按分类浏览**　在首页选择[交互与反馈](https://ui-lab.wangruofeng007.com/?category=interaction)等分类，标题下会显示匹配的来源数和这些来源收录的案例总数。选「全部」可清除筛选。
+- **全站搜索**　按 `⌘K` 或 `Ctrl+K`，用「对齐」「checkbox」等中英文关键词查找项目和案例。
 - **交互演示**　打开[元素周期表](https://ui-lab.wangruofeng007.com/three-js/periodic-table)，从表格切换到球体，再拖动球体查看背面的元素。
 - **复制案例提示词**　有站内演示的案例都提供「提示词」页签。复制其中的 Markdown，交给你的 Agent，它就能参照案例里的设计要点修改界面，并按附带的验收条件检查结果。
 - **让 Agent 找案例、打磨界面**　安装 `ui-lab-polish` 后，可以直接告诉 Agent：「上传失败后，用户很难找到重试按钮。请在 UI Lab 找一个类似案例，参照它改进上传列表，并附上案例链接。」[Skill 安装步骤](#为-agent-安装-skill)
 - **收藏与分享**　在详情页收藏案例，从页头的「收藏」找回；收藏保存在当前浏览器，中英文共用。使用「分享」可分享案例的正式链接。
-- **中英文切换**　在页头切换语言后，可以接着读同一个案例或浏览同一份目录。
+- **中英文切换**　在页头切换语言，保留当前选中的分类、目录或案例。
 
 ## 快速开始
 

@@ -12,13 +12,22 @@ Local preview startup and builds generate an [XML sitemap](http://127.0.0.1:4322
 
 ## Updating the READMEs and screenshots
 
-Run this command from the repository root to get the source and case counts for both READMEs. Use the version in `package.json`.
+Run this command from the repository root to check the source breakdown and case count in both READMEs. Compare the totals with All selected on the homepage and check the counts in the [source table](./sources.en.md). Use the version in `package.json`.
 
 ```sh
-node --input-type=module -e 'import { originalCollections as sources, collectionCases } from "./site/app/library.js"; console.log({ sources: sources.length, cases: sources.flatMap(collectionCases).length })'
+node --input-type=module -e '
+  import { originalCollections as sources, collectionCases } from "./site/app/library.js";
+  for (const type of ["参考项目", "参考网站", "书籍"]) {
+    console.log(type, sources.filter(source => source.type === type).length);
+  }
+  console.log({ sources: sources.length, cases: sources.flatMap(collectionCases).length });
+'
 ```
 
-Start the local preview and capture both homepages (`/` and `/en`) and both periodic table detail pages (`/three-js/periodic-table` and `/en/three-js/periodic-table`). Wait for all 118 cards to load, select Sphere, and capture the page after the animation settles. Replace the four WebP files referenced by the READMEs in `docs/images/`.
+Run `npm run build` and `npm run preview` to capture the local build. The existing screenshots use a 1440 × 960 viewport with a device pixel ratio of 1.5. Save the 2160 × 1440 WebP files to the paths under `docs/images/` referenced by the READMEs.
+
+- On the homepages (`/` and `/en`), select All. Wait for fonts, covers, and logos to load and check that every topic name is visible in full.
+- On the periodic table pages (`/three-js/periodic-table` and `/en/three-js/periodic-table`), wait for all 118 cards to load, select Sphere, and capture the page after the animation settles.
 
 ## Project layout
 
@@ -43,6 +52,8 @@ Describe the action a reader can take in the interface or the design outcome the
 Read the [UI Lab case curation skill](../.agents/skills/ui-lab-add/SKILL.md). Register the source in `originalCollections` in `site/app/library.js` with a unique ID, source link, introduction, and chapters. The `collections` export selects the catalog for the current language. Case IDs must be unique within the source. Use `criterion` to define a case-specific acceptance criterion for the prompt. Reuse a template from `site/app/scenes.js` or add a renderer when needed.
 
 ## Routing and case navigation
+
+The homepage stores the selected topic in the `category` parameter, as in `/?category=interaction` and `/en?category=interaction`. See [library-home.js](../site/app/library-home.js) for the rules. The case count includes all cases from the matching sources. A source can belong to multiple topics. Check that switching languages, refreshing, and navigating back from a detail page preserve the selection. Selecting All removes the parameter.
 
 The Keyboard shortcuts panel on the home page lists the available keys. Its labels live in `shortcuts` in `site/app/navigation.js`. Devices with a coarse primary pointer and no hover hide the “?” button. External keyboards can still use shortcuts. When changing case navigation shortcuts, also check the key handlers in `site/app/app.js`. Left and Right move between cases in the same collection. Up and Down also work in fullscreen. Check the boundary message at the first and last case, fullscreen persistence after navigation, and arrow key adjustment on a focused slider.
 

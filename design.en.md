@@ -17,6 +17,7 @@ Chinese pages use the body font stack with PingFang SC and Microsoft YaHei for C
 
 ## Surfaces and controls
 
+- Use a native radio group for homepage topics. Underline the selected topic and keep the keyboard focus ring separate. On narrow screens, shorten labels and wrap them as needed so each topic remains directly accessible. Update the source and case counts below the title without shifting the first row of cards.
 - Use the case card radius for chapter cards, shared demo frames and prompt panels. Use pale gray fills for inline panels and translucent gray shadows for floating menus and dialogs. Modal dialogs also use a backdrop.
 - Use borderless pill buttons for standalone playback, replay and copy actions. If a button demonstrates the interaction itself, keep it inside the demo. Static cases can offer a device width switch; show transport controls only for playable content.
 - Draw line icons with the shared stroke width and inherit their text color. Wrap native selects in `select-control` in both the host and embedded demos so arrow sizing and spacing match. Preserve native keyboard operation and visible focus.

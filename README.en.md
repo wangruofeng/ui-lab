@@ -10,7 +10,7 @@
     <a href="https://ui-lab.wangruofeng007.com/sitemap.xml">XML sitemap</a>
   </p>
   <a href="https://ui-lab.wangruofeng007.com/en">
-    <img src="./docs/images/ui-lab-home-en.webp" alt="UI Lab English homepage showing case collections from books and reference projects" width="1000">
+    <img src="./docs/images/ui-lab-home-en.webp" alt="UI Lab homepage with All selected above a grid of books, projects, and websites" width="1000">
   </a>
 </div>
 
@@ -26,12 +26,13 @@ Switch between the table, sphere, helix, and grid to see how the 118 element car
 
 ## Features
 
-- **Browse and search.** Filter sources by topics such as UI components or Icons on the homepage, then browse a book or reference project by chapter, or press `⌘K` or `Ctrl+K` to search the library with English or Chinese keywords such as “checkbox” or “对齐” (alignment).
+- **Browse by topic.** Choose a topic such as [Interaction](https://ui-lab.wangruofeng007.com/en?category=interaction) on the homepage. The counts below the title show how many sources match and how many cases they contain. Select All to clear the filter.
+- **Search the library.** Press `⌘K` or `Ctrl+K` to find projects and cases with English or Chinese keywords such as “checkbox” or “对齐” (alignment).
 - **Try the demo.** Open the [periodic table](https://ui-lab.wangruofeng007.com/en/three-js/periodic-table), switch from table to sphere, then drag to see the elements on the far side.
 - **Copy a case prompt.** Each case with an on-site demo has a Prompt tab. Copy the Markdown into your agent to give it design guidance for your interface and criteria for checking the result.
 - **Let your agent find and apply a case.** With `ui-lab-polish` installed, ask your agent: “When an upload fails, users struggle to find the retry button. Find a similar case in UI Lab, use it to improve our upload list, and link to the case.” [Skill setup](#install-the-skill-for-an-agent)
 - **Save and share cases.** Save a case from its detail page and revisit it through Favorites in the header. Both languages share the same favorites in this browser. Use Share to share the canonical case link.
-- **Switch languages.** Use the language link in the header to keep reading the same case or browsing the same collection in English or Simplified Chinese.
+- **Switch languages.** Use the language link in the header to keep your current topic, collection, or case open in English or Simplified Chinese.
 
 ## Quick start
 

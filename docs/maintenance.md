@@ -12,13 +12,22 @@
 
 ## 更新 README 和截图
 
-在仓库根目录运行以下命令，按当前目录数据更新两份 README 的来源数和案例数。版本号见 `package.json`。
+在仓库根目录运行以下命令，按类型核对两份 README 中的来源数和案例数。对照首页「全部」下的总数和[来源表](./sources.md)中的逐项计数。版本号见 `package.json`。
 
 ```sh
-node --input-type=module -e 'import { originalCollections as sources, collectionCases } from "./site/app/library.js"; console.log({ sources: sources.length, cases: sources.flatMap(collectionCases).length })'
+node --input-type=module -e '
+  import { originalCollections as sources, collectionCases } from "./site/app/library.js";
+  for (const type of ["参考项目", "参考网站", "书籍"]) {
+    console.log(type, sources.filter(source => source.type === type).length);
+  }
+  console.log({ sources: sources.length, cases: sources.flatMap(collectionCases).length });
+'
 ```
 
-启动本地预览，分别截取中英文首页（`/`、`/en`）和元素周期表详情页（`/three-js/periodic-table`、`/en/three-js/periodic-table`）。等待 118 张卡片加载，点击「球体」，在动画结束后截图。按两份 README 的图片路径替换 `docs/images/` 中的四张 WebP。
+运行 `npm run build` 和 `npm run preview`，从本地构建预览截图。现有截图使用 1440 × 960 的浏览器视口和 1.5 倍像素比，按 README 中的路径保存为 `docs/images/` 下的 2160 × 1440 WebP 文件。
+
+- 首页（`/`、`/en`）选中「全部」，等待字体、封面和标志加载完成，确认分类名称完整可见。
+- 元素周期表（`/three-js/periodic-table`、`/en/three-js/periodic-table`）等待 118 张卡片加载，点击「球体」，在动画结束后截图。
 
 ## 项目目录
 
@@ -43,6 +52,8 @@ Cloudflare Pages 从 GitHub 的 `main` 分支拉取代码，运行 `npm run buil
 先阅读 [UI Lab 案例收录技能](../.agents/skills/ui-lab-add/SKILL.md)，再在 `site/app/library.js` 的 `originalCollections` 中登记来源，设置独立 ID、来源链接、介绍和章节。`collections` 按当前语言提供目录。案例 ID 在来源内唯一，可用 `criterion` 声明提示词验收条件。演示可复用 `site/app/scenes.js` 的现有模板，也可按需增加渲染器。
 
 ## 路由与目录
+
+首页通过 `category` 参数记录分类，例如 `/?category=interaction` 和 `/en?category=interaction`。分类规则见 [library-home.js](../site/app/library-home.js)。统计时先筛选来源，再汇总这些来源的全部案例。同一来源可属于多个分类。切换语言、刷新或从详情页返回时应保留分类，选择「全部」后应移除该参数。
 
 首页的「键盘快捷键」面板列出可用按键，文案在 `site/app/navigation.js` 的 `shortcuts` 中维护。以触屏为主且不支持悬停的设备隐藏「？」入口，外接键盘仍可使用快捷键。修改案例切换快捷键时，同时核对 `site/app/app.js` 的按键处理，用左右键切换同一来源的相邻案例；全屏时上下键也可切换。验证首尾继续按键时显示边界提示、切换后仍处于全屏，以及滑杆获得焦点时方向键仍可调节数值。
 

@@ -5,14 +5,14 @@ import { normalizeSearch } from "./search-terms.js";
 import { updateLocaleLinks } from "./locale-shell.js";
 
 const topics = [
-  ["design", "视觉与排版", "Visual design", ["design", "layout", "hierarchy", "type", "color", "brand", "content", "responsive"]],
-  ["components", "界面组件", "UI components", ["component", "input", "nav", "button", "overlay", "list", "carousel", "search", "loading"]],
-  ["interaction", "交互与反馈", "Interaction", ["feedback", "drag", "gesture", "pointer", "scroll", "keyboard", "a11y", "spring"]],
-  ["motion", "动效与转场", "Motion", ["motion", "timing", "transition", "path", "spring"]],
-  ["icons", "图标", "Icons", ["icon"]],
-  ["graphics", "图形与三维", "Graphics & 3D", ["three", "canvas", "particle", "shape", "texture", "physics", "depth"]],
-  ["data", "数据与地图", "Data & maps", ["data", "chart", "map"]],
-  ["media", "影音与叙事", "Media & storytelling", ["audio", "media", "story"]],
+  ["design", t("视觉与排版", "Visual design"), t("视觉", "Design"), ["design", "layout", "hierarchy", "type", "color", "brand", "content", "responsive"]],
+  ["components", t("界面组件", "UI components"), t("组件", "Components"), ["component", "input", "nav", "button", "overlay", "list", "carousel", "search", "loading"]],
+  ["interaction", t("交互与反馈", "Interaction"), t("交互", "Interaction"), ["feedback", "drag", "gesture", "pointer", "scroll", "keyboard", "a11y", "spring"]],
+  ["motion", t("动效与转场", "Motion"), t("动效", "Motion"), ["motion", "timing", "transition", "path", "spring"]],
+  ["icons", t("图标", "Icons"), t("图标", "Icons"), ["icon"]],
+  ["graphics", t("图形与三维", "Graphics & 3D"), t("图形", "Graphics"), ["three", "canvas", "particle", "shape", "texture", "physics", "depth"]],
+  ["data", t("数据与地图", "Data & maps"), t("数据", "Data"), ["data", "chart", "map"]],
+  ["media", t("影音与叙事", "Media & storytelling"), t("影音", "Media"), ["audio", "media", "story"]],
 ];
 
 // Source-level subjects describe what the project is for. Individual case
@@ -60,12 +60,20 @@ function indexProject(entry, index) {
 }
 
 export const projects = collections.map(indexProject);
-const filters = [
-  ["", t("全部", "All"), projects.length],
-  ...topics.map(([id, zh, en]) => [
-    id, t(zh, en), projects.filter(project => project.categories.includes(id)).length,
-  ]).filter(([, , count]) => count),
-];
+const filters = [["", t("全部", "All")], ...topics].map(([id, label, shortLabel = label]) => {
+  const sources = projects.filter(project => !id || project.categories.includes(id));
+  const cases = sources.reduce((count, project) => count + project.items.length, 0);
+  return { id, label, shortLabel, matches: new Set(sources), cases };
+}).filter(filter => filter.matches.size);
+
+function projectSummary({ matches, cases }) {
+  const sources = `<strong>${matches.size}</strong>`;
+  const total = `<strong>${cases}</strong>`;
+  return t(
+    `${sources} 个来源，${total} 个设计案例。`,
+    `${total} design ${cases === 1 ? "case" : "cases"} from ${sources} ${matches.size === 1 ? "source" : "sources"}.`,
+  );
+}
 
 export function renderArtwork(artwork, preview = false) {
   if (!artwork) return "";
@@ -80,18 +88,20 @@ export function renderArtwork(artwork, preview = false) {
 }
 
 export function projectFilters(loading = false) {
-  return `<div class="project-filters"${loading ? ' inert aria-hidden="true"' : ""}>
-      <div class="project-topics" role="group" aria-label="${t("项目分类", "Project categories")}">
-        ${filters.map(([id, label, count]) => `<button type="button" data-topic="${id}" aria-pressed="${!id}" aria-controls="project-grid">${label} <span>${count}</span></button>`).join("")}
-      </div>
-    </div>
-    <p class="project-results" role="status"></p>`;
+  const options = filters.map(({ id, label, shortLabel, matches }) => {
+    const count = t(`${matches.size} 个来源`, `${matches.size} ${matches.size === 1 ? "source" : "sources"}`);
+    return `
+        <label>
+          <input type="radio" name="project-topic" value="${id}" aria-label="${label}" title="${label} · ${count}" aria-controls="project-grid"${id ? "" : " checked"}>
+          <span aria-hidden="true">${label}</span><span class="topic-short" aria-hidden="true">${shortLabel}</span>
+        </label>`;
+  }).join("");
+  return `<div class="project-topics" role="radiogroup" aria-label="${t("项目分类", "Project categories")}"${loading ? ' inert aria-hidden="true"' : ""}>${options}
+      </div>`;
 }
 
 export function renderLibraryHome(loading = false) {
-  let caseTotal = 0;
   const cards = projects.map(({ entry, items }) => {
-    caseTotal += items.length;
     const directDemo = items.length === 1 && items[0].kind === "interactive" ? items[0] : undefined;
     const artwork = loading && entry.artwork
       ? '<div class="library-artwork"></div>'
@@ -110,57 +120,41 @@ export function renderLibraryHome(loading = false) {
       </article>`;
   }).join("");
 
-  const cases = `<strong>${caseTotal}</strong>`;
-  const sources = `<strong>${collections.length}</strong>`;
-  const intro = t(
-    `比一比，试一试。${sources} 个来源，${cases} 个设计案例。`,
-    `Compare. Try it out. ${cases} design ${caseTotal === 1 ? "case" : "cases"} from ${sources} ${collections.length === 1 ? "source" : "sources"}.`,
-  );
-
   return `
     <header class="library-overview">
       <h1 id="case-title" tabindex="-1">${t("设计案例库", "Design Case Library")}</h1>
-      <p class="intro">${intro}</p>
+      <p class="intro">${t("比一比，试一试。", "Compare. Try it out. ")}<span class="project-results" role="status">${projectSummary(filters[0])}</span></p>
+      ${projectFilters(loading)}
     </header>
-    ${projectFilters(loading)}
     <div id="project-grid" class="library-grid${loading ? " library-skeleton" : ""}"${loading ? ` role="status" aria-label="${t("正在加载案例来源", "Loading case sources")}"` : ""}>${cards}
     </div>`;
 }
 
 export function connectProjectFilters(main, { syncUrl = true } = {}) {
-  const buttons = main.querySelectorAll("[data-topic]");
+  const group = main.querySelector(".project-topics");
   const cards = main.querySelectorAll(".library-card");
   const status = main.querySelector(".project-results");
   const url = new URL(location.href);
-  let category = filters.find(([id]) => id === url.searchParams.get("category"))?.[0] ?? "";
 
-  function apply() {
-    let count = 0;
-    projects.forEach(({ categories }, index) => {
-      const match = !category || categories.includes(category);
-      if (cards.length) cards[index].hidden = !match;
-      if (match) count++;
+  function apply(filter) {
+    cards.forEach((card, index) => {
+      card.hidden = !filter.matches.has(projects[index]);
     });
-    for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.topic === category));
-    status.textContent = category
-      ? t(`找到 ${count} 个项目`, `${count} ${count === 1 ? "project" : "projects"} found`)
-      : "";
+    status.innerHTML = projectSummary(filter);
   }
 
-  function save() {
-    if (category) url.searchParams.set("category", category);
-    else url.searchParams.delete("category");
+  const category = url.searchParams.get("category");
+  const initial = filters.find(filter => filter.id === category) ?? filters[0];
+  group.querySelector(`input[value="${initial.id}"]`).checked = true;
+  apply(initial);
+  group.addEventListener("change", event => {
+    const filter = filters.find(option => option.id === event.target.value);
     if (syncUrl) {
+      if (filter.id) url.searchParams.set("category", filter.id);
+      else url.searchParams.delete("category");
       history.pushState(null, "", url);
       updateLocaleLinks();
     }
-    apply();
-  }
-
-  for (const button of buttons) button.addEventListener("click", () => {
-    if (category === button.dataset.topic) return;
-    category = button.dataset.topic;
-    save();
+    apply(filter);
   });
-  apply();
 }
