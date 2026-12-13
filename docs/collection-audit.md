@@ -167,3 +167,12 @@ Chrome 从详情页验证普通、全屏和 375px 窄屏。检查球阵着色保
 - [EffectCraft 背景预设](https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json) 的 auroraVeil、magmaFlow、waterCaustics 使用本地生成的光柱和波场近似，未复刻原引擎的噪声算法。
 
 Chrome 在屏蔽外站请求、启用减少动态效果时，从详情页手动播放，检查普通、全屏和 375px 退出全屏后的布局、暂停、键盘定位、循环与首帧复位。移轴镜头曾在回拖后出现细微像素差异，改为每帧清空并补全背景，三种模式下回拖后的画布均与起始画布一致。另查首页入口、中文目录、英文搜索、站点地图和预约工作台播放。未覆盖真机触控和官方影片逐帧比对。
+
+## 2026-12-13 · 影像风格与背景补录
+
+从 1,714 增至 1,721 个案例，来源仍为 50 个。按目录筛选，未逐一播放其余候选。
+
+- [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles) 从 96 个未匹配目录中补入 hologram-hud、firefly-pointillism、double-exposure、glass-product 和 kino-montage。本站以原创线框、4,200 个光点、鲸影港湾、玻璃层和工业剪影展示动作。玻璃采用二维高光近似，蒙太奇用图形代替档案影片。余 91 项中，热成像和剪纸立体书可再评估。
+- [EffectCraft](https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json) 从 37 个未匹配预设中补入 mirroredSilk 与 crystalFacets，以镜像曲线和三角网格独立演示。余 35 项中暂跳过方向变化和逆向擦除，散景漂移留作候选。
+
+同一快照复查分别命中 8 和 11 项。Chrome 屏蔽外站请求并启用减少动态效果，逐项检查普通、全屏和 375px 窄屏的播放循环、暂停、进度定位、首帧复位及中段画面。另查双语首页、中文目录、英文搜索、预约工作台和站点地图。未在触屏真机上测试，也未做上游逐帧比对。

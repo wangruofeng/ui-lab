@@ -1,3 +1,4 @@
+import { studies } from "../cinema/studies.js";
 import { cameraScenes } from "../cinema/camera.js";
 import { backgroundScenes } from "../effectcraft/backgrounds.js";
 import { filmScenes } from "./film-scenes.js";
@@ -98,6 +99,7 @@ function speedLines(stage, frames) {
 
 export const scenes = {
   ...cameraScenes,
+  ...studies,
   ...backgroundScenes,
   ...filmScenes,
   ...storyScenes,

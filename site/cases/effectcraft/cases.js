@@ -4,7 +4,7 @@ export const collection = {
   "author": "ArtCraft Team",
   "type": "参考项目",
   "url": "https://github.com/storytold/effectcraft",
-  "description": "用相同画面比较六种视频转场，再观察极光、熔岩与水下焦散的动态纹理。",
+  "description": "用相同画面比较六种视频转场，再观察极光、熔岩、焦散、丝绸与晶面的动态纹理。",
   "artwork": {
     "kind": "logo",
     "src": "./assets/source-art/effectcraft.svg"
@@ -125,13 +125,37 @@ export const collection = {
           "demo": "embedded-case",
           "variant": "effectcraft/water-caustics",
           "presetId": "waterCaustics"
+        },
+        {
+          "id": "mirrored-silk",
+          "title": "沿中轴翻卷的镜像丝绸",
+          "tip": "比较中线两侧的亮纹。",
+          "criterion": "粉色丝带连续扭动，两侧褶皱始终镜像同步。",
+          "reference": "https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json#L126",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "effectcraft/mirrored-silk",
+          "presetId": "mirroredSilk"
+        },
+        {
+          "id": "crystal-facets",
+          "title": "紫晶切面流光",
+          "tip": "盯住两个相邻三角面。",
+          "criterion": "切面接缝连续，紫色高光在相邻面之间交替移动。",
+          "reference": "https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json#L105",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "effectcraft/crystal-facets",
+          "presetId": "crystalFacets"
         }
       ]
     }
   ]
 };
 
-export const sourceEn = ["EffectCraft", "Compare six transitions, then explore aurora, magma and caustic backgrounds.", ["Video transitions", "Animated backgrounds"]];
+export const sourceEn = ["EffectCraft", "Compare six transitions, then explore aurora, magma, caustics, silk and crystal backgrounds.", ["Video transitions", "Animated backgrounds"]];
 
 export const copyEn = {
   "fan-open": {
@@ -178,5 +202,15 @@ export const copyEn = {
     "title": "Underwater caustics",
     "tip": "Pause at a bright intersection and advance a few frames.",
     "criterion": "Thin highlights split and converge over a turquoise surface, reshaping the neighboring cells."
+  },
+  "mirrored-silk": {
+    "title": "Mirrored silk folds",
+    "tip": "Compare highlights across the center.",
+    "criterion": "Pink ribbons twist continuously in reflected pairs."
+  },
+  "crystal-facets": {
+    "title": "Violet crystal facets",
+    "tip": "Track two adjacent triangles.",
+    "criterion": "Violet light shifts between connected facets with sharp shared edges."
   }
 };

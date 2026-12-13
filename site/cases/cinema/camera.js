@@ -339,3 +339,5 @@ function orbit(c,t) {
   }
 }
 cameraScenes["target-orbit"] = shot(orbit);
+
+export { shot, rect, disk, poly, sky, label, rand, ease, tau };
