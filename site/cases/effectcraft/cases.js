@@ -149,6 +149,18 @@ export const collection = {
           "demo": "embedded-case",
           "variant": "effectcraft/crystal-facets",
           "presetId": "crystalFacets"
+        },
+        {
+          "id": "bokeh-drift",
+          "title": "柔焦散景光斑漂移",
+          "tip": "观察重叠光斑的亮度。",
+          "criterion": "六枚柔边光斑按不同速度漂移，重叠部分增亮。",
+          "reference": "https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json#L190",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "effectcraft/bokeh-drift",
+          "presetId": "bokehDrift"
         }
       ]
     }
@@ -212,5 +224,10 @@ export const copyEn = {
     "title": "Violet crystal facets",
     "tip": "Track two adjacent triangles.",
     "criterion": "Violet light shifts between connected facets with sharp shared edges."
+  },
+  "bokeh-drift": {
+    "title": "Drifting bokeh lights",
+    "tip": "Watch the overlapping highlights.",
+    "criterion": "Six feathered lights drift at different speeds and brighten where they overlap."
   }
 };

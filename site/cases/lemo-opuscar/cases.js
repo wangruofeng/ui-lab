@@ -100,6 +100,61 @@ export const collection = {
           "kind": "interactive",
           "demo": "embedded-case",
           "variant": "lemo-opuscar/kino-montage"
+        },
+        {
+          "id": "spy-titles",
+          "title": "六十年代谍战电影片头",
+          "tip": "看剪影脚下的横线如何变成片名。",
+          "criterion": "剪影穿行于演职员字幕之间，色块按节奏切换，分散的字母合成片名。",
+          "reference": "https://lemomo-ai.github.io/lemo-opuscar/styles/spy-titles/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "lemo-opuscar/spy-titles"
+        },
+        {
+          "id": "satellite-briefing",
+          "title": "卫星俯瞰与地面锁定",
+          "tip": "跟随画面中央的圆形农田，地貌与距离均为模拟。",
+          "criterion": "镜头从高空连续推近，直径标注跟随地面缩放，再拉回远景。",
+          "reference": "https://lemomo-ai.github.io/lemo-opuscar/styles/satellite-briefing/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "lemo-opuscar/satellite-briefing"
+        },
+        {
+          "id": "neon-tubes",
+          "title": "雨夜霓虹灯管动画",
+          "tip": "对比招牌和积水里的倒影。",
+          "criterion": "灯管依次点亮，飞鸟切换翼姿，倒影随水面波纹错位。",
+          "reference": "https://lemomo-ai.github.io/lemo-opuscar/styles/neon-tubes/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "lemo-opuscar/neon-tubes"
+        },
+        {
+          "id": "thermal-camera",
+          "title": "热成像摄影与热点追踪",
+          "tip": "看扫描线掠过夜景，温度为模拟值。",
+          "criterion": "热像逐步替换夜景，标记跟随亮度最高的热源，温度与色标对应。",
+          "reference": "https://lemomo-ai.github.io/lemo-opuscar/styles/thermal-camera/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "lemo-opuscar/thermal-camera"
+        },
+        {
+          "id": "paper-popup",
+          "title": "从书页升起的立体山林",
+          "tip": "留意山脊与松树的折叠顺序。",
+          "criterion": "远山和前景松树从不同折线依次立起，再向书页折回。",
+          "reference": "https://lemomo-ai.github.io/lemo-opuscar/styles/paper-popup/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "lemo-opuscar/paper-popup"
         }
       ]
     }
@@ -154,5 +209,30 @@ export const copyEn = {
     "title": "Industrial beat montage",
     "tip": "Seek across the wheel and factory cuts.",
     "criterion": "A wheel and chimneys alternate on the beat before sharing a diagonal red divide."
+  },
+  "spy-titles": {
+    "title": "Sixties spy film titles",
+    "tip": "Follow the bars under the figure into the title.",
+    "criterion": "A silhouette crosses credit lines before rhythmic cuts bring scattered letters together."
+  },
+  "satellite-briefing": {
+    "title": "Satellite zoom over irrigated fields",
+    "tip": "Follow the central field. Terrain and distances are simulated.",
+    "criterion": "A continuous descent reveals a diameter line anchored to the field before pulling back."
+  },
+  "neon-tubes": {
+    "title": "Neon tubes on a rainy street",
+    "tip": "Compare the sign with its reflection.",
+    "criterion": "Tubes light in sequence and the bird switches poses above rippling reflections."
+  },
+  "thermal-camera": {
+    "title": "Thermal scan and hotspot tracking",
+    "tip": "Watch the sweep across a simulated night scene.",
+    "criterion": "Thermal colors replace the scene and the tracker reads the hottest point from the same simulated field."
+  },
+  "paper-popup": {
+    "title": "Pop-up forest on a book",
+    "tip": "Watch the order of the folds.",
+    "criterion": "Mountains and pines pivot up from separate creases and fold back down."
   }
 };

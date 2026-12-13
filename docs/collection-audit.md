@@ -176,3 +176,12 @@ Chrome 在屏蔽外站请求、启用减少动态效果时，从详情页手动�
 - [EffectCraft](https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json) 从 37 个未匹配预设中补入 mirroredSilk 与 crystalFacets，以镜像曲线和三角网格独立演示。余 35 项中暂跳过方向变化和逆向擦除，散景漂移留作候选。
 
 同一快照复查分别命中 8 和 11 项。Chrome 屏蔽外站请求并启用减少动态效果，逐项检查普通、全屏和 375px 窄屏的播放循环、暂停、进度定位、首帧复位及中段画面。另查双语首页、中文目录、英文搜索、预约工作台和站点地图。未在触屏真机上测试，也未做上游逐帧比对。
+
+## 2026-12-13 · 电影片头与摄影效果
+
+从 1,721 增至 1,727 个案例。沿用上一轮目录快照，核对七个指定方向的风格说明或预设，收录六项。
+
+- [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles) 新增 spy-titles、satellite-briefing、neon-tubes、thermal-camera、paper-popup。原创片名与剪影，虚构灌溉农田，逐帧切换灯管并映入水面，模拟温度场同时驱动色彩和读数，分层纸景绕折线立起。无实拍、真实测量或音轨。已有示波器轨迹，暂跳过 oscilloscope-math。快照匹配 13 项，余 86 项。
+- [EffectCraft](https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json#L190) 新增 bokehDrift，使用六路位置表达式和本地径向渐变近似羽化。匹配 12 项，余 34 项。
+
+Chrome 屏蔽站外请求并开启减少动态效果，检查普通、全屏和 375px 视口的循环、暂停、键盘定位和首帧复位。缩小农田变焦倍率并提前片名入场后复测。散景页面在重建期间出现一次 404，构建结束后重新检查。另查双语首页、中文目录、英文搜索、站点地图和预约工作台播放。未测试真机触控。
