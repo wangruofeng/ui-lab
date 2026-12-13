@@ -271,6 +271,28 @@ export const collection = {
           "variant": "three-js/vehicle-steering"
         },
         {
+          "id": "point-focus",
+          "title": "在点阵中放大单个圆点",
+          "tip": "把指针移到画面中央的圆点，再缓慢移到旁边的圆点。",
+          "criterion": "命中的圆点单独放大，移开后恢复原始大小。开启减少动态效果后，点阵停止旋转，仍能逐点放大。",
+          "reference": "https://threejs.org/examples/webgl_interactive_points.html",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "three-js/point-focus"
+        },
+        {
+          "id": "face-outline",
+          "title": "在重叠的三角面中描出轮廓",
+          "tip": "在彩色碎片之间移动指针，观察白线在哪个三角面上闭合，再移到空白处。",
+          "criterion": "白线沿最靠近视点的命中面描边，跨过遮挡边界时切换到另一个面，移到空白处消失。",
+          "reference": "https://threejs.org/examples/webgl_interactive_buffergeometry.html",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "three-js/face-outline"
+        },
+        {
           "id": "point-trail",
           "title": "在点云上划出轨迹",
           "tip": "慢慢划过起伏的红、绿、青三片点云，再移到空白处。留意新标记出现的位置，以及之前的标记怎样缩小。",
@@ -509,6 +531,16 @@ export const copyEn = {
     "title": "Steer and Brake a Vehicle",
     "tip": "Accelerate, steer left and release the accelerator to coast. Hold Space to brake or press R to return to the start. On touchscreens, hold a steering arrow and the accelerator together.",
     "criterion": "Steering changes the path while driving. The vehicle coasts after the accelerator is released and slows under braking. Reset restores its starting position and orientation and clears its velocity."
+  },
+  "point-focus": {
+    "title": "Enlarge one point at a time",
+    "tip": "Move over the central dot, then slowly move to a neighboring dot.",
+    "criterion": "Only the hit point grows. Moving away restores its original size. Reduced motion freezes rotation but keeps picking active."
+  },
+  "face-outline": {
+    "title": "Outline the frontmost triangle",
+    "tip": "Sweep across overlapping shards, then move into empty space.",
+    "criterion": "A white outline follows the nearest hit triangle, switches at occlusion boundaries and disappears over empty space."
   },
   "point-trail": {
     "title": "Trace a Point Cloud",

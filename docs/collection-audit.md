@@ -46,7 +46,7 @@
 | [huashu-motion](https://github.com/alchaincyf/huashu-motion) | 16 | examples 和 templates 共 16 个一级条目，需按模板及工作流分别对照，不能按总数推断齐全。 |
 | [Phosphor Icons](https://phosphoricons.com/) | 101 | 常规字重含 1,512 个 SVG。其他字重归同一图标，未逐图比较。 |
 | [Remotion](https://www.remotion.dev/showcase) | 24 | Showcase 为作品集，未直接收录整片。转场演示需按 presentations 源码另核。 |
-| [three.js](https://threejs.org/examples/files.json) | 29 | 文件清单 621 项，现有 29 项全部命中。候选 [点云拾取](https://threejs.org/examples/webgl_interactive_points.html)，只放大当前命中的点，移出后恢复。已有 point-trail 对应另一条 raycasting_points 示例，会留下逐渐缩小的轨迹。 |
+| [three.js](https://threejs.org/examples/files.json) | 31 | 12 月 13 日复核 621 个入口，31 项匹配。补入逐点放大与三角面描边，已有 point-trail 保留轨迹。 |
 | [p5.js](https://p5js.org/examples/) | 11 | 新增 Constrain、Bezier、Map。Linear Interpolation 与现有跟随效果接近，Color Wheel 是静态色相示意，本轮跳过。 |
 | [three.quarks](https://demo.quarks.art/) | 10 | 首页仅区分运行环境，未按渲染后端拆分。场景选择器内的预设待核。 |
 | [mapcn](https://www.mapcn.dev/docs/clusters) | 20 | 同一文档含多个示例，需按锚点复核 GeoJSON 和地图控件，未按页数计算遗漏。 |
@@ -104,3 +104,11 @@ Chrome 屏蔽外站请求，在普通、全屏、375px 窄屏三种布局验证 
 - [MovingZoomedSceneAround](https://docs.manim.community/en/stable/examples.html#movingzoomedscenearound) 由 TheoremofBeethoven 贡献。局部视窗与原图共享图形，按取景范围裁切，保留展开、变形、放大、下移和收回。
 
 Chrome 在减少动态效果设置下，逐项验证新增 4 项的普通、全屏和退出全屏后 375px 窄屏布局。检查进度键盘操作、暂停、播完和重播，并核对目录、英文搜索、站点地图和预约工作台播放。发现时间轴重播读取空默认值会回到中点，改为记录初始化时的实际值。另回归 8 个已有时间轴案例的普通和全屏播放。未做真机触控或官方视频逐帧对照。
+
+## 2026-12-13 · three.js 指针拾取
+
+刷新 42 个公开来源入口，另核对 3 本书的本地目录。案例从 1,683 增至 1,685 个。此次深入检查 three.js，剩余 590 个未匹配入口未逐项验收。
+
+- [单点放大](https://threejs.org/examples/webgl_interactive_points.html) 使用着色器绘制圆点，移开后还原到初始尺寸。官方示例将移开后的点设为 20，本站恢复为初始值 10，以区别于已有的留迹示例。
+- [三角面描边](https://threejs.org/examples/webgl_interactive_buffergeometry.html) 在 5,000 个三角面中选取距离视点最近的命中面。线段拾取暂缓，需先验证随机线段布局下普通窗口和窄屏能否稳定命中。
+- 两项复用 r187 和站内 WebGL 画布。Chrome 普通、全屏和 375px 下，减少动态效果时对比命中前、命中时、移出后的画布，六组均发生变化且移出后恢复。另检查恢复旋转、中文目录、英文搜索、预约工作台播放及站点地图。未做真机触控和官网逐帧对照。
