@@ -47,7 +47,10 @@
 | [Phosphor Icons](https://phosphoricons.com/) | 101 | 常规字重含 1,512 个 SVG。其他字重归同一图标，未逐图比较。 |
 | [Remotion](https://www.remotion.dev/elements) | 30 | 用 Elements 目录对比可独立演示的效果，另有 8 个文档转场。 |
 | [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | 3 | 23 个场景源文件中选取 random、positioning 和 tweening-save-restore。 |
-| [EffectCraft](https://github.com/storytold/effectcraft) | 6 | 23 个转场预设中选 6 个，基础淡入淡出、定向擦除与已有 Remotion 示例重叠。 |
+| [EffectCraft](https://github.com/storytold/effectcraft) | 9 | 23 个转场、23 个背景中分别选取 6 个和 3 个。 |
+| [OneTake](https://github.com/feitangyuan/onetake) | 3 | 镜头与景深等 5 个动作组合为 3 个场景。 |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 3 | 99 个风格目录中选取 printed-long-take、tilt-shift 和 flow-field。 |
+| [Theatre.js](https://github.com/theatre-js/theatre) | 1 | 8 个 shared 目录下的 App.tsx 中选取 camera。 |
 | [three.js](https://threejs.org/examples/files.json) | 35 | 12 月 13 日复核 621 个入口，35 项匹配。两轮补入单点放大、三角面描边、球阵着色、形变混合、目标转向和点阵波浪。 |
 | [p5.js](https://p5js.org/examples/) | 11 | 新增 Constrain、Bezier、Map。Linear Interpolation 与现有跟随效果接近，Color Wheel 是静态色相示意，本轮跳过。 |
 | [three.quarks](https://demo.quarks.art/) | 10 | 首页仅区分运行环境，未按渲染后端拆分。场景选择器内的预设待核。 |
@@ -153,3 +156,14 @@ Chrome 从详情页验证普通、全屏和 375px 窄屏。检查球阵着色保
 - Motion Canvas 使用固定序列重现随机节奏，缩放图形以适配站内播放器。EffectCraft 保留预设入场时长，增加前后停留，遮罩羽化和镜头缩放为近似表现。
 - Remotion 新增全屏转画中画、六四分屏、姓名条、圆柱字幕、流体等高线和上行锯齿。复用已有图片，以 Canvas 绘制，字体、纹理、着色与缓动可能与官方预览不同。
 - Chrome 屏蔽外站请求，在普通、全屏与退出全屏后 375px 三种布局分别播放一轮，验证暂停、键盘定位、回到首帧及画布变化。检查双语入口、目录、英文搜索、预约工作台播放和站点地图。未逐帧对比原生引擎，也未实测真机触控。
+
+## 2026-12-13 · 连续运镜与动态背景
+
+新增 3 个参考项目、10 个案例，共 50 个来源、1,714 个案例。复核上游文件树、核心动作和风格说明，未逐一观看全部影片。
+
+- [OneTake 镜头表](https://github.com/feitangyuan/onetake/blob/10ca725efa17697e31fd48394df0921b18509d97/references/motion-library.md#L77) 的分层视差与景深组合为招牌拉焦，甩镜与余震组合为列车停靠。穿框使用对数尺度推进。
+- [Lemo-Opuscar 风格库](https://github.com/lemomo-ai/lemo-opuscar/tree/439b98af08b04400f8fd8a8dd19cd773c0c96532/styles) 采用本站虚构场景，流线为示意。未采用需要实测点云数据的 LiDAR 影片，桌面穿梭的连续推进与本轮穿框有重叠。
+- [Theatre.js 相机示例](https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/packages/playground/src/shared/camera/App.tsx) 提供锁定目标的思路。本站自行设计轨道、灯光及主体，不包含编辑器。
+- [EffectCraft 背景预设](https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json) 的 auroraVeil、magmaFlow、waterCaustics 使用本地生成的光柱和波场近似，未复刻原引擎的噪声算法。
+
+Chrome 在屏蔽外站请求、启用减少动态效果时，从详情页手动播放，检查普通、全屏和 375px 退出全屏后的布局、暂停、键盘定位、循环与首帧复位。移轴镜头曾在回拖后出现细微像素差异，改为每帧清空并补全背景，三种模式下回拖后的画布均与起始画布一致。另查首页入口、中文目录、英文搜索、站点地图和预约工作台播放。未覆盖真机触控和官方影片逐帧比对。

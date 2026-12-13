@@ -6,6 +6,7 @@ const dir = process.argv[2];
 if (!dir) throw Error("请指定输出目录");
 await mkdir(dir, { recursive: true });
 const catalogs = {
+  onetake: "https://raw.githubusercontent.com/feitangyuan/onetake/HEAD/references/motion-library.md",
   "three-js": "https://threejs.org/examples/files.json",
   motion: "https://motion.dev/examples",
   gsap: "https://gsap.com/demos/",
@@ -18,6 +19,8 @@ const catalogs = {
   animejs: "https://animejs.com/",
 };
 const repositories = {
+  "lemo-opuscar": ["lemomo-ai/lemo-opuscar", /^styles\/[^/]+\/STYLE\.md$/],
+  theatre: ["theatre-js/theatre", /^packages\/playground\/src\/shared\/[^/]+\/App\.tsx$/],
   "motion-canvas": ["motion-canvas/motion-canvas", /^packages\/examples\/src\/scenes\/[^/]+\.tsx$/],
   microkit: ["henriquegpb/microkit", /^components\/interactions\/[^/]+\/component\.tsx$/],
   stageshow: ["benjitaylor/skills", /^stageshow\/examples\/[^/]+\/index\.tsx$/],
@@ -76,11 +79,17 @@ async function scan() {
         const known = new Set(items.map(i => i.reference));
         // Match named presets rather than line numbers that move between releases.
         if (c.id === "effectcraft") {
-          const presetIds = JSON.parse(html).presets.map(preset => preset.id);
+          const backgrounds = await snapshot(url.replace("transitions.json", "backgrounds.json"), "effectcraft-backgrounds.raw");
+          const presetIds = [html, backgrounds].flatMap(data => JSON.parse(data).presets.map(preset => preset.id));
           const local = new Set(collectionCases(c).map(item => item.presetId));
           record.matched = presetIds.filter(id => local.has(id));
           record.unmatched = presetIds.filter(id => !local.has(id));
-        } else if (c.id !== "motion-canvas") {
+        } else if (c.id === "onetake") {
+          const moves = [...html.matchAll(/^\| `([a-zA-Z.]+)\(/gm)].map(match => match[1]);
+          const local = new Set(collectionCases(c).flatMap(item => item.moves));
+          record.matched = moves.filter(id => local.has(id));
+          record.unmatched = moves.filter(id => !local.has(id));
+        } else if (!["motion-canvas", "lemo-opuscar", "theatre"].includes(c.id)) {
           const links = extractLinks(c.id, url, html);
           record.matched = links.filter(link => known.has(link));
           record.unmatched = links.filter(link => !known.has(link));
@@ -99,6 +108,13 @@ async function scan() {
           repo, sha: tree.sha, truncated: tree.truncated,
           paths: tree.tree.map(entry => entry.path).filter(path => pattern.test(path)),
         };
+        if (["lemo-opuscar", "theatre"].includes(c.id)) {
+          const local = new Set(collectionCases(c).map(item => item.sceneId ?? item.id));
+          const ids = record.repository.paths.map(path => path.split("/").at(-2)).filter(id => !id.startsWith("_"));
+          record.matched = ids.filter(id => local.has(id));
+          record.unmatched = ids.filter(id => !local.has(id));
+          record.repository.unmatchedIds = record.unmatched;
+        }
         if (c.id === "motion-canvas") {
           const local = new Set(items.map(item => item.id));
           const ids = record.repository.paths.map(path => path.split("/").pop().slice(0, -4));

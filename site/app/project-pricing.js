@@ -56,6 +56,21 @@ const pricing = {
     license: "https://github.com/phosphor-icons/core/blob/main/LICENSE",
     scope: t("六种字重的图标均采用 MIT 许可。", "All six icon weights are available under the MIT license."),
   },
+  "onetake": {
+    usageLabel: t("非商业免费", "Noncommercial"),
+    license: "https://github.com/feitangyuan/onetake/blob/10ca725efa17697e31fd48394df0921b18509d97/LICENSE",
+    scope: t("开源版仅限非商业使用。本站独立演示镜头手法，未分发原片或代码。", "The public release is noncommercial. These independent studies use no upstream footage or code."),
+  },
+  "lemo-opuscar": {
+    usageLabel: t("分项授权", "Mixed licenses"),
+    license: "https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/LICENSE",
+    scope: t("代码采用 MIT，文档采用 CC BY-NC 4.0，影片另有授权。本站使用原创场景。", "Code is MIT, documentation is CC BY-NC 4.0 and films have separate terms. Scenes here are original."),
+  },
+  "theatre": {
+    usageLabel: t("分项授权", "Mixed licenses"),
+    license: "https://github.com/theatre-js/theatre/blob/6ea82b938ea49609489f6377ded693ccc6ee8f5b/LICENSE",
+    scope: t("核心库采用 Apache 2.0，编辑器另有许可。本站独立演示相机锁定目标，不包含编辑器。", "Core uses Apache 2.0. Studio has separate terms. The camera study does not bundle the editor."),
+  },
   "motion-canvas": {
     license: "/licenses/motion-canvas-LICENSE.txt",
     scope: t("所选示例按 MIT 许可改编，本站使用独立播放器。", "Selected examples adapted under MIT and played with local controls."),

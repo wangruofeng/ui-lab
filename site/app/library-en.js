@@ -14,6 +14,9 @@ import { iconGroups as lucideIconGroups } from "../cases/lucide/icon-catalog.js"
 import { sourceEn as manimSourceEn } from "../cases/manim/cases.js";
 import { sourceEn as kubaiSourceEn } from "../cases/kubai-icons/cases.js";
 import { sourceEn as phosphorSourceEn } from "../cases/phosphor-icons/cases.js";
+import { sourceEn as onetakeSourceEn } from "../cases/onetake/cases.js";
+import { sourceEn as lemoopuscarSourceEn } from "../cases/lemo-opuscar/cases.js";
+import { sourceEn as theatreSourceEn } from "../cases/theatre/cases.js";
 import { sourceEn as motionCanvasSourceEn } from "../cases/motion-canvas/cases.js";
 import { sourceEn as effectCraftSourceEn } from "../cases/effectcraft/cases.js";
 import { sourceEn as remotionSourceEn } from "../cases/remotion/cases.js";
@@ -43,6 +46,9 @@ const sources = {
   "hyperframes": sourceHyperframesSource,
   "huashu-motion": sourceHuashuMotionSource,
   "phosphor-icons": phosphorSourceEn,
+  "onetake": onetakeSourceEn,
+  "lemo-opuscar": lemoopuscarSourceEn,
+  "theatre": theatreSourceEn,
   "motion-canvas": motionCanvasSourceEn,
   "effectcraft": effectCraftSourceEn,
   "remotion": remotionSourceEn,

@@ -421,8 +421,11 @@ const chapterTags = {
     "天气": ["icon", "nature"],
     "品牌标志": ["icon", "brand"]
   },
+  "onetake": {"连续运镜": ["media", "motion"]},
+  "lemo-opuscar": {"影像风格": ["media", "motion"]},
+  "theatre": {"相机关键帧": ["media", "motion"]},
   "motion-canvas": {"讲解动画": ["media", "motion"]},
-  "effectcraft": {"视频转场": ["media", "transition"]},
+  "effectcraft": {"视频转场": ["media", "transition"], "动态背景": ["motion", "texture"]},
   "remotion": {
     "遮罩转场": ["mask", "transition"],
     "画面切换": ["media", "transition"],

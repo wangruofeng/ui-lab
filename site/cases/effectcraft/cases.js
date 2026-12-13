@@ -4,7 +4,7 @@ export const collection = {
   "author": "ArtCraft Team",
   "type": "参考项目",
   "url": "https://github.com/storytold/effectcraft",
-  "description": "用同一组画面比较六种视频转场的遮罩边界、节奏和形变。",
+  "description": "用相同画面比较六种视频转场，再观察极光、熔岩与水下焦散的动态纹理。",
   "artwork": {
     "kind": "logo",
     "src": "./assets/source-art/effectcraft.svg"
@@ -86,17 +86,52 @@ export const collection = {
           "variant": "effectcraft/jaws-close"
         }
       ]
+    },
+    {
+      "title": "动态背景",
+      "items": [
+        {
+          "id": "aurora-veil",
+          "title": "让极光帘幕在夜空中起伏",
+          "tip": "对比绿色光带底缘和向上散开的光柱。",
+          "criterion": "底缘形成连续褶皱，细长光柱随之横移，星空保持静止。",
+          "reference": "https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json#L15",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "effectcraft/aurora-veil",
+          "presetId": "auroraVeil"
+        },
+        {
+          "id": "magma-flow",
+          "title": "熔岩色带沿噪声表面流动",
+          "tip": "沿一条亮橙色裂隙拖动进度，观察周围暗部。",
+          "criterion": "亮部从深红过渡到金黄，裂隙持续分叉，暗部随之收缩和扩张。",
+          "reference": "https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json#L65",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "effectcraft/magma-flow",
+          "presetId": "magmaFlow"
+        },
+        {
+          "id": "water-caustics",
+          "title": "水下焦散光网",
+          "tip": "在最亮的交点暂停，向前拖动几帧。",
+          "criterion": "青蓝底色上亮纹不断汇聚、分离，交点移动时相邻光斑也会改变形状。",
+          "reference": "https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/backgrounds.json#L137",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "effectcraft/water-caustics",
+          "presetId": "waterCaustics"
+        }
+      ]
     }
   ]
 };
 
-export const sourceEn = [
-  "EffectCraft",
-  "Compare six transition masks, timing curves and distortions using the same shots.",
-  [
-    "Video transitions"
-  ]
-];
+export const sourceEn = ["EffectCraft", "Compare six transitions, then explore aurora, magma and caustic backgrounds.", ["Video transitions", "Animated backgrounds"]];
 
 export const copyEn = {
   "fan-open": {
@@ -128,5 +163,20 @@ export const copyEn = {
     "title": "Close toothed jaws",
     "tip": "Follow the two rows of teeth near the center.",
     "criterion": "The toothed edges converge from opposite sides and close the last gap."
+  },
+  "aurora-veil": {
+    "title": "Aurora curtains",
+    "tip": "Compare the bright lower rim with the fading pillars above it.",
+    "criterion": "Vertical rays drift along a folding green ribbon while the stars remain fixed."
+  },
+  "magma-flow": {
+    "title": "Magma flow",
+    "tip": "Follow an orange seam and compare the surrounding dark patches.",
+    "criterion": "Branching seams shift from red to gold while darker pockets grow and shrink."
+  },
+  "water-caustics": {
+    "title": "Underwater caustics",
+    "tip": "Pause at a bright intersection and advance a few frames.",
+    "criterion": "Thin highlights split and converge over a turquoise surface, reshaping the neighboring cells."
   }
 };
