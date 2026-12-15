@@ -14,6 +14,138 @@ export const collection = {
       title: "按钮与数值输入",
       items: [
         {
+          id: "complete-spinner-button",
+          title: "收起文字显示完成状态",
+          tip: "点击 Complete，等待勾号出现，再试一次。",
+          criterion: "等待时按钮收窄，旋转约 1.6 秒后显示勾号，再过 1.8 秒恢复。",
+          reference: "https://microkit.co/components/complete-spinner-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/complete-spinner-button",
+          outline: []
+        },
+        {
+          id: "copy-confirm-button",
+          title: "连续复制时延长确认反馈",
+          tip: "复制示例命令，在勾号消失前再复制一次。",
+          criterion: "允许复制时图标变成对勾，最后一次成功后约 1.6 秒复位。",
+          reference: "https://microkit.co/components/copy-confirm-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/copy-confirm-button",
+          outline: []
+        },
+        {
+          id: "count-up-number",
+          title: "整数与百分比同时计数",
+          tip: "打开演示，比较人数和涨幅的小数位。",
+          criterion: "人数停在 48,290，涨幅保留一位小数，显示 +12.4%。",
+          reference: "https://microkit.co/components/count-up-number",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/count-up-number",
+          outline: []
+        },
+        {
+          id: "cursor-edge-glow-button",
+          title: "沿按钮边缘追踪光斑",
+          tip: "从左向右扫过按钮，再迅速反向。",
+          criterion: "发光位置跟随指针横移，靠近两端时对应侧变亮。",
+          reference: "https://microkit.co/components/cursor-edge-glow-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/cursor-edge-glow-button",
+          outline: []
+        },
+        {
+          id: "cursor-follow-share-button",
+          title: "用悬浮纸飞机跟随指针",
+          tip: "在按钮里沿对角线移动。",
+          criterion: "纸飞机跟随指针并保持向上的偏移，移出后收起。",
+          reference: "https://microkit.co/components/cursor-follow-share-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/cursor-follow-share-button",
+          outline: []
+        },
+        {
+          id: "subscribe-shine-button",
+          title: "停止悬停后让高光回到起点",
+          tip: "悬停约一秒后离开，再次悬停。",
+          criterion: "高光沿边缘循环，移出时从当前位置回到起点。",
+          reference: "https://microkit.co/components/subscribe-shine-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/subscribe-shine-button",
+          outline: []
+        },
+        {
+          id: "magnetic-fill-button",
+          title: "按钮吸附与底色填充",
+          tip: "靠近按钮两端，移出后观察归位。",
+          criterion: "按钮随指针小幅偏移，底色铺开，离开后两种变化都复位。",
+          reference: "https://microkit.co/components/magnetic-fill-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/magnetic-fill-button",
+          outline: []
+        },
+        {
+          id: "staggered-letter-text-swap",
+          title: "逐字滚动替换按钮标签",
+          tip: "来回移入 MICROKIT，留意首尾字母。",
+          criterion: "字母分批向上移出，同一个字母的副本从下方补位。",
+          reference: "https://microkit.co/components/staggered-letter-text-swap",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/staggered-letter-text-swap",
+          outline: []
+        },
+        {
+          id: "contact-details-reveal",
+          title: "在联系按钮里揭示邮箱",
+          tip: "悬停 Contact us，再把指针移开。",
+          criterion: "原标签让出位置，邮箱出现，退出后只保留原提示。",
+          reference: "https://microkit.co/components/contact-details-reveal",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/contact-details-reveal",
+          outline: []
+        },
+        {
+          id: "expanding-newsletter-button",
+          title: "圆形箭头挤开订阅文字",
+          tip: "悬停 Newsletter，观察左边的箭头。",
+          criterion: "圆形从 24px 扩至 34px，文字同时右移，按钮外框不变。",
+          reference: "https://microkit.co/components/expanding-newsletter-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/expanding-newsletter-button",
+          outline: []
+        },
+        {
+          id: "sliding-send-button",
+          title: "文字滑开让出发送图标",
+          tip: "悬停 Share it now，再移开。",
+          criterion: "文字向右让出空间，纸飞机放大到正常尺寸，移出后文字归位。",
+          reference: "https://microkit.co/components/sliding-send-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/sliding-send-button",
+          outline: []
+        },
+        {
+          id: "preview-browser-button",
+          title: "沿对角线接替外链箭头",
+          tip: "悬停链接并跟踪箭头的出入口。",
+          criterion: "第一支箭头向右上移出，另一支从左下进入原位。",
+          reference: "https://microkit.co/components/preview-browser-button",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/preview-browser-button",
+          outline: []
+        },
+        {
           id: "fuse-undo-button",
           title: "沿按钮边缘倒计时撤销归档",
           tip: "点击 Archive，沿按钮边缘观察剩余时间。悬停会暂停计时，离开后继续。",
@@ -117,6 +249,61 @@ export const collection = {
     {
       title: "任务与导航",
       items: [
+        {
+          id: "glide-pill-tabs",
+          title: "区分预览背景和选中底色",
+          tip: "选中 Music，再滑过 Books 后移出。",
+          criterion: "悬停底色跟随指针，离开后 Music 仍选中。",
+          reference: "https://microkit.co/components/glide-pill-tabs",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/glide-pill-tabs",
+          outline: []
+        },
+        {
+          id: "spotlight-indicator",
+          title: "让侧栏光条跟随选中行",
+          tip: "从首行跳到 Favorites，再选择中间行。",
+          criterion: "光条移动到新行，只有当前行保留选中状态。",
+          reference: "https://microkit.co/components/spotlight-indicator",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/spotlight-indicator",
+          outline: []
+        },
+        {
+          id: "sliding-underline-tabs",
+          title: "下划线定位与内容更换",
+          tip: "依次点击 Saved 和 Audience。",
+          criterion: "下划线定位到当前标签，内容从第三项切回第一项。",
+          reference: "https://microkit.co/components/sliding-underline-tabs",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/sliding-underline-tabs",
+          outline: []
+        },
+        {
+          id: "preview-hover-toolbar",
+          title: "从短条展开预览工具栏",
+          tip: "移入演示区，再悬停各个小按钮，或用 Tab 聚焦。",
+          criterion: "短条展开为三个按钮，提示随焦点切换。此例只演示工具栏显隐。",
+          reference: "https://microkit.co/components/preview-hover-toolbar",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/preview-hover-toolbar",
+          outline: []
+        },
+        {
+          id: "theme-switch-trio",
+          title: "比较三种主题切换的起点",
+          tip: "依次点击 Wipe、Circle 和 Creative。",
+          criterion: "演示区明暗交替，支持视图过渡时可比较斜向扫过、圆形展开与火柴落点。",
+          reference: "https://microkit.co/components/theme-switch-trio",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/theme-switch-trio",
+          outline: []
+        },
         {
           id: "upload-dropzone",
           title: "拖放文件与模拟上传",
@@ -250,13 +437,230 @@ export const collection = {
           outline: []
         }
       ]
+    },
+    {
+      title: "按钮动效对照",
+      items: [
+        {
+          id: "circle-fill",
+          title: "从圆点到整面填色",
+          tip: "移入每个按钮，对比底色从哪里开始扩展。",
+          criterion: "圆形表面、内嵌色块与小圆点的起点不同，扩张时文字始终留在前景。",
+          reference: "https://microkit.co/components/circle-surface-button",
+          relatedReferences: [
+            "https://microkit.co/components/inset-circle-button",
+            "https://microkit.co/components/orange-circle-fill-button",
+            "https://microkit.co/components/yellow-fill-preview-button",
+            "https://microkit.co/components/next-dot-fill-button"
+          ],
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/circle-fill",
+          outline: []
+        },
+        {
+          id: "edge-light",
+          title: "边缘光与底色反转",
+          tip: "对比下载、项目和开始按钮在悬停时的明暗关系。",
+          criterion: "有的边缘亮起，有的底色与前景反转。移开后恢复原对比度。",
+          reference: "https://microkit.co/components/aurora-download-button",
+          relatedReferences: [
+            "https://microkit.co/components/layered-gradient-button",
+            "https://microkit.co/components/neon-invert-button",
+            "https://microkit.co/components/glow-arrow-button"
+          ],
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/edge-light",
+          outline: []
+        },
+        {
+          id: "text-roll",
+          title: "整行与逐字换位",
+          tip: "将指针在几段文字间缓慢移动。",
+          criterion: "对比整行上下换位和逐个字母依次出现，移出时文字回到起点。",
+          reference: "https://microkit.co/components/project-text-swap-button",
+          relatedReferences: [
+            "https://microkit.co/components/view-more-text-swap",
+            "https://microkit.co/components/staggered-letter-glow-button",
+            "https://microkit.co/components/next-reveal-button"
+          ],
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/text-roll",
+          outline: []
+        },
+        {
+          id: "arrow-passage",
+          title: "箭头让位与穿行",
+          tip: "从左向右扫过各按钮，观察箭头出现时文字是否跟着移动。",
+          criterion: "箭头滑入、穿过或替换原图标。移开后文字与箭头各自归位。",
+          reference: "https://microkit.co/components/sliding-arrow-label",
+          relatedReferences: [
+            "https://microkit.co/components/pricing-slide-link",
+            "https://microkit.co/components/projects-arrow-button",
+            "https://microkit.co/components/read-more-swap",
+            "https://microkit.co/components/see-more-swap-button"
+          ],
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/arrow-passage",
+          outline: []
+        },
+        {
+          id: "contact-expand",
+          title: "联系入口的展开方向",
+          tip: "移入联系入口，对比箭头从侧边滑出和绕行的路径。",
+          criterion: "同样的联系操作用不同路径露出方向提示，离开后收拢。",
+          reference: "https://microkit.co/components/contact-reveal-button",
+          relatedReferences: [
+            "https://microkit.co/components/expanding-contact-button",
+            "https://microkit.co/components/talk-arrow-reveal-button",
+            "https://microkit.co/components/white-contact-orbit-button"
+          ],
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/contact-expand",
+          outline: []
+        },
+        {
+          id: "underline-wipe",
+          title: "下划线与描边扫光",
+          tip: "沿文字移动，再反方向扫过边缘。",
+          criterion: "注意强调色分别出现在文字下沿、字形内部或胶囊边缘，离开后消退。",
+          reference: "https://microkit.co/components/contact-underline-button",
+          relatedReferences: [
+            "https://microkit.co/components/gradient-underline-button",
+            "https://microkit.co/components/outline-wipe-button",
+            "https://microkit.co/components/whats-new-glow-button"
+          ],
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/underline-wipe",
+          outline: []
+        },
+        {
+          id: "icon-handoff",
+          title: "图标接替与浮起",
+          tip: "移入开始、下载和订阅按钮，停留片刻再移开。",
+          criterion: "比较圆形装饰与图标的换位，以及整枚订阅按钮浮起的幅度。",
+          reference: "https://microkit.co/components/get-started-circle-swap",
+          relatedReferences: [
+            "https://microkit.co/components/icon-swap-button",
+            "https://microkit.co/components/floating-newsletter-button"
+          ],
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/icon-handoff",
+          outline: []
+        },
+        {
+          id: "social-neighbors",
+          title: "相邻社交图标的联动高亮",
+          tip: "沿两排图标横向移动，观察当前项和左右相邻项。",
+          criterion: "卡片出现局部高亮，圆形图标换成箭头，邻近边框也被照亮。仅演示反馈。",
+          reference: "https://microkit.co/components/social-highlight-cards",
+          relatedReferences: [
+            "https://microkit.co/components/social-icon-buttons"
+          ],
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/social-neighbors",
+          outline: []
+        }
+      ]
     }
   ]
 };
 
-export const sourceEn = ["MicroKit UI", "Explore action feedback, task states, inputs and navigating menus.", ["Actions and numeric inputs", "Tasks and navigation"]];
+export const sourceEn = ["MicroKit UI", "Explore action feedback, task states, inputs and navigating menus.", ["Actions and numeric inputs", "Tasks and navigation", "Button motion studies"]];
 
 export const copyEn = {
+  "complete-spinner-button": {
+    title: "Collapse a button while completing",
+    tip: "Press Complete and try again after the check appears.",
+    criterion: "The label contracts into a spinner for 1.6 seconds. A check stays for 1.8 seconds before the button resets."
+  },
+  "copy-confirm-button": {
+    title: "Restart a copy confirmation",
+    tip: "Copy the sample command twice before the check disappears.",
+    criterion: "With clipboard access, the check resets about 1.6 seconds after the last successful copy."
+  },
+  "count-up-number": {
+    title: "Count whole users and fractional growth",
+    tip: "Watch the precision of the two counters as the preview appears.",
+    criterion: "The count settles at 48,290 while the change retains one decimal place at +12.4%."
+  },
+  "cursor-edge-glow-button": {
+    title: "Track light along a button rim",
+    tip: "Sweep across the button and reverse direction.",
+    criterion: "The highlight tracks horizontal motion and brightens the corresponding edge near either end."
+  },
+  "cursor-follow-share-button": {
+    title: "Follow a pointer with a paper plane",
+    tip: "Move diagonally within the button.",
+    criterion: "The plane floats above the pointer and hides on exit."
+  },
+  "subscribe-shine-button": {
+    title: "Return a rotating rim light to rest",
+    tip: "Hover for a second, leave and hover again.",
+    criterion: "The light loops around the rim and settles back from its current position on exit."
+  },
+  "magnetic-fill-button": {
+    title: "Combine magnetic pull and fill",
+    tip: "Move between both ends of the button, then leave.",
+    criterion: "The button shifts slightly as the fill expands. Both effects reverse on exit."
+  },
+  "staggered-letter-text-swap": {
+    title: "Roll a label one letter at a time",
+    tip: "Hover MICROKIT and compare its first and last letters.",
+    criterion: "The letters rise in sequence as matching copies enter from below."
+  },
+  "contact-details-reveal": {
+    title: "Reveal an address inside a contact button",
+    tip: "Hover Contact us and leave.",
+    criterion: "The label gives way to the email address and returns on exit."
+  },
+  "expanding-newsletter-button": {
+    title: "Make space for a newsletter arrow",
+    tip: "Hover Newsletter and watch the arrow at the left.",
+    criterion: "The circle grows from 24 to 34 pixels and the label shifts right within the same button."
+  },
+  "sliding-send-button": {
+    title: "Slide a label aside for a send icon",
+    tip: "Hover Share it now, then leave.",
+    criterion: "The label moves right as a plane scales up and returns to center on exit."
+  },
+  "preview-browser-button": {
+    title: "Exchange external link arrows",
+    tip: "Hover and compare the entry and exit points.",
+    criterion: "One arrow leaves toward the upper right as another enters from the lower left."
+  },
+  "glide-pill-tabs": {
+    title: "Separate hover and selection on tabs",
+    tip: "Choose Music, skim over Books and leave.",
+    criterion: "The hover highlight moves independently while Music remains selected."
+  },
+  "spotlight-indicator": {
+    title: "Track a sidebar selection with light",
+    tip: "Jump to Favorites and then choose the middle row.",
+    criterion: "The light tracks the selected row and only that row stays pressed."
+  },
+  "sliding-underline-tabs": {
+    title: "Move an underline with the active panel",
+    tip: "Choose Saved and then Audience.",
+    criterion: "The underline follows selection and the panel returns from Content three to Content one."
+  },
+  "preview-hover-toolbar": {
+    title: "Expand a compact preview toolbar",
+    tip: "Enter the preview and hover each action, or focus it with Tab.",
+    criterion: "A short bar reveals three actions with individual tooltips. The preview demonstrates disclosure only."
+  },
+  "theme-switch-trio": {
+    title: "Compare three origins for a theme change",
+    tip: "Try Wipe, Circle and Creative in sequence.",
+    criterion: "The preview alternates themes. With view transitions, compare a diagonal wipe, a radial reveal and a match landing."
+  },
   "drag-reorder-list": {
     title: "Reorder tasks or cancel a move",
     tip: "Focus a handle, press Space and move with the arrow keys. Cancel with Escape, then repeat and drop with Space.",
@@ -361,5 +765,45 @@ export const copyEn = {
     title: "Navigate a searchable nested menu",
     tip: "Open a submenu, filter its choices and go back.",
     criterion: "The panel slides and adjusts its height. Escape backs out or dismisses it."
+  },
+  "circle-fill": {
+    title: "Fill a button from a dot",
+    tip: "Hover each target and compare where the fill begins.",
+    criterion: "The surface, inset and dot expand from different origins while the label stays in front."
+  },
+  "edge-light": {
+    title: "Compare rim light and inversion",
+    tip: "Hover over the download, project and start buttons.",
+    criterion: "Some edges light up while other surfaces reverse contrast. Leave to restore the resting colors."
+  },
+  "text-roll": {
+    title: "Roll a line or stagger letters",
+    tip: "Move slowly between the labels.",
+    criterion: "Compare a whole line moving vertically with letters arriving in sequence. Move away to reset."
+  },
+  "arrow-passage": {
+    title: "Make room for an arrow",
+    tip: "Cross the buttons and watch which labels move with the arrow.",
+    criterion: "The arrow enters, crosses or replaces a glyph. Labels and arrows return on exit."
+  },
+  "contact-expand": {
+    title: "Reveal a contact action",
+    tip: "Compare arrows sliding in from the side with an orbiting arrow.",
+    criterion: "The same contact prompt reveals a direction along different paths and folds on exit."
+  },
+  "underline-wipe": {
+    title: "Sweep across a label",
+    tip: "Move along the text, then reverse along its edge.",
+    criterion: "The accent appears below a label, inside letterforms or along a capsule and recedes on exit."
+  },
+  "icon-handoff": {
+    title: "Swap icons or lift the surface",
+    tip: "Hover the start, download and newsletter buttons in turn.",
+    criterion: "Compare the circle and icon handoffs with the lift of the entire newsletter button."
+  },
+  "social-neighbors": {
+    title: "Light up neighboring icons",
+    tip: "Sweep along both rows and watch the immediate neighbors.",
+    criterion: "Cards light up locally. Round icons swap to arrows and cast light onto neighboring edges. Links are inert in this study."
   }
 };

@@ -70,6 +70,13 @@ function tick(now) {
   request = requestAnimationFrame(tick);
 }
 
+main.querySelector("#preset")?.addEventListener("change", () => {
+  lastFrame = -1;
+  position = 0;
+  draw();
+  updatePlayback();
+});
+
 let scrubbing = false;
 function updatePlayback() {
   cancelAnimationFrame(request);

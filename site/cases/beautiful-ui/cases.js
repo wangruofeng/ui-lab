@@ -14,6 +14,61 @@ export const collection = {
       title: "AI 界面",
       items: [
         {
+          id: "approval-expired",
+          title: "审批失效后怎样继续",
+          tip: "切换 Expired、Timed out 和 Failed，分别试一次恢复操作。",
+          criterion: "过期、超时和失败对应 Ask again、Resume 和 Retry，恢复后可以重新审批。",
+          reference: "https://www.beautifului.dev/#approval-expired",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/approval-expired",
+          outline: []
+        },
+        {
+          id: "agent-ask",
+          title: "从堆叠请求中选一张处理",
+          tip: "悬停卡片上沿选择后方请求，再点 Not now。",
+          criterion: "后方卡片展开，选中的一张移到最前，暂缓后下一张接替。",
+          reference: "https://www.beautifului.dev/#agent-ask",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/agent-ask",
+          outline: []
+        },
+        {
+          id: "task-rows-plan",
+          title: "从计划到逐步审批",
+          tip: "启动 Run plan，在等待时批准或跳过当前步骤。",
+          criterion: "已完成行显示勾号，等待行单独显示操作，全部处理后计划折叠。",
+          reference: "https://www.beautifului.dev/#task-rows-plan",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/task-rows-plan",
+          outline: []
+        },
+        {
+          id: "automation-sentence",
+          title: "把输入的句子转成自动化条件",
+          tip: "观察自动输入，或键入 When a r 后按 Tab 接受补全。",
+          criterion: "建议文字变成标记，完成条件与动作后可以切换本地开关。",
+          reference: "https://www.beautifului.dev/#automation-sentence",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/automation-sentence",
+          outline: []
+        },
+        {
+          id: "agent-avatar",
+          title: "用玻璃球区分助手状态",
+          tip: "在 Idle、Working 和 Waiting 之间切换。",
+          criterion: "工作时球内转动加快，等待时出现橙色标记。减少动态效果时仍保留标记。",
+          reference: "https://www.beautifului.dev/#agent-avatar",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "beautiful-ui/agent-avatar",
+          outline: []
+        },
+        {
           id: "approval-card",
           title: "逐题确认助手的执行方案",
           tip: "为冰淇淋产品选择口味数、配料和销售渠道。可返回修改，也可跳过当前问题。",
@@ -202,6 +257,31 @@ export const collection = {
 export const sourceEn = ["Beautiful UI", "Inspect assistant activity, review proposed edits and interact with data.", ["AI interfaces", "Tables and editing"]];
 
 export const copyEn = {
+  "approval-expired": {
+    title: "Recover a lapsed approval",
+    tip: "Try the action for Expired, Timed out and Failed.",
+    criterion: "Ask again, Resume and Retry each return to a pending approval."
+  },
+  "agent-ask": {
+    title: "Pick a request from a stack",
+    tip: "Hover the top edge, pick a card behind the front one and choose Not now.",
+    criterion: "The stack fans out. A picked card comes forward and the next one replaces it after dismissal."
+  },
+  "task-rows-plan": {
+    title: "Run a plan with a review step",
+    tip: "Start Run plan and approve or skip the waiting step.",
+    criterion: "Completed rows show checks, the waiting row offers actions and the plan folds when finished."
+  },
+  "automation-sentence": {
+    title: "Complete an automation sentence",
+    tip: "Watch the typing sequence or type When a r and accept a suggestion with Tab.",
+    criterion: "A suggestion becomes a token. Completing the trigger and action enables a local switch."
+  },
+  "agent-avatar": {
+    title: "Signal assistant activity in a glass avatar",
+    tip: "Switch between Idle, Working and Waiting.",
+    criterion: "Motion speeds up while working. Waiting adds an orange badge that remains visible with reduced motion."
+  },
   "flowchart": {
     title: "Move workflow nodes and edit a condition",
     tip: "Drag the order trigger, then open the flavor options in the condition.",

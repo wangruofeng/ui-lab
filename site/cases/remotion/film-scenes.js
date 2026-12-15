@@ -1,3 +1,5 @@
+import { maskScene } from "../effectcraft/transitions.js";
+
 // Shared 1920 × 1080 stage. Each frame is independent so seeking never re-rolls a scene.
 const W = 1920, H = 1080;
 const clamp = x => Math.max(0, Math.min(1, x));
@@ -51,9 +53,10 @@ function shot(c, image, label, x = 0) {
   c.fillText(label, x + W / 2, H / 2 + 15);
 }
 
-function transition(mask, duration = 30) {
+function transition(mask, duration = 30, reversePreset) {
   return scene((c, frame, frames, blue, pink) => {
-    const p = clamp((frame - 12) / duration);
+    const elapsed = clamp((frame - 12) / duration);
+    const p = reversePreset && document.querySelector("#preset")?.value === reversePreset ? 1 - elapsed : elapsed;
     if (p === 1) return shot(c, pink, "B");
     shot(c, blue, "A");
     if (!p) return;
@@ -64,14 +67,33 @@ function transition(mask, duration = 30) {
   }, true);
 }
 
+function layeredTransition(id) {
+  return (art, frames) => {
+    let drawMask;
+    const render = scene((c, frame, count, blue, pink) => {
+      drawMask ??= maskScene(shot, blue, pink);
+      drawMask(c, frame, document.querySelector("#preset")?.value ?? id);
+    }, true)(art, frames);
+    return render;
+  };
+}
+
 const transitions = {
+  "fade-in": layeredTransition("fadeIn"),
+  "wipe-in-from-left": layeredTransition("wipeInFromLeft"),
+  "diagonal-sweep-in": layeredTransition("diagonalSweepIn"),
+  "clock-reveal": layeredTransition("clockReveal"),
+  "slats-down": layeredTransition("slatsDown"),
+  "mosaic-fade-in": layeredTransition("mosaicFadeIn"),
+  "card-flip-in": layeredTransition("cardFlipIn"),
+  "line-sweep-in": layeredTransition("lineSweepIn"),
   "fan-open": transition((c, p) => {
     c.moveTo(960, 540);
     c.arc(960, 540, 1110, -Math.PI * (0.5 + p), Math.PI * (p - 0.5));
   }),
   "blinds-open": transition((c, p) => {
     for (let x = 0; x < W; x += 60) c.rect(x, 0, 60 * p, H);
-  }, 27),
+  }, 27, "blindsClose"),
   "grid-doors": transition((c, p) => {
     for (let y = 0; y < H; y += 160) {
       for (let x = 0; x < W; x += 160) {
@@ -95,7 +117,7 @@ const transitions = {
     for (let i = 0; i < 320 * 180; i++) {
       if (seed(i) < linear) c.rect(i % 320 * 6, Math.floor(i / 320) * 6, 6, 6);
     }
-  }, 36),
+  }, 36, "pixelDissolveOut"),
   "lens-pop": scene((c, frame, frames, blue, pink) => {
     const p = ease((frame - 12) / 30);
     if (p === 1) return shot(c, pink, "B");

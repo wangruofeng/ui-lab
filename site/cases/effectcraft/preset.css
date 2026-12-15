@@ -1,0 +1,10 @@
+.transport > .select-control { margin-top: 12px; }
+.transport select {
+  padding: 6px 36px 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: white;
+  color: inherit;
+  font: inherit;
+  font-size: 13px;
+}

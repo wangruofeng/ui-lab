@@ -64,9 +64,9 @@ const sources = {
   "magic-ui": ["Magic UI", "Explore button feedback, animated lettering and grid backgrounds in official demos.", ["Button feedback", "Text animation", "Background patterns"]],
   recharts: ["Recharts", "Select a range, link charts and drill into a treemap to explore the underlying values.", ["Range selection and synchronization", "Comparing multiple measures", "Proportions and hierarchies", "Reading values and adapting layouts"]],
   "embla-carousel": ["Embla Carousel", "Explore every official predefined carousel, from basic navigation to plugins, tweens and time pickers.", ["Basic Examples", "Plugin Examples", "Tween Examples", "Miscellaneous Examples"]],
-  lucide: ["Lucide", "Browse 100 common icons by use, adjust their size and stroke, and explore pixel alignment, composition and ratings.", ["Outline icon design", "Paths and pixel grids", "Composition and ratings", "Using and exporting icons", ...lucideIconGroups.map(group => group.titleEn)]],
+  lucide: ["Lucide", "Browse 160 common icons by use, adjust their size and stroke, and explore pixel alignment, composition and ratings.", ["Outline icon design", "Paths and pixel grids", "Composition and ratings", "Using and exporting icons", ...lucideIconGroups.map(group => group.titleEn)]],
   "radix-primitives": ["Radix Primitives", "Explore keyboard navigation, overlays and form states in official Radix examples.", ["Keyboard navigation", "Overlays and feedback", "Form states", "Browsing content"]],
-  "utopia": ["Utopia", "Explore how heading and body sizes change across viewport widths.", ["Fluid typography"]],
+  "utopia": ["Utopia", "Explore fluid type, spacing, grids and CSS lengths at different viewport widths.", ["Fluid typography"]],
   "cubic-bezier": ["cubic-bezier.com", "Edit a timing curve and compare it with a preset over the same duration.", ["Motion timing"]],
   "aceternity-ui": ["Aceternity UI", "Compare and magnify images, explore directional hover, and watch currency digits roll.", ["Image interaction", "Inline text interaction", "Brand showcases", "Calls to action", "Team showcases"]],
   "refactoring-ui": ["Refactoring UI", "Practice visual hierarchy, typography, color, and interface details by chapter.", [

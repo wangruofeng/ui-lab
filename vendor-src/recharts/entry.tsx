@@ -26,7 +26,81 @@ import Waterfall from './examples/WaterfallExample';
 import BoxPlot from './examples/BoxPlotExample';
 import AreaChartFillByValue from './examples/AreaChartFillByValue';
 import DynamicZIndexLineChart from './examples/DynamicZIndexLineChart';
+import CompareTwoLines from './examples/CompareTwoLines';
+import TargetPriceChart from './examples/TargetPriceChart';
+import CrosshairExample from './examples/CrosshairExample';
+import DataSnapExample from './examples/DataSnapExample';
+import AxisTicksSnapExample from './examples/AxisTicksSnapExample';
+import AreaChartRangeExample from './examples/AreaChartRangeExample';
+import BarChartRangeExample from './examples/BarChartRangeExample';
+import RangedStackedBarChart from './examples/RangedStackedBarChart';
+import PopulationPyramid from './examples/PopulationPyramidExample';
+import Candlestick from './examples/CandlestickExample';
+import BarChartStackedBySign from './examples/BarChartStackedBySign';
+import StackedBarChartWithHorizontalLine from './examples/StackedBarChartWithHorizontalLine';
+import BandedChart from './examples/BandedChart';
+import ScatterAndLineOfBestFit from './examples/ScatterAndLineOfBestFit';
+import ErrorBarExample from './examples/ErrorBarExample';
+import JointLineScatterChart from './examples/JointLineScatterChart';
+import MultipleYAxesScatterChart from './examples/MultipleYAxesScatterChart';
+import BiaxialLineChart from './examples/BiaxialLineChart';
+import VerticalComposedChart from './examples/VerticalComposedChart';
+import BubbleChart from './examples/BubbleChart';
+import FunnelChartExample from './examples/FunnelChartExample';
+import SankeyCustomNodeExample from './examples/SankeyCustomNodeExample';
+import TwoLevelPieChart from './examples/TwoLevelPieChart';
+import PieChartWithNeedle from './examples/PieChartWithNeedle';
+import NightingaleChart from './examples/NightingaleChart';
+import PieChartWithCustomizedLabel from './examples/PieChartWithCustomizedLabel';
+import TreemapWithPaddingAndGaps from './examples/TreemapWithPaddingAndGaps';
+import StackedAreaChart from './examples/StackedAreaChart';
+import LineChartConnectNulls from './examples/LineChartConnectNulls';
+import LineChartWithReferenceLines from './examples/LineChartWithReferenceLines';
+import LineChartNegativeValuesWithReferenceLines from './examples/LineChartNegativeValuesWithReferenceLines';
+import BarChartWithMultiXAxis from './examples/BarChartWithMultiXAxis';
+import BarChartWithMinHeight from './examples/BarChartWithMinHeight';
+import BarChartWithPatternFill from './examples/BarChartWithPatternFill';
+import BarChartWithLabelBackground from './examples/BarChartWithLabelBackground';
+import CustomShapeBarChart from './examples/CustomShapeBarChart';
+import CustomizedDotLineChart from './examples/CustomizedDotLineChart';
 const examples = {
+  CompareTwoLines,
+  TargetPriceChart,
+  CrosshairExample,
+  DataSnapExample,
+  AxisTicksSnapExample,
+  AreaChartRangeExample,
+  BarChartRangeExample,
+  RangedStackedBarChart,
+  PopulationPyramid,
+  Candlestick,
+  BarChartStackedBySign,
+  StackedBarChartWithHorizontalLine,
+  BandedChart,
+  ScatterAndLineOfBestFit,
+  ErrorBarExample,
+  JointLineScatterChart,
+  MultipleYAxesScatterChart,
+  BiaxialLineChart,
+  VerticalComposedChart,
+  BubbleChart,
+  FunnelChartExample,
+  SankeyCustomNodeExample,
+  TwoLevelPieChart,
+  PieChartWithNeedle,
+  NightingaleChart,
+  PieChartWithCustomizedLabel,
+  TreemapWithPaddingAndGaps,
+  StackedAreaChart,
+  LineChartConnectNulls,
+  LineChartWithReferenceLines,
+  LineChartNegativeValuesWithReferenceLines,
+  BarChartWithMultiXAxis,
+  BarChartWithMinHeight,
+  BarChartWithPatternFill,
+  BarChartWithLabelBackground,
+  CustomShapeBarChart,
+  CustomizedDotLineChart,
   SpecifiedDomainRadarChart, RadialBarChartClickToFocusLegendExample, SunburstChartThemeColors,
   CustomContentOfTooltip, ComposedResponsiveContainer, XAxisAutoHeightExample,
   SynchronizedDifferentData,

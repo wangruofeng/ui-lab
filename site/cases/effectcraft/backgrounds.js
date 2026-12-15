@@ -1,3 +1,4 @@
+import { patterns } from "./patterns.js";
 // Original, seekable Canvas studies of the EffectCraft background presets.
 const {cos,sin,abs,exp,min,max} = Math;
 const tau = 2 * Math.PI;
@@ -90,6 +91,7 @@ function field(water) {
   };
 }
 export const backgroundScenes = {
+  ...patterns,
   "aurora-veil": aurora,
   "magma-flow": field(false),
   "water-caustics": field(true),

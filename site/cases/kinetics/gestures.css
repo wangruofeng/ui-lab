@@ -1,0 +1,60 @@
+.swipe, .readout, .rail, .search-box {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 240px;
+  height: 130px;
+  overflow: hidden;
+  background: var(--inset);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.swipe { justify-content: end; }
+.swipe span { width: 48px; text-align: center; color: var(--amber); font-size: 12px; }
+.swipe span + span { color: #ff7266; }
+.swipe button {
+  position: absolute;
+  inset: 0;
+  background: #303035;
+  transition: translate .4s var(--spring);
+  touch-action: pan-y;
+  cursor: grab;
+  border-radius: inherit;
+  outline-offset: -3px;
+}
+.swipe em { font: 12px system-ui; color: #bababa; }
+.swipe button.active { transition: none; }
+.swipe button[aria-expanded="true"] { translate: -96px; }
+.dial { display: grid; justify-items: center; gap: 16px; }
+.dial [role="slider"] {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  background: linear-gradient(#424246, #252529);
+  box-shadow: inset 0 1px 2px #ffffff36, 0 5px 16px #0009;
+  touch-action: none;
+  cursor: grab;
+  position: relative;
+}
+.dial svg { position: absolute; inset: -6px; width: 92px; rotate: 135deg; fill: none; stroke: var(--amber); stroke-width: var(--icon-stroke-width); }
+.dial i { position: absolute; inset: 0; rotate: calc(225deg + var(--turn)); }
+.dial i::before { content: ""; display: block; width: 4px; height: 14px; margin: 6px auto; background: var(--amber); border-radius: 4px; }
+.dial output { font: 15px monospace; }
+.rail, .search-box { padding: 4px; height: 44px; border-radius: 99px; }
+.rail::before { content: ""; position: absolute; inset: 4px auto 4px 4px; width: calc((100% - 8px) / 3); border-radius: 99px; background: var(--amber); transition: translate .4s var(--spring); }
+.rail button { flex: 1; position: relative; border-radius: inherit; padding: 6px; }
+.rail:has(button:nth-child(2):is(:hover,:focus-visible))::before { translate: 100%; }
+.rail:has(button:nth-child(3):is(:hover,:focus-visible))::before { translate: 200%; }
+.rail button:is(:hover,:focus-visible), .rail:not(:has(button:is(:hover,:focus-visible))) button:first-child { color: #151515; }
+.digits { display: flex; gap: 10px; }
+.digits input { width: 44px; height: 52px; background: var(--inset); text-align: center; border-radius: 9px; border: 1px solid #52525a; font: bold 20px monospace; }
+.readout { justify-content: center; touch-action: none; }
+.readout output { white-space: nowrap; position: absolute; inset: 0 auto auto 0; background: var(--amber); color: #161616; font: 11px monospace; padding: 5px; border-radius: 6px; pointer-events: none; }
+.search-box { width: 56px; padding: 12px 17px; gap: 8px; transition: width .4s ease; cursor: text; }
+.search-box:is(:hover,:focus-within) { width: 230px; border-color: var(--amber); }
+.search-box svg { flex: none; width: 18px; fill: none; stroke: currentColor; stroke-width: var(--icon-stroke-width); }
+.search-box svg * { vector-effect: non-scaling-stroke; }
+.search-box input { min-width: 0; flex: 1; background: transparent; border: 0; padding: 0; }
+@media (prefers-reduced-motion: reduce) {
+  .search-box, .swipe button, .rail::before { transition: none; }
+}

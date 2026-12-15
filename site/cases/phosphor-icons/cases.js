@@ -8,7 +8,7 @@ export const collection = {
   author: "Helena Zhang、Tobias Fried",
   artwork: { kind: "logo", src: "./cases/phosphor-icons/wordmark.svg" },
   url: "https://phosphoricons.com/",
-  description: "浏览 18 类精选 SVG，在同一尺寸下比较细线、粗线、实心和双色图标。",
+  description: "浏览 22 类精选 SVG，在同一尺寸下比较细线、粗线、实心和双色图标。",
   categories: [{
     title: "图标样式",
     items: [{
@@ -42,7 +42,7 @@ export const collection = {
 
 export const sourceEn = [
   "Phosphor Icons",
-  "Browse SVG icons across 18 categories and compare outlines, fills and duotone shapes at the same size.",
+  "Browse SVG icons across 22 categories and compare outlines, fills and duotone shapes at the same size.",
   ["Icon styles", ...iconGroups.map(group => group.titleEn)],
 ];
 

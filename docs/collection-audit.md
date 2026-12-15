@@ -1,3 +1,77 @@
+# 已有来源盘点 · 2026-12-16
+
+从 1,727 个案例增至 2,018 个，增加 291 个，分布在 11 个来源中。来源仍为 46 个参考项目、1 个参考网站和 3 本书。新增项均提供本地演示、出处、双语提示与验收条件。
+
+## 覆盖与取舍
+
+- 读取 47 个线上来源，核对 3 本书的本地章节。除入口外，检查了 33 份 GitHub 文件树快照（含不同版本，均未截断）、组件注册表、官方发布包与重点详情页。
+- 对照路由、出处、文件与可见行为。方向、字重、按钮配色及框架移植优先合并。跨来源的图标若能分别演示笔画、字重或运动，可作为不同练习。
+- 两次离线复扫使用相同输入，50 份 JSON 逐文件一致。未匹配的链接包含导航和同一案例的参数。表中保留需要额外素材、许可或交互证据的范围。大型图标库、动态分页和付费内容未穷尽。
+
+## 分来源记录
+
+| 来源 | 原有 | 新增 | 当前 | 核查结果及未收录原因 |
+| --- | ---: | ---: | ---: | --- |
+| 《重构 UI》 | 50 | — | 50 | 核对本地章节与 50 个前后对照。抽检首例播放和首尾定位。 |
+| 《写给大家看的设计书》 | 43 | — | 43 | 核对本地章节，未从其他网站扩写书中内容。 |
+| 《写给程序员的设计书》 | 43 | — | 43 | 核对本地章节，保留原书组织方式。 |
+| [UI Skills Playbook](https://www.ui-skills.com/playbook) | 47 | — | 47 | 47 个 Playbook 出处均命中，站点工具和文档不计入。 |
+| [Kill AI Slop](https://killaislop.com/#catalogue) | 35 | — | 35 | 官网 35 个锚点与[源码目录](https://github.com/yetone/kill-ai-slop/blob/f6e2ae32b30443ec7bd0da4da971ee18d8f8ffcb/website/src/data/catalogue.ts)的 35 个 ID 对应。导航、安装和翻译不另计。 |
+| [loading.dev](https://loading.dev/) | 40 | — | 40 | 已覆盖目录内 40 个指示器，同一动画的颜色和速度不拆分。 |
+| [Transitions.dev](https://transitions.dev/library.html) | 47 | — | 47 | 取出 35 个 studio.html 的 lib 参数对照详情 ID，均已有案例。保留其他既有详情，未把导航页或付费主题计入。 |
+| [shadcn/ui](https://ui.shadcn.com/docs/components) | 17 | — | 17 | 查组件索引及 Scroll Area 示例。横向画廊与现有滚动练习相近，图片依赖、不同底层实现不单列。 |
+| [Motion Primitives](https://motion-primitives.com/) | 33 | — | 33 | 33 个组件页全部匹配。另查 Morphing Dialog 和 Image Comparison，未把同一机制的不同内容拆开。 |
+| [Lucide](https://github.com/lucide-icons/lucide) | 117 | 60 | 177 | 新增 6 组 60 枚，补足辅助输入、设备、绘图、编排、图表和方位。沿用 1.84.0，现为 160 枚图标及 17 个设计练习。上游 2,198 条路径按语义精选。 |
+| [Break UI](https://aiforui.dev/skills/break-ui) | 11 | — | 11 | 11 项共用技能入口，样例数据和边界值相近。待独立核对新增数据集。 |
+| [Details that make interfaces feel better](https://jakub.kr/writing/details-that-make-interfaces-feel-better) | 8 | — | 8 | 原文 8 节均有对应案例，作者其他文章不在本来源范围。 |
+| [Stageshow](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow) | 35 | — | 35 | 树中 71 个 index.tsx，按单项交互保留 35 个。整页仿制、集合预览未拆入。 |
+| [Utopia](https://utopia.fyi/type/calculator/) | 1 | 3 | 4 | 在字号以外补入[间距](https://utopia.fyi/space/calculator/)、[网格](https://utopia.fyi/grid/calculator/)和 [Clamp](https://utopia.fyi/clamp/calculator/) 三个计算练习。带参数分享地址合并。 |
+| [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | — | 1 | 单工具，曲线参数和时长用原控件表达。 |
+| [Radix Primitives](https://github.com/radix-ui/primitives) | 24 | — | 24 | 22 个入口命中，另核对 Label、Toggle、Slider 等示例。静态排版、工具栏已有的切换和基础滑杆不重复收录。 |
+| [Aceternity UI](https://ui.aceternity.com/components) | 10 | — | 10 | 查组件入口及 Grid Zoom Image。图块缩放涉及外部影像，暂未引入新素材。 |
+| [Libraries.dev](https://libraries.dev/) | 19 | — | 19 | 复查动态目录和仓库。磁吸位移与 Kinetics 相近，现有图形参数继续在原演示调节。 |
+| [React Bits Pro](https://pro.reactbits.dev/) | 16 | — | 16 | 保留 16 个既有入口。跳过付费模板、受限源码和仅有封面的条目。 |
+| [Embla Carousel](https://www.embla-carousel.com/docs/examples/predefined) | 26 | — | 26 | 26 个预定义示例均有出处。底层框架切换不改变交互。 |
+| [Magic UI](https://magicui.design/docs/components) | 14 | — | 14 | 14 个已收入口均命中。Dock 与 Animated List 等机制与本轮 Bencho 的停靠栏、已有列表反馈有重合。 |
+| [dnd kit](https://github.com/clauderic/dnd-kit) | 29 | — | 29 | 检查 7 个原生故事文件。单文件可包含多个场景，保留原有 29 个练习，不按文件数推算遗漏。 |
+| [Recharts](https://recharts.github.io/en-US/examples/) | 23 | 37 | 60 | 新增 37 个，包括十字线吸附、双层饼图、误差线、漏斗、桑基及自适应坐标轴。54 个官网链接匹配，另 6 个引用固定版源码。不同框架或同构配色合并。 |
+| [GSAP](https://github.com/greensock/GSAP) | 40 | — | 40 | 查看演示入口和仓库。保留 40 个本地案例，跳过相同轨迹的选项对照，动态分页未完整枚举。 |
+| [Anime.js](https://github.com/juliangarnier/anime) | 37 | — | 37 | 核对官网和文件树。回调、滚动参数和 API 教程不各占一个案例，未穷举所有组合。 |
+| [Motion](https://github.com/motiondivision/motion) | 8 | — | 8 | 复查示例入口、iOS Pointer 与双击预览。跨框架镜像合并，额外预览的复现与分发条件尚待核对。 |
+| [60fps](https://60fps.design/snippets) | 16 | — | 16 | 核对片段索引及双时间卡、里程碑标尺等详情。视频参考缺少可确认的吸附和联动边界，未复制视频。 |
+| [Kubai Icons](https://icons.kubai.design/icons/) | 103 | — | 103 | 树内 995 条路径，按功能语义保留分层动画精选，线性、双色和同义形状合并。 |
+| [Manim](https://docs.manim.community/en/stable/examples.html) | 16 | — | 16 | 现有 16 个出处命中。其余标志、讲解开场和数学渲染需单独评估排版与镜头价值。 |
+| [mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | 15 | — | 15 | 上游 15 个演示目录对应 15 项。未按画面比例拆分。 |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | 428 | — | 428 | 247 个 demo.html 中 245 个目录直接匹配。parallax-zoom 和 parallax-unzoom 已合在 [parallax-grid](https://ui-lab.wangruofeng007.com/hyperframes/parallax-grid) 里。整套模板另计。 |
+| [huashu-motion](https://github.com/alchaincyf/huashu-motion) | 16 | — | 16 | 16 条扫描路径含辅助文件，按工作流判断，未按总数推断已收齐。 |
+| [Phosphor Icons](https://phosphoricons.com/) | 101 | 40 | 141 | 新增手势、几何、硬件与仓储 40 枚，各 6 种字重或风格。目录为 140 枚加 1 个幽灵对照，未全量搬运 1,512 个常规字重文件。 |
+| [OneTake](https://github.com/feitangyuan/onetake) | 3 | — | 3 | 同一视觉段落可用多个函数。5 个动作名已匹配，其余参数与组合函数未各自成例。 |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 13 | — | 13 | 13 个出处命中。分镜素材和同一故事的片段合并。 |
+| [Theatre.js](https://github.com/theatre-js/theatre) | 1 | — | 1 | 8 个 playground 入口，调试项目和编辑环境未作为独立成品。 |
+| [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | 3 | — | 3 | 23 个场景文件。保留随机、定位和补间状态等练习，工程环境和 API 测试不拆分。 |
+| [EffectCraft](https://github.com/storytold/effectcraft) | 12 | 25 | 37 | 两份官方清单共 46 个预设全部匹配。新增 8 个转场和 17 个背景，最终 14 个转场案例覆盖 23 个预设，另有 23 个背景。 |
+| [Remotion](https://www.remotion.dev) | 30 | — | 30 | 22 个 Elements 链接匹配。另查字幕、划线、纸张转场等详情。带外部影像或渲染工程的项目暂缓。 |
+| [three.js](https://threejs.org/examples/) | 35 | — | 35 | 文件清单共 621 个入口，保留 35 个交互精选。大量渲染器测试、外部模型与材质依赖未迁移。 |
+| [p5.js](https://p5js.org/examples/) | 11 | 12 | 23 | 补 12 项，包括追随插值、斜面反射、群体转向、分形等。用 Canvas 独立实现。跳过传感器、摄像头、音视频资源和纯 API 例子。 |
+| [three.quarks](https://demo.quarks.art/) | 10 | — | 10 | 保留 10 组粒子演示。同一场景不按渲染后端拆分，动态场景选择器未穷举。 |
+| [mapcn](https://www.mapcn.dev/) | 20 | — | 20 | 20 项可共用文档入口。复查组件树，依赖在线地图服务、路线请求和额外地理数据的示例暂缓。 |
+| [MicroKit UI](https://microkit.co/) | 21 | 25 | 46 | 固定版本 68 个组件入口全部匹配。本轮 17 项单独接入，31 个按钮按动作分成 8 组，保留原有下架条目的版本引用。社交外链只演示反馈。 |
+| [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | — | 10 | 核对 V1 目录与单图入口。沿用 10 个各含 3 个视角和 4 种材质的案例，未按视角和材质计数。 |
+| [Beautiful UI](https://www.beautifului.dev/) | 16 | 5 | 21 | 补过期审批、代理提问、计划编辑、自动化语句和头像状态。其余预览涉及附加包、外部视频、桌面截图或密钥表单，暂缓。 |
+| [Kinetics](https://kinetics.colorion.co/) | 14 | 6 | 20 | 补入旋钮、左滑操作、滑动高亮、验证码、指针读数与展开搜索。其他同类弹簧参数合并，未迁移完整动效库。 |
+| [AnimateIcons](https://animateicons.in/) | 10 | 59 | 69 | 核对 Lucide 子目录 999 个 TSX 文件。新增 59 个动作，结合既有 10 项按语义精选。框架、尺寸和颜色不重复计数。 |
+| [Bencho](https://bencho.dev/) | 10 | 19 | 29 | 固定版和默认分支同为 2702ce8。新增 19 个控件，共 28 个 MIT 组件和 1 个独立音频练习。额外图片、音频及三维依赖、Pro 内容未移植。 |
+| [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | — | 39 | 22 个出处覆盖多个本地预设。现有 39 个案例继续按组件与交互组织，不按文档、安装方式或主题拆分。 |
+
+## 验收范围
+
+- 构建后从本地详情页打开全部 291 个新案例，检查普通、全屏和 375 像素视口，以及英文窄屏入口。两种语言分别按标题搜索 291 次，校验结果和目录链接。XML 站点地图有 2,018 个案例。首页均显示 50 个来源、2,018 个案例。
+- 实测 SVG 的线宽、六种字重、图标重播、图表悬停、审批重试、表单输入、弹簧手势、画布像素变化、转场切换和时间轴回拖。31 个按钮单独触发悬停。检查 7 个涉及共享代码的来源共 270 个新旧详情页，并复测《重构 UI》首例播放、定位和移动目录跳转。
+- 修复同名搜索图标与搜索框的打包入口冲突、窄屏图表与 Bencho 画布越界、网格列宽上限和坐标提示裁切。棋盘图案在整周期回到同一帧，改在非整周期采样。点阵与色带复位时按区域比较，容忍浏览器抗锯齿差异。
+- 使用桌面 Chrome 模拟窄屏，未覆盖实体手机与全部浏览器。复制反馈使用模拟剪贴板，审批、保存与刷新在本地模拟。Canvas 练习依据公开行为独立实现，未逐像素复刻原渲染器。未对全部历史案例重新做操作验收。
+
+---
+
 # 已有来源盘点 · 2026-12-12
 
 本轮读取 42 个项目的公开入口，前四轮合计另查 12 个 GitHub 文件树。3 本书共 136 项只核对本地目录。首轮从 1,633 项增至 1,641 项，第二轮增至 1,657 项，第三轮增至 1,668 项，第四轮增至 1,679 项，第五轮增至 1,683 项。下表是目录筛查记录，候选仅表示值得继续看，尚未逐一实测所有上游预设。

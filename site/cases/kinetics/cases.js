@@ -14,6 +14,28 @@ export const collection = {
       title: "拖动与回弹",
       items: [
         {
+          "id": "rotary-knob",
+          "title": "旋钮松手时吸附十档",
+          "tip": "沿圆周拖动，或用方向键逐档调节。",
+          "criterion": "拖动中读数连续改变，松手吸附到最近的 10 的倍数，转动范围为 270 度。",
+          "reference": "https://kinetics.colorion.co/effects/rotary-knob/",
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "kinetics/rotary-knob",
+          "outline": []
+        },
+        {
+          "id": "swipe-to-reveal",
+          "title": "左滑露出操作区",
+          "tip": "向左拖 95px 松手，再拖 96px。也可以按左右键。",
+          "criterion": "不足 96px 时回弹，达到阈值时露出两个操作位。再次按下卡片收起。",
+          "reference": "https://kinetics.colorion.co/effects/swipe-to-reveal/",
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "kinetics/swipe-to-reveal",
+          "outline": []
+        },
+        {
           id: "rubber-band-slider",
           title: "越过端点后回弹的滑块",
           tip: "拖住滑块越过两端，观察把手继续移动，填充和数值停在边界。",
@@ -96,6 +118,17 @@ export const collection = {
       title: "按压与切换",
       items: [
         {
+          "id": "snap-rail",
+          "title": "悬停预览，移出回到首项",
+          "tip": "依次滑过三个时间单位，再将指针移开。",
+          "criterion": "高亮滑到当前项，离开整组后返回第一项。键盘焦点也可预览。",
+          "reference": "https://kinetics.colorion.co/effects/snap-rail/",
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "kinetics/snap-rail",
+          "outline": []
+        },
+        {
           id: "ripple-button",
           title: "从点击位置扩散波纹",
           tip: "分别点击按钮的左侧和右侧。",
@@ -145,6 +178,39 @@ export const collection = {
       title: "展开与输入",
       items: [
         {
+          "id": "pointer-tooltip",
+          "title": "坐标先更新，提示框后跟上",
+          "tip": "在区域内迅速斜移再停住。",
+          "criterion": "读数先显示目标位置，提示框逐帧靠近，离开后隐藏。",
+          "reference": "https://kinetics.colorion.co/effects/pointer-tooltip/",
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "kinetics/pointer-tooltip",
+          "outline": []
+        },
+        {
+          "id": "expanding-search",
+          "title": "焦点维持展开的搜索框",
+          "tip": "悬停放大镜，点击后输入几个字，移开指针再移走焦点。",
+          "criterion": "宽度由 56px 展开到 230px，有焦点时保持展开，失焦收起后文字仍保留。",
+          "reference": "https://kinetics.colorion.co/effects/expanding-search/",
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "kinetics/expanding-search",
+          "outline": []
+        },
+        {
+          "id": "pin-input",
+          "title": "四位数字逐格输入",
+          "tip": "逐个输入数字，在空格按退格键，再试试输入字母。",
+          "criterion": "数字触发短促放大并自动前进，空格退格返回上一格，非数字不保留。",
+          "reference": "https://kinetics.colorion.co/effects/pin-input/",
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "kinetics/pin-input",
+          "outline": []
+        },
+        {
           id: "card-resize",
           title: "点击展开卡片高度",
           tip: "点击 Tap to expand，再点一次收起。",
@@ -185,6 +251,12 @@ export const collection = {
 export const sourceEn = ["Kinetics", "Explore springs, pressure, focus and flips in response to input.", ["Drag and release", "Press and toggle", "Expansion and input"]];
 
 export const copyEn = {
+  "swipe-to-reveal": {"title": "Swipe to reveal actions", "tip": "Drag left by 95px and then by 96px, or use the arrow keys.", "criterion": "Only the second gesture reveals both action slots. Press the card again to close."},
+  "rotary-knob": {"title": "Snap a dial on release", "tip": "Drag around the dial or step with the arrow keys.", "criterion": "The value tracks rotation across 270 degrees and rounds to the nearest multiple of ten on release."},
+  "snap-rail": {"title": "Preview time scales on hover", "tip": "Move across the three units, then leave the group.", "criterion": "The highlight follows hover and returns to the first item on exit. Keyboard focus also previews a unit."},
+  "pin-input": {"title": "Step through a four-digit code", "tip": "Type digits, press Backspace in an empty slot and try a letter.", "criterion": "Digits pop and advance focus. Backspace from an empty slot moves back and letters are discarded."},
+  "expanding-search": {"title": "Keep a search field open on focus", "tip": "Hover, enter text, move away and then blur the field.", "criterion": "The width grows from 56px to 230px. Focus keeps it open and the query survives collapse."},
+  "pointer-tooltip": {"title": "Let a coordinate label trail the pointer", "tip": "Move diagonally inside the panel and stop.", "criterion": "The readout changes immediately. The label eases toward it and hides on exit."},
   "kinetic-xy-pad": {
     title: "Return a two-axis control to center",
     tip: "Drag toward a corner and release. Arrow keys adjust the position and Home resets it.",

@@ -20,7 +20,7 @@
 | Details that make interfaces feel better | 8 | 文字换行、按钮留白、嵌套圆角、图标切换、入场、动画中断、抽屉离场和背景对比 |
 | Stageshow | 35 | 产品叙事、数据联动、多人协作、状态反馈与手势 |
 | [Radix Primitives](https://github.com/radix-ui/primitives) | 24 | Toolbar, Menubar, Toast, Popover, Checkbox, Form, Tabs, Alert Dialog, Scroll Area, Radio Group, Accordion, Collapsible, Select, Password Toggle Field, Navigation Menu, Dialog, Tooltip, Switch, Toggle Group, One-Time Password Field, Progress, Context Menu, Dropdown Menu, Hover Card |
-| [Utopia](https://utopia.fyi/type/calculator/) | 1 | 让标题和正文随屏宽连续缩放 |
+| [Utopia](https://utopia.fyi/type/calculator/) | 4 | 在不同宽度下预览流式字号、间距、网格和 CSS clamp() 计算结果。 |
 | [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | 在相同时长下比较缓动曲线 |
 | [Magic UI](https://magicui.design/docs/components) | 14 | 官方按钮、文字动效和网格背景示例 · [MIT](../site/licenses/magic-ui-LICENSE.md) |
 | [Embla Carousel v9.0.0-rc04](https://www.embla-carousel.com/docs/examples/predefined) | 26 | 基础、插件、补间动画和其他示例 |
@@ -28,8 +28,8 @@
 | [Libraries.dev](https://libraries.dev/) | 19 | Border Beam 边框动效、Thinking Orbs 九种状态及各自的试验台、Distortion Waves 波纹转场、Voice Ring 语音光环、[Metal 液态金属（本地交互）](https://libraries.dev/metal) · [Gooey 液态交互（本地演示）](https://libraries.dev/gooey) · [Image](https://libraries.dev/image) |
 | [React Bits Pro](https://pro.reactbits.dev/) | 16 | Blur Highlight、3D Letter Swap、Cipher Reveal、Keycaps、Receipt Printer、Comparison Slider、Hover Preview、Text Morph、Glass Coins、Arc List、Instrument Dial、Pin Screen、Signature、Waveform Player、Scratch Card 和 Page Flip，均为本地独立交互演示 |
 | [dnd kit](https://github.com/clauderic/dnd-kit) | 29 | 移动约束、放置目标、排序、反馈、滚动、树形目录、表格与跨文档拖放 |
-| [Lucide](https://lucide.dev/icons/) | 117 | 100 枚图标按 10 个界面场景分组，可调颜色、线宽与尺寸。另有 17 个图标设计练习，涵盖像素对齐、笔画、图标组合与无障碍。 |
-| [Recharts](https://recharts.github.io/en-US/examples/) | 23 | 区间选择与联动、多指标比较、占比与树图下钻、时间线、风玫瑰图、瀑布图与箱线图 |
+| [Lucide](https://lucide.dev/icons/) | 177 | 160 枚图标按 16 个界面场景分组，可调颜色、线宽与尺寸。另有 17 个图标设计练习，涵盖像素对齐、笔画、图标组合与无障碍。 |
+| [Recharts](https://recharts.github.io/en-US/examples/) | 60 | 区间选择与联动、多指标比较、占比与树图下钻、时间线、风玫瑰图、瀑布图与箱线图 |
 | [Anime.js](https://github.com/juliangarnier/anime/tree/01b81be1df6843ccfe0a71c0699a746bf740dd77/examples) | 37 | Bouncy 编辑器、29 个仓库演示（来自 28 个官方示例页），以及铃鹿赛道、点击烟花和滚动翻屏，涵盖布局切换、两种轮播、滚动翻牌、时钟、打字、图表与点阵动画。示例使用本地 Anime.js 4.5.0，适配双语控件、字体和窄屏布局。吸附轮播为分散的滚轮输入补上吸附。两种轮播和指针方阵均可用方向键操作，打字、字标和粒子拖尾支持重播。另收录行星卡片的五种布局、六种文字悬停反馈、按压萤火粒子、几何形变和椋鸟群。文字卡片保留官方英日文样例，随站提供 [Noto Sans JP 字体子集与许可](../site/licenses/animejs-noto-sans-jp-OFL.txt)。 拖动实验场拆出列表排序与立体转盘。转盘保留 30° 吸附，显式按旋转、深度位移的顺序分布卡片。滚动代码重排取自 onScroll 版本，乱码字幕保留三屏时间轴，使用站内重播控件。 下文另列四个作者 CodePen 示例。 [MIT](../site/licenses/animejs-LICENSE.txt) · [官方 SVG 字标](https://animejs.com/assets/images/anime-js-logo-v4.svg) |
 | [GSAP](https://github.com/greensock/GSAP) | 40 | 卡片筛选、相册切换、指针反馈、滚动分屏和文字转场 |
 | [60fps](https://60fps.design/snippets) | 16 | 参照官方公开录像独立实现价格与卡面切换、导航菜单展开、表单验证、评分与操作确认，以及录音波形拖动。 |
@@ -38,32 +38,34 @@
 | [HyperFrames](https://hyperframes.heygen.com/catalog) | 428 | 460 个注册表示例合并为 427 个本地案例，另有双行片墙。轮播、姓名条、代码卡和双向视差保留同组预设。演示优先加载本地官方场景。Play Mode、Swiss Grid、Vignelli、Warm Grain 使用官方渲染测试中的完整工程。依赖 WebGL 或 WebGPU 的场景保留兼容性兜底视频。首页使用官方 symbol-light.svg。 [许可](../site/licenses/hyperframes-LICENSE.txt) · [素材清单](../site/licenses/hyperframes-catalog/SOURCES.txt) |
 | [mg-styles-15](https://vincentwei1021.github.io/mg-styles-15/) | 15 | 14 支动画使用原项目网页源码实时渲染，支持播放、拖动和逐帧定位。3D Render 直接播放官网原片。全部 15 支原片均引用官网视频地址，手作案例另有笔迹对照。 [许可](../site/licenses/mg-styles-15-LICENSE.txt) |
 | [Kubai Icons](https://github.com/kubai087/kubai-icons) | 103 | 文件夹、书签、下载按钮触发范围对照及覆盖 26 个官方分类的 100 个分层动效图标。演示按需加载 [0.19.0 官方实现](https://github.com/kubai087/kubai-icons/tree/40e3339a54ca8649a1251a2e0e4ea35b9222fecf/icons)，目录预览来自同版 SVG。 [MIT](../site/licenses/kubai-icons-LICENSE.txt) |
-| [Phosphor Icons](https://phosphoricons.com/) | 101 | 从 Phosphor 2.1 下载包选取 18 类、100 个图标，每个保留六份原始 SVG。原有幽灵案例使用 core 2b75f3a。 [MIT](../site/licenses/phosphor-icons-LICENSE.txt) |
+| [Phosphor Icons](https://phosphoricons.com/) | 141 | 从 Phosphor 2.1 下载包选取 22 类、140 个图标，每个保留六份原始 SVG。原有幽灵案例使用 core 2b75f3a。 [MIT](../site/licenses/phosphor-icons-LICENSE.txt) |
 | [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | 3 | 参考 7b91435c 的示例，以 Canvas 改编错峰节奏、网格变换和状态回退，使用同版官方标志。[MIT](../site/licenses/motion-canvas-LICENSE.txt) |
 | [OneTake](https://github.com/feitangyuan/onetake) | 3 | 自制近远拉焦、列车甩镜和嵌套推进。上游公开版[限非商业使用](https://github.com/feitangyuan/onetake/blob/10ca725efa17697e31fd48394df0921b18509d97/LICENSE)。 |
 | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 13 | 参考 Lemomo 风格库，独立绘制版画、微缩、流场、全息扫描、粒子、双重曝光、玻璃广告、蒙太奇、电影片头、卫星变焦、霓虹灯管、模拟热像与立体书。原项目代码、文档、影片[分项授权](https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/LICENSE)。 |
 | [Theatre.js](https://github.com/theatre-js/theatre) | 1 | 用棱晶和星空演示相机锁定目标。[核心库采用 Apache 2.0，编辑器采用 AGPL 3.0](https://github.com/theatre-js/theatre#license)。三个新来源的图标和场景均由本站独立制作，未打包上游代码或影片。 |
-| [EffectCraft](https://github.com/storytold/effectcraft) | 12 | 参考[官方转场预设](https://github.com/storytold/effectcraft/blob/f57b7a20a1de82cc5533a3659912494ef4b96747/crates/engine/presets/transitions.json)，用本地素材演示扇形、百叶窗、像素溶解、网格门、镜头和锯齿转场，另有极光、熔岩、水下焦散、镜像丝绸、紫晶切面与散景六种动态背景。来源图标为本站绘制。[MIT](../site/licenses/effectcraft-LICENSE.txt) |
+| [EffectCraft](https://github.com/storytold/effectcraft) | 37 | 按[官方预设](https://github.com/storytold/effectcraft/tree/40a9e70bf3cf69671cec237faa132309f650643c/crates/engine/presets)用 Canvas 和本地素材独立演示。14 个转场案例合并了方向与进出场差异，可查看 23 个转场预设，另有 23 个动态背景。[MIT](../site/licenses/effectcraft-LICENSE.txt) |
 | [Remotion](https://www.remotion.dev) | 30 | 按官方预览独立实现 10 个转场、3 个文字动效、5 个动态图案、2 个字幕、3 个叙事、4 个图表与数据案例，以及共用同一录音的 3 个音频可视化案例。 [素材出处](../site/licenses/remotion-assets.txt) |
 | [three.js](https://threejs.org/examples/) | 35 | 支持单点放大、三角面描边、球阵着色、球化与扭转叠加、目标转向及点阵波浪。r187 官方场景涵盖空间编辑与导航、笔刷雕刻、机器人动作衔接和遮罩转场。另收录三轴剖切、逐球辉光和沿曲线乘行。可组合立体、驱散鸟群、推球、驾驶、在点云上留迹，以及拖动目标控制角色手臂。立体字使用原版五套字体，曲面贴花使用 Lee Perry-Smith 的 CC BY 3.0 头部扫描，落地声使用 michorvath 的 CC0 录音。鞋款模型采用 CC BY 4.0，采石场环境和机器人采用 CC0，Ammo.js 采用 zlib。[代码与素材许可](../site/licenses/three-js-LICENSE.txt) |
-| [p5.js](https://p5js.org/examples/) | 11 | 参照官方示例，用 Canvas 独立实现画布笔迹、指针响应、模拟与游戏。原示例采用 CC BY-NC-SA 4.0，网站标识的许可另列。 [出处与许可](../site/licenses/p5-js-examples-LICENSE.txt) |
+| [p5.js](https://p5js.org/examples/) | 23 | 参照官方示例，用 Canvas 独立实现画布笔迹、指针响应、色彩与图案、模拟与游戏。原示例采用 CC BY-NC-SA 4.0，网站标识的许可另列。 [出处与许可](../site/licenses/p5-js-examples-LICENSE.txt) |
 | [three.quarks](https://demo.quarks.art/) | 10 | 回弹轨迹、扰动粒子流、跟拍、拼字、翻转叶片、闪光烟团、子发射器、点阵波面、八种发射形状与三种粒子朝向。采用 three.quarks 0.18.0 和 three.js r187；爆发画笔按官网预览重绘。 [MIT 与字体许可](../site/licenses/three-quarks-LICENSE.txt) |
 | [mapcn](https://www.mapcn.dev/) | 20 | 查找门店和社区成员，比较驾车路线，用热力图和运营看板观察地理数据。 |
-| [MicroKit UI](https://microkit.co/) | 21 | 观察操作确认、任务状态、数值输入与菜单切换的细节。 |
+| [MicroKit UI](https://microkit.co/) | 46 | 观察操作确认、任务状态、数值输入与菜单切换的细节。 |
 | [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | 切换视角与材质，比较十件立体图标的轮廓。 |
-| [Beautiful UI](https://www.beautifului.dev/) | 16 | 查看助手执行过程、审阅表格变更、查找和调整数据。 |
-| [Kinetics](https://kinetics.colorion.co/) | 14 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
-| [AnimateIcons](https://animateicons.in/) | 10 | 逐个观察通知、状态及操作图标的关键动作。 |
+| [Beautiful UI](https://www.beautifului.dev/) | 21 | 查看助手执行过程、审阅表格变更、查找和调整数据。 |
+| [Kinetics](https://kinetics.colorion.co/) | 20 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
+| [AnimateIcons](https://animateicons.in/) | 69 | 逐个观察通知、状态及操作图标的关键动作。 |
 | [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | 首页转场、玻璃折射、通知堆叠、表单、菜单与面板 · [MIT](../site/licenses/liquid-glass-LICENSE.txt) |
-| [Bencho](https://bencho.dev/) | 10 | 用公开示例体验手势、输入、数据读数与音频编辑。 |
+| [Bencho](https://bencho.dev/) | 29 | 用公开示例体验手势、输入、数据读数与音频编辑。 |
 
 Liquid Glass UI 共 39 个本地案例，涵盖首页滑块和 21 个组件的全部 54 个示例。组件页可见 35 个不同示例，另外 19 个取自同版本的官方示例源码。按钮材质、滚动徽标、彩色控件等变体在案例内切换。菜单页复用的消息工具栏只计一次。安装说明和参数调试页未单列。首页滑块保留原版折射与转场，终点呈现介绍页摘要，并可再次体验。重建时将上游检出到指定版本，依次运行 `npm ci --prefix vendor-src/liquid-glass` 和 `node vendor-src/liquid-glass/build.mjs /path/to/liquid-glass`。[476bd84](https://github.com/bilalgursen/liquid-glass/tree/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
 
-新增的 11 个 MicroKit 案例使用[固定版本 47987d2](https://github.com/henriquegpb/microkit/tree/47987d24f7bba4e6c664b9046ab950164a3a6216/components/interactions)。新增的 6 个 Beautiful UI 案例取自[官方注册表](https://www.beautifului.dev/r/selection-actions.json)。文件上传、保存和对话回复均在本地模拟。
+本次补录使用 [48 个 MicroKit 控件](https://github.com/henriquegpb/microkit/tree/57b24c37b1cd1c37d14369a6e28a72001bdb4253/components/interactions)、[59 个 AnimateIcons 动效](https://github.com/Avijit07x/animateicons/tree/06faab6a218c9d730862528989834a9e2cb867b4/icons/lucide)与 [Beautiful UI 注册表](https://www.beautifului.dev/r/approval-expired.json)的 5 个示例。48 个 MicroKit 控件中，17 个单列，31 个按交互方式合成 8 个按钮对照练习，演示中禁用了社交外链。新增的 40 个 Phosphor 图标取自 [core 2.1.1](https://www.npmjs.com/package/@phosphor-icons/core/v/2.1.1)。p5.js 练习另加了色带插值切换、色相调整和分形缩放操作。
+
+此前的 11 个 MicroKit 案例使用[固定版本 47987d2](https://github.com/henriquegpb/microkit/tree/47987d24f7bba4e6c664b9046ab950164a3a6216/components/interactions)。此前的 6 个 Beautiful UI 案例取自[官方注册表](https://www.beautifului.dev/r/selection-actions.json)。文件上传、保存和对话回复均在本地模拟。
 
 React 演示包含 [mapcn 原组件](https://github.com/AnmolSaini16/mapcn/tree/fd8ce8f7581a80376d7a9426364edeed17c99f35)、[MicroKit 控件](https://github.com/henriquegpb/microkit/tree/0afe639b2d9bb2c16220964e8a9f865f1a81111b)、[Beautiful UI 审批卡注册表](https://www.beautifului.dev/r/approval-card.json)和 [AnimateIcons 图标](https://github.com/Avijit07x/animateicons/tree/5ae3ff16c57ca3d20f84c5a5bddb9eea7168fdef)。安装 shadcn 构建依赖后，运行 `node scripts/build-component-examples.mjs` 重新打包。地图使用 MapLibre GL JS 6.3.0、官方[地震数据](https://maplibre.org/maplibre-gl-js/docs/assets/earthquakes.geojson)、本地 [Natural Earth 底图](https://www.naturalearthdata.com/about/terms-of-use/)和 [Open Sans 字形](https://github.com/openmaptiles/fonts)。街道细节与官方 CARTO 底图有差异。 荷兰路线图另含 Natural Earth 1:10m 道路、河流、城市与海岸。路线使用 OSRM 返回的固定快照。
 
-3dicons V1 收录十个 CC0 图标，每个图标提供三个视角和四种材质，十二张预览图均为 400 × 400 像素。Kinetics 的 14 个交互依据公开预览独立实现。Bencho 的九个组件取自[官方 MIT 发布版](https://github.com/cabralorenzo/bencho/tree/2702ce8f983519794a9268bb61abd8c282b66fa7)。音频裁剪依据 Pro 公开预览独立实现，使用站内生成的示例语音。城市地图补入[美国人口普查局 2024 TIGER/Line 道路与水域](https://www2.census.gov/geo/tiger/TIGER2024/)。
+3dicons V1 收录十个 CC0 图标，每个图标提供三个视角和四种材质，十二张预览图均为 400 × 400 像素。Kinetics 的 20 个交互依据公开预览独立实现。Bencho 的 28 个组件取自[官方 MIT 发布版](https://github.com/cabralorenzo/bencho/tree/2702ce8f983519794a9268bb61abd8c282b66fa7)。音频裁剪依据 Pro 公开预览独立实现，使用站内生成的示例语音。城市地图补入[美国人口普查局 2024 TIGER/Line 道路与水域](https://www2.census.gov/geo/tiger/TIGER2024/)。
 
 更新 Kubai Icons 选集后，从项目根目录运行 `npm ci --prefix vendor-src/kubai-icons` 和 `npm run build --prefix vendor-src/kubai-icons`。脚本按官方分类核对图标 ID，生成每个图标的动效模块及静态缩略图。
 
@@ -156,7 +158,7 @@ GSAP 案例选自 Demo Hub 的 Explore 目录。FLIP gallery modal 与 Simple Gr
 
 UI Lab 原创代码采用 [MIT 许可证](../LICENSE)。站点页脚提供随构建分发的[第三方许可索引](../site/licenses/index.html)，收录演示、依赖、字体和媒体声明。
 
-Kill AI Slop 的图鉴分类与标识来自 yetone 的 Apache-2.0 项目。UI Lab 重写了练习说明，并编写了演示场景。Break UI 的边界条件清单、Motion Primitives 的公开组件和 cubic-bezier.com 的曲线绘制参考各自上游的 MIT 许可。Utopia 的字号计算器由 UI Lab 根据公开行为独立编写。[Kill AI Slop](https://github.com/yetone/kill-ai-slop) · [Break UI](https://github.com/emilkowalski/skills) · [Motion Primitives](https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md) · [cubic-bezier.com](https://github.com/LeaVerou/cubic-bezier)
+Kill AI Slop 的图鉴分类与标识来自 yetone 的 Apache-2.0 项目。UI Lab 重写了练习说明，并编写了演示场景。Break UI 的边界条件清单、Motion Primitives 的公开组件和 cubic-bezier.com 的曲线绘制参考各自上游的 MIT 许可。Utopia 的四个计算器由 UI Lab 根据公开行为独立编写。[Kill AI Slop](https://github.com/yetone/kill-ai-slop) · [Break UI](https://github.com/emilkowalski/skills) · [Motion Primitives](https://github.com/ibelick/motion-primitives/blob/main/LICENCE.md) · [cubic-bezier.com](https://github.com/LeaVerou/cubic-bezier)
 
 项目用途、第三方权利和反馈方式见 [免责声明](../DISCLAIMER.md)。各来源的代码按对应的许可条款使用，包括 [loading.dev](../site/licenses/loading-dev-LICENSE.md)、[Transitions.dev](../site/licenses/transitions-dev-LICENSE.md)、[shadcn/ui](../site/licenses/shadcn-ui-LICENSE.md) 和 [Stageshow](../site/licenses/stageshow-LICENSE.txt)。
 

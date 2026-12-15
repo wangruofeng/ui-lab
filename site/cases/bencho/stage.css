@@ -11,3 +11,17 @@ button { cursor:pointer; }
 .settings select { height:26px; padding:2px 30px 2px 8px; border-radius:8px; border:1px solid #ddd; background:white; }
 @media(max-width:540px) { .settings { flex-basis:100%; grid-template-columns:repeat(2,minmax(0,1fr)); } }
 :focus-visible { outline:2px solid #3469dc; outline-offset:3px; }
+
+/* Fit the original drawing buffers into the space beside the settings. */
+:is([data-example="ascii-wake"], [data-example="particles"], [data-example="action-node"]) .component {
+  container-type: inline-size;
+  grid-template-columns: minmax(0, 1fr);
+}
+.asc, .asc-canvas, .ptc-canvas { max-width: 100%; height: auto !important; }
+.ptc { width: 100%; grid-template-columns: minmax(0, 1fr); }
+@container (max-width: 425px) {
+  .component .nod { zoom: .78; margin-right: 62px; }
+}
+@container (max-width: 290px) {
+  .component .nod { zoom: .65; }
+}

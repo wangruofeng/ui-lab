@@ -76,12 +76,12 @@ async function scan() {
       try {
         const html = await snapshot(url, c.id + ".raw");
         if (/^.{0,500}<title>(Just a moment|Access Denied)/is.test(html)) throw Error("目录受限");
-        const known = new Set(items.map(i => i.reference));
+        const known = new Set(collectionCases(c).flatMap(i => [i.reference, ...(i.relatedReferences ?? [])]));
         // Match named presets rather than line numbers that move between releases.
         if (c.id === "effectcraft") {
           const backgrounds = await snapshot(url.replace("transitions.json", "backgrounds.json"), "effectcraft-backgrounds.raw");
           const presetIds = [html, backgrounds].flatMap(data => JSON.parse(data).presets.map(preset => preset.id));
-          const local = new Set(collectionCases(c).map(item => item.presetId));
+          const local = new Set(collectionCases(c).flatMap(item => item.presetIds ?? [item.presetId]));
           record.matched = presetIds.filter(id => local.has(id));
           record.unmatched = presetIds.filter(id => !local.has(id));
         } else if (c.id === "onetake") {

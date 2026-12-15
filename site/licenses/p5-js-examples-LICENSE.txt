@@ -24,6 +24,31 @@ https://p5js.org/examples/Math-And-Physics-Game-Of-Life/
 Circle Clicker, created by Caleb Foss:
 https://p5js.org/examples/Games-Circle-Clicker/
 
+Create Graphics, Revised by Caleb Foss:
+https://p5js.org/examples/Advanced-Canvas-Rendering-Create-Graphics/
+Interpolate
+https://p5js.org/examples/Calculating-Values-Interpolate/
+Triangle Strip, Created by Ira Greenberg. Revised by Darren Kessner:
+https://p5js.org/examples/Angles-And-Motion-Triangle-Strip/
+Conditions, Inspired by the Conditional Shapes Example by Prof. WM Harris. Revised by Caleb Foss:
+https://p5js.org/examples/Animation-And-Variables-Conditions/
+Animation With Events, Revised by Darren Kessner:
+https://p5js.org/examples/Animation-And-Variables-Animation-With-Events/
+Forces, Inspired by Dan Shiffman's "Nature of Code". Revised by Darren Kessner:
+https://p5js.org/examples/Math-And-Physics-Forces/
+Flocking, Revised by Darren Kessner:
+https://p5js.org/examples/Classes-And-Objects-Flocking/
+Non-Orthogonal Reflection, Based on Processing example by Ira Greenberg. Ported by David Blitz. Revised by Darren Kessner:
+https://p5js.org/examples/Math-And-Physics-Non-Orthogonal-Reflection/
+Noise, Created by Caleb Foss:
+https://p5js.org/examples/Repetition-Noise/
+Color Wheel, Revised by Caleb Foss, Malay Vasa:
+https://p5js.org/examples/Repetition-Color-Wheel/
+Color Interpolation, Revised by Caleb Foss:
+https://p5js.org/examples/Repetition-Color-Interpolation/
+Mandelbrot, Based on Dan Shiffman's example for Processing. Revised by Darren Kessner:
+https://p5js.org/examples/Math-And-Physics-Mandelbrot/
+
 The original sketches are edited and maintained by p5.js Contributors and
 the Processing Foundation. The example pages credit CC BY-NC-SA 4.0:
 https://creativecommons.org/licenses/by-nc-sa/4.0/

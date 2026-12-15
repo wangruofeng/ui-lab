@@ -249,6 +249,12 @@ const chapterTags = {
     "指针与视觉反馈": ["pointer", "feedback"]
   },
   "lucide": {
+    "无障碍与输入": ["icon", "a11y"],
+    "设备与连接": ["icon", "component"],
+    "绘图与构造": ["icon", "design"],
+    "编排与变换": ["icon", "layout"],
+    "图表与分析": ["icon", "chart"],
+    "空间与方位": ["icon", "shape"],
     "线性图标设计": ["icon", "design"],
     "路径与像素网格": ["icon", "path"],
     "图标组合与评分": ["icon", "component"],
@@ -401,6 +407,10 @@ const chapterTags = {
     "形状": ["icon", "shape"]
   },
   "phosphor-icons": {
+    "手势与操作": ["icon", "gesture"],
+    "几何与空间": ["icon", "shape"],
+    "硬件与信号": ["icon", "component"],
+    "运输与仓储": ["icon", "map"],
     "图标样式": ["icon", "design"],
     "方向箭头": ["icon", "nav"],
     "系统控件": ["icon", "component"],
@@ -447,6 +457,7 @@ const chapterTags = {
   "p5-js": {
     "画布笔迹": ["canvas", "edit"],
     "指针响应": ["canvas", "pointer"],
+    "色彩与图案": ["canvas", "color"],
     "模拟与游戏": ["canvas", "physics"]
   },
   "three-quarks": {
@@ -463,6 +474,7 @@ const chapterTags = {
     "运营看板": ["map", "data"]
   },
   "microkit": {
+    "按钮动效对照": ["button", "pointer"],
     "按钮与数值输入": ["button", "input"],
     "任务与导航": ["nav", "component"]
   },
@@ -492,6 +504,7 @@ const chapterTags = {
   "bencho": {
     "音频编辑": ["audio", "edit"],
     "输入与确认": ["input", "feedback"],
+    "指针、形变与状态": ["pointer", "feedback"],
     "菜单、清单与数据": ["nav", "list"]
   }
 };

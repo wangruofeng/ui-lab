@@ -1,0 +1,65 @@
+.icon-swap-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 228px;
+  min-height: 56px;
+  overflow: hidden;
+  border: 1px solid light-dark(#14181e14, #ffffff14);
+  border-radius: 12px;
+  background: transparent;
+  padding: 8px 16px;
+  color: light-dark(#14181e, #f0f0f0);
+}
+.icon-swap-content {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.icon-swap-icon {
+  position: relative;
+  top: -2px;
+  width: 24px;
+  height: 24px;
+  flex: none;
+  color: light-dark(#14181e, #f0f0f0);
+  transition: width .52s cubic-bezier(.16, 1, .3, 1), margin .52s cubic-bezier(.16, 1, .3, 1), opacity .24s ease, transform .52s cubic-bezier(.16, 1, .3, 1);
+}
+.icon-swap-label {
+  position: relative;
+  z-index: 1;
+  white-space: nowrap;
+  font-size: 16px;
+  font-weight: 500;
+}
+.icon-swap-arrow {
+  display: grid;
+  width: 0;
+  height: 24px;
+  margin-left: -8px;
+  overflow: hidden;
+  place-items: center;
+  opacity: 0;
+  transform: translateX(18px);
+  transition: width .52s cubic-bezier(.16, 1, .3, 1), margin .52s cubic-bezier(.16, 1, .3, 1), opacity .24s ease, transform .52s cubic-bezier(.16, 1, .3, 1);
+}
+.icon-swap-button:hover .icon-swap-icon,
+.icon-swap-button:focus-visible .icon-swap-icon {
+  width: 0;
+  margin-right: -8px;
+  opacity: 0;
+  transform: translateX(-18px);
+}
+.icon-swap-button:hover .icon-swap-arrow,
+.icon-swap-button:focus-visible .icon-swap-arrow {
+  width: 24px;
+  margin-left: 0;
+  opacity: 1;
+  transform: translateX(0);
+}
+.icon-swap-button:focus-visible {
+  outline: 2px solid #f97316;
+  outline-offset: 3px;
+}

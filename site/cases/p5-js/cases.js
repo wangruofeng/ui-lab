@@ -45,6 +45,17 @@ export const collection = {
           "kind": "interactive",
           "demo": "embedded-case",
           "variant": "p5-js/kaleidoscope"
+        },
+        {
+          "id": "conditions",
+          "title": "Conditions · 反色轨迹",
+          "tip": "按住画布让圆球弹跳，松开检查它经过灰白分界的位置。",
+          "criterion": "中心进入灰区时填充变白，回到中央时变黑。彩色边线沿途保留。",
+          "reference": "https://p5js.org/examples/Animation-And-Variables-Conditions/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/conditions"
         }
       ]
     },
@@ -116,6 +127,39 @@ export const collection = {
           "kind": "interactive",
           "demo": "embedded-case",
           "variant": "p5-js/soft-body"
+        },
+        {
+          "id": "create-graphics",
+          "title": "Create Graphics · 双层画布",
+          "tip": "沿灰色区域的边界移动指针，试着让圆心恰好落在分界线上。",
+          "criterion": "黑底留下逐渐消退的实心轨迹，灰底只显示当前的白色轮廓。",
+          "reference": "https://p5js.org/examples/Advanced-Canvas-Rendering-Create-Graphics/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/create-graphics"
+        },
+        {
+          "id": "interpolate",
+          "title": "Interpolate · 追随插值",
+          "tip": "快速移动指针后停下，再把目标移向反方向。",
+          "criterion": "白球每帧走完剩余距离的 5%，靠近目标时减速，不越过目标。",
+          "reference": "https://p5js.org/examples/Calculating-Values-Interpolate/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/interpolate"
+        },
+        {
+          "id": "triangle-strip",
+          "title": "Triangle Strip · 三角环带",
+          "tip": "从左向右移动指针，对比转角和色块的变化。",
+          "criterion": "外圈分段从 6 增至 60，内外顶点交替连接，环带逐渐变圆。",
+          "reference": "https://p5js.org/examples/Angles-And-Motion-Triangle-Strip/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/triangle-strip"
         }
       ]
     },
@@ -143,6 +187,99 @@ export const collection = {
           "kind": "interactive",
           "demo": "embedded-case",
           "variant": "p5-js/circle-clicker"
+        },
+        {
+          "id": "animation-with-events",
+          "title": "Animation With Events · 逐帧前进",
+          "tip": "点击播放，再次点击暂停。暂停时按方向键单步前进。",
+          "criterion": "小球每步右移 5 像素，完全离开右边后从左边重新出现。",
+          "reference": "https://p5js.org/examples/Animation-And-Variables-Animation-With-Events/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/animation-with-events"
+        },
+        {
+          "id": "forces",
+          "title": "Forces · 液体阻力",
+          "tip": "比较九个球进入浅灰区域前后的速度，点击重新分配质量。",
+          "criterion": "小球起初齐平下落，入水后较重的球下落更快，触底后反弹。",
+          "reference": "https://p5js.org/examples/Math-And-Physics-Forces/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/forces"
+        },
+        {
+          "id": "flocking",
+          "title": "Flocking · 群体转向",
+          "tip": "在远离鸟群的位置拖动，沿途添加新的三角形。",
+          "criterion": "近邻相互避让并逐渐同向，越界后从另一端飞回。最多保留 200 只。",
+          "reference": "https://p5js.org/examples/Classes-And-Objects-Flocking/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/flocking"
+        },
+        {
+          "id": "non-orthogonal-reflection",
+          "title": "Non-Orthogonal Reflection · 斜面反射",
+          "tip": "观察小球撞到斜面的一刻，点击可暂停或继续。",
+          "criterion": "碰撞处闪过一段白色法线，球碰到顶边后斜面变色并改变角度。",
+          "reference": "https://p5js.org/examples/Math-And-Physics-Non-Orthogonal-Reflection/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/non-orthogonal-reflection"
+        }
+      ]
+    },
+    {
+      "title": "色彩与图案",
+      "items": [
+        {
+          "id": "noise",
+          "title": "Noise · 噪声点阵",
+          "tip": "缩小点距，再单独拖动偏移量，观察密集区移动。",
+          "criterion": "点距改变行列数，偏移只影响直径分布。调回原值可复现同一图案。",
+          "reference": "https://p5js.org/examples/Repetition-Noise/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/noise"
+        },
+        {
+          "id": "color-wheel",
+          "title": "Color Wheel · 色相环",
+          "tip": "对照相隔 180° 的色块，移动指针旋转起始色相。",
+          "criterion": "十二个色块依次相差 30°，标签始终正立，圆点的位置保持不变。",
+          "reference": "https://p5js.org/examples/Repetition-Color-Wheel/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/color-wheel"
+        },
+        {
+          "id": "color-interpolation",
+          "title": "Color Interpolation · 分段混色",
+          "tip": "从上向下看色带，点击切换色相插值与 RGB 插值。",
+          "criterion": "十二条色带的起点不变，中段从鲜明的青绿色变成灰绿。再次点击恢复。",
+          "reference": "https://p5js.org/examples/Repetition-Color-Interpolation/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/color-interpolation"
+        },
+        {
+          "id": "mandelbrot",
+          "title": "Mandelbrot · 分形边界",
+          "tip": "点击蓝色与黑色交界处逐级放大，第五次点击回到全图。",
+          "criterion": "选中点移至中心，浅色细节逐步分离。重置后黑色主体的位置与大小复原。",
+          "reference": "https://p5js.org/examples/Math-And-Physics-Mandelbrot/",
+          "outline": [],
+          "kind": "interactive",
+          "demo": "embedded-case",
+          "variant": "p5-js/mandelbrot"
         }
       ]
     }
@@ -155,7 +292,8 @@ export const sourceEn = [
   [
     "Drawing on a canvas",
     "Following the pointer",
-    "Simulations and games"
+    "Simulations and games",
+    "Color and pattern"
   ]
 ];
 
@@ -214,5 +352,65 @@ export const copyEn = {
     "title": "Circle Clicker",
     "tip": "Click to play and hit the colored circle before it disappears. Compare a miss with a hit.",
     "criterion": "A hit scores one point and spawns a shrinking target at a new position. A miss leaves the score alone. When time runs out, the result shows the score and preserves the best in this browser."
+  },
+  "create-graphics": {
+    "title": "Create Graphics",
+    "tip": "Move across the border of the gray rectangle and balance the circle on the edge.",
+    "criterion": "The solid trail fades on black. Only the current outline appears on gray."
+  },
+  "interpolate": {
+    "title": "Interpolate",
+    "tip": "Stop after a quick sweep, then reverse direction.",
+    "criterion": "The disk closes 5% of the remaining distance per frame and settles without overshooting."
+  },
+  "triangle-strip": {
+    "title": "Triangle Strip",
+    "tip": "Sweep from left to right and compare the corners and color bands.",
+    "criterion": "The outer edge grows from 6 to 60 segments. Alternating outer and inner points form a rounder strip."
+  },
+  "conditions": {
+    "title": "Conditions",
+    "tip": "Hold the canvas to move the ball, then release near a boundary.",
+    "criterion": "The fill flips to white over gray and black in the center. Colored outlines remain behind."
+  },
+  "animation-with-events": {
+    "title": "Animation With Events",
+    "tip": "Click to play or pause. Press an arrow key while paused to step.",
+    "criterion": "The ball advances five pixels per step and wraps after clearing the right edge."
+  },
+  "forces": {
+    "title": "Forces",
+    "tip": "Compare the nine balls before and after entering the lighter field. Click to randomize their masses.",
+    "criterion": "They start level. Heavier balls fall faster in liquid and rebound at the floor."
+  },
+  "flocking": {
+    "title": "Flocking",
+    "tip": "Drag away from the flock to add more triangles.",
+    "criterion": "Neighbors separate and align as they fly. Birds wrap around the edges, with a local cap of 200."
+  },
+  "non-orthogonal-reflection": {
+    "title": "Non-Orthogonal Reflection",
+    "tip": "Watch the ball hit the slope. Click to pause and resume.",
+    "criterion": "A white normal flashes at impact. Hitting the ceiling changes the slope and palette."
+  },
+  "noise": {
+    "title": "Noise",
+    "tip": "Reduce spacing, then change just the offset to move the dense areas.",
+    "criterion": "Spacing changes the grid count. Offset affects diameter alone. Restoring both values reproduces the pattern."
+  },
+  "color-wheel": {
+    "title": "Color Wheel",
+    "tip": "Compare opposite swatches and move the pointer to shift the starting hue.",
+    "criterion": "The twelve stationary dots stay 30 degrees apart with upright labels."
+  },
+  "color-interpolation": {
+    "title": "Color Interpolation",
+    "tip": "Read down the bands. Click to switch between hue and RGB interpolation.",
+    "criterion": "The first stripe stays fixed across twelve steps. Vivid turquoise gives way to muted greens. Click again to restore."
+  },
+  "mandelbrot": {
+    "title": "Mandelbrot",
+    "tip": "Click near the boundary to zoom in. A fifth click restores the full view.",
+    "criterion": "The selected point moves to the center and fine bands separate. Reset restores the original silhouette."
   }
 };

@@ -1,2 +1,25 @@
 body { margin:0; min-height:0; background:#f1f3f6; color:#161719; font-family:Arial,sans-serif; }
 #root { min-height:390px; display:grid; place-items:center; box-sizing:border-box; padding:16px; }
+body[data-example="theme-switch-trio"] { background:light-dark(#f1f3f6,#0c0d10); }
+
+/* Leave room for expanding labels, orbiting arrows and halos. */
+.button-study {
+  display: flex;
+  width: min(100%, 680px);
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 24px 12px;
+}
+.button-study [data-sample] {
+  display: grid;
+  place-items: center;
+  flex: 1 0 min(100%, 194px);
+  min-height: 78px;
+}
+.button-study [data-sample^="social-"] { flex-basis: 100%; }
+.button-study [role="link"] { cursor: default; }
+@media (max-width: 410px) {
+  .button-study { row-gap: 12px; }
+  .button-study [data-sample] { min-height: 60px; }
+}

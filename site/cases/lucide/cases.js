@@ -10,7 +10,7 @@ export const lucideCollection = {
   id: "lucide", title: "Lucide", type: "参考项目", author: "Lucide",
   artwork: { kind: "logo", src: "./assets/source-art/lucide.svg" },
   url: "https://github.com/lucide-icons/lucide",
-  description: "按用途浏览 100 枚常用图标，调整线宽和尺寸，或在设计练习中检查像素对齐、图标组合与评分。",
+  description: "按用途浏览 160 枚常用图标，调整线宽和尺寸，或在设计练习中检查像素对齐、图标组合与评分。",
   categories: [{ title: "线性图标设计", items: [
     example("stroke-scaling", "图标放大，线条要不要一起变粗？", "把相机从 24px 放大到 48px，再切换固定线宽。", "线宽设为 2px 时，48px 相机的默认笔画宽 4px，开启固定线宽后宽 2px。", "https://lucide.dev/icons/camera"),
     example("spacing-probe", "用一颗 2px 圆点检查图标留白", "在放大图中拖动圆点到两条笔画之间，也可用方向键移动。", "直径 2px 的圆点应能放入 2px 间隙；将间隙缩小到 1px 后观察重叠。", guide + "#_8-keep-at-least-2-pixels-between-elements"),
