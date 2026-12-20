@@ -5,7 +5,7 @@
   "license": "MIT",
   "type": "module",
   "scripts": {
-    "prestart": "node scripts/build-sitemap.mjs && node scripts/build-home.mjs",
+    "prestart": "node scripts/build-sitemap.mjs && node scripts/build-home.mjs && node --experimental-vm-modules scripts/build-insights.mjs",
     "start": "node scripts/serve.mjs",
     "preview": "node scripts/serve.mjs dist 4323",
     "build": "node scripts/build.mjs"

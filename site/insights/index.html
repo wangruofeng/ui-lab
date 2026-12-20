@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN" hidden>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<link rel="icon" href="/assets/brand-mark.svg">
+<title>数据洞察 · UI Lab</title>
+<link rel="stylesheet" href="/app/styles.css">
+<style>
+  body { max-width: 960px; margin: 32px auto; padding: 0 20px; font-size: 14px; font-variant-numeric: tabular-nums; }
+  .line, .filters { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap }
+  a:hover { text-decoration:underline }
+  h1 { margin:36px 0 20px; letter-spacing:-1px }
+  h2 { font-size:19px; margin:0 }
+  p, small, .line { color:var(--muted); line-height:1.7 }
+  #stats { display:grid; grid-template-columns:repeat(4,1fr); gap:18px; background:var(--stage-fill); border:1px solid var(--line); border-radius:14px; padding:22px }
+  strong { display:block; font-size:28px; margin-top:6px }
+  .filters { margin:36px 0 16px }
+  input[type=search] { border:1px solid var(--brand-border); border-radius:9px; padding:9px 12px; max-width:100% }
+  details { border-top:1px solid var(--line) }
+  summary { display:grid; grid-template-columns:minmax(0,1fr) 2fr 55px 64px; align-items:center; gap:12px; cursor:pointer; padding:16px 0 }
+  summary span { overflow-wrap:anywhere; font-weight:600 }
+  summary span::before { content:'＋ '; color:var(--muted) }
+  details[open] summary span::before { content:'− ' }
+  summary small { display:block; font-weight:400 }
+  summary b, summary > small { text-align:right }
+  .track { background:var(--brand-soft); border-radius:4px }
+  .bar { height:8px; background:#257962; border-radius:4px }
+  .issue { color:#ac480d }
+  @media(max-width:640px) {
+    #stats { grid-template-columns:repeat(2,1fr) }
+    summary { grid-template-columns:minmax(0,2fr) 1fr 34px 50px; gap:6px }
+    input[type=search] { width:100% }
+  }
+  .table-wrap { overflow:auto; max-height:65vh; border:1px solid var(--line); border-radius:10px }
+  table { width:100%; border-spacing:0; font-size:13px; line-height:1.55; text-align:left }
+  th,td { padding:11px 12px; border-bottom:1px solid var(--line) }
+  th { position:sticky; top:0; background:var(--brand-soft); white-space:nowrap }
+  td:first-child, td:last-child { white-space:nowrap }
+  td:nth-child(2) { min-width:175px; max-width:300px; overflow-wrap:anywhere }
+  td:nth-child(3),td:nth-child(4) { min-width:100px }
+  td small { display:block }
+  td a { color:#17624f; font-weight:600 }
+  tbody tr:hover { background:var(--stage-fill) }
+  .pager { margin:12px 0 30px }
+  .pager button, th button { cursor:pointer; font:inherit; color:inherit; background:transparent; border:0; padding:0 }
+  .pager button { padding:6px 12px; border:1px solid var(--line); border-radius:8px }
+  .pager button:disabled { opacity:.45; cursor:default }
+  #days, .week { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:5px; text-align:center }
+  .week { margin-bottom:8px; color:var(--muted); font-size:13px }
+  #days button { font:inherit; border:1px solid transparent; background:var(--stage-fill); color:var(--muted); border-radius:8px; padding:8px 0; cursor:pointer }
+  #days button.active { background:#e4f4ee; color:#17624f; font-weight:600 }
+  #days button:hover { border-color:#257962 }
+  #days button[aria-pressed=true], #unknown[aria-pressed=true] { background:#17624f; color:white }
+  #days small { color:inherit; display:block; min-height:1.7em }
+  .pager { margin:24px 0 14px }
+  #month { font-size:17px; color:var(--ink) }
+  #unknown { margin-top:8px }
+  .table-wrap { margin-bottom:32px }
+  summary { grid-template-columns:minmax(0,2fr) 1fr 40px 60px }
+  @media(max-width:480px) { #days,.week { gap:3px } .pager { gap:4px } .pager button { padding:6px } }
+</style>
+<body>
+<div class="line"><a href="/">← UI Lab</a><span>仅本机可见</span></div>
+<h1>数据洞察</h1>
+<p id="status" role="status">正在读取案例库…</p>
+<section id="panel" hidden>
+  <div id="stats"></div>
+  <p>按来源内的案例记录逐条统计，重复 ID 涉及的记录均计为异常，每条最多计一次。通过率仅检查 ID、标题和提示是否齐全及 ID 是否重复，未测试演示或外链。</p>
+  <div id="types" class="line"></div>
+  <p id="history">添加时间按 Git 主线中来源与案例 ID 首次同时出现的提交时间计算（北京时间）。更换 ID 会重新计时，未匹配的记录显示“暂无记录”。</p>
+  <div class="line pager">
+    <button id="prev">上个月</button>
+    <b id="month" aria-live="polite"></b>
+    <button id="next">下个月</button>
+  </div>
+  <div class="week" aria-hidden="true"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+  <div id="days" role="group" aria-label="按收录日期查看案例"></div>
+  <button id="unknown" hidden></button>
+  <div class="filters">
+    <h2 id="selected" aria-live="polite"></h2>
+    <input type="search" placeholder="搜索所选日期内的案例、来源或 ID" aria-label="搜索所选日期内的案例、来源或 ID">
+    <label><input type="checkbox"> 仅看异常</label>
+  </div>
+  <template id="group-table">
+  <div class="table-wrap" tabindex="0" role="region" aria-label="案例明细">
+    <table aria-label="案例收录记录">
+      <thead><tr><th aria-sort="descending"><button class="sort">添加时间 ↓</button></th><th>案例 / ID</th><th>章节</th><th>首次提交</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+  </template>
+  <p id="count" aria-live="polite"></p>
+  <div id="rows"></div>
+</section>
+<script type="module" src="./insights.js"></script>
+</body>
+</html>

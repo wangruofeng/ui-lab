@@ -11,5 +11,6 @@ const source = new URL("../site/", import.meta.url);
 const output = new URL("../dist/", import.meta.url);
 
 await rm(output, { recursive: true, force: true });
-await cp(source, output, { recursive: true, filter: path => path !== fileURLToPath(new URL("ui", source)) });
+const localOnly = new Set(["ui", "insights"].map(name => fileURLToPath(new URL(name, source))));
+await cp(source, output, { recursive: true, filter: path => !localOnly.has(path) });
 await copyFile(new URL("../LICENSE", import.meta.url), new URL("LICENSE", output));
