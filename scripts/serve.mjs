@@ -5,7 +5,7 @@ import { extname, resolve, sep } from "node:path";
 import { pipeline } from "node:stream";
 import { fileURLToPath } from "node:url";
 
-const [directory = "site", port = "4322"] = process.argv.slice(2);
+const [directory = "site", port = "4324"] = process.argv.slice(2);
 const root = await realpath(resolve(fileURLToPath(new URL("../", import.meta.url)), directory));
 const host = "127.0.0.1";
 const assetDirectories = new Set(["app", "assets", "cases", "demos", "licenses"]);

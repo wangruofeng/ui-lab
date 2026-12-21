@@ -44,7 +44,7 @@ cd ui-lab
 npm start
 ```
 
-打开 [127.0.0.1:4322](http://127.0.0.1:4322/)。日常预览无需安装 npm 依赖。启动后可以直接打开[站点地图](http://127.0.0.1:4322/sitemap)或[海报重排案例](http://127.0.0.1:4322/non-designers-design-book/easy-design)。
+打开 [127.0.0.1:4324](http://127.0.0.1:4324/)。日常预览无需安装 npm 依赖。启动后可以直接打开[站点地图](http://127.0.0.1:4324/sitemap)或[海报重排案例](http://127.0.0.1:4324/non-designers-design-book/easy-design)。
 
 ### 为 Agent 安装 Skill
 

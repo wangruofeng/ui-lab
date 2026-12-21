@@ -44,7 +44,7 @@ cd ui-lab
 npm start
 ```
 
-Open [127.0.0.1:4322/en](http://127.0.0.1:4322/en). The local preview runs without installing npm dependencies. Once it starts, you can open the [sitemap](http://127.0.0.1:4322/en/sitemap) or the [poster redesign case](http://127.0.0.1:4322/en/non-designers-design-book/easy-design).
+Open [127.0.0.1:4324/en](http://127.0.0.1:4324/en). The local preview runs without installing npm dependencies. Once it starts, you can open the [sitemap](http://127.0.0.1:4324/en/sitemap) or the [poster redesign case](http://127.0.0.1:4324/en/non-designers-design-book/easy-design).
 
 ### Install the skill for an agent
 
