@@ -15,14 +15,14 @@ function renderOptions(name, label, options, selected) {
 }
 
 export function renderLoadingDemo(variant) {
-  const { duration, markup } = loadingSpinners[variant];
+  const { duration, markup, size = 56 } = loadingSpinners[variant];
   return `
     <div class="loading-stage">
       <div class="loading-shape" data-duration="${duration}" aria-hidden="true">${markup}</div>
       <span>${t("正在加载", "Loading")}</span>
     </div>
     <div class="loading-toolbar" data-demo-fullscreen-action>
-      ${renderOptions("loading-size", t("尺寸", "Size"), [[32, t("小", "Small")], [56, t("中", "Medium")], [84, t("大", "Large")]], 56)}
+      ${renderOptions("loading-size", t("尺寸", "Size"), [[32, t("小", "Small")], [size, t("中", "Medium")], [84, t("大", "Large")]], size)}
       ${renderOptions("loading-speed", t("速度", "Speed"), [[0.75, "0.75×"], [1, t("原速", "Normal")], [1.5, "1.5×"]], 1)}
       <button type="button" data-demo-toolbar data-loading-toggle>${t("播放", "Play")}</button>
       <button type="button" data-demo-toolbar data-loading-restart>${t("从头播放", "Restart")}</button>

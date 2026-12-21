@@ -35,6 +35,20 @@ const repositories = {
 const queue = [...originalCollections];
 const offline = process.argv.includes("--offline");
 
+// Keep the upstream links in the report, but compare the identity of the demo.
+function exampleKey(id, link) {
+  if (!link || id !== "transitions-dev") return link;
+  const url = new URL(link);
+  if (url.pathname === "/studio.html" && url.searchParams.has("lib")) {
+    url.pathname = "/detail.html";
+    url.searchParams.set("t", url.searchParams.get("lib"));
+    url.searchParams.delete("lib");
+  }
+  url.searchParams.delete("theme");
+  url.searchParams.delete("lang");
+  return url.href;
+}
+
 function extractLinks(id, url, html) {
   if (id === "three-js") {
     return Object.values(JSON.parse(html)).flat().map(name => new URL(name + ".html", url).href);
@@ -76,7 +90,9 @@ async function scan() {
       try {
         const html = await snapshot(url, c.id + ".raw");
         if (/^.{0,500}<title>(Just a moment|Access Denied)/is.test(html)) throw Error("目录受限");
-        const known = new Set(collectionCases(c).flatMap(i => [i.reference, ...(i.relatedReferences ?? [])]));
+        const known = new Set(collectionCases(c)
+          .flatMap(i => [i.reference, ...(i.relatedReferences ?? [])])
+          .map(link => exampleKey(c.id, link)));
         // Match named presets rather than line numbers that move between releases.
         if (c.id === "effectcraft") {
           const backgrounds = await snapshot(url.replace("transitions.json", "backgrounds.json"), "effectcraft-backgrounds.raw");
@@ -91,8 +107,9 @@ async function scan() {
           record.unmatched = moves.filter(id => !local.has(id));
         } else if (!["motion-canvas", "lemo-opuscar", "theatre"].includes(c.id)) {
           const links = extractLinks(c.id, url, html);
-          record.matched = links.filter(link => known.has(link));
-          record.unmatched = links.filter(link => !known.has(link));
+          const matches = link => known.has(exampleKey(c.id, link));
+          record.matched = links.filter(matches);
+          record.unmatched = links.filter(link => !matches(link));
         }
       } catch (error) {
         record.error = error.message;
@@ -126,6 +143,15 @@ async function scan() {
         // from URL matches because the site links to pinned commits or live demos.
         if (["microkit", "stageshow"].includes(c.id)) {
           const local = new Set(items.map(item => item.id));
+          if (c.id === "microkit") {
+            // A single button study can cover several upstream components.
+            for (const item of collectionCases(c)) {
+              for (const link of [item.reference, ...(item.relatedReferences ?? [])]) {
+                const slug = link?.match(/^https:\/\/microkit\.co\/components\/([\w-]+)\/?$/)?.[1];
+                if (slug) local.add(slug);
+              }
+            }
+          }
           record.repository.unmatchedIds = record.repository.paths
             .map(path => path.split("/").at(-2)).filter(id => !local.has(id));
         }

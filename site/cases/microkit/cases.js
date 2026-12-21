@@ -223,6 +223,17 @@ export const collection = {
           outline: []
         },
         {
+          id: "verification-code-field",
+          title: "六位验证码的校验与重试",
+          tip: "先输入 123456，等数字翻出后再输入示例码 246810。",
+          criterion: "只接受前六位数字。填满后锁定 700 毫秒，输错时整行轻晃并清空，正确时六格变绿，2.4 秒后恢复。校验仅在本地模拟。",
+          reference: "https://microkit.co/components/verification-code-field",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "microkit/verification-code-field",
+          outline: []
+        },
+        {
           id: "password-strength-field",
           title: "逐项点亮输入条件",
           tip: "用示例文字 Test1234 试填，再添加感叹号，切换可见性。请勿输入真实密码。",
@@ -675,6 +686,11 @@ export const copyEn = {
     title: "Drop a file and preview upload progress",
     tip: "Drop or choose a sample file, remove it mid-progress and choose it again.",
     criterion: "The drop hint changes, the file name appears and progress ends in a check. Files stay in the browser."
+  },
+  "verification-code-field": {
+    title: "Retry a six-digit verification code",
+    tip: "Try 123456, wait for the digits to flip out, then enter the sample code 246810.",
+    criterion: "Keep only the first six digits. Lock the field for 700 ms, shake and clear a wrong code, or turn all six borders green for 2.4 seconds after a match. Verify locally."
   },
   "password-strength-field": {
     title: "Check input requirements as you type",

@@ -1,3 +1,88 @@
+# 已有来源盘点 · 2026-12-21
+
+本轮从 5 个来源补入 **39 个本地案例**，总数从 2,018 增至 2,057。46 个参考项目、1 个参考网站和 3 本书共 50 个来源。上游选中 40 个独立示例，mapcn 的基础点阵和国家高亮合用一个页面。版本、素材和重建方式见[来源说明](./sources.md)。
+
+## 本轮收录与复测方法
+
+| 分组 | 上游示例 → 本站案例 | 操作与结果 |
+| --- | ---: | --- |
+| loading.dev · 网格光迹 | 11 → 11 | [Circuit](https://loading.dev/spinners/circuit) 沿空心方框走一圈。[Counterturn](https://loading.dev/spinners/counterturn) 内外逆向。其余为 Diamond、Drizzle、Echo、Flare、Loom、Meter、Ribbon、Slalom、Sweep。用 0.75× 分辨错峰与折返，再用 1.5× 检查交接。 |
+| loading.dev · 像素动效 | 17 → 17 | [Hourglass](https://loading.dev/spinners/hourglass) 汇流后反向，[Umbra](https://loading.dev/spinners/umbra) 的阴影扫过圆盘。另有 Beacon、Bloom、Cipher、Glyph、Knot、Lenticular、Lissajous、Lockstep、Offset、Pinwheel、Portal、Stencil、Tide、Vault、Vortex。各自保留蒙版帧序。 |
+| Transitions.dev · 表单反馈 | 2 → 2 | [浮动标签](https://transitions.dev/detail.html?t=floating-label) 在聚焦或有值时上移，邮箱格式正确后切换提示。[标签增删](https://transitions.dev/detail.html?t=chip-add-and-remove) 先淡出再收拢间距，空间不足时移除最早的标签。 |
+| Transitions.dev · 内容状态 | 2 → 2 | [列表进出](https://transitions.dev/detail.html?t=list-row-enter-and-exit) 满四行后先收起末行，新行再从顶部进入。[表格排序](https://transitions.dev/detail.html?t=table-sort-reorder) 连点金额两次再点姓名，首行依次为 Grace、Alan、Ada，移动中可改向。 |
+| Transitions.dev · 展开与导航 | 2 → 2 | [下拉面板](https://transitions.dev/detail.html?t=drawer-sheet) 高 156px，向上拖 45px 只移动 9px。慢拖 41px 后回弹，慢拖 53px 或快速下甩 40px 后关闭。[分页](https://transitions.dev/detail.html?t=pagination) 从 1 跳到 5，读数先变为 41–50，指示块再滑到位。 |
+| mapcn · 信息密度与空间定位 | 4 → 3 | [平面点阵](https://www.mapcn.dev/docs/dot-map) 切换六国高亮后切回，点位不动。[地球](https://www.mapcn.dev/docs/dot-map#globe) 随拖动转向，城市与航线一起移动。[点选坐标](https://www.mapcn.dev/docs/popups#open-on-click) 从旧金山开始，按纬度、经度复制，关闭后在下一次点击处重开。 |
+| MicroKit · 输入 | 1 → 1 | [六位验证码](https://microkit.co/components/verification-code-field) 输入 123456 时锁定、报错并清空，重新输入 246810 后六格变绿，约 2.4 秒后恢复。区别于 Bencho 预设接受或拒绝的四格演示。 |
+| Bencho · 数据 | 1 → 1 | [预算环图](https://bencho.dev/blocks/budget-donut) 点击 Housing 后从 $359 滚到 $144。切换 Flat 时扇区侧壁收起，选择保留。切回 3D 后点击圆心复位。深度、孔径和配色共用一套设置。 |
+
+## 逐来源核对
+
+快照包含 47 个线上入口及 3 份本地书目。另核对 53 份 GitHub 文件树，含历史版本，均未截断。网页、注册表、发布包和源码的统计单位不同。下表按本站案例计数，只在核对过示例身份时记录覆盖数。大图库、付费区、动态分页和组合预设未全部运行。
+
+| 来源与入口 | 原有 | 新增 | 当前 | 已补、合并、跳过及待核范围 |
+| --- | ---: | ---: | ---: | --- |
+| 《重构 UI》 | 50 | — | 50 | 本地 9 章。复测首个预约工作台的播放、末帧和回到开头。 |
+| 《写给大家看的设计书》 | 43 | — | 43 | 核对 4 章的本地 ID 与目录。 |
+| 《写给程序员的设计书》 | 43 | — | 43 | 核对 6 章的本地 ID 与目录。 |
+| [UI Skills Playbook](https://www.ui-skills.com/playbook) | 47 | — | 47 | [演示注册表](https://github.com/ibelick/ui-skills/blob/5087a0ab5b73590855296d5dd929caf71312b19e/src/data/playbook-demos.ts)的 47 个 ID 全部命中。跳过 CLI、主题和作者入口。 |
+| [Kill AI Slop](https://killaislop.com/#catalogue) | 35 | — | 35 | 35 个锚点命中。默认分支仍是 f6e2ae3，跳过导航和技能说明。 |
+| [loading.dev](https://loading.dev/) | 40 | 28 | 68 | 0.3.9 至 [0.5.0](https://github.com/jakubkrehel/loading/tree/da1aaa3cd6014a74a89f7e511cf2f4d1f20a9d27/src) 增加 28 个组件文件。68 个目录入口全部对应。附加尺寸、配色、时长和播放状态不单计。 |
+| [Transitions.dev](https://transitions.dev/library.html) | 47 | 6 | 53 | [仓库](https://github.com/Jakubantalik/transitions.dev/tree/c9e195088f3d7018d29f859e0e6d1d7d8634355a/transitions)有 66 个独立目录。51 个 studio 链接中 41 个命中。其余十项中按压、等待、焦点、单选、进度、转圈、轮播、上传、评分和复制与已有练习相近。另有侧栏、日期和步骤条三个 Pro 条目，未取用受限源码。 |
+| [shadcn/ui](https://ui.shadcn.com/docs/components) | 17 | — | 17 | 055aa6b 与 b37b8de 的 base 示例同为 597 个 TSX，内容未变。复查 Questionnaire。保留原有多选、范围和操作锚点。 |
+| [Motion Primitives](https://motion-primitives.com/docs/accordion) | 33 | — | 33 | 33 个组件页命中。[注册表](https://github.com/ibelick/motion-primitives/blob/120f64f6/scripts/registry-examples.ts)有 94 个示例定义。复核形变对话框、图片分隔滑块。样式变体合并，悬停与弹簧跟随仍可逐预设比较。 |
+| [Lucide](https://lucide.dev/icons/) | 177 | — | 177 | 保留 1.84.0。对照默认分支的 2,199 个 SVG，路径增加 59、移除 11。更名、近义符号和描边变化未直接计入新案例。 |
+| [Break UI](https://aiforui.dev/skills/break-ui) | 11 | — | 11 | 复核[边界数据清单](https://github.com/emilkowalski/skills/blob/82d613b2/skills/break-ui/CATALOG.md)。长姓名、缺字段、极值已有练习。环境偏好、媒体失败等仍需具体预览。 |
+| [Details that make interfaces feel better](https://jakub.kr/writing/details-that-make-interfaces-feel-better) | 8 | — | 8 | 8 个正文出处对应。文章导航与其他文章跳过。 |
+| [Stageshow](https://github.com/benjitaylor/skills/tree/299140fafd08df55a9c234e610c3f64af3f45531/stageshow) | 35 | — | 35 | 默认分支与固定版本相同。71 个入口命中 35 个，余下含整页样机和组件合集，未拆分。 |
+| [Utopia](https://utopia.fyi/type/calculator/) | 4 | — | 4 | 字号、间距、网格和 clamp 均有本地计算练习。分享参数合并。 |
+| [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | — | 1 | 曲线参数用同一工具调节，保留原片段。 |
+| [Radix Primitives](https://www.radix-ui.com/primitives/docs/components/accordion) | 24 | — | 24 | 22 个目录链接直接命中，另核对 [Toast](https://www.radix-ui.com/primitives/docs/components/toast#animating-swipe-gesture) 与 [Popover](https://www.radix-ui.com/primitives/docs/components/popover#collision-aware-animations) 锚点。基础滑杆与现有范围控件重叠。 |
+| [Aceternity UI](https://ui.aceternity.com/components) | 10 | — | 10 | 10 个入口命中。[Grid Zoom Image](https://ui.aceternity.com/interactions/grid-zoom-image) 位于 interactions 下，外部照片及再分发条件待核。 |
+| [Libraries.dev](https://libraries.dev/) | 19 | — | 19 | 对照 4eb9191 与 9194b0e，首页源码的 48 个 TSX 路径未增减。复查 Magnetic，吸附与现有指针练习相近。保留 playground、图形状态和语音预设。 |
+| [React Bits Pro](https://pro.reactbits.dev/) | 16 | — | 16 | 核对公开展示目录。跳过付费模板、配色包和缺少可操作预览的条目。 |
+| [Embla Carousel](https://www.embla-carousel.com/docs/examples/predefined) | 26 | — | 26 | 26 个预设链接匹配。Lazy Load 使用同页锚点，框架版本合并。 |
+| [Magic UI](https://magicui.design/docs/components) | 14 | — | 14 | 核对 14 个原入口及 Animated List、[Animated Beam](https://magicui.design/r/animated-beam-demo.json)。列表进出已补到 Transitions.dev，连接线跨节点定位留作候选。 |
+| [dnd kit](https://github.com/clauderic/dnd-kit) | 29 | — | 29 | 7 个 Vanilla 故事文件无新增。5fb553a 新增 [Nested collections](https://github.com/clauderic/dnd-kit/tree/5fb553ac/apps/stories/stories/react/Sortable/Nested)，跨容器悬停转移值得另测。跳过碰撞故障复现和跟踪面板。 |
+| [Recharts](https://recharts.github.io/en-US/examples/) | 60 | — | 60 | 54 个网页出处及 6 个固定版源码。3b9f1d96 与 249d96ab 的 exampleComponents 均为 176 个文件，8 个内容变化。缺失点连接与实时序列待比对，不按配置拆例。 |
+| [GSAP](https://demos.gsap.com/explore/) | 40 | — | 40 | 入口页的示例路径返回 404 时改查 Demo Hub。[距离缩放网格](https://demos.gsap.com/demo/proximity-scale-grid) 的 Pen ID 为 zxKyeEm，已收。动态分页未穷尽。 |
+| [Anime.js](https://animejs.com/) | 37 | — | 37 | 01b81be 至 271ec67 的 examples 下 81 个文件路径不变，43 个内容变化。未按 API 调整和参数变体拆例，未逐帧复核全部既有动画。 |
+| [Motion](https://motion.dev/examples) | 8 | — | 8 | 8 个入口命中。复核 [双击点赞](https://motion.dev/examples/react-tap-double)、复制按钮和 iOS 指针。框架移植合并，双击手势与单击反馈的区别保留为候选。 |
+| [60fps](https://60fps.design/snippets) | 16 | — | 16 | 当前页 28 个片段详情链接，另查[双时间卡](https://60fps.design/snippets/paired-time-cards-ruler-drag-interaction)和[片段标尺](https://60fps.design/snippets/clip-length-ruler-countdown-segments-interaction)。原片段未披露确切吸附阈值，不推测联动参数。 |
+| [Kubai Icons](https://icons.kubai.design/icons/) | 103 | — | 103 | 相比 40e3339，主图标文件从 979 增至 1,002。复查 passkey。安全密钥与通行密钥可作一组，待比对触发反馈；同轮廓的聊天和邮件图标合并考虑。 |
+| [Manim](https://docs.manim.community/en/stable/examples.html) | 16 | — | 16 | 27 个示例锚点中已有 16 个。剩余静态标志和开场跳过，镜头旋转与错觉旋转可作后续对照。 |
+| [mg-styles-15](https://github.com/Vincentwei1021/mg-styles-15) | 15 | — | 15 | 16afcb7 至 e2a152c 的 demos 下 15 个目录、154 个文件不变。 |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | 428 | — | 428 | 248 个 demo.html 中 245 个目录直接匹配，双向视差合在 parallax-grid。新增 [mascot-rig](https://github.com/heygen-com/hyperframes/tree/fc8917e7/registry/components/mascot-rig) 含角色素材、六个动作及多角色编排，本轮只核对清单和演示结构，未迁入。 |
+| [huashu-motion](https://github.com/alchaincyf/huashu-motion) | 16 | — | 16 | 对照 2638cc8 与 eae3d7f，examples、templates 的 110 个文件相同。一级清单中两条为 .npmignore，另计 12 个模板、2 个作品和本站的 2 个工作流练习。 |
+| [Phosphor Icons](https://phosphoricons.com/) | 141 | — | 141 | 2b75f3a 的常规字重含 1,512 个 SVG。保留 140 个六风格图标和幽灵对照，未逐图枚举其他字重。 |
+| [OneTake](https://github.com/feitangyuan/onetake) | 3 | — | 3 | 10ca725 与默认分支相同。39 个动作名命中 5 个，已组合为 3 个镜头。跳过单独的转场助手函数。 |
+| [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 13 | — | 13 | 439b98a 保持不变。排除辅助目录后 99 个风格命中 13 个，余下 86 个未逐片查看。 |
+| [Theatre.js](https://github.com/theatre-js/theatre) | 1 | — | 1 | 6ea82b9 的 8 个 shared 入口中保留目标跟随镜头。跳过编辑器、工具和调试场景。 |
+| [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | 3 | — | 3 | 7b91435 的 23 个场景文件已有 3 个。其余含日志、初始化、补间 API 和媒体加载，不按教学步骤计数。 |
+| [EffectCraft](https://github.com/storytold/effectcraft) | 37 | — | 37 | 40a9e70 至 fac86c5 的预设 JSON 无变化。23 个转场和 23 个背景全命中，方向与进出预设合并。 |
+| [Remotion](https://www.remotion.dev/elements) | 30 | — | 30 | 45 个 Elements 链接命中 22 个，另有文档示例。复查逐字高亮字幕，需单独确认词级时间数据和素材。 |
+| [three.js](https://threejs.org/examples/files.json) | 35 | — | 35 | r187 的 621 个文件名到本轮 618 个，新增 18、移除 21。原有 35 项仍命中。复查 LOD、纹理拾取、线段拾取及变换控件。Lucy 模型和网格贴图许可、随机命中稳定性、窄屏吸附操作待核。 |
+| [p5.js](https://p5js.org/examples/) | 23 | — | 23 | 79 个示例路径中 23 个命中。复查 Multiple Canvases 和 Snowflakes，前者偏 API，后者与现有粒子运动相近。跳过设备输入与外部视频。 |
+| [three.quarks](https://demo.quarks.art/vanilla.html) | 10 | — | 10 | 读取线上选择器和 [main.js](https://github.com/Alchemist0823/three.quarks/blob/9d0445c5949c7da570f412ad7007efecd0357886/packages/quarks.examples/main.js)，14 个场景中已有 10 个。其余涉及性能测试、环境贴图、软粒子与混合模式，未按后端拆分。 |
+| [mapcn](https://www.mapcn.dev/docs/dot-map) | 20 | 3 | 23 | 补入四个源码示例，平面两态合并。Styling 的配送范围与区域叠层相近。实时访客看板的地理数据、定时更新和传输依赖待核。 |
+| [MicroKit UI](https://microkit.co/) | 46 | 1 | 47 | 57b24c3 至 eda6844 新增 verification-code-field。合并计算组合按钮后 69 个组件全部命中，另保留历史 focus-input。 |
+| [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | — | 10 | 当前页 122 个单图链接。去掉展示角度比较后 10 项均在，另查 Map Pin。角度与材质保留为预设。 |
+| [Beautiful UI](https://www.beautifului.dev/) | 21 | — | 21 | 21 项命中。复查 Insight Cards 和 Prompt Bar 注册表，额外依赖 liveline、glimm。外部屏幕素材和凭证表单暂缓。 |
+| [Kinetics](https://kinetics.colorion.co/) | 20 | — | 20 | 162 个效果入口中 20 个命中。[Lattice Snap](https://kinetics.colorion.co/effects/lattice-snap/) 与现有吸附练习接近，[Gesture Chord](https://kinetics.colorion.co/effects/gesture-chord/) 的连续按键与超时重置留作候选。 |
+| [AnimateIcons](https://animateicons.in/icons/lucide) | 69 | — | 69 | 06faab6 与默认分支相同，Lucide 子目录 999 个 TSX 文件内容未变。跳过框架移植。 |
+| [Bencho](https://bencho.dev/) | 29 | 1 | 30 | 2702ce8 至 53e336c 新增 BudgetDonut，已补。公开首页的 212 个区块入口另含 Pro 和依赖素材的预览，未整体迁移。 |
+| [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | — | 39 | 22 个出处命中。476bd84 至 eb79ea7 的 demos 从 54 个 TSX 增至 56 个。两个新轮播位于[开发实验页](https://github.com/bilalgursen/liquid-glass/blob/eb79ea77/src/routes/%7B-%24locale%7D/carousel-lab.tsx)，正式入口 404，保留为候选。 |
+
+## 验收与边界
+
+- 在本机 Chrome 159 中打开构建后的详情页，禁用缓存并拦截外站请求。39 项分别在 1280 × 850 普通布局、详情页全屏、退出后 375 × 667 布局操作，共 117 组。另从英文地址直接进入 39 个窄屏详情页，核对标题、原始出处和首屏加载。两种语言分别搜索 39 次，核对首页、来源目录、XML 以及全部旧路由。两份首页截图均为 2160 × 1440。
+- loading.dev 逐项核对官网服务端输出与 0.5.0 生成的 48px 图形和样式。本站保留 32、48、84px 和三档速度，旧案例的中档仍为 56px。动效舞台高 240px。减少动态效果时从暂停开始，实测变速、尺寸、重播、续播、跨循环与回到首帧。比较起始、中间、后段和暂停前后的画面。新增演示仅用本地标记、样式与蒙版。
+- Transitions.dev 逐项打开官网桌面和窄屏预览。本站使用双语控件独立实现，舞台高 260px，面板按官网收至 280 × 156px。用姓名首字母代替头像。发现连续点击时增加标签的按钮移出指针范围，改成固定在行末，复测鼠标和键盘连续添加。另测六项减少动态效果模式。
+- MicroKit 与 Bencho 使用官方组件，保留英文演示文案。两端核对验证码失败与通过、扇区金额和视角切换。窄屏环图缩放并重排图例。mapcn 沿用本地 Natural Earth 与街网，底图细节有差异。点阵图窄屏嵌入高度从 420px 收至 250px，切换高亮后复位的画布一致。点阵地球和坐标地图高度均为 400px。复制成功和权限拒绝用模拟剪贴板验证。
+- 在五个来源另查 182 个旧详情页加载和布局。旧加载器逐项暂停和重播，点列的尺寸以 CSS 设置和非零宽度核对。另测《重构 UI》预约工作台播放与首尾定位。触屏模拟补查移动目录跳转、标签添加和像素动效暂停重播。未测试实体手机、其他浏览器或所有历史案例的完整操作，未做官网逐帧像素对比。
+- 扫描脚本按 ID 对照 Transitions.dev 的 studio 与 detail 链接，并用 MicroKit 的 relatedReferences 识别组合按钮。保留预设与片段。同一份快照连续两次运行 `--offline`，50 份 JSON 逐文件相同。双语来源表各有 50 行、合计 2,057 项。`npm run build` 和 `git diff --check` 通过。
+
+---
+
 # 已有来源盘点 · 2026-12-16
 
 从 1,727 个案例增至 2,018 个，增加 291 个，分布在 11 个来源中。来源仍为 46 个参考项目、1 个参考网站和 3 本书。新增项均提供本地演示、出处、双语提示与验收条件。

@@ -84,8 +84,8 @@ const sources = {
   "kill-ai-slop": ["Kill AI Slop", "Compare examples to spot formulaic color, typography, copy, layout, and motion.", [
     "Color", "Typography", "Copy", "Components", "Motion", "Layout", "Emerging Visual Patterns",
   ]],
-  "loading-dev": ["loading.dev", "Explore adjustable loading indicators that spin, stagger, pulse, wave, and morph.", [
-    "Rings and Rotation", "Dots and Staggering", "Scanning and Pulsing", "Grids and Waves", "Morphing and Paths",
+  "loading-dev": ["loading.dev", "Explore adjustable loading indicators, from spinning arcs and staggered dots to grid trails and pixel motion.", [
+    "Rings and Rotation", "Dots and Staggering", "Scanning and Pulsing", "Grids and Waves", "Morphing and Paths", "Grid Trails", "Pixel Motion",
   ]],
   "transitions-dev": ["Transitions.dev", "See how motion communicates state changes in forms, cards, and notifications.", [
     "Form Feedback", "Content States", "Action Feedback", "Text and Numbers", "Disclosure and Navigation", "Pointer and Spatial Effects", "Feedback and Loading",

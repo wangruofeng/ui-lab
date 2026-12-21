@@ -36,6 +36,31 @@ export const collection = {
           outline: []
         },
         {
+          id: "dot-map",
+          title: "在世界点阵图上标出六个国家",
+          tip: "切换 Basic 和 Highlight countries，比较同一片陆地的点阵。",
+          criterion: "高亮模式只加深美国、巴西、印度、澳大利亚、英国和法国。切回基础模式，点位和地图范围保持不变。",
+          reference: "https://www.mapcn.dev/docs/dot-map",
+          relatedReferences: [
+            "https://www.mapcn.dev/docs/dot-map#highlight-countries"
+          ],
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "mapcn/dot-map",
+          outline: []
+        },
+        {
+          id: "dot-map-globe",
+          title: "转动点阵地球追踪城市连线",
+          tip: "沿伦敦和纽约之间的蓝线拖动地球，转到背面再转回。",
+          criterion: "四条弧线连接伦敦与纽约、达喀尔、内罗毕、迪拜。拖动时陆地点阵和航线随球面移动，滚轮不改变缩放。",
+          reference: "https://www.mapcn.dev/docs/dot-map#globe",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "mapcn/dot-map-globe",
+          outline: []
+        },
+        {
           id: "choropleth",
           title: "按国家比较访客数量",
           tip: "在德国、法国和没有访客数据的国家之间移动指针。",
@@ -82,6 +107,17 @@ export const collection = {
           kind: "interactive",
           demo: "embedded-case",
           variant: "mapcn/standalone-popup",
+          outline: []
+        },
+        {
+          id: "popup-click",
+          title: "点选地图位置并复制坐标",
+          tip: "点击旧金山地图的不同位置。复制一组坐标，关闭弹窗后再点地图。",
+          criterion: "弹窗从北纬 37.7749、西经 122.4194 开始，坐标保留四位小数。复制按纬度、经度排列，换点后按钮恢复，关闭后点击可重新打开。",
+          reference: "https://www.mapcn.dev/docs/popups#open-on-click",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "mapcn/popup-click",
           outline: []
         },
         {
@@ -281,6 +317,11 @@ export const copyEn = {
     tip: "Open the New York description and dismiss it with either close control.",
     criterion: "The map button reopens the popup at the same coordinates."
   },
+  "popup-click": {
+    title: "Pick and copy map coordinates",
+    tip: "Click around San Francisco, copy a coordinate pair, close the popup and click again.",
+    criterion: "Start at 37.7749, -122.4194. Show and copy latitude before longitude to four decimal places. Reset the copy label when the point changes and reopen a closed popup at the next click."
+  },
   "map-overlay": {
     title: "Inspect a translucent map overlay",
     tip: "Pan or zoom around the blue area in San Francisco.",
@@ -315,6 +356,16 @@ export const copyEn = {
     title: "Zoom from earthquake density to individual events",
     tip: "Zoom into a yellow or red patch in the western United States, then zoom back out.",
     criterion: "The heat fades into individual circles whose size and color encode magnitude."
+  },
+  "dot-map": {
+    title: "Highlight six countries on a dotted map",
+    tip: "Switch between Basic and Highlight countries and compare the same stretch of land.",
+    criterion: "Only the US, Brazil, India, Australia, the UK and France darken. Switch back without moving the dots or changing the bounds."
+  },
+  "dot-map-globe": {
+    title: "Follow city connections on a dotted globe",
+    tip: "Drag along the blue arc between London and New York, rotate past the horizon, then turn back.",
+    criterion: "Four arcs connect London to New York, Dakar, Nairobi and Dubai. Land dots and routes follow the globe. The wheel does not change the zoom."
   },
   "choropleth": {
     title: "Compare visitor counts by country",

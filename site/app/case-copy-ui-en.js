@@ -1,4 +1,4 @@
-import { loadingTips } from "./loading-en.js";
+import { loadingTips, patternGuidance } from "./loading-en.js";
 
 function guidanceByCase(rows) {
   return Object.fromEntries(rows.map(([id, scene, guidance]) => [
@@ -175,10 +175,14 @@ const pointerEffects = "Pointer and Spatial Effects";
 const feedbackAndLoading = "Feedback and Loading";
 
 const transitions = copyByCase([
+  ["floating-label", formFeedback, "Focus the field, type a@b, then append .com. Blur it, clear the field and leave it again.", "The label rises 8px and scales to 80%. A valid email swaps the hint for confirmation. The label returns only when the empty field loses focus."],
+  ["chip-add-and-remove", formFeedback, "Remove React and add several chips. Watch the left edge as space runs out.", "A removed chip fades for 100 ms before its gap closes. Additions cycle from Vue. Retire the oldest chips as needed to keep one line."],
   ["error-state-shake", formFeedback, "Click Play and watch the input nudge right and left before settling back into place.", "Each trigger shows a simulated error and replays the four-part shake. The error message stays visible for about three seconds before clearing."],
   ["input-clear-with-dissolve", formFeedback, "Click the search field's clear button. Watch the existing text fade downward and the placeholder enter from above, then choose Reset text to replay.", "Clearing updates the actual input value immediately. Both the original text and the placeholder move downward, and resetting restores the preset text."],
   ["checkbox-check", formFeedback, "Select Notify me and watch the checkmark draw from its starting point.", "Use a native checkbox. Draw the checkmark on selection and return to an empty box on deselection."],
   ["toggle", formFeedback, "Toggle the switch and watch the track change color immediately as the thumb overshoots and settles back.", "Update the switch state immediately and complete the thumb's travel and rebound in 350 ms."],
+  ["list-row-enter-and-exit", contentStates, "Add two rows, then remove one in the middle. Compare the order of entry and exit.", "Start with three rows. Alan Ruiz enters at the top. The next click folds the last row before inserting Margo Lee. A removed row fades before its space collapses."],
+  ["table-sort-reorder", contentStates, "Click Amount twice, then Name. Switch columns during a glide.", "Amount starts high to low, then reverses. Grace and Alan lead in turn. Name starts with Ada. Start each move from the current visible position."],
   ["card-resize", contentStates, "Click Play to switch between the wide and narrow card.", "Transition the same card's width and height together while keeping its content consistent."],
   ["skeleton-loader-and-reveal", contentStates, "Click Play and watch the skeleton pulse once before crossfading into the user details.", "Keep the placeholder and user details in the same position. Once the pulse ends, crossfade their opacity and blur."],
   ["reasoning-stream", contentStates, "Play the reasoning log and watch the content move up about two lines at a time. Pause and play again to check that it resumes where it left off.", "Keep the two-line step and the pause between steps. Make the playback loop seamless and resume from the paused position."],
@@ -200,6 +204,8 @@ const transitions = copyByCase([
   ["organic-shimmer", textAndNumbers, "Play or stop the curved highlight on the panel.", "Stagger multiple highlights across the panel during playback and return to a static surface when stopped."],
   ["pro-gradient-text", textAndNumbers, "Open the case and watch the colors cycle across the letterforms.", "Keep the text stationary as the colors move. Keep the gradient static when the system requests reduced motion."],
   ["thinking-states", textAndNumbers, "Play the rotating sequence, then pause to inspect the current status.", "Loop the shimmer and status changes during playback, and leave the current copy visible when paused."],
+  ["drawer-sheet", disclosure, "Open the sheet, pull upward, then drag down slowly and release. Compare a long drag with a short flick.", "An upward pull moves the sheet one fifth as far. A slow pull springs back through 30% of the height. Dismiss beyond that distance or above 0.6 px/ms downward, then reopen."],
+  ["pagination", disclosure, "Jump from the first to the last page, then step back. Compare the range with the moving indicator.", "The range changes from 1–10 to 41–50 immediately. The indicator slides to page five in 250 ms. Stay within the first and last pages."],
   ["menu-dropdown", disclosure, "Click Toggle menu above the menu to watch the three-line placeholder panel close and reopen.", "Start with the panel open and scale from its top center. On open, fade in and scale up from 97% over 250 ms. On close, fade out and scale to 99% over 150 ms."],
   ["modal-open-close", disclosure, "The modal preview starts open. Click Toggle modal to see how scale and opacity work together.", "Open and close around a fixed origin. Close faster than opening and switch immediately when reduced motion is requested."],
   ["panel-reveal", disclosure, "Click Toggle panel to close the expanded content and open it again.", "Move the panel vertically on enter and exit, adding a little blur and a fade. Keep the button's state in sync."],
@@ -253,7 +259,7 @@ const shadcn = copyByCase([
 export const caseCopyUiEn = {
   "ui-skills": playbook,
   "kill-ai-slop": killSlop,
-  "loading-dev": loading,
+  "loading-dev": { ...loading, ...patternGuidance },
   "transitions-dev": transitions,
   "shadcn-ui": shadcn,
 };

@@ -1,7 +1,10 @@
 mapcn demo assets
 
-The map blocks and documentation examples are from Anmoldeep Singh's mapcn
+The original map blocks and documentation examples are from Anmoldeep Singh's mapcn
 at fd8ce8f7581a80376d7a9426364edeed17c99f35 (MIT, see mapcn-LICENSE.txt).
+The click popup, flat and globe dot maps, country highlight and MapDots
+component use c913ce404e9dbeb4d730cfdf152b6b3e678f2f75 under the same license.
+The flat map matches country names in the bundled Natural Earth dataset.
 The UI primitives are also covered by the shadcn/ui MIT license.
 
 The route-planning and delivery-tracker examples use local OSRM route

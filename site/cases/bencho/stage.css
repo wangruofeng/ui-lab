@@ -25,3 +25,7 @@ button { cursor:pointer; }
 @container (max-width: 290px) {
   .component .nod { zoom: .65; }
 }
+
+/* Keep the SVG centered on the amount when the card is narrower than 360px. */
+[data-example="budget-donut"] .component { grid-template-columns: minmax(0, 1fr); }
+.bdg-plot svg { width: 100%; }

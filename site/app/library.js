@@ -117,7 +117,7 @@ export const originalCollections = [
     type: "参考项目",
     title: "loading.dev",
     author: "Jakub Krehel、Paul Faivret",
-    description: "可调速度和尺寸的加载指示器，涵盖旋转、错峰、扩散、波形和形变。",
+    description: "可调速度和尺寸的加载指示器，涵盖旋转、错峰、扩散、网格光迹与像素动效。",
     url: "https://loading.dev/",
     categories: loadingDevCategories,
   },

@@ -3,6 +3,7 @@ import { t } from "../../app/locale.js";
 import { transitionsGalleryDemos } from "./transitions-gallery-demos.js";
 
 import { directManipulationDemos } from "./direct-manipulation.js";
+import { stateChangeDemos } from "./state-changes.js";
 
 const check = '<svg viewBox="0 0 20 20" aria-hidden="true"><path pathLength="1" d="m5 10 3 3 7-7"/></svg>';
 const motionReduced = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -17,6 +18,7 @@ function animate(element, keyframes, options) {
 const demos = {
   ...transitionsGalleryDemos,
   ...directManipulationDemos,
+  ...stateChangeDemos,
   "drag-and-drop": {
     markup: `<div class="td-stack">
       <div class="td-drop-grid">

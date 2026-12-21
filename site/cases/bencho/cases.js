@@ -112,6 +112,17 @@ export const collection = {
           outline: []
         },
         {
+          id: "budget-donut",
+          title: "在立体和俯视预算环图间切换",
+          tip: "点选 Housing，切换 Flat 和 3D，再点击圆心查看总额。",
+          criterion: "总额从 $359 滚动到 $144，选中扇区抬起，其余变灰。切换视角时保留选择。再次点选或点击圆心恢复总额。",
+          reference: "https://bencho.dev/blocks/budget-donut",
+          kind: "interactive",
+          demo: "embedded-case",
+          variant: "bencho/budget-donut",
+          outline: []
+        },
+        {
           id: "stacked-bars",
           title: "按日或周查看堆叠访问量",
           tip: "在堆叠柱之间移动，再切换 Day 和 Week。",
@@ -394,6 +405,11 @@ export const copyEn = {
     title: "Check off a task in sequence",
     tip: "Toggle individual tasks in the list.",
     criterion: "The box fills, the tick appears and the label is struck through. Toggle again to restore it."
+  },
+  "budget-donut": {
+    title: "Switch a budget donut between 3D and flat views",
+    tip: "Select Housing, switch to Flat and back to 3D, then click the center.",
+    criterion: "The figure rolls from $359 to $144 as the selected slice rises and its neighbors fade. Keep the selection when switching views. Click it again or click the center to restore the total."
   },
   "stacked-bars": {
     title: "Inspect daily and weekly visits",

@@ -77,7 +77,7 @@ export const interactiveDemos = {
       const preview = source.startsWith("hyperframes/catalog/")
         ? `./cases/hyperframes/catalog/demo.html?case=${encodeURIComponent(source.split("/").at(-1))}&amp;lang=${lang}`
         : `./cases/${source}/demo.html${english ? "?lang=en" : ""}`;
-      return `<iframe class="embedded-case-frame" aria-busy="true" data-case="${source}" title="${t("交互演示", "Interactive demo")}" data-src="${preview}" sandbox="${sandbox}"${source === "mapcn/store-locator" ? " allowfullscreen" : ""}${["microkit/copy-confirm-button", "beautiful-ui/code-block", "beam/playground", "orbs/playground", "voice-ring", "waves"].includes(source) ? ' allow="clipboard-write"' : ""}></iframe>`;
+      return `<iframe class="embedded-case-frame" aria-busy="true" data-case="${source}" title="${t("交互演示", "Interactive demo")}" data-src="${preview}" sandbox="${sandbox}"${source === "mapcn/store-locator" ? " allowfullscreen" : ""}${["mapcn/popup-click", "microkit/copy-confirm-button", "beautiful-ui/code-block", "beam/playground", "orbs/playground", "voice-ring", "waves"].includes(source) ? ' allow="clipboard-write"' : ""}></iframe>`;
     },
     connect(section) {
       const frame = section.querySelector("iframe");

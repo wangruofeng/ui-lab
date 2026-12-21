@@ -223,7 +223,9 @@ const chapterTags = {
     "圆点与错峰": ["loading", "timing"],
     "扫描与扩散": ["loading", "motion"],
     "格栅与波形": ["loading", "shape"],
-    "形变与路径": ["loading", "path"]
+    "形变与路径": ["loading", "path"],
+    "网格光迹": ["loading", "timing"],
+    "像素动效": ["loading", "shape"]
   },
   "transitions-dev": {
     "表单反馈": ["input", "feedback"],

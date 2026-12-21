@@ -36,6 +36,11 @@
     ["box", "Box", 18, [14, 28]],
     ["bounce", "Bounce", 50, [0, 100]]
   ],
+  "budget-donut": [
+    ["tone", "Colour", "Colour", ["Colour", "Mono"]],
+    ["depth", "Depth", 24, [10, 34]],
+    ["hole", "Hole", 68, [64, 74]]
+  ],
   "stacked-bars": [
     ["colour", "Colour", "Colour", ["Mono", "Colour"]],
     ["bars", "Bars", 20, [12, 30]],

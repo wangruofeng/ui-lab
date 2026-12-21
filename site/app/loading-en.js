@@ -40,3 +40,47 @@ export const loadingTips = {
   morph: "Slow down the animation to inspect intermediate shapes and the return to the starting outline.",
   snake: "Watch the head and tail of the trace move continuously along the outline.",
 };
+
+const patterns = [
+  ["Grid Trails", {
+    circuit: ["Follow the brightest tile around each corner and watch its trail.", "The highlight completes a lap without entering the four empty center cells."],
+    counterturn: ["Pause to locate each leading tile, then resume at low speed.", "The inner and outer trails circle in opposite directions."],
+    diamond: ["Watch the highlights pass the tips of the diamond.", "The two highlights stay opposite each other on one diamond path."],
+    drizzle: ["Compare when each streak reaches the bottom row.", "Five columns light up at different times, with the tails fading above the leading tiles."],
+    echo: ["Count the layers as light travels out from the middle.", "The center lights first, followed by the inner and outer squares."],
+    flare: ["Slow down and compare two consecutive bursts.", "Four rays spread along the axes, then along the diagonals."],
+    loom: ["Compare the edges where adjacent rows light up.", "Light travels in opposite directions on neighboring rows while the tiles stay put."],
+    meter: ["Watch the bottom and top rows as the tallest column falls.", "The bottom row stays lit while four levels above it rise and fall in staggered steps."],
+    ribbon: ["Compare the middle row with the rows above and below it.", "A chevron of light moves across five columns and reappears at the other edge."],
+    slalom: ["Follow the leading tile across the end of a row.", "The trail reverses at each turn as it weaves through four rows."],
+    sweep: ["Locate the center tile while paused, then follow the outer tiles.", "The middle stays bright while the beam sweeps around it."],
+  }],
+  ["Pixel Motion", {
+    beacon: ["Slow down one turn and watch the four corners in order.", "A clockwise sweep leaves a fading wake across a five-by-five pixel grid."],
+    bloom: ["Pause during a turn and inspect the central pixel.", "Four petals turn around a hole that stays open throughout the loop."],
+    cipher: ["Count the symbols before the first one returns.", "Four symbols cycle through one fixed five-by-five grid."],
+    glyph: ["Watch which shapes separate the square and the diamond.", "A plus, a diamond, an X and a square repeat in that order."],
+    hourglass: ["Watch what happens when the upper chamber empties.", "Pixels pass through the waist and reverse when the other chamber fills."],
+    knot: ["Compare the trails just before and after they meet.", "Two mirrored paths cross at the center and part on opposite sides."],
+    lenticular: ["Trace a dark band from the rim toward the center.", "Alternating bands turn and bend inside a fixed circular outline."],
+    lissajous: ["Slow down to see how each highlight passes the crossing.", "Two highlights trace both lobes of a figure eight."],
+    lockstep: ["Pause to compare the four corners, then resume.", "Four groups of three blocks step around their own corners in sync."],
+    offset: ["Enlarge the diamond and compare pixel density on opposite sides.", "The dithered gradient turns while the four tips stay in place."],
+    pinwheel: ["Find the hub and follow the blades out toward the rim.", "Two curved blades turn around one stationary pixel."],
+    portal: ["Compare the highlights on the inner and outer rings at low speed.", "The bright area travels around nested rings that share a center."],
+    stencil: ["Pause midway through the change and inspect the edges.", "Nested outlines alternate between squares and diamonds with space between them."],
+    tide: ["Trace the first wave from the center toward the edges.", "A diamond wave expands outward before the next wave starts in the middle."],
+    umbra: ["Enlarge the disc and inspect the density along the shadow edge.", "A dithered shadow crosses the disc without moving or resizing it."],
+    vault: ["Watch the delay between the inner and outer edges.", "Nested hexagons light from the inside out, dim and repeat."],
+    vortex: ["Enlarge the pattern and slow it down to find both arms.", "Two spiral arms turn around the center amid scattered outer pixels."],
+  }],
+];
+
+export const patternGuidance = Object.fromEntries(patterns.flatMap(([scene, indicators]) =>
+  Object.entries(indicators).map(([id, [tip, expected]]) => [id, {
+    scene,
+    tip,
+    criterion: `${expected} Pause to freeze the frame and restart from the beginning. Start paused with reduced motion.`,
+    outline: ["Use text to explain what is loading."],
+  }]),
+));

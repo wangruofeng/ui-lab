@@ -1,0 +1,1 @@
+import{a as l}from"./chunk-VWSG2LUX.js";import{d as s}from"./chunk-QZVURIQP.js";var e=s(l(),1),u="../clusters/countries.json";function i(r=u){let[a,n]=(0,e.useState)(null);return(0,e.useEffect)(()=>{let o=!0;return fetch(r).then(t=>t.json()).then(t=>{o&&n(t)}),()=>{o=!1}},[r]),a}export{i as a};

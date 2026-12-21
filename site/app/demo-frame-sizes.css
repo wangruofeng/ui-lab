@@ -35,6 +35,8 @@ main[data-expanded] > .case-workspace .case-demo-panel > .interactive-demo:has(>
 }
 
 [data-case^="mapcn/"] { --preview-height: 420px; }
+[data-case="mapcn/dot-map"] { --preview-height: calc(min(400px, 60cqw) + 40px); }
+[data-case="mapcn/popup-click"], [data-case="mapcn/dot-map-globe"] { --preview-height: 400px; }
 [data-case="mapcn/rich-popups"], [data-case="mapcn/route-planning"] { --preview-height: 500px; }
 [data-case="mapcn/heatmap"], [data-case="mapcn/choropleth"],
 [data-case="mapcn/store-locator"], [data-case="mapcn/community-globe"],
