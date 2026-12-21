@@ -503,6 +503,13 @@ const chapterTags = {
     "操作反馈": ["button", "feedback"],
     "搜索与输入": ["input", "motion"]
   },
+  "x-picks": {
+    "Fireworks Simulator · 手绘烟花": ["canvas", "particle"],
+    "Cloud Lab · 云层光照": ["depth", "drag"],
+    "KEPIGAME · 区间推断": ["data", "feedback"],
+    "Sushisho · 连续手势": ["gesture", "drag"],
+    "今どこ？ · 分支问答": ["input", "feedback"]
+  },
   "bencho": {
     "音频编辑": ["audio", "edit"],
     "输入与确认": ["input", "feedback"],

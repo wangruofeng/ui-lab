@@ -55,6 +55,7 @@
 | [Kinetics](https://kinetics.colorion.co/) | 20 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
 | [AnimateIcons](https://animateicons.in/) | 69 | 逐个观察通知、状态及操作图标的关键动作。 |
 | [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | 首页转场、玻璃折射、通知堆叠、表单、菜单与面板 · [MIT](../site/licenses/liquid-glass-LICENSE.txt) |
+| X 交互精选 | 12 | 手绘烟花、云层光照、区间推断、连续手势和分支问答，均由本站独立实现。 |
 | [Bencho](https://bencho.dev/) | 30 | 体验预算环图、手势、输入、数据读数与音频编辑。 |
 
 Liquid Glass UI 共 39 个本地案例，涵盖首页滑块和 21 个组件的全部 54 个示例。组件页可见 35 个不同示例，另外 19 个取自同版本的官方示例源码。按钮材质、滚动徽标、彩色控件等变体在案例内切换。菜单页复用的消息工具栏只计一次。安装说明和参数调试页未单列。首页滑块保留原版折射与转场，终点呈现介绍页摘要，并可再次体验。重建时将上游检出到指定版本，依次运行 `npm ci --prefix vendor-src/liquid-glass` 和 `node vendor-src/liquid-glass/build.mjs /path/to/liquid-glass`。[476bd84](https://github.com/bilalgursen/liquid-glass/tree/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
@@ -123,6 +124,16 @@ Aceternity UI 的 10 个条目直接嵌入官方托管的交互预览。Compare�
 GSAP 案例选自 Demo Hub 的 Explore 目录。FLIP gallery modal 与 Simple Grid FLIP Modal 共用 XWOeLEb，在站内搜索两个标题均可找到同一案例。构建时逐项核对收录清单、本地案例 ID 和演示文件的出处。[官方目录](https://demos.gsap.com/explore/) · [收录清单](../site/cases/gsap/demo-hub.js)
 
 40 个 GSAP 案例中，28 个使用本地 GSAP 3.15.1 和相应插件运行，公开 Pen 的代码附有 MIT 许可。几何图形、编号卡片和纹理由 UI Lab 绘制。其余 12 个案例（含 Apple 产品滚动序列和滚动着色器）通过 CodePen 官方播放器展示，需联网，可直接打开原作。[GSAP 许可](https://gsap.com/community/standard-license/) · [CodePen 许可](https://blog.codepen.io/documentation/licensing/) · [Apple 网站条款](https://www.apple.com/legal/internet-services/terms/site.html) · [许可与署名](../site/licenses/gsap-LICENSE.txt)
+
+## X 交互精选
+
+12 个演示使用本站原创代码、图形和虚构数据，详情页标注原站。云层演示把三维球团投影到 Canvas 上，区间推断和分支问答使用自拟的包裹和地点线索。
+
+- [Fireworks Simulator](https://fireworkssimulator.kosukuma.com/) · [@sunohara_kos](https://x.com/sunohara_kos/status/2131324049955680535)
+- [Cloud Lab](https://cloud-lab-lovis.vercel.app/) · [lovisdotio](https://github.com/lovisdotio/cloud-lab)
+- [KEPIGAME](https://kepigame.com/games/shinchou.html) · [@kepikepi_X](https://x.com/kepikepi_X/status/2134145689915740479)
+- [Sushisho](https://se-n.com/sushisho/) · [@hitomise_com](https://x.com/hitomise_com/status/2133493202619613307)
+- [Imadoko](https://frontiergames.jp/games/imadoko/) · [@frontiergamesjp](https://x.com/frontiergamesjp/status/2133126234536018063)
 
 ## Anime.js 收录范围
 

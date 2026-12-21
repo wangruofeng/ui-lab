@@ -39,6 +39,7 @@ const primaryTags = {
   "three-js": ["three"], "p5-js": ["canvas"], "three-quarks": ["particle", "three"],
   mapcn: ["map"], microkit: ["component"], "3dicons": ["three", "icon"],
   "beautiful-ui": ["component"], kinetics: ["motion", "gesture"], animateicons: ["motion", "icon"],
+  "x-picks": ["gesture", "feedback", "canvas"],
   bencho: ["component"], "liquid-glass": ["texture", "component"],
 };
 

@@ -55,6 +55,7 @@
 | [Kinetics](https://kinetics.colorion.co/) | 20 | Explore springs, pressure, focus and flips in response to input. |
 | [AnimateIcons](https://animateicons.in/) | 69 | Inspect the motion of individual notification, status and action icons. |
 | [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | Landing transition, glass refraction, notifications, forms, menus and panels · [MIT](../site/licenses/liquid-glass-LICENSE.txt) |
+| X Interaction Picks | 12 | Original interactive studies of drawing, clouds, estimation, gestures and branching questions. |
 | [Bencho](https://bencho.dev/) | 30 | Explore a budget donut, gestures, inputs, data displays and audio editing. |
 
 The 39 local cases cover the landing slide and all 54 examples for the 21 documented components. The public pages display 35 unique examples and the same upstream revision supplies 19 additional variants. Button materials, badge placements and control colors share preset selectors. The message toolbar repeated on the Menu page counts once. Installation and diagnostic pages have no separate entries. The slide reveals a local introduction excerpt with a replay button. To rebuild, check out the linked upstream revision, then run `npm ci --prefix vendor-src/liquid-glass` followed by `node vendor-src/liquid-glass/build.mjs /path/to/liquid-glass`. [476bd84](https://github.com/bilalgursen/liquid-glass/tree/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
@@ -123,6 +124,16 @@ All 10 Aceternity UI entries embed live previews hosted by Aceternity. Compare, 
 The GSAP cases are selected from the Demo Hub’s Explore catalog. FLIP gallery modal and Simple Grid FLIP Modal share Pen XWOeLEb and resolve to one searchable case. The build checks the selected Pens, local case IDs and the canonical source of each bundled demo. [Official catalog](https://demos.gsap.com/explore/) · [Source inventory](../site/cases/gsap/demo-hub.js)
 
 Of the 40 GSAP cases, 28 run locally with GSAP 3.15.1 and the required plugins. Public Pen code carries the MIT notice. UI Lab supplies the marker shapes, numbered cards and texture. The other 12 cases, including the Apple product sequence and scroll shader, load their original CodePen player and require a network connection. Each has a direct link to the original. [GSAP license](https://gsap.com/community/standard-license/) · [CodePen licensing](https://blog.codepen.io/documentation/licensing/) · [Apple website terms](https://www.apple.com/legal/internet-services/terms/site.html) · [License notices and credits](../site/licenses/gsap-LICENSE.txt)
+
+## X Interaction Picks
+
+The 12 demos use original code, drawings and fictional data. Each case links to its inspiration. The cloud study projects a cluster of shaded spheres onto Canvas. The parcel and place studies use invented clues.
+
+- [Fireworks Simulator](https://fireworkssimulator.kosukuma.com/) · [@sunohara_kos](https://x.com/sunohara_kos/status/2131324049955680535)
+- [Cloud Lab](https://cloud-lab-lovis.vercel.app/) · [lovisdotio](https://github.com/lovisdotio/cloud-lab)
+- [KEPIGAME](https://kepigame.com/games/shinchou.html) · [@kepikepi_X](https://x.com/kepikepi_X/status/2134145689915740479)
+- [Sushisho](https://se-n.com/sushisho/) · [@hitomise_com](https://x.com/hitomise_com/status/2133493202619613307)
+- [Imadoko](https://frontiergames.jp/games/imadoko/) · [@frontiergamesjp](https://x.com/frontiergamesjp/status/2133126234536018063)
 
 ## Anime.js selection
 

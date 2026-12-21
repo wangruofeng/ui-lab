@@ -1,3 +1,4 @@
+import { sourceEn as picksSourceEn } from "../cases/x-picks/cases.js";
 import { sourceEn as sourceMgStyles15Source } from "../cases/mg-styles-15/cases.js";
 import { sourceEn as sourceHyperframesSource } from "../cases/hyperframes/cases.js";
 import { sourceEn as sourceHuashuMotionSource } from "../cases/huashu-motion/cases.js";
@@ -37,6 +38,7 @@ const sources = {
   "beautiful-ui": beautifulUiSourceEn,
   "kinetics": kineticsSourceEn,
   "animateicons": animateiconsSourceEn,
+  "x-picks": picksSourceEn,
   "bencho": benchoSourceEn,
   "liquid-glass": glassSourceEn,
   "60fps": sixtyFpsSourceEn,

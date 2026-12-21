@@ -1,3 +1,4 @@
+import { copyEn as picksCopyEn } from "../cases/x-picks/cases.js";
 import { copyEn as sourceMgStyles15Copy } from "../cases/mg-styles-15/cases.js";
 import { copyEn as sourceHyperframesCopy } from "../cases/hyperframes/cases.js";
 import { copyEn as sourceHuashuMotionCopy } from "../cases/huashu-motion/cases.js";
@@ -43,6 +44,7 @@ export const caseCopyExamplesEn = {
   "beautiful-ui": beautifulUiCopyEn,
   "kinetics": kineticsCopyEn,
   "animateicons": animateiconsCopyEn,
+  "x-picks": picksCopyEn,
   "bencho": benchoCopyEn,
   "liquid-glass": glassCopyEn,
   "60fps": sixtyFpsCopyEn,

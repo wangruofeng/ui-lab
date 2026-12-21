@@ -1,3 +1,4 @@
+import { collection as picksCollection } from "../cases/x-picks/cases.js";
 import { collection as sourceMgStyles15Collection } from "../cases/mg-styles-15/cases.js";
 import { collection as sourceHyperframesCollection } from "../cases/hyperframes/cases.js";
 import { collection as sourceHuashuMotionCollection } from "../cases/huashu-motion/cases.js";
@@ -268,6 +269,7 @@ export const originalCollections = [
   beautifulUiCollection,
   kineticsCollection,
   animateiconsCollection,
+  picksCollection,
   benchoCollection,
   glassCollection,
 ].map(tagCollection);
