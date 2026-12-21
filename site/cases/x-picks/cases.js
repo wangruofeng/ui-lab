@@ -142,6 +142,81 @@ const groups = [
       ],
     ],
   ],
+  [
+    "Bakusou Hamster · 轨迹回放",
+    "Bakusou Hamster",
+    "https://keifurukawafunnych.com/games/bakusou-hamster/",
+    [
+      [
+        "replay",
+        "记录并回放操作轨迹",
+        "Record and replay a path",
+        "拖动画布或用方向键移动光点，结束后播放。",
+        "Drag or use the arrow keys, then finish and play.",
+        "回放保留停顿和转向，拖动进度可检查任一时刻的位置。",
+        "Playback preserves pauses and turns. Seek to inspect the position at any time.",
+      ],
+      [
+        "snapshot",
+        "从回放中挑选分享画面",
+        "Pick a replay frame to share",
+        "选取同一标签页上次录制的轨迹或默认示例中的一帧，切换轨迹显示并保存图片。",
+        "Scrub through the latest recording in this tab or the sample path. Toggle the trail and save a frame.",
+        "下载的 PNG 与当前预览一致，只包含所选时刻及之前的轨迹。",
+        "The downloaded PNG matches the preview and excludes future points.",
+      ],
+    ],
+  ],
+  [
+    "斬撃豆腐 · 扣减反馈",
+    "Zangeki Tofu",
+    "https://zangeki-tofu.kumao.app/",
+    [
+      [
+        "loss",
+        "对照数字扣减与形状收缩",
+        "Compare numbers and shrinking shapes",
+        "连续扣减三次，对比两个色块。",
+        "Apply three deductions and compare the blocks.",
+        "两侧读数相同，只有右侧宽度按剩余比例缩短。",
+        "Both readings agree. Only the right block shrinks in proportion.",
+      ],
+      [
+        "contact",
+        "进入接触区只扣减一次",
+        "Count each contact once",
+        "将滑块移入色带，停留后退出，再次进入。",
+        "Move into the band, linger, leave and enter again.",
+        "在色带内移动不会重复扣减，跨过整条色带也记一次。",
+        "Moving within the band never repeats a deduction. Crossing the entire band counts once.",
+      ],
+    ],
+  ],
+  [
+    "Trombone · 音画节奏",
+    "Trombone",
+    "https://kimyou-museum.com/trombone/",
+    [
+      [
+        "timing",
+        "对照按下时刻与目标节拍",
+        "Compare taps with the beat",
+        "启动节拍，在指针到达中央时按下拍点。",
+        "Start the pulse and tap as the marker reaches the center.",
+        "标记保留最后一次输入，读数区分偏早、合拍与偏晚。",
+        "The last tap stays marked with an early, on-time or late reading.",
+      ],
+      [
+        "reach",
+        "同时判断节拍与伸展距离",
+        "Check timing and reach together",
+        "调整伸展距离，再尝试合拍触发，切换静音对照。",
+        "Adjust the reach, tap on the beat and try muting the sound.",
+        "静音时仍能区分错拍、合拍但超界和合拍且安全。",
+        "Even when muted, distinguish a miss, an on-time overshoot and a safe hit.",
+      ],
+    ],
+  ],
 ];
 
 export const collection = {
@@ -151,7 +226,7 @@ export const collection = {
   author: "UI Lab",
   url: "https://github.com/wangruofeng/ui-lab/tree/main/site/cases/x-picks",
   artwork: { kind: "logo", src: "./assets/source-art/x-picks.svg" },
-  description: "从 X 热点晚报选取五个项目，用原创演示探索绘画、光照、手势与决策反馈。",
+  description: "从 X 热点晚报选取八个项目，用原创演示探索绘画、光照、手势、决策、回放与节奏反馈。",
   categories: groups.map(([title, , reference, rows]) => ({
     title,
     items: rows.map(([id, title, , tip, , criterion]) => ({
@@ -169,7 +244,7 @@ export const collection = {
 };
 export const sourceEn = [
   "X Interaction Picks",
-  "Original studies of drawing, lighting, gestures and decisions inspired by five projects from the X digest.",
+  "Original studies of drawing, lighting, gestures, decisions, replay and timing inspired by eight projects from the X digest.",
   groups.map((group) => group[1]),
 ];
 export const copyEn = Object.fromEntries(

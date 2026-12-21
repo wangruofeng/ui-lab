@@ -70,7 +70,7 @@ export const interactiveDemos = {
   "embedded-case": {
     render(source) {
       let sandbox = "allow-scripts allow-same-origin";
-      if (["three-js/surface-sculpt", "bencho/audio-trim"].includes(source)) sandbox += " allow-downloads";
+      if (["three-js/surface-sculpt", "bencho/audio-trim", "x-picks/snapshot"].includes(source)) sandbox += " allow-downloads";
       if (["liquid-glass/input", "liquid-glass/dialog", "microkit/shake-error-field", "beautiful-ui/selection-actions"].includes(source)) sandbox += " allow-forms";
       if (source.startsWith("3dicons/") || source === "liquid-glass/button") sandbox += " allow-popups allow-popups-to-escape-sandbox";
       const lang = english ? "en" : "zh-CN";

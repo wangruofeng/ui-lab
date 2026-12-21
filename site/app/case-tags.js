@@ -508,6 +508,9 @@ const chapterTags = {
     "Cloud Lab · 云层光照": ["depth", "drag"],
     "KEPIGAME · 区间推断": ["data", "feedback"],
     "Sushisho · 连续手势": ["gesture", "drag"],
+    "Bakusou Hamster · 轨迹回放": ["gesture", "motion"],
+    "斬撃豆腐 · 扣减反馈": ["feedback", "gesture"],
+    "Trombone · 音画节奏": ["audio", "timing"],
     "今どこ？ · 分支问答": ["input", "feedback"]
   },
   "bencho": {
