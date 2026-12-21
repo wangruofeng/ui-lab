@@ -187,19 +187,17 @@ function show({ originalCollections, collectionCases, libraryHref }, first) {
   $("#panel").hidden = false;
 }
 
-if (["127.0.0.1", "localhost", "[::1]"].includes(location.hostname)) {
-  document.documentElement.hidden = false;
-  const history = fetch("./history.json", { cache: "no-store" })
-    .then(response => response.json())
-    .then(data => data.first)
-    .catch(() => {
-      $("#history").textContent = "无法读取 Git 历史，请运行 npm run prestart 后刷新。";
-      return {};
-    });
-  Promise.all([import("/app/library.js"), history]).then(args => show(...args)).catch(error => {
-    console.error(error);
-    $("#status").textContent = "案例库读取失败，请刷新重试。";
+const history = fetch("/insights/history.json", { cache: "no-store" })
+  .then(response => response.json())
+  .then(data => {
+    if (!data.first) throw new Error("Missing history");
+    return data.first;
+  })
+  .catch(() => {
+    $("#history").textContent = "暂时无法读取收录时间，仍可查看案例统计。";
+    return {};
   });
-} else {
-  location.replace("/");
-}
+Promise.all([import("/app/library.js"), history]).then(args => show(...args)).catch(error => {
+  console.error(error);
+  $("#status").textContent = "案例库读取失败，请刷新重试。";
+});

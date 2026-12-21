@@ -1,4 +1,4 @@
-// Run locally with node --experimental-vm-modules. Never import historical files into the server.
+// Run with node --experimental-vm-modules. Never import historical files into the server.
 import { execFileSync } from "node:child_process";
 import { posix } from "node:path";
 import { SourceTextModule, createContext } from "node:vm";
@@ -40,6 +40,11 @@ async function build() {
   const head = git("rev-parse", "HEAD").trim();
   const cached = await readFile(output, "utf8").catch(() => null);
   if (cached && JSON.parse(cached).head === head) return;
+  if (git("rev-parse", "--is-shallow-repository").trim() === "true") {
+    // A shallow checkout would give older cases a false first appearance.
+    await writeFile(output, "{}");
+    return;
+  }
   const first = Object.create(null);
   const commits = git("log", "--first-parent", "--reverse", "--format=%H %cI", head).trim().split("\n");
   for (const line of commits) {
