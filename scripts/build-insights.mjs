@@ -40,8 +40,14 @@ async function build() {
   const head = git("rev-parse", "HEAD").trim();
   const cached = await readFile(output, "utf8").catch(() => null);
   if (cached && JSON.parse(cached).head === head) return;
-  if (git("rev-parse", "--is-shallow-repository").trim() === "true") {
+  const shallow = () => git("rev-parse", "--is-shallow-repository").trim() === "true";
+  if (process.env.CF_PAGES === "1" && shallow()) {
+    // Pages checks out a single revision. Fetch its ancestors without relying on saved credentials.
+    git("fetch", "--unshallow", "--no-tags", "https://github.com/wangruofeng/ui-lab.git", head);
+  }
+  if (shallow()) {
     // A shallow checkout would give older cases a false first appearance.
+    if (process.env.CF_PAGES === "1") throw new Error("Git 历史不完整，无法生成收录时间");
     await writeFile(output, "{}");
     return;
   }
@@ -54,4 +60,7 @@ async function build() {
   }
   await writeFile(output, JSON.stringify({ head, first }));
 }
-await build().catch(error => console.warn("无法更新本地案例收录时间", error.message));
+await build().catch(error => {
+  if (process.env.CF_PAGES === "1") throw error;
+  console.warn("无法更新本地案例收录时间", error.message);
+});
