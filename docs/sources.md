@@ -55,7 +55,7 @@
 | [Kinetics](https://kinetics.colorion.co/) | 20 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
 | [AnimateIcons](https://animateicons.in/) | 69 | 逐个观察通知、状态及操作图标的关键动作。 |
 | [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | 首页转场、玻璃折射、通知堆叠、表单、菜单与面板 · [MIT](../site/licenses/liquid-glass-LICENSE.txt) |
-| X 交互精选 | 18 | 手绘烟花、云层光照、区间推断、连续手势、分支问答、轨迹回放、扣减反馈和音画节奏，均由本站独立实现。 |
+| X 交互精选 | 21 | 手绘烟花、云层光照、区间推断、连续手势、分支问答、轨迹回放、扣减反馈、音画节奏、分享预览、身份切换和跟随惯性，均由本站独立实现。 |
 | [Bencho](https://bencho.dev/) | 30 | 体验预算环图、手势、输入、数据读数与音频编辑。 |
 
 Liquid Glass UI 共 39 个本地案例，涵盖首页滑块和 21 个组件的全部 54 个示例。组件页可见 35 个不同示例，另外 19 个取自同版本的官方示例源码。按钮材质、滚动徽标、彩色控件等变体在案例内切换。菜单页复用的消息工具栏只计一次。安装说明和参数调试页未单列。首页滑块保留原版折射与转场，终点呈现介绍页摘要，并可再次体验。重建时将上游检出到指定版本，依次运行 `npm ci --prefix vendor-src/liquid-glass` 和 `node vendor-src/liquid-glass/build.mjs /path/to/liquid-glass`。[476bd84](https://github.com/bilalgursen/liquid-glass/tree/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
@@ -127,7 +127,7 @@ GSAP 案例选自 Demo Hub 的 Explore 目录。FLIP gallery modal 与 Simple Gr
 
 ## X 交互精选
 
-18 个演示使用本站原创代码、图形和虚构数据，详情页标注原站。云层演示把三维球团投影到 Canvas 上，区间推断和分支问答使用自拟的包裹和地点线索。
+21 个演示使用本站原创代码、图形和虚构数据，详情页标注原站。云层演示把三维球团投影到 Canvas 上，区间推断和分支问答使用自拟的包裹和地点线索。
 
 - [Fireworks Simulator](https://fireworkssimulator.kosukuma.com/) · [@sunohara_kos](https://x.com/sunohara_kos/status/2131324049955680535)
 - [Cloud Lab](https://cloud-lab-lovis.vercel.app/) · [lovisdotio](https://github.com/lovisdotio/cloud-lab)
@@ -137,6 +137,9 @@ GSAP 案例选自 Demo Hub 的 Explore 目录。FLIP gallery modal 与 Simple Gr
 - [Bakusou Hamster](https://keifurukawafunnych.com/games/bakusou-hamster/) · [@furukawakeigame](https://x.com/furukawakeigame/status/2132399193025384740)
 - [Zangeki Tofu](https://zangeki-tofu.kumao.app/) · [@Kumao_Kaihatsu](https://x.com/Kumao_Kaihatsu/status/2134263092511183245)
 - [Trombone](https://kimyou-museum.com/trombone/) · [@moya_vc](https://x.com/moya_vc/status/2134253472212304010)
+- [分享预览](https://anime-sukisou.pages.dev/) · [@Yl5Acr](https://x.com/Yl5Acr/status/2133493975927619671)
+- 身份切换 · [@Miji_0915](https://x.com/Miji_0915/status/2133610520578314362)
+- 跟随惯性 · [@shinshin86](https://x.com/shinshin86/status/2132734401297682885)
 
 ## Anime.js 收录范围
 

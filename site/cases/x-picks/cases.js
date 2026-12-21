@@ -217,6 +217,48 @@ const groups = [
       ],
     ],
   ],
+  [
+    "分享与身份切换",
+    "Sharing and identity",
+    "https://anime-sukisou.pages.dev/",
+    [
+      [
+        "share-preview",
+        "分享前预览公开内容",
+        "Preview what others will see",
+        "对照完整结果和公开预览，调整推荐名单，再生成文案或取消。",
+        "Compare the full result with its public preview. Edit the list, then generate text or cancel.",
+        "预览和文案都不含答题记录和画像标签。取消后私人结果保持原样，全程不发送。",
+        "Answers and profile labels stay private. Cancel restores the full result. Nothing is sent.",
+      ],
+      [
+        "workspace-switch",
+        "快捷切换后确认当前身份",
+        "Confirm the active workspace",
+        "切换空间，比较两种身份提示，再新增一条笔记。",
+        "Switch workspaces, compare both identity cues and add a note.",
+        "头像、名称和新增按钮同步变化，只有当前空间的笔记数量增加。",
+        "The avatar, name and destination change together. Only the active workspace gains a note.",
+        "https://x.com/Miji_0915/status/2133610520578314362",
+      ],
+    ],
+  ],
+  [
+    "动画跟随惯性",
+    "Follow-through",
+    "https://x.com/shinshin86/status/2132734401297682885",
+    [
+      [
+        "follow-through",
+        "对照同步摆动与缎带逐段跟随",
+        "Compare rigid and trailing ribbons",
+        "播放同一段摆动，暂停后逐帧观察缎带如何改变方向。",
+        "Play the same swing on both sides. Pause and step through a change of direction.",
+        "两枚徽章同步移动。左侧缎带整体转向，右侧三段从根到梢依次晚两帧转向。",
+        "Both badges move together. The left ribbon turns as one. Each successive segment on the right turns two frames later.",
+      ],
+    ],
+  ],
 ];
 
 export const collection = {
@@ -226,15 +268,15 @@ export const collection = {
   author: "UI Lab",
   url: "https://github.com/wangruofeng/ui-lab/tree/main/site/cases/x-picks",
   artwork: { kind: "logo", src: "./assets/source-art/x-picks.svg" },
-  description: "从 X 热点晚报选取八个项目，用原创演示探索绘画、光照、手势、决策、回放与节奏反馈。",
+  description: "从 X 热点晚报选取交互灵感，用原创演示探索手势、决策、分享、动效与节奏反馈。",
   categories: groups.map(([title, , reference, rows]) => ({
     title,
-    items: rows.map(([id, title, , tip, , criterion]) => ({
+    items: rows.map(([id, title, , tip, , criterion, , source = reference]) => ({
       id,
       title,
       tip,
       criterion,
-      reference,
+      reference: source,
       kind: "interactive",
       demo: "embedded-case",
       variant: "x-picks/" + id,
@@ -244,7 +286,7 @@ export const collection = {
 };
 export const sourceEn = [
   "X Interaction Picks",
-  "Original studies of drawing, lighting, gestures, decisions, replay and timing inspired by eight projects from the X digest.",
+  "Original studies of gestures, decisions, sharing, motion and timing inspired by the X digest.",
   groups.map((group) => group[1]),
 ];
 export const copyEn = Object.fromEntries(
