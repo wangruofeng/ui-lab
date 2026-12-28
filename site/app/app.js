@@ -489,46 +489,6 @@ const favoriteViewKey = "ui-lab.favorites.view";
 let projectView = false;
 try { projectView = localStorage.getItem(favoriteViewKey) === "project"; } catch {}
 
-async function importFavorites(input) {
-  const file = input.files[0];
-  input.value = "";
-  if (!file) return;
-  try {
-    if (file.size > 1024 * 1024) throw new Error("File too large");
-    const rows = JSON.parse(await file.text());
-    if (!Array.isArray(rows)) throw new Error("Expected favorites");
-    const raw = localStorage.getItem(favoritesKey);
-    if (raw !== null && !Array.isArray(JSON.parse(raw))) throw new Error("Invalid storage");
-    const saved = browserFavorites();
-    const before = saved.size;
-    for (const row of rows) {
-      const path = typeof row === "string" ? row : row?.path;
-      const savedAt = row?.savedAt ?? null;
-      if (typeof path !== "string" || !path.startsWith("/") ||
-          (savedAt !== null && (!Number.isSafeInteger(savedAt) || Math.abs(savedAt) > 8.64e15))) {
-        throw new Error("Invalid favorite");
-      }
-      const { collection, item } = resolveRoute(path);
-      if (!item) throw new Error("Unknown case");
-      const key = libraryHref(collection, item, "zh-CN");
-      if (!saved.has(key)) saved.set(key, { path: key, savedAt });
-    }
-    const count = saved.size - before;
-    if (!count) return window.alert(t("没有新收藏。", "No new favorites."));
-    if (!window.confirm(t(
-      `新增 ${count} 条收藏，合并后共 ${saved.size} 条。保留已有收藏，仅保存在当前浏览器。确认导入？`,
-      `Add ${count} favorites for a total of ${saved.size}? Existing favorites are kept. Saved only in this browser.`
-    ))) return;
-    if (localStorage.getItem(favoritesKey) !== raw) throw new Error("Favorites changed");
-    const merged = [...saved.values()].sort((a, b) => b.savedAt - a.savedAt);
-    localStorage.setItem(favoritesKey, JSON.stringify(merged));
-    updateFavorites();
-  } catch (error) {
-    console.error(error);
-    window.alert(t("导入失败，请检查收藏文件和浏览器存储后重试。", "Import failed. Check your file and browser storage."));
-  }
-}
-
 function renderFavorites() {
   const title = t("收藏", "Favorites");
   document.title = `${title} · UI Lab`;
@@ -540,14 +500,7 @@ function renderFavorites() {
         <label><input type="radio" name="favorite-view" value="project" id="favorite-projects" ${projectView ? "checked" : ""}><span>${t("按项目", "By project")}</span></label>
       </div>
     </div>
-    ${localPreview ? "" : `<button type="button" id="import-favorites">${t("导入收藏 JSON", "Import favorites JSON")}</button>
-      <input hidden type="file" id="favorites-file" accept=".json,application/json">`}
     <div id="favorite-list"></div>`;
-  const input = main.querySelector("#favorites-file");
-  if (input) {
-    main.querySelector("#import-favorites").addEventListener("click", () => input.click());
-    input.addEventListener("change", () => importFavorites(input));
-  }
   main.querySelector(".favorite-heading").addEventListener("change", event => {
     projectView = event.target.value === "project";
     try { localStorage.setItem(favoriteViewKey, event.target.value); } catch {}
