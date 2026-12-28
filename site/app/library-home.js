@@ -24,7 +24,7 @@ const primaryTags = {
   "shadcn-ui": ["component"], "motion-primitives": ["motion", "component"], lucide: ["icon"],
   "break-ui": ["component", "content"], "make-interfaces-feel-better": ["design", "feedback"],
   stageshow: ["story"], utopia: ["responsive", "type"], "cubic-bezier": ["timing"],
-  "radix-primitives": ["component", "a11y"], "aceternity-ui": ["component"],
+  "radix-primitives": ["component", "a11y"],
   "libraries-dev": ["motion", "component"], "react-bits-pro": ["component", "motion"],
   "embla-carousel": ["carousel"], "magic-ui": ["component"], "dnd-kit": ["drag"],
   recharts: ["chart", "data"], gsap: ["motion"], animejs: ["motion"], motion: ["motion"],
@@ -38,7 +38,7 @@ const primaryTags = {
   "effectcraft": ["media", "motion"],
   "three-js": ["three"], "p5-js": ["canvas"], "three-quarks": ["particle", "three"],
   mapcn: ["map"], microkit: ["component"], "3dicons": ["three", "icon"],
-  "beautiful-ui": ["component"], pixijs: ["motion", "gesture"], "lottie-web": ["motion"], zdog: ["motion", "gesture"], konva: ["gesture", "motion"], "two-js": ["motion", "gesture"], "matter-js": ["motion", "gesture"], kinetics: ["motion", "gesture"], animateicons: ["motion", "icon"],
+  "beautiful-ui": ["component"], "fabric-js": ["gesture", "motion"], pixijs: ["motion", "gesture"], "lottie-web": ["motion"], zdog: ["motion", "gesture"], konva: ["gesture", "motion"], "two-js": ["motion", "gesture"], "matter-js": ["motion", "gesture"], kinetics: ["motion", "gesture"], animateicons: ["motion", "icon"],
   "x-picks": ["gesture", "feedback", "canvas"],
   bencho: ["component"], "liquid-glass": ["texture", "component"],
 };
@@ -64,7 +64,7 @@ export const projects = collections.map(indexProject);
 const filters = [["", t("全部", "All")], ...topics].map(([id, label, shortLabel = label]) => {
   const sources = projects.filter(project => !id || project.categories.includes(id));
   const cases = sources.reduce((count, project) => count + project.items.length, 0);
-  return { id, label, shortLabel, matches: new Set(sources), cases };
+  return { id, label, shortLabel, matches: new Set(sources.map(source => source.entry.id)), cases };
 }).filter(filter => filter.matches.size);
 
 function projectSummary({ matches, cases }) {
@@ -101,8 +101,16 @@ export function projectFilters(loading = false) {
       </div>`;
 }
 
-export function renderLibraryHome(loading = false) {
-  const cards = projects.map(({ entry, items }) => {
+// Read the build-time order before the loading grid is replaced, including on detail routes.
+const homeOrder = Array.from(
+  globalThis.document?.querySelectorAll("#library-loading .library-card[data-source]") ?? [],
+  card => card.dataset.source,
+);
+
+export function renderLibraryHome(loading = false, order = homeOrder) {
+  const rank = new Map(order.map((id, index) => [id, index]));
+  const position = project => rank.get(project.entry.id) ?? -1;
+  const cards = [...projects].sort((a, b) => position(a) - position(b)).map(({ entry, items }) => {
     const directDemo = items.length === 1 && items[0].kind === "interactive" ? items[0] : undefined;
     const artwork = loading && entry.artwork
       ? '<div class="library-artwork"></div>'
@@ -111,7 +119,7 @@ export function renderLibraryHome(loading = false) {
       ? `<span>${entry.title}</span>`
       : `<a href="${libraryHref(entry, directDemo)}">${entry.title}</a>`;
     return `
-      <article class="library-card"${loading ? ' aria-hidden="true"' : ""}>
+      <article class="library-card" data-source="${entry.id}"${loading ? ' aria-hidden="true"' : ""}>
         ${artwork}
         <div class="library-card-copy">
           <h2>${title}</h2>
@@ -138,8 +146,8 @@ export function connectProjectFilters(main, { syncUrl = true } = {}) {
   const url = new URL(location.href);
 
   function apply(filter) {
-    cards.forEach((card, index) => {
-      card.hidden = !filter.matches.has(projects[index]);
+    cards.forEach(card => {
+      card.hidden = !filter.matches.has(card.dataset.source);
     });
     status.innerHTML = projectSummary(filter);
   }

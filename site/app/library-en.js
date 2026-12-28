@@ -7,6 +7,7 @@ import { sourceEn as mapcnSourceEn } from "../cases/mapcn/cases.js";
 import { sourceEn as microkitSourceEn } from "../cases/microkit/cases.js";
 import { sourceEn as threeDIconsSourceEn } from "../cases/3dicons/cases.js";
 import { sourceEn as beautifulUiSourceEn } from "../cases/beautiful-ui/cases.js";
+import { sourceEn as fabricJsSourceEn } from "../cases/fabric-js/cases.js";
 import { sourceEn as pixijsSourceEn } from "../cases/pixijs/cases.js";
 import { sourceEn as lottieWebSourceEn } from "../cases/lottie-web/cases.js";
 import { sourceEn as zdogSourceEn } from "../cases/zdog/cases.js";
@@ -42,6 +43,7 @@ const sources = {
   "microkit": microkitSourceEn,
   "3dicons": threeDIconsSourceEn,
   "beautiful-ui": beautifulUiSourceEn,
+  "fabric-js": fabricJsSourceEn,
   "pixijs": pixijsSourceEn,
   "lottie-web": lottieWebSourceEn,
   "zdog": zdogSourceEn,
@@ -82,7 +84,6 @@ const sources = {
   "radix-primitives": ["Radix Primitives", "Explore keyboard navigation, overlays and form states in official Radix examples.", ["Keyboard navigation", "Overlays and feedback", "Form states", "Browsing content"]],
   "utopia": ["Utopia", "Explore fluid type, spacing, grids and CSS lengths at different viewport widths.", ["Fluid typography"]],
   "cubic-bezier": ["cubic-bezier.com", "Edit a timing curve and compare it with a preset over the same duration.", ["Motion timing"]],
-  "aceternity-ui": ["Aceternity UI", "Compare and magnify images, explore directional hover, and watch currency digits roll.", ["Image interaction", "Inline text interaction", "Brand showcases", "Calls to action", "Team showcases"]],
   "refactoring-ui": ["Refactoring UI", "Practice visual hierarchy, typography, color, and interface details by chapter.", [
     "Starting from Scratch", "Hierarchy Is Everything", "Layout and Spacing", "Designing Text", "Working with Color", "Creating Depth", "Working with Images", "Finishing Touches", "Leveling Up",
   ]],

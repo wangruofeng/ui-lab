@@ -225,36 +225,4 @@ const three = [
   ["theme-kit-visuals", "主题示例集", "Theme kit visuals", "对照模型周围用于说明空间关系的辅助标记。", "Every teaching visual in the theme kit, each on a clay subject and named by its class."],
 ];
 
-const showcase = [
-  ["super-typo-kart", "Super Typo Kart", "观察输入提示、车辆移动与赛道进度的对应关系。", "Compare typing prompts with kart movement and track progress.", "https://wavedash.com/games/super-typo-kart"],
-  ["dead-sun", "DEAD SUN", "留意暗色场景如何突出移动目标和状态信息。", "Look for moving targets and status indicators against the dark scene.", "https://wavedash.com/games/dead-sun"],
-  ["trolley-problem", "Not a Trolley Problem. JAM", "观察分岔路径、选择时机与结果反馈。", "Follow the branching tracks and feedback after each choice.", "https://wavedash.com/games/not-a-trolley-problem-jam"],
-  ["emerald-woods", "Emerald Woods", "观察视野移动时地形、物件和角色的层次。", "Track terrain, objects and the player as the view moves.", "https://slash.itch.io/emerald-woods"],
-  ["bubbo-bubbo", "Bubbo Bubbo", "比较气泡瞄准、碰撞和消除反馈。", "Compare aiming, contact and bubble removal.", "https://pixijs.io/open-games/bubbo-bubbo/"],
-  ["puzzling-potions", "Puzzling Potions", "观察选择、组合与消除时的连续反馈。", "Follow selection, matching and clearing feedback.", "https://pixijs.io/open-games/puzzling-potions/"],
-  ["dot-to-dot", "Dot to dot", "观察指针移动如何牵动点线和页面内容。", "Follow how pointer motion affects dots, lines and page content.", "https://dottodot.es/es/"],
-  ["semantris", "Semantris", "观察词语输入后结果如何排序与消除。", "Watch how typed clues affect word ranking and removal.", "https://research.google.com/semantris"],
-  ["party-32", "Party 32: Version 1", "观察场景切换时角色与提示的位置。", "Track characters and prompts across scene changes.", "https://party32.com"],
-  ["uix", "UIX", "观察页面滚动时图形与文字的配合。", "Compare the motion of graphics and text on scroll.", "https://www.uix.me/"],
-  ["kinda-hard-golf", "Kinda Hard Golf", "对照瞄准方向、力度和落点反馈。", "Compare aim, shot strength and landing feedback.", "https://kindahardgolf.com/"],
-  ["sky-music", "Genshin/Sky Music", "查看虚拟琴键的排列和按下状态。", "Inspect the layout and pressed states of the virtual keys.", "https://genshin-music.specy.app"],
-  ["sorcerers", "Sorcerers", "观察施法范围与命中反馈。", "Compare casting range with hit feedback.", "https://lorgan3.itch.io/sorcerers"],
-  ["tailrmade", "Tailrmade - Your Visual App Builder", "查看可视化编辑器中选区与预览之间的关系。", "Compare the editor selection with its preview.", "https://tailrmade.app/"],
-  ["mergic-pets", "Mergic Pets", "观察合并前后图块的移动与升级反馈。", "Track tile movement and level changes after a merge.", "https://mergicpets.com/"],
-  ["benoit-wimart", "Benoît Wimart - web design & graphisme", "跟踪作品切换时图像与标题的过渡。", "Follow images and titles across portfolio transitions.", "https://jaiunsite.com"],
-  ["suroi", "Suroi", "观察视野跟随、瞄准和地图信息的层次。", "Compare camera tracking, aiming and map information.", "https://suroi.io"],
-  ["happy-wheels", "Happy Wheels", "观察车轮、地形和碰撞反馈。", "Watch how the wheels respond to terrain and collisions.", "https://totaljerkface.com/happy_wheels.tjf"],
-  ["lego-city", "LEGO City Adventures Build and Protect", "关注建造位置提示和放置反馈。", "Inspect build targets and placement feedback.", "https://plays.org/game/lego-city-adventures-build-and-protect/"],
-  ["subway-surfers", "Subway Surfers", "观察换道与障碍物接近时的透视变化。", "Follow lane changes and approaching obstacles.", "https://poki.com/en/g/subway-surfers"],
-  ["gamebox", "Cartoon Network GameBox", "查看游戏入口与不同玩法之间的导航。", "Review navigation between the game list and individual activities.", "https://play.google.com/store/apps/details?id=com.turner.cartoonnetworkgames"],
-  ["right-runner", "Right Runner", "观察跑动、跳跃和收集提示的配合。", "Track running, jumping and collection cues.", "https://www.unicef.org/lac/en/right-runner"],
-  ["defenders", "Defenders of Mathematica", "观察数学任务的选项和答题反馈。", "Compare answer choices and feedback in the maths challenge.", "https://www.bbc.co.uk/bitesize/articles/zn2y7nb"],
-  ["gdevelop", "GDevelop", "查看对象选择框、属性面板与场景预览。", "Compare object selection, properties and the scene preview.", "https://gdevelop.io/"],
-  ["toon-cup", "Toon Cup - Football Game", "观察场上球员切换与控球提示。", "Track active player and possession indicators.", "https://play.google.com/store/apps/details?id=com.turner.tooncup"],
-  ["elemental", "Adventure Time Elemental", "观察角色操作与关卡提示的衔接。", "Follow control cues between levels.", "https://plays.org/game/adventure-time-elemental/"],
-  ["sprite-fusion", "Sprite Fusion", "对照图块选择、地图绘制和擦除操作。", "Compare tile selection, painting and erasing.", "https://www.spritefusion.com/"],
-  ["ember", "Ember", "观察编辑画布缩放时的布局和选区。", "Inspect selection and layout as the editor zooms.", "https://emberdesign.net/"],
-  ["rendley", "Rendley SDK", "对照时间线剪辑与预览画面的同步。", "Compare timeline edits with preview updates.", "https://rendley.com/sdk"],
-];
-
-export {two,three,showcase};
+export {two,three};

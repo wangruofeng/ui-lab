@@ -131,7 +131,6 @@ export function comparisonDemo(active, motionExample, fullscreenIntro) {
 }
 
 export function caseDetail(collection, active, interactiveDemo, trail) {
-  const referenceOnly = active.kind === "official-reference";
   const motionExample = active.kind === "motion-primitives";
   const fullscreenIntro = `<div class="case-fullscreen-intro">
     <h2>${active.title}</h2><p>${active.tip}</p>
@@ -142,7 +141,6 @@ export function caseDetail(collection, active, interactiveDemo, trail) {
   const next = cases[index + 1];
   return `
     ${caseHeader(collection, active, trail)}
-    ${referenceOnly ? "" : `
     <section class="case-workspace" aria-label="${t("案例内容", "Case content")}">
       ${caseViewBar()}
       <div class="case-demo-panel" id="case-demo-panel" role="tabpanel" aria-labelledby="case-demo-tab" tabindex="0">
@@ -159,7 +157,7 @@ export function caseDetail(collection, active, interactiveDemo, trail) {
     }
       </div>
       ${promptPanel(fullscreenIntro)}
-    </section>`}
+    </section>
     ${caseNotes(active)}
     ${caseNavigation(collection, previous, next)}`;
 }

@@ -115,10 +115,6 @@ main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three
 [data-case="cubic-bezier"] { --preview-height: 320px; }
 [data-case="animejs/spring-bouncy"] { --preview-height: 712px; }
 
-[data-case="aceternity-ui/lens"] { --preview-height: clamp(250px, calc(68cqw + 60px), 490px); }
-[data-case="aceternity-ui/lens"]:lang(en) { --preview-height: clamp(298px, calc(68cqw + 85px), 510px); }
-[data-case="aceternity-ui"] { --preview-height: clamp(300px, calc(68cqw + 110px), 540px); }
-[data-case="aceternity-ui/direction-aware-hover"] { --preview-height: min(calc(100cqw + 60px), calc(450px + clamp(48px, 10cqw, 84px))); }
 
 [data-case="react-bits-pro/3d-letter-swap"],
 [data-case="react-bits-pro/blur-highlight"] { --preview-height: calc(clamp(260px, 55cqw, 450px) + clamp(120px, calc(96px + 4cqw), 130px)); }
@@ -186,8 +182,6 @@ main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three
   [data-case="react-bits-pro/instrument-dial"] { --preview-height: 992px; }
 }
 @container (max-width: 340px) {
-  [data-case="aceternity-ui/lens"] { --preview-height: calc(68cqw + 100px); }
-  [data-case="aceternity-ui"] { --preview-height: calc(68cqw + 145px); }
   [data-case="react-bits-pro/blur-highlight"] { --preview-height: 400px; }
   [data-case="react-bits-pro/waveform-player"] { --preview-height: 528px; }
 }
@@ -236,3 +230,4 @@ main[data-expanded] .interactive-demo:has(> [data-case^="pixijs/two-"]) {
   max-width: none;
   transform: translate(-50%, -50%);
 }
+[data-case^="fabric-js/"] { --preview-height: clamp(360px, 67cqw, 540px); border-radius: 12px; }

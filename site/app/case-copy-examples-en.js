@@ -7,6 +7,7 @@ import { copyEn as mapcnCopyEn } from "../cases/mapcn/cases.js";
 import { copyEn as microkitCopyEn } from "../cases/microkit/cases.js";
 import { copyEn as threeDIconsCopyEn } from "../cases/3dicons/cases.js";
 import { copyEn as beautifulUiCopyEn } from "../cases/beautiful-ui/cases.js";
+import { copyEn as fabricJsCopyEn } from "../cases/fabric-js/cases.js";
 import { copyEn as pixijsCopyEn } from "../cases/pixijs/cases.js";
 import { copyEn as lottieWebCopyEn } from "../cases/lottie-web/cases.js";
 import { copyEn as zdogCopyEn } from "../cases/zdog/cases.js";
@@ -48,6 +49,7 @@ export const caseCopyExamplesEn = {
   "microkit": microkitCopyEn,
   "3dicons": threeDIconsCopyEn,
   "beautiful-ui": beautifulUiCopyEn,
+  "fabric-js": fabricJsCopyEn,
   "pixijs": pixijsCopyEn,
   "lottie-web": lottieWebCopyEn,
   "zdog": zdogCopyEn,
@@ -782,58 +784,6 @@ export const caseCopyExamplesEn = {
       title: "Compare two easing curves",
       tip: "Move the control points, select a reference curve, and play both tracks together.",
       criterion: "Use the same distance and duration for both tracks. After editing, replay to check how the curve affects motion.",
-    },
-  },
-  "aceternity-ui": {
-    "team-sections": {
-      title: "Team Sections",
-      tip: "Drag photos in the team album, then switch to the profile cards and compact roster to compare how much information fits on screen.",
-      criterion: "Check the photo drag and release behavior, the order in which profile cards appear, and how portraits and biographies reflow on narrow screens. Keep all profiles readable with reduced motion.",
-    },
-    "cta-sections": {
-      title: "CTA Sections",
-      tip: "Switch between seven layouts to see how gradients, galleries, grids, and portraits draw attention to the call to action.",
-      criterion: "Switch layouts and focus the buttons with the keyboard. Check the order of text, images, and actions on narrow screens. Hover or focus a portrait to reveal its label.",
-    },
-    "logo-clouds": {
-      title: "Logo Clouds",
-      tip: "Switch between single and multiple rows, swapping marks, blur, spotlight, marquee, and flip layouts.",
-      criterion: "Check all seven layouts. Run only the selected example, keep the logos aligned on narrow screens, and verify keyboard and reduced-motion behavior.",
-    },
-    "compare-slider": {
-      title: "Compare Slider · Bend the divider between two pages",
-      tip: "Drag across the screenshots. Reverse direction to see the divider flex, colors split, and particles scatter.",
-      criterion: "Release to straighten the divider and clear the images. Check arrow keys and reduced motion.",
-    },
-    "speed-counter": {
-      title: "Speed Counter",
-      tip: "Choose New number and watch each digit roll sideways. Faster digits leave a stronger blur.",
-      criterion: "Keep currency and separators sharp. Rapid changes settle on the latest amount. Show it immediately with reduced motion.",
-    },
-    "direction-aware-selection": {
-      title: "Direction Aware Selection",
-      tip: "Enter the icons and words in the introduction from different edges. Watch the selection bounds, size labels, and logo colors.",
-      criterion: "Align the frame with the individual icon or word after resizing or wrapping. Keep the icon monochrome when hovering over a word. Check each entry edge, keyboard focus, and reduced motion.",
-    },
-    "liquid-carousel": {
-      title: "Liquid Carousel",
-      tip: "Use the buttons below the photo, swipe, or press the arrow keys to watch one image ripple and break into droplets as the next image appears underneath.",
-      criterion: "Reverse the flow when moving back. Keep the caption and image in sync after rapid input and switch directly with reduced motion.",
-    },
-    lens: {
-      title: "Inspect photo details with a movable lens",
-      tip: "Hover over the Apple Vision Pro card, then switch to the static lens and React component examples.",
-      criterion: "Compare the pointer-following and fixed lenses. Inspect how the content of the card is magnified.",
-    },
-    "direction-aware-hover": {
-      title: "Enter an image card from different directions",
-      tip: "Move into and out of the card from each edge and watch how the image and caption respond.",
-      criterion: "Match the motion to the entry and exit edges. Make the caption available with touch and keyboard input.",
-    },
-    "compare": {
-      title: "Compare two images with a slider",
-      tip: "Explore hover, drag, and autoplay to reveal differences between two images in the same frame.",
-      criterion: "Keep both image layers aligned and verify the divider position in hover, drag, and autoplay modes.",
     },
   },
   "motion-primitives": {

@@ -6,6 +6,7 @@ const repositories = {
   microkit: { repo: "henriquegpb/microkit", stars: 121 },
   "3dicons": { repo: "realvjy/3dicons", stars: 66 },
   "beautiful-ui": { repo: "slev12397/beautiful-ui", stars: 394 },
+  "fabric-js": { repo: "fabricjs/fabric.js", stars: 31606 },
   pixijs: { repo: "pixijs/pixijs", stars: 49376 },
   "lottie-web": { repo: "airbnb/lottie-web", stars: 33502 },
   zdog: { repo: "metafizzy/zdog", stars: 10792 },

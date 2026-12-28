@@ -1,9 +1,7 @@
 PixiJS examples — source and attribution
 
-The original showcase projects are linked only. Their artwork and trademarks remain with their authors.
 2D gallery: https://pixijs.com/8.x/examples
 3D gallery: https://pixijs.com/3d/examples
-Showcase: https://pixijs.com/showcase
 Website examples and shared assets: https://github.com/pixijs/pixijs.com/tree/62622b343a8402eac4e074c47ac6b18e8385122d
 PixiJS sample assets: https://github.com/pixijs/pixi-asset-storage/tree/e73783699c4953aee0453b5ca12506f6fa515f8d
 Setup animation: https://pixijs.io/create-pixi/img/demo.gif

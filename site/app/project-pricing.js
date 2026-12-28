@@ -21,7 +21,8 @@ const pricing = {
     license: "https://www.beautifului.dev/license",
     scope: t("收录的 Beautiful UI 组件采用 MIT，可修改及商用，分发时须保留版权和许可声明。", "These Beautiful UI components use MIT. You can modify them and use them commercially. Keep the copyright and license notices when distributing them."),
   },
-  pixijs: { license: "/licenses/pixijs.txt", notices: "/licenses/pixijs-notices.txt", scope: t("PixiJS 与 PixiJS 3D 使用 MIT 许可。头盔模型含非商业授权素材。其他模型、字体、第三方库和社区作品遵循各自许可。", "PixiJS and PixiJS 3D use MIT. The helmet includes noncommercial assets. Other models, fonts, dependencies and showcase projects retain their own licenses.") },
+  "fabric-js": { license: "/licenses/fabric-js.txt", notices: "/licenses/fabric-js-notices.txt", scope: t("Fabric.js 使用 MIT 许可，PDF.js 使用 Apache 2.0。社区案例由本站独立实现。", "Fabric.js uses MIT and PDF.js uses Apache 2.0. UI Lab independently implements the community studies.") },
+  pixijs: { license: "/licenses/pixijs.txt", notices: "/licenses/pixijs-notices.txt", scope: t("PixiJS 与 PixiJS 3D 使用 MIT 许可。头盔模型含非商业授权素材。其他模型、字体和第三方库遵循各自许可。", "PixiJS and PixiJS 3D use MIT. The helmet includes noncommercial assets. Other models, fonts and dependencies retain their own licenses.") },
   "lottie-web": { license: "/licenses/lottie-web.txt", scope: t("播放器采用 MIT 许可。社区动画与品牌素材的权利归各自作者所有。", "The player uses MIT. Community artwork and branding belong to their respective creators.") },
   zdog: { license: "/licenses/zdog.txt", scope: t("Zdog 引擎与示例代码采用 MIT 许可。角色和商标权利归各自所有者。", "Zdog and its example code use MIT. Characters and trademarks belong to their respective owners.") },
   konva: { license: "/licenses/konva.txt", scope: t("Konva 引擎采用 MIT 许可，本站独立实现示例。", "Konva is MIT licensed. UI Lab independently implements the examples.") },
@@ -168,11 +169,6 @@ const pricing = {
   "radix-primitives": {
     terms: "https://github.com/radix-ui/primitives/blob/main/LICENSE",
     scope: t("基础组件按 MIT 许可免费使用。", "The primitive components are free to use under the MIT license."),
-  },
-  "aceternity-ui": {
-    paid: true,
-    terms: "https://ui.aceternity.com/pricing",
-    scope: t("基础组件免费，高级组件、区块和模板需付费。许可允许用于最终产品，并限制单独分发组件源文件。", "Base components are free. Premium components, blocks and templates require a purchase. The license covers use in end products and restricts redistribution of component source files."),
   },
   "embla-carousel": {
     terms: "https://github.com/davidjerleke/embla-carousel",

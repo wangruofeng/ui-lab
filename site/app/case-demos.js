@@ -12,7 +12,6 @@ import { connectStageshowDemo, renderStageshowDemo } from "../cases/stageshow/st
 import { phosphorDemo } from "../cases/phosphor-icons/demo.js";
 import { lucideDemo } from "../cases/lucide/demo.js";
 import { animeDemo } from "../cases/animejs/demo.js";
-import { aceternityDemo } from "../cases/aceternity-ui/official-preview.js";
 import { memberPopoverDemo } from "../cases/ui-skills/member-popover.js";
 import { gsapDemo } from "../cases/gsap/demo.js";
 
@@ -51,7 +50,6 @@ export const interactiveDemos = {
     },
   },
   "anchor-popovers-to-triggers": memberPopoverDemo,
-  "aceternity-ui": aceternityDemo,
   animejs: animeDemo,
   gsap: gsapDemo,
   lucide: lucideDemo,
@@ -77,7 +75,10 @@ export const interactiveDemos = {
       if (source.startsWith("konva/")) sandbox += " allow-downloads";
       if (source === "pixijs/two-misc_screen-shot") sandbox += " allow-downloads";
       if (source === "pixijs/three-cameras_first-person") sandbox += " allow-pointer-lock";
-      const preview = source.startsWith("pixijs/")
+      if (["fabric-js/kitchensink", "fabric-js/node-export", "fabric-js/devpost-http-tabweb-pl"].includes(source)) sandbox += " allow-downloads";
+      const preview = source.startsWith("fabric-js/")
+        ? `./cases/fabric-js/demo.html?case=${encodeURIComponent(source.split("/")[1])}&amp;lang=${lang}`
+        : source.startsWith("pixijs/")
         ? `./cases/pixijs/demo.html?scene=${encodeURIComponent(source.split("/")[1])}&amp;lang=${lang}`
         : source.startsWith("motion-canvas/projects/")
         ? `./cases/motion-canvas/demo.html?case=${encodeURIComponent(source.split("/")[2])}&amp;lang=${lang}`

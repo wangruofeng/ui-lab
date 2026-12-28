@@ -1,0 +1,157 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Fabric.js</title>
+    <link rel="stylesheet" href="../../app/styles.css" />
+    <style>
+      @font-face {
+        font-family: Mono;
+        src: url(../../assets/fonts/RobotoMono-Latin.woff2);
+      }
+      @font-face {
+        font-family: DemoInter;
+        src: url(../../assets/fonts/InterVariable.woff2);
+        font-weight: 100 900;
+      }
+      html,
+      body {
+        height: 100%;
+        width: 100%;
+        margin: 0;
+        overflow: hidden;
+        color: #1e344c;
+        background: #f1f4f7;
+        font: 14px system-ui;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+      }
+      #tools {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        align-items: center;
+        justify-content: center;
+        padding: 10px;
+        max-height: 40%;
+        overflow: auto;
+        background: white;
+      }
+      #tools:empty {
+        display: none;
+      }
+      #tools .demo-trigger {
+        min-height: 34px;
+        background: #e9eef4;
+        border-radius: 9px;
+      }
+      #tools .demo-trigger:hover {
+        background: #d7e7f6;
+      }
+      #tools .demo-trigger[aria-pressed="true"] {
+        background: #17658e;
+        color: white;
+      }
+      .pdf-picker {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        max-width: 100%;
+      }
+      #tools .pdf-picker .demo-trigger {
+        flex: none;
+        background: #17658e;
+        color: white;
+      }
+      #tools .pdf-picker .demo-trigger:hover {
+        background: #105173;
+      }
+      .pdf-picker > span {
+        display: flex;
+        min-width: 0;
+        max-width: 18ch;
+        font-size: 13px;
+      }
+      .pdf-picker > span:empty {
+        display: none;
+      }
+      .pdf-picker > span > span {
+        overflow: hidden;
+        white-space: nowrap;
+        text-overflow: ellipsis;
+      }
+      #tools label {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        font-size: 13px;
+      }
+      input,
+      select {
+        font: inherit;
+        max-width: 190px;
+      }
+      input[type="range"] {
+        width: 104px;
+      }
+      input[type="color"] {
+        height: 32px;
+        width: 42px;
+        padding: 2px;
+      }
+      .select-control > select,
+      input:not([type="range"], [type="checkbox"]) {
+        height: 34px;
+        border: 1px solid #c6d2df;
+        border-radius: 9px;
+        background: #fff;
+        color: inherit;
+        padding-inline-start: 8px;
+      }
+      #tools :focus-visible {
+        outline: 2px solid #1779bd;
+        outline-offset: 2px;
+      }
+      #view {
+        flex: 1;
+        min-height: 0;
+        position: relative;
+        overflow: hidden;
+      }
+      #drawing {
+        position: absolute;
+        inset: 50% auto auto 50%;
+        transform-origin: 0 0;
+        background: #fff;
+        touch-action: none;
+      }
+      #drawing button {
+        position: absolute;
+        z-index: 3;
+      }
+      #log {
+        padding: 4px 10px;
+        background: white;
+        text-align: center;
+        min-height: 27px;
+        font-size: 13px;
+        line-height: 1.5;
+        overflow-wrap: anywhere;
+      }
+      #log:empty {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="tools"></div>
+    <div id="view">
+      <div id="drawing"><canvas id="art"></canvas></div>
+    </div>
+    <div id="log" role="status"></div>
+    <script type="module" src="demo.js"></script>
+  </body>
+</html>

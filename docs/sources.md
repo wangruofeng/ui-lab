@@ -24,7 +24,6 @@
 | [cubic-bezier.com](https://cubic-bezier.com/#.17,.67,.83,.67) | 1 | 在相同时长下比较缓动曲线 |
 | [Magic UI](https://magicui.design/docs/components) | 14 | 官方按钮、文字动效和网格背景示例 · [MIT](../site/licenses/magic-ui-LICENSE.md) |
 | [Embla Carousel v9.0.0-rc04](https://www.embla-carousel.com/docs/examples/predefined) | 26 | 基础、插件、补间动画和其他示例 |
-| [Aceternity UI](https://ui.aceternity.com/components) | 10 | 图像对照、局部放大、液态轮播、方向感知悬停、行内链接选框、金额逐位横滚、弹性网页分屏、品牌标识墙、行动号召区、团队介绍 |
 | [Libraries.dev](https://libraries.dev/) | 19 | Border Beam 边框动效、Thinking Orbs 九种状态及各自的试验台、Distortion Waves 波纹转场、Voice Ring 语音光环、[Metal 液态金属（本地交互）](https://libraries.dev/metal) · [Gooey 液态交互（本地演示）](https://libraries.dev/gooey) · [Image](https://libraries.dev/image) |
 | [React Bits Pro](https://pro.reactbits.dev/) | 16 | Blur Highlight、3D Letter Swap、Cipher Reveal、Keycaps、Receipt Printer、Comparison Slider、Hover Preview、Text Morph、Glass Coins、Arc List、Instrument Dial、Pin Screen、Signature、Waveform Player、Scratch Card 和 Page Flip，均为本地独立交互演示 |
 | [dnd kit](https://github.com/clauderic/dnd-kit) | 29 | 移动约束、放置目标、排序、反馈、滚动、树形目录、表格与跨文档拖放 |
@@ -52,7 +51,8 @@
 | [MicroKit UI](https://microkit.co/) | 47 | 体验验证码重试、操作确认、任务状态、数值输入和菜单切换。 |
 | [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | 切换视角与材质，比较十件立体图标的轮廓。 |
 | [Beautiful UI](https://www.beautifului.dev/) | 21 | 查看助手执行过程、审阅表格变更、查找和调整数据。 |
-| [PixiJS](https://github.com/pixijs/pixijs) | 251 | [2D](https://pixijs.com/8.x/examples) 108 项、[3D](https://pixijs.com/3d/examples) 113 项、首页初始化动图 1 项和 [Showcase](https://pixijs.com/showcase) 官方参考 29 项。旋转兔子与 README 共用。PixiJS 8.24.0、PixiJS 3D 0.2.1。赛车使用自制环形赛道，Meshopt 样本改为狐狸，视频纹理已移除音轨。头盔模型含非商业授权素材，详见[许可与署名](../site/licenses/pixijs-notices.txt)。 |
+| [Fabric.js](https://github.com/fabricjs/fabric.js) | 87 | GitHub 首页 2 项、官网首页 1 项、[现版演示](https://fabricjs.com/demos) 24 项、[v5](https://fabric5.fabricjs.com/demos/) 独有演示 26 项、[社区交互案例](fabric-gallery.md) 34 项。 |
+| [PixiJS](https://github.com/pixijs/pixijs) | 222 | [2D](https://pixijs.com/8.x/examples) 108 项、[3D](https://pixijs.com/3d/examples) 113 项、首页初始化动图 1 项。旋转兔子与 README 共用。PixiJS 8.24.0、PixiJS 3D 0.2.1。赛车使用自制环形赛道，Meshopt 样本改为狐狸，视频纹理已移除音轨。头盔模型含非商业授权素材，详见[许可与署名](../site/licenses/pixijs-notices.txt)。 |
 | [Lottie Web](https://github.com/airbnb/lottie-web) | 31 | README 动图 5 组、文档首页标志、8 个本地 JSON 演示（5.13.0）、参照 [CodePen 官方周刊预览](https://codepen.io/team/codepen/pen/mwyePp) 独立重建的 [Bodymovin 基础演示](https://codepen.io/airnan/project/editor/ZeNONO/)（本地 Lottie JSON）和 [Community Showcase](https://github.com/airbnb/lottie/blob/master/community-showcase.md) 的 17 组 GIF。展区末项与首页 Community 文件完全一致，合并收录。两个仓库采用 MIT。 另链的 [CodePen 合集](https://codepen.io/collection/nVYWZR/)尚未核全，未计入统计。 |
 | [Zdog](https://zzz.dog/#made-with-zdog) | 49 | 首页 3 项、Made with Zdog 展区全部 12 项及仓库其余 34 项，均已本地适配。圆环与方块的不同渲染实现合并为一个案例。[引擎](https://github.com/metafizzy/zdog) 1.1.3、[文档](https://github.com/metafizzy/zdog-docs)和[扩展示例](https://github.com/metafizzy/zdog-demos)均采用 MIT 许可。 |
 | [Konva](https://konvajs.org/docs/sandbox.html) | 72 | 69 个 Gallery 案例及基础变换、Quick Look、官网首页。用 Konva 10.14.0（MIT）与原创素材独立实现，工具保留核心操作，白板限本机标签页同步。 |
@@ -125,7 +125,6 @@ Utopia 和 cubic-bezier.com 的演示根据原工具的计算与交互行为独�
 
 Transitions.dev 的 53 个演示均在本站运行。Number pop-in 和 Spinning counter 单独适配了 Jakub Antalik 的两个公开示例，JS 和 CSS 保留原始出处。其余 51 项由 UI Lab 对照公开交互实现，包括 Pro 预览中可体验的动效。新增的浮动标签、标签增删、列表进出、表格排序、分页和下拉面板参考[公开示例 c9e1950](https://github.com/Jakubantalik/transitions.dev/tree/c9e195088f3d7018d29f859e0e6d1d7d8634355a/transitions)。列表头像改用姓名首字母，添加标签的按钮固定在行末。图片和控件均随站点分发。[项目许可证](https://github.com/Jakubantalik/transitions.dev/blob/main/LICENSE) · [使用条款](https://transitions.dev/terms.html)
 
-Aceternity UI 的 10 个条目直接嵌入官方托管的交互预览。Compare、Lens、品牌标识墙、行动号召区和团队介绍可切换官方变体，共 30 个预览。演示需要联网，详情页可单独打开当前变体。[Aceternity 许可](https://ui.aceternity.com/licence) · [网站条款](https://ui.aceternity.com/terms)
 
 GSAP 案例选自 Demo Hub 的 Explore 目录。FLIP gallery modal 与 Simple Grid FLIP Modal 共用 XWOeLEb，在站内搜索两个标题均可找到同一案例。构建时逐项核对收录清单、本地案例 ID 和演示文件的出处。[官方目录](https://demos.gsap.com/explore/) · [收录清单](../site/cases/gsap/demo-hub.js)
 
@@ -190,7 +189,7 @@ GSAP 案例选自 Demo Hub 的 Explore 目录。FLIP gallery modal 与 Simple Gr
 - Hover Preview 使用 React、TypeScript 和 Motion 的矢量标识，保留了公开演示中的底色和留白。[公开演示](https://pro.reactbits.dev/docs/components/hover-preview) · [React 标识](https://github.com/reactjs/legacy.reactjs.org/blob/main/src/icons/logo.svg) · [TypeScript 品牌素材](https://www.typescriptlang.org/branding/) · [Motion 矢量标识](https://github.com/pheralb/svgl/blob/main/static/library/motion.svg)
 - Magic UI 的标识来自官方项目。[Magic UI 源码](https://github.com/magicuidesign/magicui)
 - Motion 使用 SVGL 收录的矢量标识。Break UI 使用 Emil Kowalski 为所属技能插件发布的图标，本地缩小为 WebP。[Motion SVG](https://github.com/pheralb/svgl/blob/main/static/library/motion.svg) · [Break UI 插件图标](https://github.com/emilkowalski/skills/blob/cdc447ac47ade70daa931b5134a56f9ba0b26e95/.claude-plugin/icon.png)
-- Transitions.dev、Aceternity UI、Utopia 和文章 *Details that make interfaces feel better* 使用 UI Lab 按来源名称排版的 SVG 字标。
+- Transitions.dev、Utopia 和文章 *Details that make interfaces feel better* 使用 UI Lab 按来源名称排版的 SVG 字标。
 - dnd kit 使用官方矢量路径。cubic-bezier.com 根据官方 Canvas 绘图逻辑，将本站引用的曲线保存为 SVG。[dnd kit](https://dndkit.com/images/logo/logo-arrows.svg) · [图标生成逻辑](https://cubic-bezier.com/interaction.js) · [曲线绘制逻辑](https://cubic-bezier.com/cubic-bezier.js)
 
 ## 来源与素材

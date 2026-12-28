@@ -146,7 +146,6 @@ window.addEventListener("storage", event => {
 });
 
 function renderCase(collection, active) {
-  const referenceOnly = active.kind === "official-reference";
   const motionExample = active.kind === "motion-primitives";
   const interactiveDemo = interactiveDemos[active.demo];
   document.title = `${active.title} · ${collection.title} · ${t("设计案例库", "Design Case Library")}`;
@@ -162,10 +161,6 @@ function renderCase(collection, active) {
     button.addEventListener("click", () => openSearch(button.dataset.caseTag));
   }
   connectCaseShare(main, libraryUrl(collection, active), active.title);
-  if (referenceOnly) {
-    renderCatalog();
-    return;
-  }
   if (interactiveDemo) {
     const section = main.querySelector(".interactive-demo");
     interactiveDemo.connect?.(section, active.variant);
@@ -266,6 +261,19 @@ let fullscreenHintSeen = false;
 try { fullscreenHintSeen = localStorage.getItem(fullscreenHintKey) === "1"; } catch {}
 
 
+const desktopLayout = window.matchMedia("(min-width: 761px)");
+
+function positionFavorite() {
+  const favorite = main.querySelector("#favorite-case");
+  if (!favorite) return;
+  const anchor = main.hasAttribute("data-expanded") && desktopLayout.matches
+    ? main.querySelector(".case-fullscreen")
+    : main.querySelector("#share-case");
+  if (anchor && anchor.previousElementSibling !== favorite) anchor.before(favorite);
+}
+
+desktopLayout.addEventListener("change", positionFavorite);
+
 function syncCaseFullscreen() {
   const expanded = pageFullscreen || document.fullscreenElement === main;
   if (expanded) main.dataset.expanded = pageFullscreen ? "page" : "native";
@@ -281,6 +289,7 @@ function syncCaseFullscreen() {
     status.textContent = "";
   }
   positionDemoActions?.(expanded);
+  positionFavorite();
   const button = main.querySelector(".case-fullscreen");
   if (button) {
     button.querySelector("span").textContent = expanded ? t("退出全屏", "Exit fullscreen") : t("全屏", "Fullscreen");
@@ -705,7 +714,7 @@ function navigateToRoute({ centerCase = false } = {}) {
   caseTransition?.abort();
   const destination = resolveRoute(location.pathname);
   if (!main.hasAttribute("data-expanded") || !document.startViewTransition ||
-      !destination.item || destination.item.kind === "official-reference") {
+      !destination.item) {
     renderDestination(centerCase);
     return;
   }

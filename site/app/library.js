@@ -8,6 +8,7 @@ import { collection as mapcnCollection } from "../cases/mapcn/cases.js";
 import { collection as microkitCollection } from "../cases/microkit/cases.js";
 import { collection as threeDIconsCollection } from "../cases/3dicons/cases.js";
 import { collection as beautifulUiCollection } from "../cases/beautiful-ui/cases.js";
+import { collection as fabricJsCollection } from "../cases/fabric-js/cases.js";
 import { collection as pixijsCollection } from "../cases/pixijs/cases.js";
 import { collection as lottieWebCollection } from "../cases/lottie-web/cases.js";
 import { collection as zdogCollection } from "../cases/zdog/cases.js";
@@ -38,7 +39,6 @@ import { rechartsCollection } from "../cases/recharts/cases.js";
 import { emblaCollection } from "../cases/embla-carousel/cases.js";
 import { radixCategories } from "../cases/radix-primitives/radix-cases.js";
 import { reactBitsProCollection } from "../cases/react-bits-pro/cases.js";
-import { aceternityCollection } from "../cases/aceternity-ui/aceternity-cases.js";
 import { english, localePath } from "./locale.js";
 import { localizeCollection } from "./library-en.js";
 import { loadingDevCategories } from "../cases/loading-dev/loading-dev-cases.js";
@@ -243,7 +243,6 @@ export const originalCollections = [
     url: "https://github.com/radix-ui/primitives",
     categories: radixCategories,
   },
-  aceternityCollection,
   librariesDevCollection,
   reactBitsProCollection,
   emblaCollection,
@@ -273,6 +272,7 @@ export const originalCollections = [
   microkitCollection,
   threeDIconsCollection,
   beautifulUiCollection,
+  fabricJsCollection,
   pixijsCollection,
   lottieWebCollection,
   zdogCollection,

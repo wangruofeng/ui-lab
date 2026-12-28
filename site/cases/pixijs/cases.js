@@ -1,9 +1,9 @@
-import { two, three, showcase } from "./catalog.js";
+import { two, three } from "./catalog.js";
 
 export const copyEn = {};
 export const sourceEn = [
   "PixiJS",
-  "Explore 2D rendering, 3D materials, lighting and pointer interactions, plus projects from the PixiJS showcase.",
+  "Explore 2D rendering, 3D materials, lighting and pointer interactions.",
   [],
 ];
 const categories = [];
@@ -14,10 +14,10 @@ function group(title, english, items) {
 
 function entry(id, title, name, tip, english, reference, scene) {
   copyEn[id] = { title: name, tip: english, criterion: english };
-  const display = scene
-    ? { kind: "interactive", demo: "embedded-case", variant: "pixijs/" + scene }
-    : { kind: "official-reference" };
-  return { id, title, tip, criterion: tip, reference, ...display, outline: [] };
+  return {
+    id, title, tip, criterion: tip, reference, outline: [],
+    kind: "interactive", demo: "embedded-case", variant: "pixijs/" + scene,
+  };
 }
 
 group("GitHub 首页", "GitHub README", [
@@ -71,11 +71,6 @@ gallery("three", three, [
   ["后期处理", "Post-processing", 109],
   ["调试与综合作品", "Debugging and complete examples", 113],
 ]);
-group(
-  "社区作品",
-  "Made with PixiJS",
-  showcase.map(([id, name, tip, english, url]) => entry("showcase-" + id, name, name, tip, english, url)),
-);
 export const collection = {
   id: "pixijs",
   title: "PixiJS",
@@ -83,6 +78,6 @@ export const collection = {
   author: "PixiJS",
   url: "https://github.com/pixijs/pixijs",
   artwork: { kind: "logo", src: "./assets/source-art/pixijs.svg" },
-  description: "探索二维图形、三维材质、灯光和指针交互，查看社区游戏与创作工具。",
+  description: "探索二维图形、三维材质、灯光和指针交互。",
   categories,
 };

@@ -12,3 +12,5 @@ dist/
 /.claude/skills
 /.codex/skills
 /site/insights/history.json
+
+/promo/

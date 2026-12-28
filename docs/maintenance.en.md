@@ -39,7 +39,7 @@ Run `npm run build` and `npm run preview` to capture the local build. The existi
 
 ## Build and deployment
 
-Run `npm run build` to check English copy, local links in the license index, reference-only entries, and the GSAP catalog. It also checks that each Transitions.dev demo renders local stage markup without an iframe or external source URL. The build generates the home page loading placeholder and XML sitemap and copies the publishable files to `dist/`. Then run `npm run preview` and open <http://127.0.0.1:4323/en> to preview the build.
+Run `npm run build` to check English copy, local links in the license index, local demo declarations, and the GSAP catalog. It also checks that each Transitions.dev demo renders local stage markup without an iframe or external source URL. The build generates the home page loading placeholder and XML sitemap and copies the publishable files to `dist/`. Then run `npm run preview` and open <http://127.0.0.1:4323/en> to preview the build.
 
 Cloudflare Pages pulls GitHub's `main` branch, runs `npm run build`, and publishes `dist/`. Match the GitHub commit SHA to the Cloudflare Pages deployment record to confirm the live version. Source and case paths use Cloudflare Pages' default single-page app fallback and are handled by the root `index.html`.
 

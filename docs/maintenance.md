@@ -39,7 +39,7 @@ node --input-type=module -e '
 
 ## 构建与部署
 
-运行 `npm run build` 校验英文文案、许可索引的本地链接、官方参考条目和 GSAP 案例清单，并逐项检查 Transitions.dev 的演示标记（须包含本地舞台，不得含 iframe 或指向站外的 src 属性），生成首页加载占位及 XML 站点地图，并将发布文件复制到 `dist/`。随后运行 `npm run preview`，访问 <http://127.0.0.1:4323/> 预览构建产物。
+运行 `npm run build` 校验英文文案、许可索引的本地链接、案例是否声明站内演示和 GSAP 案例清单，并逐项检查 Transitions.dev 的演示标记（须包含本地舞台，不得含 iframe 或指向站外的 src 属性），生成首页加载占位及 XML 站点地图，并将发布文件复制到 `dist/`。随后运行 `npm run preview`，访问 <http://127.0.0.1:4323/> 预览构建产物。
 
 Cloudflare Pages 从 GitHub 的 `main` 分支拉取代码，运行 `npm run build`，并发布 `dist/`。在 Pages 的部署记录中对照 GitHub 提交 SHA，即可确认生产站点使用的版本。来源和案例路径依赖 Cloudflare Pages 的默认单页应用回退，由根目录的 `index.html` 处理。
 
