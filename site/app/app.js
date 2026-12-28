@@ -76,7 +76,7 @@ function renderCollectionMeta(collection, count) {
 
 const favoritesKey = "ui-lab.favorites.v1";
 
-function readFavorites() {
+function browserFavorites() {
   const entries = new Map();
   try {
     const saved = JSON.parse(localStorage.getItem(favoritesKey));
@@ -97,11 +97,69 @@ function readFavorites() {
   return entries;
 }
 
-function persistFavorites(entries) {
+let localRows;
+const localPreview = ["127.0.0.1", "localhost"].includes(location.hostname);
+const migrationKey = favoritesKey + ".imported";
+let pendingSync = Promise.resolve();
+
+function syncFavorites(change) {
+  const result = pendingSync.then(() => requestFavorites(change));
+  pendingSync = result.catch(() => {});
+  return result;
+}
+
+async function requestFavorites(change) {
+  const response = await fetch("/_local/favorites.json", {
+    method: change ? "POST" : "GET",
+    headers: { "X-UI-Lab": "favorites", "Content-Type": "application/json" },
+    body: change && JSON.stringify(change),
+    cache: "no-store",
+  });
+  if (!response.ok) throw new Error("Favorites " + response.status);
+  const rows = await response.json();
+  localRows = rows;
+}
+
+function readFavorites() {
+  return localPreview ? new Map(localRows.map(row => [row.path, row])) : browserFavorites();
+}
+
+function reportFailure(error) {
+  console.error(error);
+  window.alert(t("收藏同步失败，请检查本地服务及存储权限后刷新。", "Favorites sync failed. Check storage and reload."));
+}
+
+if (localPreview) {
   try {
-    localStorage.setItem(favoritesKey, JSON.stringify(entries));
-  } catch {
-    window.alert(t("浏览器未能保存收藏，请检查本地存储设置。", "Could not save favorites. Check your browser storage settings."));
+    let legacy = [];
+    try {
+      if (!localStorage.getItem(migrationKey)) legacy = [...browserFavorites().values()];
+    } catch { /* File storage works without browser storage. */ }
+    await syncFavorites(legacy.length ? { action: "merge", entries: legacy } : undefined);
+    if (legacy.length) localStorage.setItem(migrationKey, "1");
+  } catch (error) {
+    localRows ??= [...browserFavorites().values()];
+    reportFailure(error);
+  }
+  const refresh = () => syncFavorites().then(updateFavorites).catch(reportFailure);
+  window.addEventListener("focus", refresh);
+  window.addEventListener("pageshow", event => { if (event.persisted) refresh(); });
+  window.addEventListener("storage", event => { if (event.key === favoritesKey + ".changed") refresh(); });
+}
+
+async function persistFavorites(path, remove) {
+  const entry = { path, savedAt: Date.now() };
+  try {
+    if (localPreview) {
+      await syncFavorites({ action: remove ? "remove" : "add", entries: [entry] });
+      try { localStorage.setItem(favoritesKey + ".changed", String(Date.now())); } catch {}
+    } else {
+      const saved = browserFavorites();
+      saved.delete(path);
+      localStorage.setItem(favoritesKey, JSON.stringify(remove ? [...saved.values()] : [entry, ...saved.values()]));
+    }
+  } catch (error) {
+    reportFailure(error);
     return false;
   }
   updateFavorites();
@@ -121,28 +179,40 @@ function updateFavorites() {
   const formatter = new Intl.DateTimeFormat(english ? "en" : "zh-CN", {
     year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
   });
-  const rows = [];
+  const grouped = main.querySelector("#favorite-projects").checked;
+  const collapsed = new Set([...list.querySelectorAll("details:not([open])")].map(group => group.dataset.project));
+  const groups = new Map();
+  let index = 0;
   for (const { path, savedAt } of saved.values()) {
     const { collection, item } = resolveRoute(path);
     if (!item) continue;
     const time = savedAt === null ? t("未记录", "Unknown") :
       `<time datetime="${new Date(savedAt).toISOString()}">${formatter.format(savedAt)}</time>`;
     const removeLabel = t("取消收藏", "Remove favorite");
-    const titleId = `favorite-title-${rows.length}`;
+    const titleId = `favorite-title-${index++}`;
+    const key = grouped ? collection : null;
+    if (!groups.has(key)) groups.set(key, []);
+    const rows = groups.get(key);
     rows.push(`<tr><td><a id="${titleId}" href="${libraryHref(collection, item)}">${item.title}</a>
-      <small>${collection.title}</small></td><td>${time}</td><td>
+      ${grouped ? "" : `<small>${collection.title}</small>`}</td><td>${time}</td><td>
         <button type="button" class="case-header-action remove-favorite" data-path="${libraryHref(collection, item, "zh-CN")}"
           title="${removeLabel}" aria-label="${removeLabel}" aria-describedby="${titleId}">
           <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><path d="M4 2h8v12l-4-3-4 3z"/></svg>
         </button></td></tr>`);
   }
-  list.innerHTML = rows.length ? `<table><thead><tr>
+  const table = rows => `<table><thead><tr>
     <th scope="col">${t("案例", "Case")}</th><th scope="col">${t("收藏时间", "Date saved")}</th><th scope="col" aria-label="${t("操作", "Actions")}"></th>
-    </tr></thead><tbody>${rows.join("")}</tbody></table>` : `<p>${t("暂无收藏。", "No favorites yet.")}</p>`;
+    </tr></thead><tbody>${rows.join("")}</tbody></table>`;
+  list.innerHTML = [...groups].map(([project, rows]) => {
+    if (!project) return table(rows);
+    return `<details data-project="${project.id}" ${collapsed.has(project.id) ? "" : "open"}>
+      <summary>${project.title} <span>${caseCount(rows.length)}</span></summary>
+      ${table(rows)}</details>`;
+  }).join("") || `<p>${t("暂无收藏。", "No favorites yet.")}</p>`;
 }
 
 window.addEventListener("storage", event => {
-  if (event.key === favoritesKey || event.key === null) updateFavorites();
+  if (!localPreview && (event.key === favoritesKey || event.key === null)) updateFavorites();
 });
 
 function renderCase(collection, active) {
@@ -154,8 +224,7 @@ function renderCase(collection, active) {
   main.querySelector("#favorite-case").addEventListener("click", ({ currentTarget }) => {
     const saved = readFavorites();
     const path = currentTarget.dataset.path;
-    const next = saved.delete(path) ? [...saved.values()] : [{ path, savedAt: Date.now() }, ...saved.values()];
-    persistFavorites(next);
+    persistFavorites(path, saved.has(path));
   });
   for (const button of main.querySelectorAll("[data-case-tag]")) {
     button.addEventListener("click", () => openSearch(button.dataset.caseTag));
@@ -416,21 +485,83 @@ function renderOverview(collection) {
   if (query !== null) openSearch("", query);
 }
 
+const favoriteViewKey = "ui-lab.favorites.view";
+let projectView = false;
+try { projectView = localStorage.getItem(favoriteViewKey) === "project"; } catch {}
+
+async function importFavorites(input) {
+  const file = input.files[0];
+  input.value = "";
+  if (!file) return;
+  try {
+    if (file.size > 1024 * 1024) throw new Error("File too large");
+    const rows = JSON.parse(await file.text());
+    if (!Array.isArray(rows)) throw new Error("Expected favorites");
+    const raw = localStorage.getItem(favoritesKey);
+    if (raw !== null && !Array.isArray(JSON.parse(raw))) throw new Error("Invalid storage");
+    const saved = browserFavorites();
+    const before = saved.size;
+    for (const row of rows) {
+      const path = typeof row === "string" ? row : row?.path;
+      const savedAt = row?.savedAt ?? null;
+      if (typeof path !== "string" || !path.startsWith("/") ||
+          (savedAt !== null && (!Number.isSafeInteger(savedAt) || Math.abs(savedAt) > 8.64e15))) {
+        throw new Error("Invalid favorite");
+      }
+      const { collection, item } = resolveRoute(path);
+      if (!item) throw new Error("Unknown case");
+      const key = libraryHref(collection, item, "zh-CN");
+      if (!saved.has(key)) saved.set(key, { path: key, savedAt });
+    }
+    const count = saved.size - before;
+    if (!count) return window.alert(t("没有新收藏。", "No new favorites."));
+    if (!window.confirm(t(
+      `新增 ${count} 条收藏，合并后共 ${saved.size} 条。保留已有收藏，仅保存在当前浏览器。确认导入？`,
+      `Add ${count} favorites for a total of ${saved.size}? Existing favorites are kept. Saved only in this browser.`
+    ))) return;
+    if (localStorage.getItem(favoritesKey) !== raw) throw new Error("Favorites changed");
+    const merged = [...saved.values()].sort((a, b) => b.savedAt - a.savedAt);
+    localStorage.setItem(favoritesKey, JSON.stringify(merged));
+    updateFavorites();
+  } catch (error) {
+    console.error(error);
+    window.alert(t("导入失败，请检查收藏文件和浏览器存储后重试。", "Import failed. Check your file and browser storage."));
+  }
+}
+
 function renderFavorites() {
   const title = t("收藏", "Favorites");
   document.title = `${title} · UI Lab`;
   main.innerHTML = `${breadcrumbs(null, null, title)}
-    <h1 id="case-title" tabindex="-1">${title}</h1>
+    <div class="favorite-heading">
+      <h1 id="case-title" tabindex="-1">${title}</h1>
+      <div class="loading-segments" role="radiogroup" aria-label="${t("收藏视图", "Favorites view")}">
+        <label><input type="radio" name="favorite-view" value="time" ${projectView ? "" : "checked"}><span>${t("按时间", "By date")}</span></label>
+        <label><input type="radio" name="favorite-view" value="project" id="favorite-projects" ${projectView ? "checked" : ""}><span>${t("按项目", "By project")}</span></label>
+      </div>
+    </div>
+    ${localPreview ? "" : `<button type="button" id="import-favorites">${t("导入收藏 JSON", "Import favorites JSON")}</button>
+      <input hidden type="file" id="favorites-file" accept=".json,application/json">`}
     <div id="favorite-list"></div>`;
+  const input = main.querySelector("#favorites-file");
+  if (input) {
+    main.querySelector("#import-favorites").addEventListener("click", () => input.click());
+    input.addEventListener("change", () => importFavorites(input));
+  }
+  main.querySelector(".favorite-heading").addEventListener("change", event => {
+    projectView = event.target.value === "project";
+    try { localStorage.setItem(favoriteViewKey, event.target.value); } catch {}
+    updateFavorites();
+  });
   const list = main.querySelector("#favorite-list");
-  list.addEventListener("click", event => {
+  list.addEventListener("click", async event => {
     const button = event.target.closest(".remove-favorite");
     if (!button) return;
-    const index = button.closest("tr").sectionRowIndex;
-    const saved = readFavorites();
-    saved.delete(button.dataset.path);
-    if (!persistFavorites([...saved.values()])) return;
-    const buttons = list.querySelectorAll(".remove-favorite");
+    const visibleButtons = () => [...list.querySelectorAll(".remove-favorite")]
+      .filter(control => !control.closest("details:not([open])"));
+    const index = visibleButtons().indexOf(button);
+    if (!await persistFavorites(button.dataset.path, true)) return;
+    const buttons = visibleButtons();
     (buttons[index] ?? buttons[index - 1] ?? main.querySelector("#case-title")).focus();
   });
   updateFavorites();

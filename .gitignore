@@ -14,3 +14,4 @@ dist/
 /site/insights/history.json
 
 /promo/
+/.local/

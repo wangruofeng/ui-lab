@@ -4,11 +4,13 @@
 
 ## Local development
 
-With Node.js and npm installed, run `npm start` and open <http://127.0.0.1:4324/en>.
+With Node.js and npm installed, run `npm start` and open <http://127.0.0.1:4371/en>.
+
+Local previews share the Git-ignored `.local/favorites.json`. To import old browser favorites once per origin, run `node scripts/serve.mjs site 4386` with the old port and open Favorites in the original browser profile. The live site keeps using browser storage.
 
 Use EN / ZH in the header to switch languages on the current page. The local server passes Chinese and English page URLs to the browser router. After adding a source or case, you can open or refresh its URL without restarting the server.
 
-Local preview startup and builds generate an [XML sitemap](http://127.0.0.1:4324/sitemap.xml) with case sources, chapters, titles, summaries, and canonical URLs. If you edit the catalog while the preview is running, run `node scripts/build-sitemap.mjs` to refresh the XML index.
+Local preview startup and builds generate an [XML sitemap](http://127.0.0.1:4371/sitemap.xml) with case sources, chapters, titles, summaries, and canonical URLs. If you edit the catalog while the preview is running, run `node scripts/build-sitemap.mjs` to refresh the XML index.
 
 ## Updating the READMEs and screenshots
 

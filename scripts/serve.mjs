@@ -1,3 +1,4 @@
+import { favorites } from "./favorites.mjs";
 import { createReadStream } from "node:fs";
 import { realpath, stat } from "node:fs/promises";
 import { createServer } from "node:http";
@@ -5,7 +6,7 @@ import { extname, resolve, sep } from "node:path";
 import { pipeline } from "node:stream";
 import { fileURLToPath } from "node:url";
 
-const [directory = "site", port = "4324"] = process.argv.slice(2);
+const [directory = "site", port = "4371"] = process.argv.slice(2);
 const root = await realpath(resolve(fileURLToPath(new URL("../", import.meta.url)), directory));
 const host = "127.0.0.1";
 const assetDirectories = new Set(["app", "assets", "cases", "demos", "licenses"]);
@@ -40,6 +41,9 @@ const contentTypes = {
 };
 
 const server = createServer(async (request, response) => {
+  if (request.url === "/_local/favorites.json") {
+    return favorites(request, response, fileURLToPath(new URL("../.local/", import.meta.url)));
+  }
   if (request.method !== "GET" && request.method !== "HEAD") {
     response.writeHead(405, { Allow: "GET, HEAD" }).end();
     return;

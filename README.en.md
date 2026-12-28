@@ -31,7 +31,7 @@ Switch between the table, sphere, helix, and grid to see how the 118 element car
 - **Try the demo.** Open the [periodic table](https://ui-lab.wangruofeng007.com/en/three-js/periodic-table), switch from table to sphere, then drag to see the elements on the far side.
 - **Copy a case prompt.** Each case with an on-site demo has a Prompt tab. Copy the Markdown into your agent to give it design guidance for your interface and criteria for checking the result.
 - **Let your agent find and apply a case.** With `ui-lab-polish` installed, ask your agent: “When an upload fails, users struggle to find the retry button. Find a similar case in UI Lab, use it to improve our upload list, and link to the case.” [Skill setup](#install-the-skill-for-an-agent)
-- **Save and share cases.** Save a case from its detail page and revisit it through Favorites in the header. Both languages share the same favorites in this browser. Use Share to share the canonical case link.
+- **Save and share cases.** Save a case from its detail page and revisit it through Favorites in the header. Both languages share favorites. Local previews share them across browsers and ports. The live site uses browser storage. Use Share to share the canonical case link.
 - **Switch languages.** Use the language link in the header to keep your current topic, collection, or case open in English or Simplified Chinese.
 
 ## Quick start
@@ -44,7 +44,7 @@ cd ui-lab
 npm start
 ```
 
-Open [127.0.0.1:4324/en](http://127.0.0.1:4324/en). The local preview runs without installing npm dependencies. Once it starts, you can open the [sitemap](http://127.0.0.1:4324/en/sitemap) or the [poster redesign case](http://127.0.0.1:4324/en/non-designers-design-book/easy-design).
+Open [127.0.0.1:4371/en](http://127.0.0.1:4371/en). The local preview runs without installing npm dependencies. Once it starts, you can open the [sitemap](http://127.0.0.1:4371/en/sitemap) or the [poster redesign case](http://127.0.0.1:4371/en/non-designers-design-book/easy-design).
 
 ### Install the skill for an agent
 

@@ -4709,6 +4709,50 @@ html:has(#case[data-expanded="page"]) {
 
 .site-navigation .favorites-link[hidden] { display: none; }
 
+.favorite-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+}
+
+.favorite-heading .loading-segments {
+  gap: 6px;
+  padding: 4px;
+  font-size: 14px;
+}
+
+.favorite-heading label span {
+  height: 36px;
+  padding-inline: 14px;
+}
+
+.favorite-heading label:hover input:not(:checked) + span {
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+#favorite-list details + details { margin-top: 1.25rem; }
+
+#favorite-list summary {
+  cursor: pointer;
+  padding-block: .75rem;
+  color: var(--ink);
+  font-size: 18px;
+  font-weight: 600;
+}
+
+#favorite-list summary::marker { font-size: 12px; }
+#favorite-list summary span {
+  margin-inline-start: .5rem;
+  color: var(--muted);
+  font-size: 13px;
+  font-weight: 400;
+  white-space: nowrap;
+}
+
+#favorite-list details table { margin-top: .5rem; }
+
 #favorite-list {
   margin-top: 2rem;
   color: var(--muted);
@@ -4921,3 +4965,17 @@ body[style*="--case-reading-space"]::after {
 @media (prefers-reduced-motion: no-preference) {
   .luc-options::before { transition-duration: var(--tabs-duration); }
 }
+
+#import-favorites {
+  display: block;
+  margin-top: 12px;
+  padding: 9px 14px;
+  color: var(--ink);
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  font: inherit;
+  cursor: pointer;
+}
+
+#import-favorites:hover { border-color: var(--ink); }
