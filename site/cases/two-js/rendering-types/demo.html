@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rendering Types</title>
+<!-- https://codepen.io/jonobr1/pen/NWvJZPp -->
+<link rel="stylesheet" href="../stage.css">
+<style>body{display:flex;align-items:center}body>*{width:33.33vw!important;height:auto!important}</style>
+<body>
+
+<script src="../two.min.js"></script>
+<script type="module">
+document.body.style.textAlign = 'center';
+
+var svg = new Two({
+  width: 400,
+  height: 400
+}).appendTo(document.body);
+svg.renderer.domElement.setAttribute('viewBox', '0 0 400 400');
+var webgl = new Two({
+  width: 400,
+  height: 400,
+  type: Two.Types.webgl
+}).appendTo(document.body);
+var canvas = new Two({
+  width: 400,
+  height: 400,
+  type: Two.Types.canvas
+}).appendTo(document.body);
+
+var eyes = [
+  makeEye(svg),
+  makeEye(webgl),
+  makeEye(canvas)
+];
+
+eyes[0].domElement = svg.renderer.domElement;
+eyes[1].domElement = webgl.renderer.domElement;
+eyes[2].domElement = canvas.renderer.domElement;
+
+window.addEventListener('pointermove', mousemove, false);
+
+svg.bind('update', function() {
+  var eye = eyes[0];
+  eye.ball.translation.x += (eye.ball.destination.x - eye.ball.translation.x) * 0.0625;
+  eye.ball.translation.y += (eye.ball.destination.y - eye.ball.translation.y) * 0.0625;
+}).play();
+webgl.bind('update', function() {
+  var eye = eyes[1];
+  eye.ball.translation.x += (eye.ball.destination.x - eye.ball.translation.x) * 0.0625;
+  eye.ball.translation.y += (eye.ball.destination.y - eye.ball.translation.y) * 0.0625;
+}).play();
+canvas.bind('update', function() {
+  var eye = eyes[2];
+  eye.ball.translation.x += (eye.ball.destination.x - eye.ball.translation.x) * 0.0625;
+  eye.ball.translation.y += (eye.ball.destination.y - eye.ball.translation.y) * 0.0625;
+}).play();
+
+function mousemove(e) {
+
+  var mouse = new Two.Vector(e.clientX, e.clientY);
+
+  for (var i = 0; i < eyes.length; i++) {
+    var eye = eyes[i];
+    var rect = eye.domElement.getBoundingClientRect();
+    var center = {
+      x: rect.left + rect.width / 2,
+      y: rect.top + rect.height / 2
+    };
+    var theta = Math.atan2(mouse.y - center.y, mouse.x - center.x);
+    var distance = mouse.distanceTo(center);
+    var pct = distance / window.innerWidth;
+    var radius = 75 * pct;
+    eye.ball.destination.set(radius * Math.cos(theta), radius * Math.sin(theta));
+  }
+
+}
+
+function makeEye(two, color) {
+
+  var ball = two.makeGroup();
+  var eye = two.makeGroup();
+
+  var retina = two.makeCircle(0, 0, two.height / 4);
+  retina.fill = color || getRandomColor();
+  retina.noStroke();
+
+  var pupil = two.makeCircle(0, 0, two.height / 6);
+  pupil.fill = '#333';
+  pupil.linewidth = 10;
+  pupil.noStroke();
+  var reflection = two.makeCircle(two.height / 12, - two.height / 12, two.height / 12)
+  reflection.fill = 'rgba(255, 255, 255, 0.9)';
+  reflection.noStroke();
+
+  var lid = two.makeEllipse(0, 0, two.height / 3, two.height / 4);
+  lid.stroke = '#333';
+  lid.linewidth = 15;
+  lid.noFill();
+
+  var eyeMask = two.makeEllipse(0, 0, two.height / 3, two.height / 4);
+  eyeMask.noStroke();
+
+  var container = two.makeGroup(ball);
+
+  ball.add(retina, pupil, reflection);
+  ball.destination = new Two.Vector();
+
+  eye.add(container, eyeMask, lid);
+  eye.translation.set(two.width / 2, two.height / 2);
+
+  container.mask = eyeMask;
+
+  eye.ball = ball;
+
+  return eye;
+
+}
+
+function getRandomColor() {
+  return 'rgba('
+    + Math.floor(Math.random() * 255) + ','
+    + Math.floor(Math.random() * 255) + ','
+    + Math.floor(Math.random() * 255) + ','
+    + 0.66 + ')';
+}
+</script>
+</body>
+</html>

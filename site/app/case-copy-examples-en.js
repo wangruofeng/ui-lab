@@ -7,6 +7,12 @@ import { copyEn as mapcnCopyEn } from "../cases/mapcn/cases.js";
 import { copyEn as microkitCopyEn } from "../cases/microkit/cases.js";
 import { copyEn as threeDIconsCopyEn } from "../cases/3dicons/cases.js";
 import { copyEn as beautifulUiCopyEn } from "../cases/beautiful-ui/cases.js";
+import { copyEn as pixijsCopyEn } from "../cases/pixijs/cases.js";
+import { copyEn as lottieWebCopyEn } from "../cases/lottie-web/cases.js";
+import { copyEn as zdogCopyEn } from "../cases/zdog/cases.js";
+import { copyEn as konvaCopyEn } from "../cases/konva/cases.js";
+import { copyEn as twoJsCopyEn } from "../cases/two-js/cases.js";
+import { copyEn as matterCopyEn } from "../cases/matter-js/cases.js";
 import { copyEn as kineticsCopyEn } from "../cases/kinetics/cases.js";
 import { copyEn as animateiconsCopyEn } from "../cases/animateicons/cases.js";
 import { copyEn as benchoCopyEn } from "../cases/bencho/cases.js";
@@ -42,6 +48,12 @@ export const caseCopyExamplesEn = {
   "microkit": microkitCopyEn,
   "3dicons": threeDIconsCopyEn,
   "beautiful-ui": beautifulUiCopyEn,
+  "pixijs": pixijsCopyEn,
+  "lottie-web": lottieWebCopyEn,
+  "zdog": zdogCopyEn,
+  "konva": konvaCopyEn,
+  "two-js": twoJsCopyEn,
+  "matter-js": matterCopyEn,
   "kinetics": kineticsCopyEn,
   "animateicons": animateiconsCopyEn,
   "x-picks": picksCopyEn,

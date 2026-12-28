@@ -4503,7 +4503,7 @@ html:has(#case[data-expanded="page"]) {
   }
 
   /* Viewport-sized canvases keep their measured panel. Other demos scroll with the page. */
-  #case[data-expanded] > .case-workspace:not(:has(.case-demo-panel:not([hidden]) .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"], [data-case="react-bits-pro/pin-screen"]))) {
+  #case[data-expanded] > .case-workspace:not(:has(.case-demo-panel:not([hidden]) .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"], [data-case^="pixijs/three-"], [data-case="react-bits-pro/pin-screen"]))) {
     display: block;
     flex: 1 0 auto;
     height: auto;

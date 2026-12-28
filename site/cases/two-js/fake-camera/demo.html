@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fake Camera</title>
+<!-- https://codepen.io/jonobr1/pen/wvmYXXr -->
+<link rel="stylesheet" href="../stage.css">
+<style></style>
+<body>
+
+<script src="../two.min.js"></script>
+<script type="module">
+const two = new Two({
+  type: Two.Types.svg,
+  fullscreen: true,
+  autostart: true
+}).appendTo(document.body);
+
+const camera = new Two.Group();
+const world = new Two.Group();
+
+two.add(world, camera);
+
+const circle = new Two.Circle(0, 0, 50);
+circle.fill = '#f33';
+circle.noStroke();
+
+camera.add(circle);
+
+for (let i = 0; i < 256; i++) {
+
+  const x = Math.random() * two.width * 2 - two.width;
+  const y = Math.random() * two.height * 2 - two.height;
+  const star = new Two.Star(x, y, 25, 50, 5);
+
+  const r = Math.floor(Math.random() * 255);
+  const g = Math.floor(Math.random() * 255);
+  const b = Math.floor(Math.random() * 255);
+
+  star.rotation = Math.random() * Math.PI * 2;
+  star.fill = `rgb(${r}, ${g}, ${b}`;
+  star.noStroke();
+
+  world.add(star);
+
+}
+
+two.bind('update', function(frameCount) {
+
+  camera.position.x = 100 * Math.cos(frameCount / 30);
+  camera.position.y = 100 * Math.sin(frameCount / 30);
+
+  two.scene.position.x = two.width / 2 - camera.position.x;
+  two.scene.position.y = two.height / 2 - camera.position.y;
+
+});
+</script>
+</body>
+</html>

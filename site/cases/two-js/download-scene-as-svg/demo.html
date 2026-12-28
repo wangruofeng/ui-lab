@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Download Scene as SVG</title>
+<!-- https://codepen.io/jonobr1/pen/ZEXeojy -->
+<link rel="stylesheet" href="../stage.css">
+<style>
+#download-btn{
+  padding: 10px 30px;
+  margin: 20px;
+  background: #30ff08;
+  outline: none;
+  border: none;
+  border-radius: 10px;
+  font-weight: 800;
+  position: absolute;
+  color: black;
+  text-decoration: none;
+  font-family: sans-serif;
+}
+#download-btn{z-index:1;top:0;left:0}#download-btn:focus-visible{outline:2px solid black}</style>
+<body>
+<div id="artboard"></div>
+
+<a id="download-btn" href="#">Download</a>
+<script src="../two.min.js"></script>
+<script type="module">
+let artboard = document.querySelector('#artboard');
+
+let two  = new Two({
+  type: Two.Types.svg,
+  fullscreen: true
+}).appendTo(artboard);
+
+const side = Math.min(300, two.width - 40, two.height - 146);
+let rectangle = two.makeRectangle(two.width / 2, two.height / 2, side, side);
+rectangle.fill = 'rgb(234, 60, 50)';
+rectangle.linewidth = 10;
+
+two.render();
+
+var button = document.querySelector('#download-btn');
+if (location.search.indexOf("lang=en") < 0) button.textContent = "下载 SVG";
+var blob = new Blob([artboard.innerHTML], { type: "image/svg+xml;charset=utf-8" });
+var href = URL.createObjectURL(blob);
+button.setAttribute('download', 'two-js-scene.svg');
+button.setAttribute('href', href);
+const origin = [two.width, two.height];
+two.bind('resize', () => {
+  two.scene.position.set((two.width-origin[0])/2, (two.height-origin[1])/2);
+  two.render();
+});
+</script>
+</body>
+</html>

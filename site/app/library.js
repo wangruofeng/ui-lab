@@ -8,6 +8,12 @@ import { collection as mapcnCollection } from "../cases/mapcn/cases.js";
 import { collection as microkitCollection } from "../cases/microkit/cases.js";
 import { collection as threeDIconsCollection } from "../cases/3dicons/cases.js";
 import { collection as beautifulUiCollection } from "../cases/beautiful-ui/cases.js";
+import { collection as pixijsCollection } from "../cases/pixijs/cases.js";
+import { collection as lottieWebCollection } from "../cases/lottie-web/cases.js";
+import { collection as zdogCollection } from "../cases/zdog/cases.js";
+import { collection as konvaCollection } from "../cases/konva/cases.js";
+import { collection as twoJsCollection } from "../cases/two-js/cases.js";
+import { collection as matterCollection } from "../cases/matter-js/cases.js";
 import { collection as kineticsCollection } from "../cases/kinetics/cases.js";
 import { collection as animateiconsCollection } from "../cases/animateicons/cases.js";
 import { collection as benchoCollection } from "../cases/bencho/cases.js";
@@ -267,6 +273,12 @@ export const originalCollections = [
   microkitCollection,
   threeDIconsCollection,
   beautifulUiCollection,
+  pixijsCollection,
+  lottieWebCollection,
+  zdogCollection,
+  konvaCollection,
+  twoJsCollection,
+  matterCollection,
   kineticsCollection,
   animateiconsCollection,
   picksCollection,
@@ -283,8 +295,12 @@ export function collectionCases(collection) {
   );
 }
 
+export function canonicalCasePath(path) {
+  return path.replace(/^\/zdog\/(?:hello-world|no-illo)-(?:canvas|svg)\/?$/, "/zdog/hello-world");
+}
+
 export function resolveRoute(pathname) {
-  pathname = localePath(pathname, "zh-CN");
+  pathname = canonicalCasePath(localePath(pathname, "zh-CN"));
   if (pathname === "/") return {};
   pathname = pathname.replace(/\/$/, "");
   if (pathname === "/favorites") return { favorites: true };

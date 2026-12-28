@@ -39,7 +39,7 @@
 | [mg-styles-15](https://vincentwei1021.github.io/mg-styles-15/) | 15 | 14 支动画使用原项目网页源码实时渲染，支持播放、拖动和逐帧定位。3D Render 直接播放官网原片。全部 15 支原片均引用官网视频地址，手作案例另有笔迹对照。 [许可](../site/licenses/mg-styles-15-LICENSE.txt) |
 | [Kubai Icons](https://github.com/kubai087/kubai-icons) | 103 | 文件夹、书签、下载按钮触发范围对照及覆盖 26 个官方分类的 100 个分层动效图标。演示按需加载 [0.19.0 官方实现](https://github.com/kubai087/kubai-icons/tree/40e3339a54ca8649a1251a2e0e4ea35b9222fecf/icons)，目录预览来自同版 SVG。 [MIT](../site/licenses/kubai-icons-LICENSE.txt) |
 | [Phosphor Icons](https://phosphoricons.com/) | 141 | 从 Phosphor 2.1 下载包选取 22 类、140 个图标，每个保留六份原始 SVG。原有幽灵案例使用 core 2b75f3a。 [MIT](../site/licenses/phosphor-icons-LICENSE.txt) |
-| [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | 3 | 参考 7b91435c 的示例，以 Canvas 改编错峰节奏、网格变换和状态回退，使用同版官方标志。[MIT](../site/licenses/motion-canvas-LICENSE.txt) |
+| [Motion Canvas](https://github.com/motion-canvas/motion-canvas) | 28 | 7b91435c 中的 21 个可视示例（含 3 个原有 Canvas 改编）、首页代码动画和 6 个[官方作品](https://github.com/motion-canvas/examples)。5 个长片取无声选段，标志保留完整循环。周年时间线以项目标志替换远程头像。仅输出日志的 logging 未计入。播放器版本 3.17.2。 [MIT](../site/licenses/motion-canvas-LICENSE.txt) · [Notices](../site/licenses/motion-canvas-notices.txt) |
 | [OneTake](https://github.com/feitangyuan/onetake) | 3 | 自制近远拉焦、列车甩镜和嵌套推进。上游公开版[限非商业使用](https://github.com/feitangyuan/onetake/blob/10ca725efa17697e31fd48394df0921b18509d97/LICENSE)。 |
 | [Lemo-Opuscar](https://github.com/lemomo-ai/lemo-opuscar) | 13 | 参考 Lemomo 风格库，独立绘制版画、微缩、流场、全息扫描、粒子、双重曝光、玻璃广告、蒙太奇、电影片头、卫星变焦、霓虹灯管、模拟热像与立体书。原项目代码、文档、影片[分项授权](https://github.com/lemomo-ai/lemo-opuscar/blob/439b98af08b04400f8fd8a8dd19cd773c0c96532/LICENSE)。 |
 | [Theatre.js](https://github.com/theatre-js/theatre) | 1 | 用棱晶和星空演示相机锁定目标。[核心库采用 Apache 2.0，编辑器采用 AGPL 3.0](https://github.com/theatre-js/theatre#license)。三个新来源的图标和场景均由本站独立制作，未打包上游代码或影片。 |
@@ -52,6 +52,12 @@
 | [MicroKit UI](https://microkit.co/) | 47 | 体验验证码重试、操作确认、任务状态、数值输入和菜单切换。 |
 | [3dicons V1](https://3dicons.co/collection/b68cf8-v1) | 10 | 切换视角与材质，比较十件立体图标的轮廓。 |
 | [Beautiful UI](https://www.beautifului.dev/) | 21 | 查看助手执行过程、审阅表格变更、查找和调整数据。 |
+| [PixiJS](https://github.com/pixijs/pixijs) | 251 | [2D](https://pixijs.com/8.x/examples) 108 项、[3D](https://pixijs.com/3d/examples) 113 项、首页初始化动图 1 项和 [Showcase](https://pixijs.com/showcase) 官方参考 29 项。旋转兔子与 README 共用。PixiJS 8.24.0、PixiJS 3D 0.2.1。赛车使用自制环形赛道，Meshopt 样本改为狐狸，视频纹理已移除音轨。头盔模型含非商业授权素材，详见[许可与署名](../site/licenses/pixijs-notices.txt)。 |
+| [Lottie Web](https://github.com/airbnb/lottie-web) | 31 | README 动图 5 组、文档首页标志、8 个本地 JSON 演示（5.13.0）、参照 [CodePen 官方周刊预览](https://codepen.io/team/codepen/pen/mwyePp) 独立重建的 [Bodymovin 基础演示](https://codepen.io/airnan/project/editor/ZeNONO/)（本地 Lottie JSON）和 [Community Showcase](https://github.com/airbnb/lottie/blob/master/community-showcase.md) 的 17 组 GIF。展区末项与首页 Community 文件完全一致，合并收录。两个仓库采用 MIT。 另链的 [CodePen 合集](https://codepen.io/collection/nVYWZR/)尚未核全，未计入统计。 |
+| [Zdog](https://zzz.dog/#made-with-zdog) | 49 | 首页 3 项、Made with Zdog 展区全部 12 项及仓库其余 34 项，均已本地适配。圆环与方块的不同渲染实现合并为一个案例。[引擎](https://github.com/metafizzy/zdog) 1.1.3、[文档](https://github.com/metafizzy/zdog-docs)和[扩展示例](https://github.com/metafizzy/zdog-demos)均采用 MIT 许可。 |
+| [Konva](https://konvajs.org/docs/sandbox.html) | 72 | 69 个 Gallery 案例及基础变换、Quick Look、官网首页。用 Konva 10.14.0（MIT）与原创素材独立实现，工具保留核心操作，白板限本机标签页同步。 |
+| [Two.js](https://two.js.org/examples/) | 54 | 18 个官方示例、33 个社区示例和 3 个首页示例，按 da978f3 清单收录。 |
+| [Matter.js](https://github.com/liabru/matter-js) | 52 | 40 个本地物理演示和 12 个 Gallery 本地交互研究（独立实现，差异见各案例说明）。实心形状和沙滩球适配自 c8e5d5c，另 38 个引擎演示取自 b8ee71c。 |
 | [Kinetics](https://kinetics.colorion.co/) | 20 | 观察弹性、按压、焦点和翻转如何反馈操作。 |
 | [AnimateIcons](https://animateicons.in/) | 69 | 逐个观察通知、状态及操作图标的关键动作。 |
 | [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | 首页转场、玻璃折射、通知堆叠、表单、菜单与面板 · [MIT](../site/licenses/liquid-glass-LICENSE.txt) |
@@ -124,6 +130,16 @@ Aceternity UI 的 10 个条目直接嵌入官方托管的交互预览。Compare�
 GSAP 案例选自 Demo Hub 的 Explore 目录。FLIP gallery modal 与 Simple Grid FLIP Modal 共用 XWOeLEb，在站内搜索两个标题均可找到同一案例。构建时逐项核对收录清单、本地案例 ID 和演示文件的出处。[官方目录](https://demos.gsap.com/explore/) · [收录清单](../site/cases/gsap/demo-hub.js)
 
 40 个 GSAP 案例中，28 个使用本地 GSAP 3.15.1 和相应插件运行，公开 Pen 的代码附有 MIT 许可。几何图形、编号卡片和纹理由 UI Lab 绘制。其余 12 个案例（含 Apple 产品滚动序列和滚动着色器）通过 CodePen 官方播放器展示，需联网，可直接打开原作。[GSAP 许可](https://gsap.com/community/standard-license/) · [CodePen 许可](https://blog.codepen.io/documentation/licensing/) · [Apple 网站条款](https://www.apple.com/legal/internet-services/terms/site.html) · [许可与署名](../site/licenses/gsap-LICENSE.txt)
+
+## Two.js
+
+[da978f3 示例目录](https://github.com/jonobr1/two.js/blob/da978f3/wiki/examples/README.md)列出 51 项，首页另有 3 项。本站适配 29 个[公开 Pen](https://blog.codepen.io/documentation/licensing/) 和 3 个首页示例，各案例保留原始链接。另 22 项由 `studies.js` 独立实现。框架模板用原生 JavaScript 演示可见行为，Luniland 采用原创飞船推力实验，精灵与无声视频使用原创素材，街区地图为示意图。南蒂罗尔行政边界简化自 [Ivan Bacher 的笔记本](https://observablehq.com/@ivanbacher/map-drawing-with-two-js-south-tirol-1)。
+
+## Matter.js Gallery
+
+画廊中的 12 个交互均在本地运行，使用 Matter.js 和原创图形。每项只演示一个核心交互。原站改版或无法访问时，另参考以下资料。
+
+[Secret 7″](https://secret-7.co.uk/) · [Google](https://blog.google/products-and-platforms/products/search/game-of-the-year-google-search/) · [Daniel Brokstad](https://danielbrokstad.com/Sorry-I-have-no-filter) · [Fuse](https://www.hoverstat.es/features/fuse-blog/) · [Glyphfinder](https://clagnut.com/blog/2449) · [Postcards from Isolation](https://artplugged.co.uk/postcards-from-isolation/) · [Phaser](https://www.phaser.io/oss/docs/phaser/concepts/physics)
 
 ## X 交互精选
 

@@ -10,6 +10,8 @@
 }
 .embedded-case-frame[aria-busy="true"] { background: var(--stage-fill); }
 
+[data-case^="two-js/"] { --preview-height: clamp(390px, 63cqw, 570px); border-radius: 12px; }
+[data-case="two-js/particle-sandbox"] { --preview-height: 560px; }
 [data-case="liquid-glass/slide-to-explore"] { --preview-height: 560px; }
 [data-case="liquid-glass/action-button"], [data-case="liquid-glass/tabs"] { --preview-height: 340px; }
 [data-case="liquid-glass/card"] { --preview-height: 384px; }
@@ -83,18 +85,18 @@ main[data-expanded] > .case-workspace .case-demo-panel > .interactive-demo:has(>
 }
 [data-case^="three-js/"] { --preview-height: clamp(380px, 62cqw, 560px); }
 [data-case^="three-quarks/"] { --preview-height: clamp(360px, 60cqw, 520px); }
-.embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"]) {
+.embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"], [data-case^="pixijs/three-"]) {
   height: var(--preview-height);
 }
 /* Size the 3D viewport from the space left below its case description. */
-main[data-expanded] .case-demo-panel:has(.embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"])) {
+main[data-expanded] .case-demo-panel:has(.embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"], [data-case^="pixijs/three-"])) {
   grid-template-rows: auto minmax(0, 1fr);
   align-content: stretch;
 }
-main[data-expanded] .interactive-demo:has(> .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"])) {
+main[data-expanded] .interactive-demo:has(> .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"], [data-case^="pixijs/three-"])) {
   container-type: size;
 }
-main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"]) {
+main[data-expanded] > .case-workspace .embedded-case-frame:is([data-case^="three-js/"], [data-case^="three-quarks/"], [data-case^="pixijs/three-"]) {
   height: 100cqh;
   min-height: 0;
 }
@@ -206,4 +208,31 @@ main[data-expanded] .embedded-case-frame[data-case="react-bits-pro/pin-screen"] 
   width: min(100%, max(15rem, calc((100cqh - 7.5rem) * 760 / 390)));
   min-height: 0;
   max-height: 100cqh;
+}
+[data-case^="konva/"] { --preview-height: clamp(390px, 63cqw, 540px); border-radius: 12px; }
+[data-case^="zdog/"] { --preview-height: clamp(360px, 62cqw, 528px); border-radius: 12px; }
+[data-case^="lottie-web/"] { --preview-height: clamp(320px, 60cqw, 548px); border-radius: 12px; }
+[data-case^="pixijs/"] { --preview-height: clamp(390px, 68cqw, 610px); border-radius: 12px; }
+[data-case^="pixijs/three-"] { --preview-height: clamp(460px, 68cqw, 600px); }
+[data-case="pixijs/terminal"] { --preview-height: clamp(215px, 49cqw, 430px); }
+.interactive-demo:has(> [data-case^="pixijs/two-"]) {
+  position: relative;
+  width: min(100%, 840px);
+  aspect-ratio: 4 / 3;
+  margin-inline: auto;
+  overflow: clip;
+  border-radius: 12px;
+}
+main[data-expanded] .interactive-demo:has(> [data-case^="pixijs/two-"]) {
+  width: min(100%, 96dvh);
+}
+.embedded-case-frame[data-case^="pixijs/two-"] {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 800px;
+  height: 600px;
+  min-height: 0;
+  max-width: none;
+  transform: translate(-50%, -50%);
 }

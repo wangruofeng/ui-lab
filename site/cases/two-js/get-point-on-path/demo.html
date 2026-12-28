@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Get Point on Path</title>
+<!-- https://codepen.io/jonobr1/pen/OJjBwwG -->
+<link rel="stylesheet" href="../stage.css">
+<style></style>
+<body>
+
+<script src="../two.min.js"></script>
+<script type="module">
+var two = new Two({
+  type: Two.Types.svg,
+  fullscreen: true,
+  autostart: true
+}).appendTo(document.body);
+
+var amt = 64;
+
+two.renderer.domElement.style.background = 'rgb(0, 191, 168)';
+
+var points = [];
+for (var i = 0; i < amt; i++) {
+  var pct = i / (amt - 1);
+    var theta = pct * Math.PI * 8;
+    var r = pct * Math.min(two.height, two.width);
+    var x = r * Math.cos(theta);
+    var y = r * Math.sin(theta);
+    points.push(new Two.Anchor(x, y));
+}
+var path = two.makeCurve(points, true);
+
+path.noFill().linewidth = 25;
+path.cap = path.join = 'round';
+path.stroke = 'white';
+
+var cursor = two.makeCircle(0, 0, 25);
+cursor.fill = cursor.stroke = 'rgb(255, 100, 100)';
+cursor.linewidth = 10;
+cursor.cap = cursor.join = 'round';
+
+var pct = 0, projection = new Two.Vector();
+
+var rotating = false;
+
+window.addEventListener('click', toggle, false)
+window.addEventListener('mousemove', drag, false)
+window.addEventListener('touchmove', touchDrag, false);
+
+two.bind('update', update)
+   .bind('resize', resize);
+
+// Start the cursor at the beginning of the curve.
+resize();
+drag({ clientX: 0 });
+
+function update() {
+  if (rotating) {
+    two.scene.rotation += Math.PI / 64;
+  }
+}
+
+function resize() {
+  two.scene.translation.set(two.width / 2, two.height / 2);
+}
+
+function drag(e) {
+
+  pct = e.clientX / two.width;
+
+  path.getPointAt(pct, cursor.translation);
+
+  cursor.translation.addSelf(path.translation);
+
+}
+
+function touchDrag(e) {
+  e.preventDefault();
+  var touch = e.changedTouches[0];
+  drag({
+    clientX: touch.pageX,
+    clientY: touch.pageY
+  });
+  return false;
+}
+
+function toggle() {
+  rotating = !rotating;
+}
+</script>
+</body>
+</html>

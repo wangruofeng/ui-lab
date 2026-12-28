@@ -21,6 +21,18 @@ const pricing = {
     license: "https://www.beautifului.dev/license",
     scope: t("收录的 Beautiful UI 组件采用 MIT，可修改及商用，分发时须保留版权和许可声明。", "These Beautiful UI components use MIT. You can modify them and use them commercially. Keep the copyright and license notices when distributing them."),
   },
+  pixijs: { license: "/licenses/pixijs.txt", notices: "/licenses/pixijs-notices.txt", scope: t("PixiJS 与 PixiJS 3D 使用 MIT 许可。头盔模型含非商业授权素材。其他模型、字体、第三方库和社区作品遵循各自许可。", "PixiJS and PixiJS 3D use MIT. The helmet includes noncommercial assets. Other models, fonts, dependencies and showcase projects retain their own licenses.") },
+  "lottie-web": { license: "/licenses/lottie-web.txt", scope: t("播放器采用 MIT 许可。社区动画与品牌素材的权利归各自作者所有。", "The player uses MIT. Community artwork and branding belong to their respective creators.") },
+  zdog: { license: "/licenses/zdog.txt", scope: t("Zdog 引擎与示例代码采用 MIT 许可。角色和商标权利归各自所有者。", "Zdog and its example code use MIT. Characters and trademarks belong to their respective owners.") },
+  konva: { license: "/licenses/konva.txt", scope: t("Konva 引擎采用 MIT 许可，本站独立实现示例。", "Konva is MIT licensed. UI Lab independently implements the examples.") },
+  "two-js": {
+    license: "/licenses/two-js.txt",
+    scope: t("Two.js 与公开 Pen 代码采用 MIT。演示使用的其他库和素材遵循各自许可。", "Two.js and public Pen code use MIT. Other libraries and assets retain their own terms."),
+  },
+  "matter-js": {
+    license: "/licenses/matter-js.txt",
+    scope: t("引擎和官方示例采用 MIT 许可。画廊作品由各自作者保留权利。", "The engine and examples use MIT. Gallery rights remain with each creator."),
+  },
   kinetics: {
     usageLabel: t("免费预览", "Free preview"),
     terms: "https://kinetics.colorion.co/",
@@ -73,6 +85,7 @@ const pricing = {
   },
   "motion-canvas": {
     license: "/licenses/motion-canvas-LICENSE.txt",
+    notices: "/licenses/motion-canvas-notices.txt",
     scope: t("所选示例按 MIT 许可改编，本站使用独立播放器。", "Selected examples adapted under MIT and played with local controls."),
   },
   "effectcraft": {

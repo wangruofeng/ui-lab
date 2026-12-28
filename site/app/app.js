@@ -14,6 +14,7 @@ import { installMotionPrimitives } from "../cases/motion-primitives/motion-primi
 import { openSearch, updateNavigation } from "./navigation.js";
 import { buildPrompt, renderPromptSource } from "./prompts.js";
 import {
+  canonicalCasePath,
   collectionCases,
   libraryHref,
   libraryUrl,
@@ -82,8 +83,10 @@ function readFavorites() {
     if (!Array.isArray(saved)) return entries;
     for (const entry of saved) {
       // Earlier versions stored only the case path.
-      const path = typeof entry === "string" ? entry : entry?.path;
-      if (typeof path !== "string" || entries.has(path)) continue;
+      const storedPath = typeof entry === "string" ? entry : entry?.path;
+      if (typeof storedPath !== "string") continue;
+      const path = canonicalCasePath(storedPath);
+      if (entries.has(path)) continue;
       const date = entry.savedAt;
       const savedAt = Number.isFinite(date) && Number.isFinite(new Date(date).getTime()) ? date : null;
       entries.set(path, { path, savedAt });

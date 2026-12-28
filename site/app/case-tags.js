@@ -436,7 +436,7 @@ const chapterTags = {
   "onetake": {"连续运镜": ["media", "motion"]},
   "lemo-opuscar": {"影像风格": ["media", "motion"]},
   "theatre": {"相机关键帧": ["media", "motion"]},
-  "motion-canvas": {"讲解动画": ["media", "motion"]},
+  "motion-canvas": {"讲解动画": ["media", "motion"], "首页与界面动画": ["media", "motion"], "补间与回弹": ["media", "motion"], "代码与公式": ["media", "motion"], "官方作品": ["media", "motion"]},
   "effectcraft": {"视频转场": ["media", "transition"], "动态背景": ["motion", "texture"]},
   "remotion": {
     "遮罩转场": ["mask", "transition"],
@@ -487,6 +487,12 @@ const chapterTags = {
     "AI 界面": ["ai", "component"],
     "表格与编辑": ["data", "edit"]
   },
+  pixijs: {"GitHub 首页": ["motion"], "精灵与容器": ["motion"], "图形与路径": ["motion"], "文字与排版": ["motion"], "指针与事件": ["motion", "drag"], "资源与粒子": ["motion"], "网格与着色": ["motion"], "滤镜与渲染": ["motion"], "GSAP 动画": ["motion"], "画布与综合示例": ["motion"], "三维入门与混合视图": ["motion"], "场景与几何体": ["motion"], "三维材质": ["motion"], "着色器与光照": ["motion"], "相机与模型": ["motion"], "骨骼与实例": ["motion"], "粒子与三维交互": ["motion", "drag"], "后期处理": ["motion"], "调试与综合作品": ["motion"], "社区作品": ["motion"]},
+  "lottie-web": { "首页动效": ["motion"], "官方演示": ["motion"], "社区作品": ["motion"] },
+  zdog: { "首页演示": ["drag", "motion"], "作品展": ["motion"], "主仓库示例": ["drag"], "扩展示例": ["motion", "drag"] },
+  konva: { "首页示例": ["drag"], "设计与制图": ["drag"], "编辑工具": ["drag"], "游戏与应用": ["motion"], "常见场景": ["drag"], "性能测试": ["motion"], "其他演示": ["drag"] },
+  "two-js": { "官方示例": ["motion", "drag"], "社区示例": ["motion"], "首页入门": ["motion"] },
+  "matter-js": { "物理演示": ["drag", "motion"], "作品画廊": ["motion"] },
   "kinetics": {
     "拖动与回弹": ["drag", "spring"],
     "按压与切换": ["gesture", "feedback"],

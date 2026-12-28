@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Folded Corner</title>
+<!-- https://codepen.io/jonobr1/pen/yLwMOmj -->
+<link rel="stylesheet" href="../stage.css">
+<style></style>
+<body>
+
+<script src="../two.min.js"></script>
+<script type="module">
+const two = new Two({
+  type: Two.Types.svg,
+  fullscreen: true,
+  autostart: true
+}).appendTo(document.body);
+
+const mouse = new Two.Vector();
+const width = Math.min(500, innerWidth * 0.8);
+const height = 150;
+const radius = 5;
+const hit = 25;
+
+const rect = new Two.Rectangle(0, 0, width, height);
+rect.noStroke().fill = '#ccc';
+
+const axis = new Two.Line(- width, 0, width, 0);
+axis.dashes = [9, 3];
+
+const perp = new Two.Line(- 1.5 * width, 0, 0, 0);
+perp.dashes = [1, 5];
+
+const corner = new Two.Circle(0.5 * width, - 0.5 * height, radius);
+
+corner.noStroke().fill = '#ae00ff'
+corner.opacity = 0.8;
+
+const a = corner.clone();
+a.fill = '#00aeff';
+
+const b = corner.clone();
+b.fill = '#ffae00';
+
+const d = corner.clone();
+d.fill = '#f33';
+
+const mask = new Two.Path([
+  (new Two.Anchor()).copy(corner.position),
+  (new Two.Anchor()).copy(a.position),
+  (new Two.Anchor()).copy(b.position)
+]);
+corner.position.bind('change', () => mask.vertices[0].copy(corner.position));
+a.position.bind('change', () => mask.vertices[1].copy(a.position));
+b.position.bind('change', () => mask.vertices[2].copy(b.position));
+mask.noStroke().fill = 'white';
+
+const fold = new Two.Path([
+  (new Two.Anchor()).copy(d.position),
+  (new Two.Anchor()).copy(a.position),
+  (new Two.Anchor()).copy(b.position)
+]);
+d.position.bind('change', () => fold.vertices[0].copy(d.position));
+a.position.bind('change', () => fold.vertices[1].copy(a.position));
+b.position.bind('change', () => fold.vertices[2].copy(b.position));
+fold.noStroke().fill = '#aaa';
+
+two.add(rect, mask, fold, axis, perp, corner, a, b, d);
+
+two.bind('resize', resize);
+two.renderer.domElement.addEventListener('pointermove', pointermove);
+
+let box;
+resize();
+
+function resize() {
+
+  box = rect.getBoundingClientRect();
+
+  two.scene.position.set(
+    two.width / 2,
+    two.height / 2
+  );
+
+}
+
+function pointermove(event) {
+
+  mouse.x = event.clientX;
+  mouse.y = event.clientY;
+
+//   // WIP: To apply fold to closest corner
+//   const e = new Two.Vector(0.5 * (two.width - width), 0.5 * (two.height - height));
+//   const f = new Two.Vector(0.5 * (two.width + width), e.y);
+//   const g = new Two.Vector(f.x, 0.5 * (two.height + height));
+//   const h = new Two.Vector(e.x, g.y);
+
+//   let short = Infinity;
+
+//   [e, f, g, h].forEach((v, i) => {
+//     const dist = mouse.distanceToSquared(v);
+//     if (dist < short) {
+//       short = dist;
+//       switch (i) {
+//         case 3:
+//           corner.position.set(- width / 2, height / 2);
+//           break;
+//         case 2:
+//           corner.position.set(width / 2, height / 2);
+//           break;
+//         case 1:
+//           corner.position.set(width / 2, - height / 2);
+//           break;
+//         case 0:
+//           corner.position.set(- width / 2, - height / 2);
+//           break;
+//       }
+//     }
+//   });
+
+  mouse.x -= two.scene.position.x;
+  mouse.y -= two.scene.position.y;
+
+  const dx = Math.min(2 * Math.max(corner.position.x - mouse.x, 0), width);
+  const dy = Math.min(2 * Math.max(mouse.y - corner.position.y, 0), height);
+
+  a.position.copy(corner.position);
+  b.position.copy(corner.position);
+  d.position.copy(corner.position);
+
+  a.position.x -= dx;
+  b.position.y += dy;
+
+  const theta = Two.Vector.angleBetween(a.position, b.position);
+
+  axis.rotation = theta;
+  axis.position.x = a.position.x + dx * 0.5;
+  axis.position.y = b.position.y - dy * 0.5;
+
+  perp.rotation = theta + Math.PI / 2;
+  perp.position.copy(corner.position);
+
+  const angle = perp.rotation + Math.PI;
+  const mag = 2 * dx * Math.cos(perp.rotation);
+  d.position.x += mag * Math.cos(angle);
+  d.position.y += mag * Math.sin(angle);
+
+}
+</script>
+</body>
+</html>

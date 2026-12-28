@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Particle Sandbox</title>
+<!-- https://codesandbox.io/s/twojs-particle-sandbox-wsxcx -->
+<link rel="stylesheet" href="../stage.css">
+<link rel="stylesheet" href="../../../app/styles.css">
+<style>
+body{display:flex;flex-direction:column;min-height:0;color:#242424;background:white}
+section{flex:1;min-height:0;overflow:hidden}
+form{display:flex;align-items:center;justify-content:center;gap:10px 14px;padding:12px;flex-wrap:wrap;font:14px system-ui}
+label{display:flex;align-items:center;gap:4px}
+</style>
+<body>
+<form>
+<span class="select-control"><select aria-label="Renderer"><option value="svg">SVG</option><option value="canvas">Canvas 2D</option><option value="webgl">WebGL</option></select></span>
+<button type="button" class="demo-trigger" aria-label="Remove">−</button>
+<output>12</output>
+<button type="button" class="demo-trigger" aria-label="Add">+</button>
+</form><section></section>
+
+<script src="../two.min.js"></script>
+<script type="module">
+import { run } from "../studies.js";
+run("particle-sandbox");
+</script>
+</body>
+</html>

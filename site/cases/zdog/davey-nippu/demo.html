@@ -1,0 +1,49 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Davey Nippu</title>
+<style>html { height: 100%; }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #09D;
+      font-family: sans-serif;
+      text-align: center;
+    }
+
+    .illo {
+      display: block;
+      margin: 0px auto 20px;
+      cursor: move;
+    }
+
+    a { color: white; }
+    a:hover { color: #606; }
+
+    button {
+      background: #848;
+      color: white;
+      font-size: 14px;
+      font-family: inherit;
+      border: none;
+      border-radius: 3px;
+      padding: 8px 10px;
+    }
+
+    button:hover {
+      background: #606;
+      cursor: pointer;
+    }</style>
+<link rel="stylesheet" href="../stage.css">
+<body class="davey-nippu">
+<div class="container">
+  <canvas class="illo"></canvas>
+  <p><a href="https://robindavey.co.uk/post/162551722511">Original illustration by Robin Davey</a></p>
+  <p><button class="reset-button">Reset</button></p>
+</div>
+<script src="../zdog.dist.min.js"></script>
+<script src="scene.js"></script>

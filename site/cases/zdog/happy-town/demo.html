@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Town</title>
+<style>html { height: 100%; }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      font-family: sans-serif;
+      text-align: center;
+    }
+
+    .illo {
+      display: block;
+      margin: 0px auto 20px;
+      cursor: move;
+    }</style>
+<link rel="stylesheet" href="../stage.css">
+<body class="happy-town">
+<div class="container">
+  <canvas class="illo"></canvas>
+  
+  <p><button class="reset-button">Reset</button></p>
+</div>
+<script src="../zdog.dist.min.js"></script>
+<script src="scene.js"></script>

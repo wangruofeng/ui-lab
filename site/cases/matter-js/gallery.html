@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="zh-CN">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Matter.js · Gallery</title>
+  <link rel="stylesheet" href="../../app/styles.css" />
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      min-height: 0;
+      background: transparent;
+    }
+    body > main {
+      padding: 0;
+      width: min(100%, 800px);
+      margin: auto;
+    }
+    canvas {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: 12px;
+      touch-action: none;
+      cursor: grab;
+    }
+    canvas:active {
+      cursor: grabbing;
+    }
+    footer {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 4px 5px;
+    }
+    footer input {
+      min-width: 0;
+      width: 155px;
+      padding: 7px 10px;
+      border: 1px solid #8888;
+      border-radius: 8px;
+      color: inherit;
+      background: transparent;
+    }
+    footer button.demo-trigger {
+      min-height: 34px;
+      padding: 6px 12px;
+    }
+    footer button[aria-pressed="true"] {
+      background: #283848;
+      color: white;
+    }
+    output {
+      font: 14px system-ui;
+      padding: 4px;
+    }
+  </style>
+  <main>
+    <canvas width="1600" height="1000"></canvas>
+    <footer></footer>
+  </main>
+  <script src="matter.min.js"></script>
+  <script type="module" src="gallery.js"></script>
+</html>

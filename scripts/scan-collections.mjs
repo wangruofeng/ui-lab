@@ -134,6 +134,11 @@ async function scan() {
         }
         if (c.id === "motion-canvas") {
           const local = new Set(items.map(item => item.id));
+          // The transition project plays both scenes on a single timeline.
+          if (local.has("transitions")) {
+            local.add("transitions-first");
+            local.add("transitions-second");
+          }
           const ids = record.repository.paths.map(path => path.split("/").pop().slice(0, -4));
           record.matched = ids.filter(id => local.has(id));
           record.unmatched = ids.filter(id => !local.has(id));

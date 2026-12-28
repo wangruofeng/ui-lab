@@ -7,6 +7,12 @@ import { sourceEn as mapcnSourceEn } from "../cases/mapcn/cases.js";
 import { sourceEn as microkitSourceEn } from "../cases/microkit/cases.js";
 import { sourceEn as threeDIconsSourceEn } from "../cases/3dicons/cases.js";
 import { sourceEn as beautifulUiSourceEn } from "../cases/beautiful-ui/cases.js";
+import { sourceEn as pixijsSourceEn } from "../cases/pixijs/cases.js";
+import { sourceEn as lottieWebSourceEn } from "../cases/lottie-web/cases.js";
+import { sourceEn as zdogSourceEn } from "../cases/zdog/cases.js";
+import { sourceEn as konvaSourceEn } from "../cases/konva/cases.js";
+import { sourceEn as twoJsSourceEn } from "../cases/two-js/cases.js";
+import { sourceEn as matterSourceEn } from "../cases/matter-js/cases.js";
 import { sourceEn as kineticsSourceEn } from "../cases/kinetics/cases.js";
 import { sourceEn as animateiconsSourceEn } from "../cases/animateicons/cases.js";
 import { sourceEn as benchoSourceEn } from "../cases/bencho/cases.js";
@@ -36,6 +42,12 @@ const sources = {
   "microkit": microkitSourceEn,
   "3dicons": threeDIconsSourceEn,
   "beautiful-ui": beautifulUiSourceEn,
+  "pixijs": pixijsSourceEn,
+  "lottie-web": lottieWebSourceEn,
+  "zdog": zdogSourceEn,
+  "konva": konvaSourceEn,
+  "two-js": twoJsSourceEn,
+  "matter-js": matterSourceEn,
   "kinetics": kineticsSourceEn,
   "animateicons": animateiconsSourceEn,
   "x-picks": picksSourceEn,

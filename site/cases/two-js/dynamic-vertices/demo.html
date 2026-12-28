@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic Vertices</title>
+<!-- https://codepen.io/jonobr1/pen/gOxQRXd -->
+<link rel="stylesheet" href="../stage.css">
+<style>
+p {
+  position: fixed;
+  bottom: 1rem;
+  left: 0;
+  right: 0;
+  text-align: center;
+  pointer-events: none;
+  font-family: Proxima Nova, "proxima-nova", sans-serif;
+}
+</style>
+<body>
+<p>
+  Click and drag to draw
+</p>
+<script src="../two.min.js"></script>
+<script type="module">
+createGrid();
+
+var two = new Two({
+  type: Two.Types.svg,
+  fullscreen: true,
+  autostart: true
+}).appendTo(document.body);
+
+var x, y, line, mouse = new Two.Vector(), randomness = 2;
+
+window.addEventListener('mousedown', function(e) {
+  mouse.set(e.clientX, e.clientY);
+  line = null;
+  window.addEventListener('mousemove', drag, false);
+  window.addEventListener('mouseup', dragEnd, false);
+}, false);
+
+window.addEventListener('touchstart', function(e) {
+  e.preventDefault();
+  var touch = e.changedTouches[0];
+  mouse.set(touch.pageX, touch.pageY);
+  line = null;
+  window.addEventListener('touchmove', touchDrag, false);
+  window.addEventListener('touchend', touchEnd, false);
+  return false;
+}, false);
+
+two.bind('update', update);
+
+function drag(e) {
+  x = e.clientX;
+  y = e.clientY;
+  if (!line) {
+    var v1 = makePoint(mouse);
+    var v2 = makePoint(x, y);
+    line = two.makeCurve([v1, v2], true);
+    line.noFill().stroke = '#333';
+    line.linewidth = 10;
+    line.vertices.forEach(function(v) {
+      v.addSelf(line.translation);
+    });
+    line.translation.clear();
+  } else {
+    var v1 = makePoint(x, y);
+    line.vertices.push(v1);
+  }
+  mouse.set(x, y);
+}
+
+function dragEnd(e) {
+  window.removeEventListener('mousemove', drag, false);
+  window.removeEventListener('mouseup', dragEnd, false);
+}
+
+function touchDrag(e) {
+  e.preventDefault();
+  var touch = e.changedTouches[0];
+  drag({
+    clientX: touch.pageX,
+    clientY: touch.pageY
+  });
+  return false;
+};
+
+function touchEnd(e) {
+  e.preventDefault();
+  window.removeEventListener('touchmove', touchDrag, false);
+  window.removeEventListener('touchend', touchEnd, false);
+  return false;
+}
+
+function update(frameCount, timeDelta) {
+  for (var i = 0; i < two.scene.children.length; i++) {
+    var child = two.scene.children[i];
+    for (var j = 0; j < child.vertices.length; j++) {
+      var v = child.vertices[j];
+      if (!v.position) {
+        return;
+      }
+      v.x = v.position.x + (Math.random() * randomness - randomness / 2);
+      v.y = v.position.y + (Math.random() * randomness - randomness / 2);
+    }
+  }
+}
+
+function makePoint(x, y) {
+
+  if (arguments.length <= 1) {
+    y = x.y;
+    x = x.x;
+  }
+
+  var v = new Two.Anchor(x, y);
+  v.position = new Two.Vector().copy(v);
+
+  return v;
+
+}
+
+function createGrid(s) {
+
+  var size = s || 30;
+  var two = new Two({
+    type: Two.Types.canvas,
+    width: size,
+    height: size
+  });
+
+  var a = two.makeLine(two.width / 2, 0, two.width / 2, two.height);
+  var b = two.makeLine(0, two.height / 2, two.width, two.height / 2);
+  a.stroke = b.stroke = '#6dcff6';
+
+  two.update();
+
+  var imageData = two.renderer.domElement.toDataURL('image/png');
+  document.body.style.bacgroundColor = 'white';
+  document.body.style.backgroundImage = `url(${imageData})`;
+  document.body.style.backgroundSize = `${size}px`;
+
+}
+</script>
+</body>
+</html>

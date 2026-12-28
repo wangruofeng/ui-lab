@@ -38,7 +38,7 @@ const primaryTags = {
   "effectcraft": ["media", "motion"],
   "three-js": ["three"], "p5-js": ["canvas"], "three-quarks": ["particle", "three"],
   mapcn: ["map"], microkit: ["component"], "3dicons": ["three", "icon"],
-  "beautiful-ui": ["component"], kinetics: ["motion", "gesture"], animateicons: ["motion", "icon"],
+  "beautiful-ui": ["component"], pixijs: ["motion", "gesture"], "lottie-web": ["motion"], zdog: ["motion", "gesture"], konva: ["gesture", "motion"], "two-js": ["motion", "gesture"], "matter-js": ["motion", "gesture"], kinetics: ["motion", "gesture"], animateicons: ["motion", "icon"],
   "x-picks": ["gesture", "feedback", "canvas"],
   bencho: ["component"], "liquid-glass": ["texture", "component"],
 };

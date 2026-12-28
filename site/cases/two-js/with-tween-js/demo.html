@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>With Tween.js</title>
+<!-- https://codepen.io/jonobr1/pen/dyzrZjM -->
+<link rel="stylesheet" href="../stage.css">
+<style></style>
+<body>
+
+<script src="../two.min.js"></script>
+<script type="module">
+import { Tween, Group, Easing } from "../tween.esm.js";
+
+var two = new Two({
+  type: Two.Types.svg,
+  fullscreen: true
+}).appendTo(document.body);
+
+var cross = makeCross(two);
+cross.fill = 'rgba(0, 191, 168, 0.33)';
+cross.stroke = 'rgb(0, 191, 168)';
+cross.linewidth = 5;
+cross.position.set(- two.width / 2, two.height / 2);
+cross.shadow.position.copy(cross.position);
+two.add(cross.shadow, cross);
+
+var t1 = new Tween(cross.position)
+  .to({
+    x: two.width / 2
+  }, 750)
+  .delay(500)
+  .easing(Easing.Bounce.Out)
+  .onUpdate(function(position, elapsed) {
+    cross.rotation = Math.PI * 2 * Easing.Bounce.Out(elapsed);
+    cross.shadow.position.copy(position);
+  })
+  .onComplete(function() {
+    t2.start();
+  })
+  .start();
+
+var t2 = new Tween(cross.position)
+  .to({
+    x: two.width * 1.5
+  }, 750)
+  .delay(500)
+  .easing(Easing.Elastic.In)
+  .onUpdate(function(position, elapsed) {
+    cross.rotation = Math.PI * 2 * Easing.Elastic.In(elapsed);
+    cross.shadow.position.copy(position);
+  })
+  .onComplete(function() {
+    cross.position.x = - two.width / 2;
+    t1.start();
+  });
+
+var group = new Group();
+group.add(t1);
+group.add(t2);
+
+two.bind('update', function() {
+  group.update();
+}).play();
+
+function makeCross(two) {
+
+  var longer = two.width > two.height;
+
+  var width = (longer ? two.height : two.width) / 8;
+  var height = (longer ? two.width : two.height) / 3;
+
+  var a = new Two.Rectangle(0, 0, width, height);
+  var b = a.clone();
+  b.rotation = Math.PI / 2;
+
+  var shadow = new Two.Rectangle(0, height / 2 + 3, height, 5);
+  shadow.fill = '#efefef';
+  shadow.noStroke();
+
+  var group = new Two.Group(a, b);
+  group.shadow = new Two.Group(shadow);
+
+  return group;
+
+}
+</script>
+</body>
+</html>

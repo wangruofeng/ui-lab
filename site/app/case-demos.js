@@ -70,11 +70,26 @@ export const interactiveDemos = {
   "embedded-case": {
     render(source) {
       let sandbox = "allow-scripts allow-same-origin";
-      if (["three-js/surface-sculpt", "bencho/audio-trim", "x-picks/snapshot"].includes(source)) sandbox += " allow-downloads";
+      if (["two-js/download-scene-as-svg", "three-js/surface-sculpt", "bencho/audio-trim", "x-picks/snapshot"].includes(source)) sandbox += " allow-downloads";
       if (["liquid-glass/input", "liquid-glass/dialog", "microkit/shake-error-field", "beautiful-ui/selection-actions"].includes(source)) sandbox += " allow-forms";
       if (source.startsWith("3dicons/") || source === "liquid-glass/button") sandbox += " allow-popups allow-popups-to-escape-sandbox";
       const lang = english ? "en" : "zh-CN";
-      const preview = source.startsWith("hyperframes/catalog/")
+      if (source.startsWith("konva/")) sandbox += " allow-downloads";
+      if (source === "pixijs/two-misc_screen-shot") sandbox += " allow-downloads";
+      if (source === "pixijs/three-cameras_first-person") sandbox += " allow-pointer-lock";
+      const preview = source.startsWith("pixijs/")
+        ? `./cases/pixijs/demo.html?scene=${encodeURIComponent(source.split("/")[1])}&amp;lang=${lang}`
+        : source.startsWith("motion-canvas/projects/")
+        ? `./cases/motion-canvas/demo.html?case=${encodeURIComponent(source.split("/")[2])}&amp;lang=${lang}`
+        : source.startsWith("lottie-web/")
+        ? `./cases/lottie-web/demo.html?case=${encodeURIComponent(source.split("/")[1])}&amp;lang=${lang}`
+        : source.startsWith("konva/")
+        ? `./cases/konva/demo.html?case=${encodeURIComponent(source.split("/")[1])}&amp;lang=${lang}`
+        : source.startsWith("matter-js/gallery/")
+        ? `./cases/matter-js/gallery.html?case=${encodeURIComponent(source.split("/")[2])}&amp;lang=${lang}`
+        : source.startsWith("matter-js/")
+        ? `./cases/matter-js/demo.html?case=${encodeURIComponent(source.split("/")[1])}&amp;lang=${lang}`
+        : source.startsWith("hyperframes/catalog/")
         ? `./cases/hyperframes/catalog/demo.html?case=${encodeURIComponent(source.split("/").at(-1))}&amp;lang=${lang}`
         : `./cases/${source}/demo.html${english ? "?lang=en" : ""}`;
       return `<iframe class="embedded-case-frame" aria-busy="true" data-case="${source}" title="${t("交互演示", "Interactive demo")}" data-src="${preview}" sandbox="${sandbox}"${source === "mapcn/store-locator" ? " allowfullscreen" : ""}${["mapcn/popup-click", "microkit/copy-confirm-button", "beautiful-ui/code-block", "beam/playground", "orbs/playground", "voice-ring", "waves"].includes(source) ? ' allow="clipboard-write"' : ""}></iframe>`;
@@ -96,6 +111,18 @@ export const interactiveDemos = {
         observer.observe(body);
         frame.contentWindow.addEventListener("pagehide", () => observer.disconnect(), { once: true });
       }, { once: !frame.dataset.case.startsWith("hyperframes/catalog/") });
+      // Several PixiJS examples use fixed coordinates across an 800 × 600 stage.
+      // Scale the frame as a whole so pointer coordinates and DOM overlays stay aligned.
+      if (frame.dataset.case.startsWith("pixijs/two-")) {
+        const viewport = frame.parentElement;
+        const resize = new ResizeObserver(([{contentRect: {width, height}}]) => {
+          if (width && height) frame.style.transform = `translate(-50%, -50%) scale(${Math.min(width / 800, height / 600)})`;
+        });
+        resize.observe(viewport);
+        frame.addEventListener("load", () => {
+          frame.contentWindow.addEventListener("pagehide", () => resize.disconnect(), {once:true});
+        }, {once:true});
+      }
       frame.src = frame.dataset.src;
     },
   },

@@ -1,0 +1,33 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Matter.js</title>
+<style>
+  body { margin: 0; display: grid; justify-items: center; gap: 12px; }
+  canvas { width: min(100%, 800px) !important; height: auto !important; min-width: 0; touch-action: none; border-radius: 10px; grid-row: 1; }
+  button { background: transparent; color: inherit; font: 14px system-ui; border: 1px solid #8888; border-radius: 8px; padding: 7px 16px; cursor: pointer; }
+  button:hover { background: #8882; }
+  :root { color-scheme: light dark; }
+</style>
+<body>
+<button type="button">重置</button>
+<script src="matter.min.js"></script>
+<script src="matter-wrap.min.js"></script>
+<script src="decomp.min.js"></script>
+<script src="pathseg.js"></script>
+<script>
+  const params = new URLSearchParams(location.search);
+  const key = params.get("case");
+  const reset = document.querySelector("button");
+  if (params.get("lang") === "en") reset.textContent = "Reset";
+  reset.onclick = () => location.reload();
+  if (/^[a-zA-Z0-9]+$/.test(key)) {
+    const script = document.createElement("script");
+    script.src = "./examples/" + key + ".js";
+    script.onload = () => {
+      const scene = Example[key]();
+      scene.canvas.setAttribute("aria-label", Example[key].title);
+    };
+    document.body.append(script);
+  }
+</script>

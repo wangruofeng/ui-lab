@@ -1,0 +1,31 @@
+<!doctype html>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Resize</title>
+<style>html { height: 100%; }
+
+    body {
+      min-height: 100%;
+      margin: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: white;
+      font-family: sans-serif;
+      text-align: center;
+    }
+
+    .illo {
+      display: block;
+      cursor: move;
+      background: #FDB;
+      border-radius: 8px;
+      margin: 20px 2%;
+      width: 46%;
+    }</style>
+<link rel="stylesheet" href="../stage.css">
+<body class="resize">
+<canvas class="illo"  width="200" height="200"></canvas>
+<svg class="illo" width="200" height="200"></svg>
+<script src="../zdog.dist.min.js"></script>
+<script src="scene.js"></script>

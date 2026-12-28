@@ -1,0 +1,98 @@
+html,
+body {
+  margin: 0;
+  height: 100%;
+  overflow: hidden;
+}
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  font:
+    14px system-ui,
+    sans-serif;
+  --reserve: 0px;
+}
+.container {
+  display: contents;
+}
+canvas,
+svg {
+  display: block;
+  max-width: 100%;
+  max-height: calc(100dvh - var(--reserve));
+  object-fit: contain;
+  flex: none;
+  touch-action: none;
+  cursor: grab;
+}
+canvas:active,
+svg:active {
+  cursor: grabbing;
+}
+body:not(.resize) .illo {
+  margin: 0 auto;
+}
+body:has(button) {
+  --reserve: 60px;
+  gap: 10px;
+}
+body.davey-nippu {
+  --reserve: 100px;
+}
+body.unpkg-explode {
+  --reserve: 150px;
+}
+body.resize {
+  flex-direction: row;
+}
+body.resize .illo {
+  max-width: 44%;
+  max-height: 92vh;
+  aspect-ratio: 1;
+}
+p {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0;
+}
+button {
+  padding: 7px 14px;
+  background: #fff;
+  color: #424;
+  border: 1px solid #b6a9b6;
+  border-radius: 8px;
+  cursor: pointer;
+  font: inherit;
+}
+button:hover {
+  background: #fff2da;
+}
+button:focus-visible {
+  outline: 2px solid #e62;
+  outline-offset: 2px;
+}
+.illo-showcase {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  width: min(96vw, 94vh);
+  gap: 8px;
+}
+.illo-showcase__illo {
+  width: 100%;
+  aspect-ratio: 1;
+}
+@media (min-aspect-ratio: 17/10) {
+  .illo-showcase {
+    grid-template-columns: repeat(4, 1fr);
+    width: 96vw;
+  }
+}
+canvas,
+svg {
+  box-sizing: border-box;
+}
