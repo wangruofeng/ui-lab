@@ -104,7 +104,14 @@
         <div id="library-loading" hidden>
           <!-- library-loading:start -->
           <header class="library-overview">
-            <h1 id="case-title" tabindex="-1">设计案例库</h1>
+            <div class="library-heading">
+              <h1 id="case-title" tabindex="-1">设计案例库</h1>
+              <button type="button" class="random-case" aria-keyshortcuts="R" title="随机浏览案例 (R)">
+          <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="1.75" y="1.75" width="12.5" height="12.5" rx="3"/>
+            <path stroke-linecap="round" d="M5 5h0M11 5h0M8 8h0M5 11h0M11 11h0"/>
+          </svg>试试手气</button>
+            </div>
             <p class="intro">比一比，试一试。<span class="project-results" role="status"><strong>57</strong> 个来源，<strong>2660</strong> 个设计案例。</span></p>
             <div class="project-topics" role="radiogroup" aria-label="项目分类" inert aria-hidden="true">
               <label>

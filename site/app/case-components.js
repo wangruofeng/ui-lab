@@ -1,3 +1,4 @@
+import { randomButton } from "./random-case.js";
 import { english, t } from "./locale.js";
 import { collectionCases, libraryHref } from "./library.js";
 import { tagLabels } from "./case-tags.js";
@@ -104,7 +105,7 @@ export function caseNavigation(collection, previous, next) {
           <span class="case-nav-title" id="case-nav-${shortcut}-title">${item.title}</span>
         </a>`
       : "";
-  return `<nav class="case-nav" aria-label="${t("相邻案例", "Adjacent cases")}">${link(previous, t("上一案例", "Previous case"), "ArrowLeft")}${link(next, t("下一案例", "Next case"), "ArrowRight")}</nav>
+  return `<nav class="case-nav" aria-label="${t("相邻案例", "Adjacent cases")}">${link(previous, t("上一案例", "Previous case"), "ArrowLeft")}${randomButton()}${link(next, t("下一案例", "Next case"), "ArrowRight")}</nav>
     <div class="case-nav-status" role="status"></div>`;
 }
 

@@ -41,6 +41,7 @@ let currentRoute = {};
 let sidebarCollapsed = false;
 
 const shortcuts = [
+  [t("随机浏览案例", "Random case"), "R"],
   [t("搜索项目和案例", "Search projects and cases"), "⌘ K / Ctrl+K"],
   [t("在搜索框中聚焦首个结果", "Focus the first result from the search field"), "↓"],
   [t("在搜索框中打开首个结果", "Open the first result from the search field"), "Enter"],

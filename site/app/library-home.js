@@ -1,3 +1,4 @@
+import { randomButton } from "./random-case.js";
 import { t } from "./locale.js";
 import { renderCaseUsage } from "./project-pricing.js";
 import { collectionCases, collections, libraryHref, originalCollections, englishCollections } from "./library.js";
@@ -131,7 +132,10 @@ export function renderLibraryHome(loading = false, order = homeOrder) {
 
   return `
     <header class="library-overview">
-      <h1 id="case-title" tabindex="-1">${t("设计案例库", "Design Case Library")}</h1>
+      <div class="library-heading">
+        <h1 id="case-title" tabindex="-1">${t("设计案例库", "Design Case Library")}</h1>
+        ${randomButton(true)}
+      </div>
       <p class="intro">${t("比一比，试一试。", "Compare. Try it out. ")}<span class="project-results" role="status">${projectSummary(filters[0])}</span></p>
       ${projectFilters(loading)}
     </header>

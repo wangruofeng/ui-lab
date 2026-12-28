@@ -5,7 +5,8 @@ import { connectCaseShare, breadcrumbs, caseDetail } from "./case-components.js"
 import { connectPlayer } from "./comparison-player.js";
 import { caseCount, english, t } from "./locale.js";
 import { localizeShell, updateLocaleLinks } from "./locale-shell.js";
-import { connectProjectFilters, renderArtwork, renderLibraryHome } from "./library-home.js";
+import { randomHref, rememberCase } from "./random-case.js";
+import { projects, connectProjectFilters, renderArtwork, renderLibraryHome } from "./library-home.js";
 import { showGitHubStars } from "./github-stars.js";
 import { renderCaseUsage, renderPricingDetails } from "./project-pricing.js";
 import { connectSlidingTabs } from "./sliding-tabs.js";
@@ -216,6 +217,7 @@ window.addEventListener("storage", event => {
 });
 
 function renderCase(collection, active) {
+  rememberCase(collection, active);
   const motionExample = active.kind === "motion-primitives";
   const interactiveDemo = interactiveDemos[active.demo];
   document.title = `${active.title} · ${collection.title} · ${t("设计案例库", "Design Case Library")}`;
@@ -685,6 +687,15 @@ function handlePlaybackSpace(event) {
 }
 
 document.addEventListener("keydown", event => {
+  if (event.key === "r" && !event.defaultPrevented && !event.repeat && !event.isComposing &&
+      !event.ctrlKey && !event.altKey && !event.metaKey && !event.shiftKey &&
+      !event.target.isContentEditable &&
+      !event.target.closest("input, textarea, select, [role=textbox], .case-workspace") &&
+      !document.querySelector("dialog[open], .source-menu[open]") &&
+      !(canUsePopover && document.querySelector(":popover-open"))) {
+    main.querySelector(".random-case")?.click();
+    return;
+  }
   handlePlaybackSpace(event);
   if (!exitPageFullscreenOnEscape(event)) handleCaseArrows(event);
 });
@@ -828,6 +839,22 @@ document.addEventListener("click", (event) => {
   if (link.href === location.href) return;
   history.pushState(null, "", link.href);
   navigateToRoute({ centerCase: Boolean(link.closest(".case-nav")) && !main.hasAttribute("data-expanded") });
+});
+main.addEventListener("click", event => {
+  const button = event.target.closest(".random-case");
+  if (!button || button.disabled) return;
+  const href = randomHref(projects, route.collection);
+  if (!href) return;
+  button.disabled = true;
+  const roll = !matchMedia("(prefers-reduced-motion: reduce)").matches &&
+    button.querySelector("svg").animate([{ rotate: "0deg" }, { rotate: "180deg" }], 180);
+  const open = () => {
+    if (!button.isConnected) return;
+    history.pushState(null, "", href);
+    navigateToRoute({ centerCase: !main.hasAttribute("data-expanded") });
+  };
+  if (roll) roll.finished.then(open, open);
+  else open();
 });
 window.addEventListener("popstate", navigateToRoute);
 document.addEventListener("load", ({ target }) => {
