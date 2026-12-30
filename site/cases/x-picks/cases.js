@@ -259,6 +259,22 @@ const groups = [
       ],
     ],
   ],
+  [
+    "STELLA · 液态铬字效",
+    "STELLA · Liquid chrome",
+    "https://x.com/poteto/status/2136933526230503559",
+    [
+      [
+        "stella-liquid-chrome",
+        "切换液态铬海报的两种字形",
+        "Switch between two liquid-chrome posters",
+        "切换浅底镜面和深底水银，对比字形、拖尾和反光。",
+        "Switch between light Mirror and dark Mercury to compare lettering, drips, and highlights.",
+        "切换后字形、金属反光和底色同步变化，海报保持竖幅构图。",
+        "Lettering, reflections, and paper change together within a fixed portrait layout.",
+      ],
+    ],
+  ],
 ];
 
 export const collection = {

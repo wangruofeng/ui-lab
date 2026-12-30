@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>STELLA · Liquid Chrome</title>
+<link rel="stylesheet" href="../../../app/styles.css">
+<style>
+body {
+  margin: 0;
+  background: transparent;
+}
+main {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 12px;
+}
+.variants {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  width: min(100%, 242px);
+}
+.variants .demo-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  padding-inline: 6px;
+  border-radius: 7px;
+  background: transparent;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 17%, transparent);
+  font-size: 12px;
+}
+.variants .demo-trigger[aria-pressed="true"] {
+  background: var(--control-pressed);
+  box-shadow: inset 0 0 0 1px currentColor;
+}
+@media (hover: hover) {
+  .variants .demo-trigger[aria-pressed="false"]:hover {
+    background: color-mix(in srgb, currentColor 7%, transparent);
+  }
+}
+.variants .demo-trigger:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
+}
+.finish {
+  flex: 0 0 15px;
+  height: 18px;
+  border: 1px solid #848381;
+  border-radius: 3px;
+  box-sizing: border-box;
+}
+[data-form="mirror"] .finish {
+  background: linear-gradient(124deg,#fff 12%,#747576 39%,#fcfcf9 51%,#b0afb0 68%,#ededeb 89%);
+}
+[data-form="mercury"] .finish {
+  background: linear-gradient(124deg,#14151a 15%,#3d5180 34%,#f5f5ef 49%,#ca8749 58%,#15151a 76%);
+}
+#poster {
+  display: block;
+  width: min(100%, 510px);
+  height: auto;
+  isolation: isolate;
+  color: #202020;
+}
+#poster[data-form="mercury"] {
+  color: #efefeb;
+}
+#poster[data-form="mirror"] .mercury,
+#poster[data-form="mercury"] .mirror {
+  display: none;
+}
+.grain {
+  mix-blend-mode: soft-light;
+}
+</style>
+</head>
+<body>
+<main>
+  <nav class="variants" aria-label="海报款式">
+    <button type="button" class="demo-trigger" data-form="mirror" aria-pressed="true"><span class="finish" aria-hidden="true"></span><span>Mirror</span></button>
+    <button type="button" class="demo-trigger" data-form="mercury" aria-pressed="false"><span class="finish" aria-hidden="true"></span><span>Mercury</span></button>
+  </nav>
+  <svg id="poster" data-form="mirror" viewBox="0 0 510 680" role="img" aria-labelledby="poster-title">
+    <title id="poster-title">STELLA · Liquid Chrome — Mirror</title>
+    <defs>
+      <radialGradient id="mirror-paper" cx=".47" cy=".48" r=".74">
+        <stop stop-color="#e6e6e6"/>
+        <stop offset=".79" stop-color="#e4e4e4"/>
+        <stop offset="1" stop-color="#dcdcdc"/>
+      </radialGradient>
+      <radialGradient id="mercury-paper" cx=".5" cy=".47" r=".72">
+        <stop stop-color="#0e0e0e"/>
+        <stop offset=".70" stop-color="#0e0e0e"/>
+        <stop offset="1" stop-color="#1c1b1a"/>
+      </radialGradient>
+      <filter id="paper-grain" x="0" y="0" width="100%" height="100%">
+        <feTurbulence type="fractalNoise" baseFrequency=".84" numOctaves="3" seed="18" stitchTiles="stitch"/>
+        <feColorMatrix type="saturate" values="0"/>
+      </filter>
+      <filter id="polish" color-interpolation-filters="sRGB">
+        <feGaussianBlur stdDeviation=".28"/>
+      </filter>
+      <radialGradient id="warm-halo">
+        <stop stop-color="#fff4da" stop-opacity=".76"/>
+        <stop offset=".23" stop-color="#e6ac70" stop-opacity=".29"/>
+        <stop offset="1" stop-color="#8e4d26" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="cold-halo">
+        <stop stop-color="#f3fcff" stop-opacity=".75"/>
+        <stop offset=".26" stop-color="#a1ccee" stop-opacity=".27"/>
+        <stop offset="1" stop-color="#5387ba" stop-opacity="0"/>
+      </radialGradient>
+      <linearGradient id="streak-light">
+        <stop stop-color="#ffe1a0" stop-opacity="0"/>
+        <stop offset=".5" stop-color="#fffdf4" stop-opacity=".8"/>
+        <stop offset="1" stop-color="#ffe1a0" stop-opacity="0"/>
+      </linearGradient>
+      <g id="streak" fill="url(#streak-light)">
+        <path d="M-53 0Q-4-.4 0-1.8Q4-.4 53 0Q4 .4 0 1.8Q-4 .4-53 0Z"/>
+        <path transform="rotate(90) scale(.85 1)" d="M-53 0Q-4-.4 0-1.8Q4-.4 53 0Q4 .4 0 1.8Q-4 .4-53 0Z"/>
+      </g>
+    </defs>
+
+    <path class="mirror" d="M0 0h510v680H0Z" fill="url(#mirror-paper)"/>
+    <path class="mercury" d="M0 0h510v680H0Z" fill="url(#mercury-paper)"/>
+    <path class="grain" d="M0 0h510v680H0Z" filter="url(#paper-grain)" opacity=".22"/>
+    <g id="paper-fibres" fill="currentColor" aria-hidden="true"></g>
+
+    <g class="mercury" fill="none" stroke="#b09c7e" stroke-width=".55" opacity=".26">
+      <path d="M33 76Q31 120 58 164M265 113Q310 106 355 120M338 42Q349 51 382 68M426 294Q469 271 480 248M423 548l20 15M30 536l24 12"/>
+    </g>
+
+    <use class="mirror" href="mirror-lettering.svg#lettering" width="510" height="680" filter="url(#polish)"/>
+    <use class="mercury" href="mercury-lettering.svg#lettering" width="510" height="680" filter="url(#polish)"/>
+    <g class="mercury" style="mix-blend-mode:screen" aria-hidden="true">
+      <circle cx="382" cy="99" r="28" fill="url(#warm-halo)"/>
+      <circle cx="254" cy="395" r="22" fill="url(#cold-halo)"/>
+      <circle cx="145" cy="413" r="15" fill="url(#cold-halo)"/>
+      <circle cx="417" cy="283" r="15" fill="url(#warm-halo)" opacity=".60"/>
+      <circle cx="454" cy="410" r="27" fill="url(#warm-halo)"/>
+      <use href="#streak" transform="translate(382 99) scale(.94)"/>
+      <use href="#streak" transform="translate(254 395) scale(.78)"/>
+      <use href="#streak" transform="translate(145 413) scale(.63)"/>
+      <use href="#streak" transform="translate(417 283) scale(.70)" opacity=".55"/>
+      <use href="#streak" transform="translate(454 410) scale(1.04)"/>
+    </g>
+
+    <g fill="currentColor" font-family="Arial, sans-serif" font-size="7" font-weight="600" letter-spacing="2.6">
+      <text x="27" y="33">STELLA<tspan x="27" dy="10">LIQUID</tspan><tspan x="27" dy="10">CHROME</tspan></text>
+      <text x="484" y="33" text-anchor="end">20<tspan x="484" dy="10">26</tspan></text>
+      <text class="mirror" x="255" y="593" text-anchor="middle" font-size="6" aria-hidden="true">+</text>
+      <text x="255" y="606" text-anchor="middle" letter-spacing="4.4">SPECIMEN</text>
+      <path d="M190 639.5h130" stroke="currentColor" stroke-width=".6" opacity=".62"/>
+      <g font-size="6.3" letter-spacing="1.4">
+        <text class="mirror" x="27" y="642">FORM 02<tspan x="27" dy="10">SHADER 08</tspan></text>
+        <text class="mercury" x="27" y="642">FORM 01<tspan x="27" dy="10">SHADER 01</tspan></text>
+        <text x="255" y="652" text-anchor="middle">TYPE · METAL · LIGHT</text>
+        <text x="484" y="642" text-anchor="end">MIRROR<tspan x="484" dy="10">MERCURY</tspan></text>
+      </g>
+    </g>
+  </svg>
+</main>
+<script type="module">
+const poster = document.querySelector('#poster');
+const title = document.querySelector('#poster-title');
+const picker = document.querySelector('.variants');
+const variants = [...picker.querySelectorAll('button')];
+if (new URLSearchParams(location.search).get('lang') === 'en') {
+  document.documentElement.lang = 'en';
+  picker.setAttribute('aria-label', 'Poster variant');
+}
+
+for (const button of variants) {
+  button.addEventListener('click', () => {
+    const form = button.dataset.form;
+    poster.dataset.form = form;
+    title.textContent = `STELLA · Liquid Chrome — ${form === 'mirror' ? 'Mirror' : 'Mercury'}`;
+    for (const option of variants) {
+      option.setAttribute('aria-pressed', String(option === button));
+    }
+  });
+}
+
+const fibres = document.querySelector('#paper-fibres');
+const flecks = { fine: [], coarse: [] };
+let seed = 17;
+
+function random() {
+  seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+
+for (let index = 0; index < 1250; index += 1) {
+  const x = random() * 510;
+  const y = random() * 680;
+  const edge = Math.min(x, y, 510 - x, 680 - y);
+  const large = random() < .10;
+  if (edge > 60 && random() < .76) continue;
+  const width = large ? .70 : .29;
+  const path = `M${x.toFixed(1)} ${y.toFixed(1)}l${width} -.22 .25 .51 -.63 .23Z`;
+  flecks[large ? 'coarse' : 'fine'].push(path);
+}
+
+for (const [size, paths] of Object.entries(flecks)) {
+  const fleckPath = document.createElementNS('http://www.w3.org/2000/svg', 'path');
+  fleckPath.setAttribute('d', paths.join(''));
+  fleckPath.setAttribute('opacity', size === 'coarse' ? '.28' : '.15');
+  fibres.append(fleckPath);
+}
+</script>
+</body>
+</html>

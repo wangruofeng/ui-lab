@@ -512,6 +512,7 @@ const chapterTags = {
     "斬撃豆腐 · 扣减反馈": ["feedback", "gesture"],
     "分享与身份切换": ["feedback", "a11y"],
     "动画跟随惯性": ["motion", "timing"],
+    "STELLA · 液态铬字效": ["type", "color", "shape"],
     "Trombone · 音画节奏": ["audio", "timing"],
     "今どこ？ · 分支问答": ["input", "feedback"]
   },

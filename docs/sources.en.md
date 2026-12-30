@@ -61,7 +61,7 @@
 | [Kinetics](https://kinetics.colorion.co/) | 20 | Explore springs, pressure, focus and flips in response to input. |
 | [AnimateIcons](https://animateicons.in/) | 69 | Inspect the motion of individual notification, status and action icons. |
 | [Liquid Glass UI](https://liquidglass.onemorethink.dev/) | 39 | Landing transition, glass refraction, notifications, forms, menus and panels · [MIT](../site/licenses/liquid-glass-LICENSE.txt) |
-| X Interaction Picks | 21 | Original interactive studies of drawing, clouds, estimation, gestures, branching questions, replay, deductions, rhythm, sharing, identity and follow-through. |
+| X Interaction Picks | 22 | Original interactive studies of drawing, clouds, estimation, gestures, branching questions, replay, deductions, rhythm, sharing, identity, follow-through and liquid-chrome lettering. |
 | [Bencho](https://bencho.dev/) | 30 | Explore a budget donut, gestures, inputs, data displays and audio editing. |
 
 The 39 local cases cover the landing slide and all 54 examples for the 21 documented components. The public pages display 35 unique examples and the same upstream revision supplies 19 additional variants. Button materials, badge placements and control colors share preset selectors. The message toolbar repeated on the Menu page counts once. Installation and diagnostic pages have no separate entries. The slide reveals a local introduction excerpt with a replay button. To rebuild, check out the linked upstream revision, then run `npm ci --prefix vendor-src/liquid-glass` followed by `node vendor-src/liquid-glass/build.mjs /path/to/liquid-glass`. [476bd84](https://github.com/bilalgursen/liquid-glass/tree/476bd84cf60d344ce76c76625bfde2ece43bfe4b)
@@ -142,7 +142,9 @@ The 12 studies use the local Matter.js engine and original artwork. They explore
 
 ## X Interaction Picks
 
-The 21 demos use original code, drawings and fictional data. Each case links to its inspiration. The cloud study projects a cluster of shaded spheres onto Canvas. The parcel and place studies use invented clues.
+UI Lab reconstructed the STELLA liquid-chrome posters using vector contours traced from the references, with procedural paper grain and glints. The original screenshots are not distributed. [Lauren @poteto](https://x.com/poteto/status/2136933526230503559)
+
+The 22 demos use original code, drawings and fictional data. Each case links to its inspiration. The cloud study projects a cluster of shaded spheres onto Canvas. The parcel and place studies use invented clues.
 
 - [Fireworks Simulator](https://fireworkssimulator.kosukuma.com/) · [@sunohara_kos](https://x.com/sunohara_kos/status/2131324049955680535)
 - [Cloud Lab](https://cloud-lab-lovis.vercel.app/) · [lovisdotio](https://github.com/lovisdotio/cloud-lab)
